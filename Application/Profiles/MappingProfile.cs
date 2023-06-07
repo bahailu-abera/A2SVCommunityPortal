@@ -1,7 +1,7 @@
-﻿using Application.Features.Contests.Dto;
+﻿using Application.Features.ApplicationEntity.Dto;
+using Application.Features.Contests.Dto;
 using AutoMapper;
 using Domain;
-
 namespace Application.Profiles
 {
     public class MappingProfile:Profile
@@ -13,6 +13,20 @@ namespace Application.Profiles
             CreateMap<Contest, UpdateContestDto>().ReverseMap();
             CreateMap<Contest, CreateContestDto>().ReverseMap();
             #endregion contest
+
+            #region Application mapping  
+            CreateMap<ApplicationEntity, ApplicationDto>()
+                .ForMember(dest => dest.Status, opt => opt.MapFrom(src => src.Status.ToString()))
+                .ReverseMap();
+
+            CreateMap<ApplicationEntity, UpdateApplicationDto>()
+                .ForMember(dest => dest.Status, opt => opt.MapFrom(src => src.Status.ToString()))
+                .ReverseMap();
+
+            CreateMap<ApplicationEntity, CreateApplicationDto>()
+                .ForMember(dest => dest.Status, opt => opt.MapFrom(src => src.Status.ToString()))
+                .ReverseMap();
+            #endregion Application mapping
         }
     }
 }
