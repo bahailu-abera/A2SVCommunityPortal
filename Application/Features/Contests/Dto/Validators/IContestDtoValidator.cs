@@ -1,0 +1,29 @@
+﻿using FluentValidation;
+
+namespace Application.Features.Contests.Dto.Validators
+{
+    public class IContestDtoValidator : AbstractValidator<IContestDto>
+    {
+        public IContestDtoValidator()
+        {
+            RuleFor(p => p.Title)
+                .NotEmpty().WithMessage("{PropertyName} is required.")
+                .NotNull();
+
+            RuleFor(p => p.Date)
+                .NotEmpty().WithMessage("{PropertyName} is required.")
+                .NotNull();
+
+            RuleFor(p => p.Description)
+                .NotEmpty().WithMessage("{PropertyName} is required.")
+                .NotNull()
+                .MaximumLength(1000).WithMessage("{PropertyName}  must be less than {ComparisonValue} characters.");
+             
+
+            RuleFor(p => p.Link)
+                .NotEmpty().WithMessage("{PropertyName} is required.")
+                .NotNull()
+                .MaximumLength(400).WithMessage("{PropertyName}  must be less than {ComparisonValue} characters.");
+        }
+    }
+}

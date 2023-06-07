@@ -1,0 +1,94 @@
+﻿using System.Net;
+using System.Text.Json;
+using Application.Common;
+using Application.Common.Exceptions;
+using MediatR;
+
+namespace WebApi.Middlewares
+{
+    public class ExceptionHandler
+    {
+
+        public readonly RequestDelegate _next;
+        public readonly IHostEnvironment _env;
+        public readonly ILogger<ExceptionHandler> _logger;
+        public static JsonSerializerOptions options = new JsonSerializerOptions { PropertyNamingPolicy = JsonNamingPolicy.CamelCase };
+        private CommonResponse<Unit> response { get; set; }
+
+        public ExceptionHandler(RequestDelegate next, ILogger<ExceptionHandler> logger, IHostEnvironment env)
+        {
+            _env = env;
+            _next = next;
+            _logger = logger;
+
+        }
+
+        public async Task InvokeAsync(HttpContext context)
+        {
+            bool failed = false;
+
+            try
+            {
+                await _next(context);
+            }
+            catch (ValidationException ex)
+            {
+                failed = true;
+                context.Response.StatusCode = (int)HttpStatusCode.BadRequest;
+                _logger.LogError(ex, ex.Message);
+                response = CommonResponse<Unit>.FailureWithError(ex.Message, ex.Errors);
+            }
+            catch (NotFoundException ex)
+            {
+                failed = true;
+                context.Response.StatusCode = (int)HttpStatusCode.NotFound;
+                _logger.LogError(ex, ex.Message);
+                response = CommonResponse<Unit>.Failure(ex.Message);
+
+            }
+            catch (BadRequestException ex)
+            {
+                failed = true;
+                context.Response.StatusCode = (int)HttpStatusCode.BadRequest;
+                _logger.LogError(ex, ex.Message);
+                response = CommonResponse<Unit>.Failure(ex.Message);
+            }
+            catch (IdentityException ex)
+            {
+                failed = true;
+                context.Response.StatusCode = (int)HttpStatusCode.BadRequest;
+                _logger.LogError(ex, ex.Message);
+                response = CommonResponse<Unit>.FailureWithError(ex.Message, ex.Errors);
+            }
+            catch (ApplicationException ex)
+            {
+                failed = true;
+                context.Response.StatusCode = (int)HttpStatusCode.InternalServerError;
+                _logger.LogError(ex, ex.Message);
+                response = CommonResponse<Unit>.Failure(ex.Message);
+
+            }
+            catch (Exception ex)
+            {
+                failed = true;
+                context.Response.StatusCode = (int)HttpStatusCode.InternalServerError;
+                _logger.LogError(ex, ex.Message);
+                response = CommonResponse<Unit>.Failure(ex.Message);
+            }
+            finally
+            {
+                if (failed)
+                {
+                    context.Response.ContentType = "application/json";
+                    var json = JsonSerializer.Serialize(response, options);
+                    await context.Response.WriteAsync(json);
+
+                }
+
+            }
+        }
+    }
+}
+
+
+
