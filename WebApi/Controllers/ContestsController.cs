@@ -37,7 +37,7 @@ namespace WebApi.Controllers
         [HttpDelete("{id}")]
         public async Task<IActionResult> DeleteContest(int id)
         {
-            return HandleResult(await Mediator.Send(new DeleteContestCommnad { Id = id }));
+            return HandleResult(await Mediator.Send(new DeleteContestCommand { Id = id }));
         }
     }
 }

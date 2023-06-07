@@ -4,9 +4,9 @@ using Domain;
 
 namespace Application.Profiles
 {
-    public class MappingProfiles:Profile
+    public class MappingProfile:Profile
     {
-        public MappingProfiles()
+        public MappingProfile()
         {
             #region contest mapping  
             CreateMap<Contest, ContestDto>().ReverseMap();

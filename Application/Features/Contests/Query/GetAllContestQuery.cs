@@ -12,20 +12,20 @@ namespace Application.Features.Contests.Query
 
     public class GetAllContestQueryHandler : IRequestHandler<GetAllContestQuery, CommonResponse<List<ContestDto>>>
     {
-        private readonly IAppDbContext _context;
+        private readonly IUnitOfWork _unitOfWork;
         private readonly IMapper _mapper;
 
-        public GetAllContestQueryHandler(IAppDbContext context, IMapper mapper)
+        public GetAllContestQueryHandler(IUnitOfWork unitOfWork, IMapper mapper)
         {
-            _context = context;
+            _unitOfWork = unitOfWork;
             _mapper = mapper;
         }
-        public Task<CommonResponse<List<ContestDto>>> Handle(GetAllContestQuery request, CancellationToken cancellationToken)
+        public async Task<CommonResponse<List<ContestDto>>> Handle(GetAllContestQuery request, CancellationToken cancellationToken)
         {
-            var contest = _context.Contests.ToList();
+            var contest = await _unitOfWork.ContestsRepo.GetAllAsync();
 
             var result = _mapper.Map<List<ContestDto>>(contest);
-            return Task.Run(()=>CommonResponse<List<ContestDto>>.Success(result));
+            return CommonResponse<List<ContestDto>>.Success(result);
         }
     }
 }

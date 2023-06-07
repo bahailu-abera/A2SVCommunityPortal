@@ -1,30 +1,35 @@
 ﻿using Application.Common;
 using Application.Contracts.Persistence;
+using AutoMapper;
 using MediatR;
 
 namespace Application.Features.Contests.Command
 {
-    public class DeleteContestCommnad : IRequest<CommonResponse<Unit>>
+    public class DeleteContestCommand : IRequest<CommonResponse<Unit>>
     {
         public long Id { get; set; }
     }
-    public class DeleteContestCommandHandler : IRequestHandler<DeleteContestCommnad, CommonResponse<Unit>>
+    public class DeleteContestCommandHandler : IRequestHandler<DeleteContestCommand, CommonResponse<Unit>>
     {
-        private readonly IAppDbContext _context;
+        private readonly IUnitOfWork _unitOfWork;
+        private readonly IMapper _mapper;
 
-        public DeleteContestCommandHandler(IAppDbContext context)
+        public DeleteContestCommandHandler(IUnitOfWork unitOfWork, IMapper mapper)
         {
-            _context = context;
+            _unitOfWork = unitOfWork;
+            _mapper = mapper;
         }
 
-        public async Task<CommonResponse<Unit>> Handle(DeleteContestCommnad request, CancellationToken cancellationToken)
+        public async Task<CommonResponse<Unit>> Handle(DeleteContestCommand request, CancellationToken cancellationToken)
         {
-            var contest = await _context.Contests.FindAsync(request.Id);
+            var contest = await _unitOfWork.ContestsRepo.GetByIdAsync(request.Id);
+      
             if (contest == null) return null;
 
-            _context.Contests.Remove(contest);
+            _unitOfWork.ContestsRepo.DeleteAsync(contest);
 
-            if (await _context.SaveChangesAsync(cancellationToken) == 0) return CommonResponse<Unit>.Failure("Error while saving changes");
+            if (await _unitOfWork.SaveAsync() == 0)
+                return CommonResponse<Unit>.Failure("Error while saving changes");
 
             return CommonResponse<Unit>.Success(Unit.Value);
 

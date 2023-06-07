@@ -1,0 +1,55 @@
+﻿using Application.Common;
+using Application.Contracts.Persistence;
+using Application.Features.Contests.Dto;
+using Application.Features.Contests.Query;
+using Application.Profiles;
+using Application.UnitTest.Mocks;
+using AutoMapper;
+using Moq;
+using Shouldly;
+
+namespace ApplicationUnitTest.Contesttest.Query
+{
+    public class GetContestByIdQueryHandlerTest
+    {
+
+
+        private readonly IMapper _mapper;
+        private readonly Mock<IUnitOfWork> _mockRepo;
+        private long _id;
+        private readonly GetContestByIdQueryHandler _handler;
+        public GetContestByIdQueryHandlerTest()
+        {
+            _mockRepo = MockUnitOfWork.GetUnitOfWork();
+            var mapperConfig = new MapperConfiguration(c =>
+            {
+                c.AddProfile<MappingProfile>();
+            });
+            _mapper = mapperConfig.CreateMapper();
+
+            _id = 1;
+            _handler = new GetContestByIdQueryHandler(_mockRepo.Object, _mapper);
+
+        }
+
+
+        [Fact]
+        public async Task GetContestById()
+        {
+            var result = await _handler.Handle(new GetContestByIdQuery{ Id = _id }, CancellationToken.None);
+            result.ShouldBeOfType<CommonResponse<ContestDto>>();
+            result.Value.Id.ShouldBe(_id);
+        }
+
+        [Fact]
+        public async Task GetNonExistingContest()
+        {
+            _id = 0;
+            var result = await _handler.Handle(new GetContestByIdQuery { Id = _id }, CancellationToken.None);
+            result.ShouldBeOfType<CommonResponse<ContestDto>>();
+
+            result.Value.ShouldBeNull();
+
+        }
+    }
+}

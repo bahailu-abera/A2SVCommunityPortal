@@ -11,29 +11,30 @@ namespace Application.Features.Contests.Command
     {
         public UpdateContestDto Contest { get; set; }
     }
+
     public class UpdateContestCommandHandler : IRequestHandler<UpdateContestCommand, CommonResponse<Unit>>
     {
-        private readonly IAppDbContext _context;
+        private readonly IUnitOfWork _unitOfWork;
         private readonly IMapper _mapper;
 
-        public UpdateContestCommandHandler(IAppDbContext context, IMapper mapper)
+        public UpdateContestCommandHandler(IUnitOfWork unitOfWork, IMapper mapper)
         {
-            _context = context;
+            _unitOfWork = unitOfWork;
             _mapper = mapper;
         }
 
         public async Task<CommonResponse<Unit>> Handle(UpdateContestCommand request, CancellationToken cancellationToken)
         {
             var validator = new UpdateContestDtoValidator();
-            var validationResult = validator.ValidateAsync(request.Contest, cancellationToken);
-            if (validationResult == null) return CommonResponse<Unit>.FailureWithError("Validation failed", validationResult.Result);
+            var validationResult = await validator.ValidateAsync(request.Contest, cancellationToken);
+            if (!validationResult.IsValid) return CommonResponse<Unit>.FailureWithError("Validation failed", validationResult.Errors);
 
-            var contest = await _context.Contests.FindAsync(request.Contest.Id);
+            var contest = await _unitOfWork.ContestsRepo.GetByIdAsync(request.Contest.Id);
             if (contest == null) return null;
 
             _mapper.Map(request.Contest,contest); 
 
-            if (await _context.SaveChangesAsync(cancellationToken) == 0) return CommonResponse<Unit>.Failure("Error while saving changes");
+            if (await _unitOfWork.SaveAsync() == 0) return CommonResponse<Unit>.Failure("Error while saving changes");
 
             return CommonResponse<Unit>.Success(Unit.Value);
 
