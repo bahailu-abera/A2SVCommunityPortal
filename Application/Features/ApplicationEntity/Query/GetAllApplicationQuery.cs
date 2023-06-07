@@ -13,20 +13,21 @@ namespace Application.Features.ApplicationEntity.Query
 
     public class GetAllApplicationQueryHandler : IRequestHandler<GetAllApplicationQuery, CommonResponse<List<ApplicationDto>>>
     {
-        private readonly IAppDbContext _context;
+        private readonly IUnitOfWork _unitofwork;
         private readonly IMapper _mapper;
 
-        public GetAllApplicationQueryHandler(IAppDbContext context, IMapper mapper)
+        public GetAllApplicationQueryHandler(IUnitOfWork unitofwork, IMapper mapper)
         {
-            _context = context;
+            _unitofwork = unitofwork;
             _mapper = mapper;
         }
-        public Task<CommonResponse<List<ApplicationDto>>> Handle(GetAllApplicationQuery request, CancellationToken cancellationToken)
+        public async Task<CommonResponse<List<ApplicationDto>>> Handle(GetAllApplicationQuery request, CancellationToken cancellationToken)
         {
-            var application = _context.Applications.ToList();
+            var application = await _unitofwork.ApplicationRepo.GetAllAsync();
 
             var result = _mapper.Map<List<ApplicationDto>>(application);
-            return Task.Run(() => CommonResponse<List<ApplicationDto>>.Success(result));
+            return CommonResponse<List<ApplicationDto>>.Success(result);
+
         }
     }
 

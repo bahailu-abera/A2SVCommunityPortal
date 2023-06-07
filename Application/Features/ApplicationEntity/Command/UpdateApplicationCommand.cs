@@ -17,10 +17,10 @@ namespace Application.Features.ApplicationEntity.Command
     public class UpdateApplicationCommandHandler : IRequestHandler<UpdateApplicationCommand, CommonResponse<Unit>>
     {
         private readonly IMapper _mapper;
-        private readonly IAppDbContext _context;
-        public UpdateApplicationCommandHandler(IMapper mapper, IAppDbContext context)
+        private readonly IUnitOfWork _unitofwork;
+        public UpdateApplicationCommandHandler(IMapper mapper, IUnitOfWork unitOfWork)
         {
-            _context = context;
+            _unitofwork = unitOfWork;
             _mapper = mapper;
 
         }
@@ -31,12 +31,12 @@ namespace Application.Features.ApplicationEntity.Command
             var validationResult = validator.ValidateAsync(request.Application, cancellationToken);
             if (validationResult == null) return CommonResponse<Unit>.FailureWithError("Validation failed", validationResult.Result);
 
-            var application = await _context.Applications.FindAsync(request.Application.Id);
+            var application = await _unitofwork.ApplicationRepo.GetByIdAsync(request.Application.Id);
             if (application == null) return null;
 
             _mapper.Map(request.Application, application);
 
-            if (await _context.SaveChangesAsync(cancellationToken) == 0) return CommonResponse<Unit>.Failure("Error while saving changes");
+            if (await _unitofwork.SaveAsync() == 0) return CommonResponse<Unit>.Failure("Error while saving changes");
 
             return CommonResponse<Unit>.Success(Unit.Value);
 

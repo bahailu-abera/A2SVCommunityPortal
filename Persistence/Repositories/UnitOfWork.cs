@@ -8,6 +8,8 @@ namespace Persistence.Repositories
         private readonly AppDbContext _dbContext;
         private IContestRepository _contestRepositry;
 
+        private IApplicationRepository _applicationRepository;
+
         public UnitOfWork(AppDbContext dbContext)
         {
             _dbContext = dbContext;
@@ -23,6 +25,16 @@ namespace Persistence.Repositories
             }
         }
 
+        public IApplicationRepository ApplicationRepo
+        {
+            get
+            {
+                if (_applicationRepository == null)
+                    _applicationRepository = new ApplicationRepository(_dbContext);
+                return _applicationRepository;
+            }
+        }
+
         public void Dispose()
         {
             _dbContext.Dispose();
@@ -30,7 +42,7 @@ namespace Persistence.Repositories
         }
 
         public async Task<int> SaveAsync()
-        {  
+        {
             return await _dbContext.SaveChangesAsync();
         }
     }

@@ -15,17 +15,17 @@ namespace Application.Features.ApplicationEntity.Query
     public class GetApplicationByIdQueryHandler : IRequestHandler<GetApplicationByIdQuery, CommonResponse<ApplicationDto>>
     {
         private readonly IMapper _mapper;
-        private readonly IAppDbContext _context;
-        public GetApplicationByIdQueryHandler(IMapper mapper, IAppDbContext context)
+        private readonly IUnitOfWork _unitofwork;
+        public GetApplicationByIdQueryHandler(IMapper mapper, IUnitOfWork unitofwork)
         {
-            _context = context;
+            _unitofwork = unitofwork;
             _mapper = mapper;
 
         }
 
         public async Task<CommonResponse<ApplicationDto>> Handle(GetApplicationByIdQuery request, CancellationToken cancellationToken)
         {
-            var application = await _context.Applications.FindAsync(request.Id);
+            var application = await _unitofwork.ApplicationRepo.GetByIdAsync(request.Id);
             var result = _mapper.Map<ApplicationDto>(application);
 
             return CommonResponse<ApplicationDto>.Success(result);

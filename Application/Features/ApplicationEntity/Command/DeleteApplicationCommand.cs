@@ -15,24 +15,24 @@ namespace Application.Features.ApplicationEntity.Command
 
     public class DeleteApplicationCommandHandler : IRequestHandler<DeleteApplicationCommand, CommonResponse<Unit>>
     {
-        private readonly IAppDbContext _context;
+        private readonly IUnitOfWork _unitofwork;
         private readonly IMapper _maper;
 
-        public DeleteApplicationCommandHandler(IMapper maper, IAppDbContext context)
+        public DeleteApplicationCommandHandler(IMapper maper, IUnitOfWork unitOfWork)
         {
             _maper = maper;
-            _context = context;
+            _unitofwork = unitOfWork;
 
         }
         public async Task<CommonResponse<Unit>> Handle(DeleteApplicationCommand request, CancellationToken cancellationToken)
         {
-            var application = await _context.Applications.FindAsync(request.Id);
+            var application = await _unitofwork.ApplicationRepo.GetByIdAsync(request.Id);
 
             if (application == null) return null;
 
-            _context.Applications.Remove(application);
+            _unitofwork.ApplicationRepo.DeleteAsync(application);
 
-            if (await _context.SaveChangesAsync(cancellationToken) == 0) return CommonResponse<Unit>.Failure("Error while saving changes");
+            if (await _unitofwork.SaveAsync() == 0) return CommonResponse<Unit>.Failure("Error while saving changes");
 
             return CommonResponse<Unit>.Success(Unit.Value);
         }
