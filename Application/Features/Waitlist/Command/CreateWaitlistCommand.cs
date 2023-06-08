@@ -1,0 +1,40 @@
+using Application.Common;
+using Application.Contracts.Persistence;
+using Application.Features.Waitlist.Dto;
+using Application.Features.Waitlist.Dto.Validators;
+using AutoMapper;
+using MediatR;
+namespace Application.Features.Waitlist.Command
+{
+    public class CreateWaitlistCommand : IRequest<CommonResponse<long>>
+    {
+        public CreateWaitlistDto Waitlist { get; set; }
+
+
+    }
+
+    public class CreateWaitlistCommandHandler : IRequestHandler<CreateWaitlistCommand, CommonResponse<long>>
+    {
+        private readonly IUnitOfWork _unitOfWork;
+        private readonly IMapper _mapper;
+        public CreateWaitlistCommandHandler(IUnitOfWork unitOfWork, IMapper mapper)
+        {
+            _mapper = mapper;
+            _unitOfWork = unitOfWork;
+
+        }
+
+        public async Task<CommonResponse<long>> Handle(CreateWaitlistCommand request, CancellationToken cancellationToken)
+        {
+            var validator = new CreateWaitlistDtoValidator();
+            var validationResult = await validator.ValidateAsync(request.Waitlist, cancellationToken);
+            if (!validationResult.IsValid) return CommonResponse<long>.FailureWithError("Validation failed", validationResult);
+            var waitlist = _mapper.Map<Domain.Waitlist>(request.Waitlist);
+            await _unitOfWork.WaitlistRepo.AddAsync(waitlist);
+            if (await _unitOfWork.SaveAsync() == 0)
+                return CommonResponse<long>.Failure("Error while saving changes");
+
+            return CommonResponse<long>.Success(waitlist.Id);
+        }
+    }
+}

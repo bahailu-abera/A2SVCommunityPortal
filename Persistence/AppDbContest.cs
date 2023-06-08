@@ -4,7 +4,7 @@ using Microsoft.EntityFrameworkCore;
 
 namespace Persistence
 {
-    public class AppDbContext: DbContext
+    public class AppDbContext : DbContext
     {
         public AppDbContext(DbContextOptions<AppDbContext> options) : base(options)
         {
@@ -30,6 +30,8 @@ namespace Persistence
 
         public DbSet<Contest> Contests => Set<Contest>();
         public DbSet<ApplicationEntity> Applications => Set<ApplicationEntity>();
+        public DbSet<Waitlist> Waitlists => Set<Waitlist>();
+
 
     }
 }

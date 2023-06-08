@@ -7,6 +7,7 @@ namespace Persistence.Repositories
     {
         private readonly AppDbContext _dbContext;
         private IContestRepository _contestRepositry;
+        private IWaitlistRepository _waitlistRepository;
 
         private IApplicationRepository _applicationRepository;
 
@@ -32,6 +33,15 @@ namespace Persistence.Repositories
                 if (_applicationRepository == null)
                     _applicationRepository = new ApplicationRepository(_dbContext);
                 return _applicationRepository;
+            }
+        }
+        public IWaitlistRepository WaitlistRepo
+        {
+            get
+            {
+                if (_waitlistRepository == null)
+                    _waitlistRepository = new WaitlistRepository(_dbContext);
+                return _waitlistRepository;
             }
         }
 
