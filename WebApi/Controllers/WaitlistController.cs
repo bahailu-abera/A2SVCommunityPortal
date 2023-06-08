@@ -6,7 +6,7 @@ using Microsoft.AspNetCore.Mvc;
 namespace WebApi.Controllers
 {
 
-    public class WaitlistHandler : BaseApiController
+    public class WaitlistController : BaseApiController
     {
         [HttpGet] //api/Waitlist
         public async Task<IActionResult> GetRates()
