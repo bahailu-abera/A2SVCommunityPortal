@@ -8,7 +8,7 @@ using AutoMapper;
 using Moq;
 using Shouldly;
 
-namespace ApplicationUnitTest.Contesttest.Query
+namespace ApplicationUnitTest.ApplicationTest.Query
 {
     public class GetAllApplicationQueryHandlerTest
     {
