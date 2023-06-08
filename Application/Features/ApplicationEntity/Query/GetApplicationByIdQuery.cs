@@ -16,7 +16,7 @@ namespace Application.Features.ApplicationEntity.Query
     {
         private readonly IMapper _mapper;
         private readonly IUnitOfWork _unitofwork;
-        public GetApplicationByIdQueryHandler(IMapper mapper, IUnitOfWork unitofwork)
+        public GetApplicationByIdQueryHandler(IUnitOfWork unitofwork, IMapper mapper)
         {
             _unitofwork = unitofwork;
             _mapper = mapper;

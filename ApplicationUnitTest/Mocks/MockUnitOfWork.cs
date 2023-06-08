@@ -12,6 +12,10 @@ namespace Application.UnitTest.Mocks
 
             mockUow.Setup(r => r.ContestsRepo).Returns(mockContestRepo.Object);
 
+            var mockApplicationRepo = MockApplicationRepository.GetApplicationRepository();
+
+            mockUow.Setup(r => r.ApplicationRepo).Returns(mockApplicationRepo.Object);
+
             mockUow.Setup(r => r.SaveAsync()).ReturnsAsync(1);
 
             return mockUow;

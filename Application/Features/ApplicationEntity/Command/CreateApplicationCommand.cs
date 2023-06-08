@@ -21,7 +21,7 @@ namespace Application.Features.ApplicationEntity.Command
         private readonly IUnitOfWork _unitOfWork;
 
 
-        public CreateApplicationCommandHandler(IMapper mapper, IUnitOfWork unitOfWork)
+        public CreateApplicationCommandHandler(IUnitOfWork unitOfWork ,IMapper mapper)
         {
             _unitOfWork = unitOfWork;
             _mapper = mapper;
@@ -31,7 +31,7 @@ namespace Application.Features.ApplicationEntity.Command
         {
             var validator = new CreateApplicationDtoValidator();
             var validationResult = await validator.ValidateAsync(request.Application, cancellationToken);
-            if (validationResult == null) return CommonResponse<long>.FailureWithError("Validation failed", validationResult);
+            if (!validationResult.IsValid) return CommonResponse<long>.FailureWithError("Validation failed", validationResult);
             var application = _mapper.Map<Domain.ApplicationEntity>(request.Application);
             await _unitOfWork.ApplicationRepo.AddAsync(application);
             if (await _unitOfWork.SaveAsync() == 0)

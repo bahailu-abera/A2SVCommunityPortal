@@ -18,7 +18,7 @@ namespace Application.Features.ApplicationEntity.Command
     {
         private readonly IMapper _mapper;
         private readonly IUnitOfWork _unitofwork;
-        public UpdateApplicationCommandHandler(IMapper mapper, IUnitOfWork unitOfWork)
+        public UpdateApplicationCommandHandler(IUnitOfWork unitOfWork, IMapper mapper)
         {
             _unitofwork = unitOfWork;
             _mapper = mapper;

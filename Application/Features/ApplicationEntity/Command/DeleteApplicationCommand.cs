@@ -18,7 +18,7 @@ namespace Application.Features.ApplicationEntity.Command
         private readonly IUnitOfWork _unitofwork;
         private readonly IMapper _maper;
 
-        public DeleteApplicationCommandHandler(IMapper maper, IUnitOfWork unitOfWork)
+        public DeleteApplicationCommandHandler(IUnitOfWork unitOfWork, IMapper maper)
         {
             _maper = maper;
             _unitofwork = unitOfWork;

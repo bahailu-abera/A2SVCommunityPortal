@@ -1,7 +1,7 @@
 
 using Application.Features.ApplicationEntity.Dto;
-using Domain.Common;
 using FluentValidation;
+using Domain.Common;
 
 public class IApplicationDtoValidator : AbstractValidator<IApplicationDto>
 {
@@ -9,17 +9,14 @@ public class IApplicationDtoValidator : AbstractValidator<IApplicationDto>
     {
         RuleFor(p => p.Status)
             .NotEmpty().WithMessage("{PropertyName} is required.")
-            .Must(BeAValidApplicationStatus).WithMessage("{PropertyName} is not a valid application status.");
+                .Must(BeValidApplicationStatus)
+                .WithMessage("Invalid application status");
     }
-
-    private bool BeAValidApplicationStatus(string status)
+    private bool BeValidApplicationStatus(string status)
     {
-        if (!Enum.TryParse<ApplicationStatus>(status, out var _))
-        {
-            throw new ValidationException($"{status} is not a valid application status.");
-        }
-        return true;
-
-
+        return Enum.IsDefined(typeof(ApplicationStatus), status);
     }
+
+
+
 }
