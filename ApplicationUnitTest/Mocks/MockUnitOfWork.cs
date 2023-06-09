@@ -20,6 +20,10 @@ namespace Application.UnitTest.Mocks
 
             mockUow.Setup(r => r.ApplicationRepo).Returns(mockApplicationRepo.Object);
 
+            var mockWaitlistRepo = MockWaitlistRepository.GetWaitlistRepository();
+
+            mockUow.Setup(r => r.WaitlistRepo).Returns(mockWaitlistRepo.Object);
+
             mockUow.Setup(r => r.SaveAsync()).ReturnsAsync(1);
 
             return mockUow;

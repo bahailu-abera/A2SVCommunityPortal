@@ -9,6 +9,9 @@ namespace Application.Contracts.Persistence
 
         DbSet<ApplicationEntity> Applications { get; }
 
+        DbSet<Waitlist> Waitlists { get; }
+
+
 
         DbSet<Notification> Notifications { get; set; }
         Task<int> SaveChangesAsync(CancellationToken cancellationToken = default);

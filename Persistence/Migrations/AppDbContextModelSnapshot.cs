@@ -74,6 +74,25 @@ namespace Persistence.Migrations
 
                     b.ToTable("Contests");
                 });
+
+            modelBuilder.Entity("Domain.Waitlist", b =>
+                {
+                    b.Property<long>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("bigint");
+
+                    NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<long>("Id"));
+
+                    b.Property<DateTime>("DateCreated")
+                        .HasColumnType("timestamp without time zone");
+
+                    b.Property<DateTime>("LastModifiedDate")
+                        .HasColumnType("timestamp without time zone");
+
+                    b.HasKey("Id");
+
+                    b.ToTable("Waitlists");
+                });
 #pragma warning restore 612, 618
         }
     }

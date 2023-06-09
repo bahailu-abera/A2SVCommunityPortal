@@ -1,5 +1,6 @@
 ﻿﻿using Application.Features.ApplicationEntity.Dto;
 using Application.Features.Contests.Dto;
+using Application.Features.Waitlist.Dto;
 ﻿using Application.Features.Contests.Dto;
 using Application.Features.Groups.Dto;
 using Application.Features.Notifications.Dto;
@@ -7,7 +8,7 @@ using AutoMapper;
 using Domain;
 namespace Application.Profiles
 {
-    public class MappingProfile:Profile
+    public class MappingProfile : Profile
     {
         public MappingProfile()
         {
@@ -30,6 +31,13 @@ namespace Application.Profiles
                 .ForMember(dest => dest.Status, opt => opt.MapFrom(src => src.Status.ToString()))
                 .ReverseMap();
             #endregion Application mapping
+
+
+            #region waitlist mapping  
+            CreateMap<Waitlist, WaitlistDto>().ReverseMap();
+            CreateMap<Waitlist, UpdateWaitlistDto>().ReverseMap();
+            CreateMap<Waitlist, CreateWaitlistDto>().ReverseMap();
+            #endregion waitlist
             #region notification mapping  
             CreateMap<Notification, NotificationDto>().ReverseMap();
             CreateMap<Notification, UpdateNotificationDto>().ReverseMap();

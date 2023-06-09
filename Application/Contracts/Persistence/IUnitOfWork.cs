@@ -4,6 +4,8 @@
     {
         IContestRepository ContestsRepo { get; }
         IApplicationRepository ApplicationRepo { get; }
+        IWaitlistRepository WaitlistRepo { get; }
+
 
         INotificationRepository NotificationRepo { get; }
         IGroupRepository GroupRepo { get; }
