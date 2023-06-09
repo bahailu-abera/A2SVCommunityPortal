@@ -5,7 +5,6 @@ using Application.Features.Steps.Dto.Validators;
 using AutoMapper;
 using Domain;
 using MediatR;
-using Microsoft.EntityFrameworkCore;
 
 namespace Application.Features.Steps.Command
 {
@@ -32,32 +31,14 @@ namespace Application.Features.Steps.Command
             if (!validationResult.IsValid) return  CommonResponse<long>.FailureWithError("Validation failed", validationResult.Errors);
 
             var step = _mapper.Map<Step>(request.Step);
-            step.IsCompleted = false;
             await _unitOfWork.StepRepo.AddAsync(step);
 
-            try
-            {
-                await _unitOfWork.SaveAsync();
-            }
-
-            catch (DbUpdateException ex)
-            {
-                if (ex.InnerException is Npgsql.PostgresException postgresException && postgresException.SqlState == "23505")
-                {
-                    return CommonResponse<long>.Failure("Duplicate key value violation occurred: " + postgresException.Detail);
-                }
-                else
-                {
-                    return CommonResponse<long>.Failure("An error occurred while saving the entity changes: " + ex.InnerException?.Message);
-                }
-            }
-
-            catch (Exception ex)
-            {
-                return CommonResponse<long>.Failure("An error occurred while saving the entity changes: " + ex.Message);
-            }
+           if (await _unitOfWork.SaveAsync() == 0)
+                return CommonResponse<long>.Failure("Error while saving changes");
 
             return CommonResponse<long>.Success(step.Id);
+
         }
     }
+
 }

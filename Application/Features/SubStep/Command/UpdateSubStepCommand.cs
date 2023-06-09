@@ -4,7 +4,6 @@ using Application.Features.SubSteps.Dto;
 using Application.Features.SubSteps.Dto.Validators;
 using AutoMapper;
 using MediatR;
-using Microsoft.EntityFrameworkCore;
 
 namespace Application.Features.SubSteps.Command
 {
@@ -12,7 +11,6 @@ namespace Application.Features.SubSteps.Command
     {
         public UpdateSubStepDto SubStep { get; set; }
     }
-
     public class UpdateSubStepCommandHandler : IRequestHandler<UpdateSubStepCommand, CommonResponse<Unit>>
     {
         private readonly IUnitOfWork _unitOfWork;
@@ -35,27 +33,7 @@ namespace Application.Features.SubSteps.Command
 
             _mapper.Map(request.SubStep, subStep);
 
-            try
-            {
-                await _unitOfWork.SaveAsync();
-            }
-
-            catch (DbUpdateException ex)
-            {
-                if (ex.InnerException is Npgsql.PostgresException postgresException && postgresException.SqlState == "23505")
-                {
-                    return CommonResponse<Unit>.Failure("Duplicate key value violation occurred: " + postgresException.Detail);
-                }
-                else
-                {
-                    return CommonResponse<Unit>.Failure("An error occurred while saving the entity changes: " + ex.InnerException?.Message);
-                }
-            }
-
-            catch (Exception ex)
-            {
-                return CommonResponse<Unit>.Failure("An error occurred while saving the entity changes: " + ex.Message);
-            }
+            if (await _unitOfWork.SaveAsync() == 0) return CommonResponse<Unit>.Failure("Error while saving changes");
 
             return CommonResponse<Unit>.Success(Unit.Value);
 

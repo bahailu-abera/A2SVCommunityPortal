@@ -20,7 +20,6 @@ namespace Application.Profiles
         public MappingProfile()
         {
             #region contest mapping
-
             CreateMap<Contest, ContestDto>().ReverseMap();
             CreateMap<Contest, UpdateContestDto>().ReverseMap();
             CreateMap<Contest, CreateContestDto>().ReverseMap();
@@ -77,7 +76,6 @@ namespace Application.Profiles
             #endregion notification
 
             #region group mapping
-
             CreateMap<Group, GroupDto>().ReverseMap();
             CreateMap<Group, UpdateGroupDto>().ReverseMap();
             CreateMap<Group, CreateGroupDto>().ReverseMap();
