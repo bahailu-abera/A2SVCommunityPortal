@@ -7,6 +7,8 @@ namespace Persistence.Repositories
     {
         private readonly AppDbContext _dbContext;
         private IContestRepository _contestRepositry;
+        private INotificationRepository _notificationRepository;
+        private IGroupRepository _groupRepository;
 
         public UnitOfWork(AppDbContext dbContext)
         {
@@ -20,6 +22,28 @@ namespace Persistence.Repositories
                 if (_contestRepositry == null)
                     _contestRepositry = new ContestRepository(_dbContext);
                 return _contestRepositry;
+            }
+        }
+
+        public INotificationRepository NotificationRepo
+        {
+            get
+            {
+                if (_notificationRepository == null)
+                    _notificationRepository = new NotificationRepository(_dbContext);
+
+                return _notificationRepository;
+            }
+        }
+
+        public IGroupRepository GroupRepo
+        {
+            get
+            {
+                if (_groupRepository == null)
+                    _groupRepository = new GroupRepository(_dbContext);
+
+                return _groupRepository;
             }
         }
 

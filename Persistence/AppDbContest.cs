@@ -12,7 +12,6 @@ namespace Persistence
             AppContext.SetSwitch("Npgsql.DisableDateTimeI0finityConversions", true);
         }
 
-
         public override Task<int> SaveChangesAsync(CancellationToken cancellationToken = default)
         {
             foreach (var entry in ChangeTracker.Entries<BaseEntity>())
@@ -29,6 +28,10 @@ namespace Persistence
         }
 
         public DbSet<Contest> Contests => Set<Contest>();
+
+        public DbSet<Notification> Notifications => Set<Notification>();
+
+        public DbSet<Group> Groups => Set<Group>();
     }
 }
 
