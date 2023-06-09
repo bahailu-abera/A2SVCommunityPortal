@@ -6,7 +6,7 @@ using Microsoft.AspNetCore.Mvc;
 namespace WebApi.Controllers
 {
 
-    public class ApplicationEntityHandler : BaseApiController
+    public class ApplicationEntityController : BaseApiController
     {
         [HttpGet] //api/ApplicationEntity
         public async Task<IActionResult> GetRates()

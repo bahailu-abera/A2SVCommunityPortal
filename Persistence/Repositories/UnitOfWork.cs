@@ -8,6 +8,8 @@ namespace Persistence.Repositories
         private readonly AppDbContext _dbContext;
         private IContestRepository _contestRepositry;
         private IWaitlistRepository _waitlistRepository;
+        private INotificationRepository _notificationRepository;
+        private IGroupRepository _groupRepository;
 
         private IApplicationRepository _applicationRepository;
 
@@ -42,6 +44,27 @@ namespace Persistence.Repositories
                 if (_waitlistRepository == null)
                     _waitlistRepository = new WaitlistRepository(_dbContext);
                 return _waitlistRepository;
+            }
+        }
+        public INotificationRepository NotificationRepo
+        {
+            get
+            {
+                if (_notificationRepository == null)
+                    _notificationRepository = new NotificationRepository(_dbContext);
+
+                return _notificationRepository;
+            }
+        }
+
+        public IGroupRepository GroupRepo
+        {
+            get
+            {
+                if (_groupRepository == null)
+                    _groupRepository = new GroupRepository(_dbContext);
+
+                return _groupRepository;
             }
         }
 

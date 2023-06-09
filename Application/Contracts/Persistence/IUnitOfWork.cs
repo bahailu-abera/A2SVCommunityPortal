@@ -7,6 +7,8 @@
         IWaitlistRepository WaitlistRepo { get; }
 
 
+        INotificationRepository NotificationRepo { get; }
+        IGroupRepository GroupRepo { get; }
         Task<int> SaveAsync();
         void Dispose();
     }

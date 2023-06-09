@@ -13,6 +13,7 @@ namespace Application.Contracts.Persistence
 
 
 
+        DbSet<Notification> Notifications { get; set; }
         Task<int> SaveChangesAsync(CancellationToken cancellationToken = default);
     }
 }
