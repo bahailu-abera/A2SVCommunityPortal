@@ -16,6 +16,10 @@ namespace Application.UnitTest.Mocks
             mockUow.Setup(r => r.NotificationRepo).Returns(mockNotificationRepo.Object);
             mockUow.Setup(r => r.GroupRepo).Returns(mockGroupRepo.Object);
 
+            var mockApplicationRepo = MockApplicationRepository.GetApplicationRepository();
+
+            mockUow.Setup(r => r.ApplicationRepo).Returns(mockApplicationRepo.Object);
+
             mockUow.Setup(r => r.SaveAsync()).ReturnsAsync(1);
 
             return mockUow;

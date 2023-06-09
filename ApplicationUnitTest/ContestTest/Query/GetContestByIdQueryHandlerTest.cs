@@ -36,7 +36,7 @@ namespace ApplicationUnitTest.Contesttest.Query
         [Fact]
         public async Task GetContestById()
         {
-            var result = await _handler.Handle(new GetContestByIdQuery{ Id = _id }, CancellationToken.None);
+            var result = await _handler.Handle(new GetContestByIdQuery { Id = _id }, CancellationToken.None);
             result.ShouldBeOfType<CommonResponse<ContestDto>>();
             result.Value.Id.ShouldBe(_id);
         }
@@ -47,7 +47,6 @@ namespace ApplicationUnitTest.Contesttest.Query
             _id = 0;
             var result = await _handler.Handle(new GetContestByIdQuery { Id = _id }, CancellationToken.None);
             result.ShouldBeOfType<CommonResponse<ContestDto>>();
-
             result.Value.ShouldBeNull();
 
         }

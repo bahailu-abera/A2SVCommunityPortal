@@ -28,6 +28,8 @@ namespace Persistence
         }
 
         public DbSet<Contest> Contests => Set<Contest>();
+        public DbSet<ApplicationEntity> Applications => Set<ApplicationEntity>();
+
 
         public DbSet<Notification> Notifications => Set<Notification>();
 

@@ -10,6 +10,8 @@ namespace Persistence.Repositories
         private INotificationRepository _notificationRepository;
         private IGroupRepository _groupRepository;
 
+        private IApplicationRepository _applicationRepository;
+
         public UnitOfWork(AppDbContext dbContext)
         {
             _dbContext = dbContext;
@@ -25,6 +27,15 @@ namespace Persistence.Repositories
             }
         }
 
+        public IApplicationRepository ApplicationRepo
+        {
+            get
+            {
+                if (_applicationRepository == null)
+                    _applicationRepository = new ApplicationRepository(_dbContext);
+                return _applicationRepository;
+            }
+        }
         public INotificationRepository NotificationRepo
         {
             get
@@ -54,7 +65,7 @@ namespace Persistence.Repositories
         }
 
         public async Task<int> SaveAsync()
-        {  
+        {
             return await _dbContext.SaveChangesAsync();
         }
     }
