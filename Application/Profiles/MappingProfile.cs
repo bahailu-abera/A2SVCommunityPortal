@@ -33,11 +33,11 @@ namespace Application.Profiles
             #endregion Application mapping
 
 
-            #region contest mapping  
+            #region waitlist mapping  
             CreateMap<Waitlist, WaitlistDto>().ReverseMap();
             CreateMap<Waitlist, UpdateWaitlistDto>().ReverseMap();
             CreateMap<Waitlist, CreateWaitlistDto>().ReverseMap();
-            #endregion contest
+            #endregion waitlist
             #region notification mapping  
             CreateMap<Notification, NotificationDto>().ReverseMap();
             CreateMap<Notification, UpdateNotificationDto>().ReverseMap();
