@@ -34,6 +34,8 @@ namespace Persistence.Repositories
                 if (_applicationRepository == null)
                     _applicationRepository = new ApplicationRepository(_dbContext);
                 return _applicationRepository;
+            }
+        }
         public INotificationRepository NotificationRepo
         {
             get
