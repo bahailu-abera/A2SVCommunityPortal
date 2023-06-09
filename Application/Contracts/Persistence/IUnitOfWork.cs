@@ -12,6 +12,8 @@
         IStandingRepository StandingsRepo { get; }
         ISubmissionRepository SubmissionRepo { get; }
         IDivisionRepository DivisionsRepo { get; }
+        IStepRepository StepRepo { get; }
+        ISubStepRepository SubStepRepo { get; }
         Task<int> SaveAsync();
         void Dispose();
     }

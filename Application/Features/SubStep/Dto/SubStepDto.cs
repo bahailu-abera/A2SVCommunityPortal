@@ -1,0 +1,10 @@
+﻿namespace Application.Features.SubSteps.Dto
+{
+    public class SubStepDto
+    {
+        public long Id { get; set; }
+        public string SubStepName { get; set; }
+        public long MainStepId { get; set; }
+        public string Description { get; set; }
+    }
+}

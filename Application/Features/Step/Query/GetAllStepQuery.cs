@@ -1,0 +1,31 @@
+﻿using Application.Common;
+using Application.Contracts.Persistence;
+using Application.Features.Steps.Dto;
+using AutoMapper;
+using MediatR;
+
+namespace Application.Features.Steps.Query
+{
+    public class GetAllStepQuery:IRequest<CommonResponse<List<StepDto>>>
+    {
+    }
+
+    public class GetAllStepQueryHandler : IRequestHandler<GetAllStepQuery, CommonResponse<List<StepDto>>>
+    {
+        private readonly IUnitOfWork _unitOfWork;
+        private readonly IMapper _mapper;
+
+        public GetAllStepQueryHandler(IUnitOfWork unitOfWork, IMapper mapper)
+        {
+            _unitOfWork = unitOfWork;
+            _mapper = mapper;
+        }
+        public async Task<CommonResponse<List<StepDto>>> Handle(GetAllStepQuery request, CancellationToken cancellationToken)
+        {
+            var steps = await _unitOfWork.StepRepo.GetAllAsync();
+
+            var result = _mapper.Map<List<StepDto>>(steps);
+            return CommonResponse<List<StepDto>>.Success(result);
+        }
+    }
+}
