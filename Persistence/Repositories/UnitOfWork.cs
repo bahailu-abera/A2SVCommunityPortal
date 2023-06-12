@@ -11,6 +11,7 @@ namespace Persistence.Repositories
         private IWaitlistRepository _waitlistRepository;
         private INotificationRepository _notificationRepository;
         private IGroupRepository _groupRepository;
+        private ISubmissionRepository _submissionRepository;
 
         private IApplicationRepository _applicationRepository;
 
@@ -95,6 +96,16 @@ namespace Persistence.Repositories
             }
         }
 
+
+        public ISubmissionRepository SubmissionRepo
+        {
+            get
+            {
+                if (_submissionRepository is null)
+                    _submissionRepository = new SubmissionRepository(_dbContext);
+                return _submissionRepository;
+            }
+        }
 
         public void Dispose()
         {
