@@ -7,6 +7,7 @@ using Application.Features.Questions.Dto;
 using Application.Features.Standings.Dto;
 using AutoMapper;
 using Domain;
+using Application.Features.Submissions.Dto;
 
 namespace Application.Profiles
 {
@@ -40,6 +41,7 @@ namespace Application.Profiles
             CreateMap<Waitlist, UpdateWaitlistDto>().ReverseMap();
             CreateMap<Waitlist, CreateWaitlistDto>().ReverseMap();
             #endregion waitlist
+            
             #region notification mapping  
             CreateMap<Notification, NotificationDto>().ReverseMap();
             CreateMap<Notification, UpdateNotificationDto>().ReverseMap();
@@ -53,6 +55,7 @@ namespace Application.Profiles
             CreateMap<Group, CreateGroupDto>().ReverseMap();
             // CreateMap<Task<IEnumerable<Notification>>, List<NotificationDto>>().ReverseMap();
             #endregion group
+            
             #region question mapping  
             CreateMap<Question, QuestionDto>().ReverseMap();
             CreateMap<Question, UpdateQuestionDto>().ReverseMap();
@@ -64,6 +67,12 @@ namespace Application.Profiles
             CreateMap<Standing, UpdateStandingDto>().ReverseMap();
             CreateMap<Standing, CreateStandingDto>().ReverseMap();
             #endregion stainding 
+
+            #region submission mapping
+            CreateMap<Submission, SubmissionDto>().ReverseMap();
+            CreateMap<Submission, UpdateSubmissionDto>().ReverseMap();
+            CreateMap<Submission, CreateSubmissionDto>().ReverseMap();
+            #endregion submission
         }
     }
 }
