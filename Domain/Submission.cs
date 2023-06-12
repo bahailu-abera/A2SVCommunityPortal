@@ -4,7 +4,6 @@ namespace Domain;
 
 public class Submission:BaseEntity
 {
-    public long Id { get; set; }
     public long ContestId { get; set; }
     public long UserId { get; set; }
     public long ProblemId { get; set; }

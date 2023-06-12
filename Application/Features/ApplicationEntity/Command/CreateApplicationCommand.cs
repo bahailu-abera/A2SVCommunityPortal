@@ -3,7 +3,6 @@ using Application.Contracts.Persistence;
 using Application.Features.ApplicationEntity.Dto;
 using Application.Features.ApplicationEntity.Dto.Validators;
 using AutoMapper;
-using Domain;
 using MediatR;
 
 namespace Application.Features.ApplicationEntity.Command

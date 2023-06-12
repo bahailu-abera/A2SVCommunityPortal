@@ -1,7 +1,6 @@
 ﻿using Application.Contracts.Persistence;
 using Domain;
 using Moq;
-using System.Globalization;
 
 namespace Application.UnitTest.Mocks
 {
