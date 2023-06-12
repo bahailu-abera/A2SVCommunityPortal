@@ -1,7 +1,6 @@
 ﻿﻿using Application.Features.ApplicationEntity.Dto;
 using Application.Features.Contests.Dto;
 using Application.Features.Waitlist.Dto;
-﻿using Application.Features.Contests.Dto;
 using Application.Features.Groups.Dto;
 using Application.Features.Notifications.Dto;
 using AutoMapper;
