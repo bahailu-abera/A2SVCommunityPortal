@@ -30,9 +30,7 @@ namespace Persistence
         public DbSet<Contest> Contests => Set<Contest>();
         public DbSet<ApplicationEntity> Applications => Set<ApplicationEntity>();
         public DbSet<Waitlist> Waitlists => Set<Waitlist>();
-
-
-
+        public DbSet<UploadedFile> Files => Set<UploadedFile>();
         public DbSet<Notification> Notifications => Set<Notification>();
 
         public DbSet<Group> Groups => Set<Group>();

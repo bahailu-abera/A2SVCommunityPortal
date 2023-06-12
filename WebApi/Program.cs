@@ -1,4 +1,5 @@
 using Application;
+using Infrastructure;
 using Persistence;
 using WebApi.Middlewares;
 
@@ -7,7 +8,8 @@ var builder = WebApplication.CreateBuilder(args);
 // Add services to the container.
 builder.Services.ConfigureApplicationServices();
 builder.Services.ConfigurePersistenceServices(builder.Configuration);
-
+builder.Services.ConfigureInfrastructureServices(builder.Configuration);
+    
 builder.Services.AddControllers();
 // Learn more about configuring Swagger/OpenAPI at https://aka.ms/aspnetcore/swashbuckle
 builder.Services.AddEndpointsApiExplorer();
