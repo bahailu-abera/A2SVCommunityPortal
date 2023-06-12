@@ -16,26 +16,26 @@ namespace WebApi.Controllers
 
 
         [HttpGet("{id}")]
-        public async Task<IActionResult> GetApplication(int id)
+        public async Task<IActionResult> GetSubmission(int id)
         {
             return HandleResult(await Mediator.Send(new GetSubmissionByIdQuery { Id = id }));
         }
 
         [HttpPost]
-        public async Task<IActionResult> CreateApplication(CreateSubmissionDto Submission)
+        public async Task<IActionResult> CreateSubmission(CreateSubmissionDto Submission)
         {
             return HandleResult(await Mediator.Send(new CreateSubmissionCommand { Submission = Submission }));
         }
 
 
         [HttpPut]
-        public async Task<IActionResult> UpdateApplication(UpdateSubmissionDto Submission)
+        public async Task<IActionResult> UpdateSubmission(UpdateSubmissionDto Submission)
         {
             return HandleResult(await Mediator.Send(new UpdateSubmissionCommand { Submission = Submission }));
         }
 
         [HttpDelete("{id}")]
-        public async Task<IActionResult> DeleteApplication(int id)
+        public async Task<IActionResult> DeleteSubmission(int id)
         {
             return HandleResult(await Mediator.Send(new DeleteSubmissionCommand { Id = id }));
         }

@@ -2,10 +2,11 @@
 {
     public class SubmissionDto
     {
-        public long Id { get; set; }
-        public string Title { get; set; }
-        public string Description { get; set; }
-        public DateTime Date { get; set; }
+        public long ContestId { get; set; }
+        public long UserId { get; set; }
+        public long ProblemId { get; set; }
         public string Link { get; set; }
+        public DateTime When { get; set; }
+        public string Verdict { get; set; }
     }
 }
