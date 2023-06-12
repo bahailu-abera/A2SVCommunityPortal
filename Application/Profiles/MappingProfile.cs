@@ -1,11 +1,13 @@
 ﻿﻿using Application.Features.ApplicationEntity.Dto;
 using Application.Features.Contests.Dto;
 using Application.Features.Waitlist.Dto;
-﻿using Application.Features.Contests.Dto;
 using Application.Features.Groups.Dto;
 using Application.Features.Notifications.Dto;
+using Application.Features.Questions.Dto;
+using Application.Features.Standings.Dto;
 using AutoMapper;
 using Domain;
+
 namespace Application.Profiles
 {
     public class MappingProfile : Profile
@@ -51,6 +53,17 @@ namespace Application.Profiles
             CreateMap<Group, CreateGroupDto>().ReverseMap();
             // CreateMap<Task<IEnumerable<Notification>>, List<NotificationDto>>().ReverseMap();
             #endregion group
+            #region question mapping  
+            CreateMap<Question, QuestionDto>().ReverseMap();
+            CreateMap<Question, UpdateQuestionDto>().ReverseMap();
+            CreateMap<Question, CreateQuestionDto>().ReverseMap();
+            #endregion question 
+
+            #region stainding mapping  
+            CreateMap<Standing, StandingDto>().ReverseMap();
+            CreateMap<Standing, UpdateStandingDto>().ReverseMap();
+            CreateMap<Standing, CreateStandingDto>().ReverseMap();
+            #endregion stainding 
         }
     }
 }

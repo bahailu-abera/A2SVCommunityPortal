@@ -1,4 +1,5 @@
 ﻿using Application.Contracts.Persistence;
+using ApplicationUnitTest.Mocks;
 using Moq;
 
 namespace Application.UnitTest.Mocks
@@ -23,6 +24,13 @@ namespace Application.UnitTest.Mocks
             var mockWaitlistRepo = MockWaitlistRepository.GetWaitlistRepository();
 
             mockUow.Setup(r => r.WaitlistRepo).Returns(mockWaitlistRepo.Object);
+            var mockQuestionRepo = MockQuestionRepository.GetQuestionRepository();
+            var mockStandingRepo = MockStandingRepository.GetStandingRepository();
+
+
+            mockUow.Setup(r => r.ContestsRepo).Returns(mockContestRepo.Object);
+            mockUow.Setup(r => r.QuestionsRepo).Returns(mockQuestionRepo.Object);
+            mockUow.Setup(r => r.StandingsRepo).Returns(mockStandingRepo.Object);
 
             mockUow.Setup(r => r.SaveAsync()).ReturnsAsync(1);
 
