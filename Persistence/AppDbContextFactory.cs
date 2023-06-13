@@ -9,7 +9,7 @@ namespace Persistence
         public AppDbContext CreateDbContext(string[] args)
         {
             IConfigurationRoot configuration = new ConfigurationBuilder()
-                 .SetBasePath(Directory.GetCurrentDirectory())
+                .SetBasePath(Directory.GetCurrentDirectory() + "/../WebApi")
                  .AddJsonFile("appsettings.json")
                  .Build();
 

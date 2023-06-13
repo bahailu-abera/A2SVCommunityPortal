@@ -1,15 +1,24 @@
 ﻿using Domain;
 using Domain.Common;
+using Microsoft.AspNetCore.Identity.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore;
 
 namespace Persistence
 {
-    public class AppDbContext : DbContext
+    public class AppDbContext : IdentityDbContext<AppUser>
     {
         public AppDbContext(DbContextOptions<AppDbContext> options) : base(options)
         {
             AppContext.SetSwitch("Npgsql.EnableLegacyTimestampBehavior", true);
-            AppContext.SetSwitch("Npgsql.DisableDateTimeI0finityConversions", true);
+            AppContext.SetSwitch("Npgsql.DisableDateTimeInfinityConversions", true);
+        }
+
+
+        protected override void OnModelCreating(ModelBuilder builder)
+        {
+            base.OnModelCreating(builder);
+            
+            builder.ApplyConfigurationsFromAssembly(typeof(AppDbContext).Assembly);
         }
 
         public override Task<int> SaveChangesAsync(CancellationToken cancellationToken = default)
@@ -21,13 +30,13 @@ namespace Persistence
                 {
                     entry.Entity.DateCreated = DateTime.Now;
                 }
-
             }
 
             return base.SaveChangesAsync(cancellationToken);
         }
 
         public DbSet<Contest> Contests => Set<Contest>();
+        public DbSet<UserProfile> UserProfiles => Set<UserProfile>();
         public DbSet<ApplicationEntity> Applications => Set<ApplicationEntity>();
         public DbSet<Waitlist> Waitlists => Set<Waitlist>();
         public DbSet<UploadedFile> Files => Set<UploadedFile>();
@@ -38,4 +47,3 @@ namespace Persistence
         public DbSet<Submission> Submissions => Set<Submission>();
     }
 }
-
