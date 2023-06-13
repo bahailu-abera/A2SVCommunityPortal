@@ -32,6 +32,7 @@ namespace Application.Features.Steps.Command
             if (!validationResult.IsValid) return  CommonResponse<long>.FailureWithError("Validation failed", validationResult.Errors);
 
             var step = _mapper.Map<Step>(request.Step);
+            step.IsCompleted = false;
             await _unitOfWork.StepRepo.AddAsync(step);
 
            if (await _unitOfWork.SaveAsync() == 0)
