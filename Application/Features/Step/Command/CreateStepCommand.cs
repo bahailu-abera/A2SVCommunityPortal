@@ -5,6 +5,7 @@ using Application.Features.Steps.Dto.Validators;
 using AutoMapper;
 using Domain;
 using MediatR;
+using Microsoft.EntityFrameworkCore;
 
 namespace Application.Features.Steps.Command
 {
@@ -37,8 +38,6 @@ namespace Application.Features.Steps.Command
                 return CommonResponse<long>.Failure("Error while saving changes");
 
             return CommonResponse<long>.Success(step.Id);
-
         }
     }
-
 }

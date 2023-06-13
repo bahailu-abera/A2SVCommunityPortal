@@ -4,6 +4,7 @@ using Application.Features.SubSteps.Dto;
 using Application.Features.SubSteps.Dto.Validators;
 using AutoMapper;
 using MediatR;
+using Microsoft.EntityFrameworkCore;
 
 namespace Application.Features.SubSteps.Command
 {
@@ -33,7 +34,10 @@ namespace Application.Features.SubSteps.Command
 
             _mapper.Map(request.SubStep, subStep);
 
-            if (await _unitOfWork.SaveAsync() == 0) return CommonResponse<Unit>.Failure("Error while saving changes");
+            catch (Exception ex)
+            {
+                return CommonResponse<Unit>.Failure("An error occurred while saving the entity changes: " + ex.Message);
+            }
 
             return CommonResponse<Unit>.Success(Unit.Value);
 

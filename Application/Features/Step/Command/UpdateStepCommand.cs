@@ -4,6 +4,7 @@ using Application.Features.Steps.Dto;
 using Application.Features.Steps.Dto.Validators;
 using AutoMapper;
 using MediatR;
+using Microsoft.EntityFrameworkCore;
 
 namespace Application.Features.Steps.Command
 {
