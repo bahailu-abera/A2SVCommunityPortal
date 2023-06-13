@@ -8,15 +8,13 @@ namespace Persistence.Repositories
         private readonly AppDbContext _dbContext;
         
         private IContestRepository _contestRepositry;
+        private IUserProfileRepository _userProfileRepository;
         private IWaitlistRepository _waitlistRepository;
         private INotificationRepository _notificationRepository;
         private IGroupRepository _groupRepository;
         private ISubmissionRepository _submissionRepository;
-
         private IApplicationRepository _applicationRepository;
-
         private IQuestionRepository _questionRepository;
-
         private IStandingRepository _standingRepository;
 
         public UnitOfWork(AppDbContext dbContext)
@@ -32,6 +30,11 @@ namespace Persistence.Repositories
                     _contestRepositry = new ContestRepository(_dbContext);
                 return _contestRepositry;
             }
+        }
+
+        public IUserProfileRepository UserProfileRepository
+        {
+            get { return _userProfileRepository ??= new UserProfileRepository(_dbContext); }
         }
 
         public IApplicationRepository ApplicationRepo

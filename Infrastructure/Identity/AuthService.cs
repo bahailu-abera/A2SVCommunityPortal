@@ -1,0 +1,111 @@
+using System.IdentityModel.Tokens.Jwt;
+using Application.Common;
+using Application.Contracts.Identity;
+using Application.Features.Auth.DTOs;
+using Domain;
+using Microsoft.AspNetCore.Identity;
+
+namespace Infrastructure.Identity;
+
+public class AuthService : IAuthService
+{
+    private readonly IJwtFactory _jwtFactory;
+    private readonly SignInManager<AppUser> _signInManager;
+    private readonly UserManager<AppUser> _userManager;
+
+    public AuthService(UserManager<AppUser> userManager,
+        SignInManager<AppUser> signInManager, IJwtFactory jwtFactory)
+    {
+        _userManager = userManager;
+        _jwtFactory = jwtFactory;
+        _signInManager = signInManager;
+    }
+
+    public async Task<CommonResponse<LoginResponseDto>> Login(LoginUserDto authRequest,
+        CancellationToken cancellationToken)
+    {
+        var user = await _userManager.FindByEmailAsync(authRequest.Email);
+
+        if (user == null)
+            return new CommonResponse<LoginResponseDto>
+            {
+                IsSuccess = false,
+                Message = "Invalid email or password."
+            };
+
+        var result =
+            await _signInManager.PasswordSignInAsync(user.UserName!, authRequest.Password, false,
+                false);
+
+        if (!result.Succeeded)
+            return new CommonResponse<LoginResponseDto>
+            {
+                IsSuccess = false,
+                Message = "Invalid email or password."
+            };
+
+        var jwtSecurityToken = await _jwtFactory.GenerateToken(user);
+
+        return new CommonResponse<LoginResponseDto>
+        {
+            Value = new LoginResponseDto
+            {
+                User = UserDto.FromUser(user, (await _userManager.GetRolesAsync(user)).First()),
+                Token = new JwtSecurityTokenHandler().WriteToken(jwtSecurityToken)
+            }
+        };
+    }
+
+    public async Task<CommonResponse<LoginResponseDto>> Register(RegisterUserDto registrationRequest,
+        CancellationToken cancellationToken)
+    {
+        var existingUser = await _userManager.FindByEmailAsync(registrationRequest.Email);
+
+        if (existingUser != null)
+            return new CommonResponse<LoginResponseDto>
+            {
+                IsSuccess = false,
+                Message = "User with the same email already exists."
+            };
+
+        var user = new AppUser
+        {
+            Email = registrationRequest.Email,
+            UserName = registrationRequest.Email,
+            EmailConfirmed = false
+        };
+
+        user.UserProfile = new UserProfile
+        {
+            AppUser = user,
+            AppUserId = user.Id,
+            FullName = registrationRequest.FullName,
+            TelegramUsername = registrationRequest.Telegram,
+            PhoneNumber = registrationRequest.PhoneNumber,
+            CodeforcesHandle = registrationRequest.Codeforces
+        };
+
+        var result = await _userManager.CreateAsync(user, registrationRequest.Password);
+
+        if (!result.Succeeded)
+            return new CommonResponse<LoginResponseDto>
+            {
+                IsSuccess = false,
+                Error = result.Errors.Select(x => x.Description).ToList()
+            };
+
+        await _userManager.AddToRoleAsync(user, "Student");
+        await _userManager.UpdateAsync(user);
+
+        var jwtSecurityToken = await _jwtFactory.GenerateToken(user);
+
+        return new CommonResponse<LoginResponseDto>
+        {
+            Value = new LoginResponseDto()
+            {
+                User = UserDto.FromUser(user, (await _userManager.GetRolesAsync(user)).First()),
+                Token = new JwtSecurityTokenHandler().WriteToken(jwtSecurityToken)
+            }
+        };
+    }
+}
