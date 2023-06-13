@@ -26,6 +26,23 @@ namespace Persistence
                 .HasForeignKey(s => s.UserId);
         }
 
+        protected override void OnModelCreating(ModelBuilder modelBuilder)
+        {
+            modelBuilder.Entity<SubStep>()
+                .HasOne(s => s.MainStep)
+                .WithMany(s => s.SubSteps)
+                .HasForeignKey(s => s.MainStepId)
+                .OnDelete(DeleteBehavior.Cascade);
+
+            modelBuilder.Entity<Step>()
+                .HasIndex(s => s.Order)
+                .IsUnique();
+
+            modelBuilder.Entity<SubStep>()
+                .HasIndex(s => new { s.MainStepId, s.Order})
+                .IsUnique();
+        }
+
         public override Task<int> SaveChangesAsync(CancellationToken cancellationToken = default)
         {
             foreach (var entry in ChangeTracker.Entries<BaseEntity>())
@@ -49,10 +66,6 @@ namespace Persistence
         public DbSet<Group> Groups => Set<Group>();
         public DbSet<Question> Questions => Set<Question>();
         public DbSet<Standing> Standings => Set<Standing>();
-        public DbSet<Submission> Submissions => Set<Submission>();
-        public DbSet<Division> Divisions => Set<Division>();    
-    }
-}
 
         public DbSet<Step> Steps => Set<Step>();
 
