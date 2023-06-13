@@ -22,9 +22,17 @@ namespace Application.Features.Steps.Query
         }
         public async Task<CommonResponse<List<StepDto>>> Handle(GetAllStepQuery request, CancellationToken cancellationToken)
         {
-            var steps = await _unitOfWork.StepRepo.GetAllAsync();
+            var steps = await _unitOfWork.StepRepo.GetAllStepsWithSubStepsAsync();
 
-            var result = _mapper.Map<List<StepDto>>(steps);
+            var sortedSteps = steps.OrderBy(s => s.Order).ToList();
+
+            var result = _mapper.Map<List<StepDto>>(sortedSteps);
+
+            foreach (var step in result)
+            {
+                step.SubSteps = step.SubSteps.OrderBy(s => s.Order).ToList();
+            }
+
             return CommonResponse<List<StepDto>>.Success(result);
         }
     }

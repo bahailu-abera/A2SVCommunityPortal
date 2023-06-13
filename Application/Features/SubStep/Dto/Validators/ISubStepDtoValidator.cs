@@ -17,6 +17,10 @@ namespace Application.Features.SubSteps.Dto.Validators
             RuleFor(p => p.Description)
                 .NotEmpty().WithMessage("{PropertyName} is required.")
                 .NotNull();
+
+            RuleFor(p => p.Order)
+                .NotEmpty().WithMessage("{PropertyName} is required")
+                .NotNull();
         }
     }
 }

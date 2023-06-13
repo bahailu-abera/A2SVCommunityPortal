@@ -20,11 +20,14 @@ namespace Application.Features.SubSteps.Query
             _unitOfWork = unitOfWork;
             _mapper = mapper;
         }
+
         public async Task<CommonResponse<List<SubStepDto>>> Handle(GetAllSubStepQuery request, CancellationToken cancellationToken)
         {
             var subSteps = await _unitOfWork.SubStepRepo.GetAllAsync();
 
-            var result = _mapper.Map<List<SubStepDto>>(subSteps);
+            var sortedSubSteps = subSteps.OrderBy(s => s.Order).ToList();
+
+            var result = _mapper.Map<List<SubStepDto>>(sortedSubSteps);
             return CommonResponse<List<SubStepDto>>.Success(result);
         }
     }

@@ -4,5 +4,7 @@ namespace Application.Contracts.Persistence
 {
     public interface IStepRepository : IGenericRepository<Step>
     {
+        Task<Step> GetByIdWithSubStepsAsync(long id);
+        Task<IEnumerable<Step>> GetAllStepsWithSubStepsAsync();
     }
 }

@@ -3,6 +3,8 @@
     public class CreateStepDto : IStepDto
     {
         public string StepName { get; set; }
+        public int Order { get; set; }
+        public bool IsCompleted { get; set; }
         public string Description { get; set; }
     }
 }
