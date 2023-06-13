@@ -10,27 +10,35 @@ namespace Infrastructure
     {
         public static IServiceCollection ConfigureInfrastructureServices(this IServiceCollection services, IConfiguration configuration)
         {
-            
             // cloudinary
-            var cloudinaryConfig = configuration.GetSection("Cloudinary");
-            
+            var cloudinary = new
+            {
+                name = configuration.GetValue<string>("Cloudinary:Name"),
+                apiKey = configuration.GetValue<string>("Cloudinary:ApiKey"),
+                apiSecret = configuration.GetValue<string>("Cloudinary:ApiSecret"),
+            };
             services.AddSingleton<Cloudinary>(
                 new Cloudinary(
                     new Account(
-                        cloud: cloudinaryConfig.GetValue<string>("CloudName"),
-                        apiKey: cloudinaryConfig.GetValue<string>("ApiKey"),
-                        apiSecret: cloudinaryConfig.GetValue<string>("ApiSecret"))
+                        cloud: cloudinary.name,
+                        apiKey: cloudinary.apiKey,
+                        apiSecret: cloudinary.apiSecret
+                    )
                 ));
 
             services.AddSingleton<IFileUploader, FileUploader>();
             
             // codeforces
-            var codeforcesConfig = configuration.GetSection("Codeforces");
-
+            var codeforces = new
+            {
+                handleOrEmail = configuration.GetValue<string>("Codeforces:HandleOrEmail"),
+                password = configuration.GetValue<string>("Codeforces:Password"),
+            };
+            
             services.AddSingleton<ContestLoader>(
                 new ContestLoader(
-                    handleOrEmail: codeforcesConfig.GetValue<string>("HandleOrEmail"),
-                    password: codeforcesConfig.GetValue<string>("Password")));
+                    handleOrEmail: codeforces.handleOrEmail,
+                    password: codeforces.password));
             
             services.AddSingleton<ContestParser>();
 
