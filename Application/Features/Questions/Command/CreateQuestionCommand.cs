@@ -29,11 +29,15 @@ namespace Application.Features.Questions.Command
 
         public async Task<CommonResponse<long>> Handle(CreateQuestionCommand request, CancellationToken cancellationToken)
         {
-            var validator = new CreateQuestionDtoValidator();
+            var validator = new CreateQuestionDtoValidator(_unitOfWork);
             var validationResult = await validator.ValidateAsync(request.Question, cancellationToken);
             if (!validationResult.IsValid) return CommonResponse<long>.FailureWithError("Validation failed", validationResult.Errors);
 
+            var Contest = await _unitOfWork.ContestsRepo.GetByIdAsync(request.Question.ContestId);
+
             var question = _mapper.Map<Question>(request.Question);
+            question.Contest = Contest;
+            
             await _unitOfWork.QuestionsRepo.AddAsync(question);
 
             if (await _unitOfWork.SaveAsync() == 0)
