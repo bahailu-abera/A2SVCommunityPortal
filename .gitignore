@@ -492,3 +492,4 @@ $RECYCLE.BIN/
 ## Migrations
 */Migrations/*
 !*/Migrations/AppDbContextModelSnapshot.cs
+../Migrations/*
