@@ -17,6 +17,19 @@ namespace WebApi.Controllers
         public async Task<IActionResult> GetContestsWithStandings()
         {
             return HandleResult(await Mediator.Send(new GetAllContestWithStandingsQuery()));
+
+        [HttpGet]
+        [Route("recent")]
+        public async Task<IActionResult> GetRecentContests()
+        {
+            return HandleResult(await Mediator.Send(new GetAllRecentContestQuery()));
+        }
+
+        [HttpGet]
+        [Route("upcoming")]
+        public async Task<IActionResult> GetUpcomingContests()
+        {
+            return HandleResult(await Mediator.Send(new GetAllUpcomingContestQuery()));
         }
 
         [HttpGet("{id}")]
