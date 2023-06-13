@@ -17,6 +17,7 @@ namespace Infrastructure
                 apiKey = configuration.GetValue<string>("Cloudinary:ApiKey"),
                 apiSecret = configuration.GetValue<string>("Cloudinary:ApiSecret"),
             };
+            
             services.AddSingleton<Cloudinary>(
                 new Cloudinary(
                     new Account(
