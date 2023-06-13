@@ -1,6 +1,7 @@
 
 using Application.Contracts.Persistence;
 using Domain;
+using Microsoft.EntityFrameworkCore;
 
 namespace Persistence.Repositories
 {
@@ -10,6 +11,22 @@ namespace Persistence.Repositories
         public QuestionRepository(AppDbContext dbContext) : base(dbContext)
         {
             _dbContext = dbContext;
+        }
+
+        public async Task<Question> GetByIdAsyncPopulated(long id)
+        {
+            return await _dbContext.Questions
+                .Include(p => p.Contest)
+                .AsNoTracking()
+                .FirstOrDefaultAsync(p => p.Id == id);
+        }
+
+        public async Task<List<Question>> GetAllAsyncPopulated()
+        {
+            return await _dbContext.Questions
+                .Include(p => p.Contest)
+                .AsNoTracking()
+                .ToListAsync();
         }
     }
 }
