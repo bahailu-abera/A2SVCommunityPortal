@@ -10,21 +10,28 @@ namespace Infrastructure
     {
         public static IServiceCollection ConfigureInfrastructureServices(this IServiceCollection services, IConfiguration configuration)
         {
+            
+            // cloudinary
+            var cloudinaryConfig = configuration.GetSection("Cloudinary");
+            
             services.AddSingleton<Cloudinary>(
                 new Cloudinary(
                     new Account(
-                        cloud: configuration.GetValue<string>("CLOUDINARY_CLOUD_NAME"),
-                        apiKey: configuration.GetValue<string>("CLOUDINARY_CLOUD_NAME"),
-                        apiSecret: configuration.GetValue<string>("CLOUDINARY_CLOUD_NAME"))
+                        cloud: cloudinaryConfig.GetValue<string>("CloudName"),
+                        apiKey: cloudinaryConfig.GetValue<string>("ApiKey"),
+                        apiSecret: cloudinaryConfig.GetValue<string>("ApiSecret"))
                 ));
-            
+
             services.AddSingleton<IFileUploader, FileUploader>();
             
+            // codeforces
+            var codeforcesConfig = configuration.GetSection("Codeforces");
+
             services.AddSingleton<ContestLoader>(
                 new ContestLoader(
-                    handleOrEmail: configuration.GetValue<string>("CODEFORCES_HANDLE_OR_EMAIL"),
-                    password: configuration.GetValue<string>(key: "CODEFORCES_PASSWORD")));
-
+                    handleOrEmail: codeforcesConfig.GetValue<string>("HandleOrEmail"),
+                    password: codeforcesConfig.GetValue<string>("Password")));
+            
             services.AddSingleton<ContestParser>();
 
             return services;
