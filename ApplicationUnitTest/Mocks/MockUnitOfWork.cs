@@ -13,11 +13,13 @@ namespace Application.UnitTest.Mocks
             var mockNotificationRepo = MockNotificationRepository.GetTaskRepository();
             var mockGroupRepo = MockGroupRepository.GetTaskRepository();
             var mockSubmissionRepo = MockSubmissionRepository.GetSubmissionRepository();
+            var mockStepRepo = MockStepRepository.GetTaskRepository();
 
             mockUow.Setup(r => r.ContestsRepo).Returns(mockContestRepo.Object);
             mockUow.Setup(r => r.NotificationRepo).Returns(mockNotificationRepo.Object);
             mockUow.Setup(r => r.GroupRepo).Returns(mockGroupRepo.Object);
             mockUow.Setup(r => r.SubmissionRepo).Returns(mockSubmissionRepo.Object);
+            mockUow.Setup(r => r.StepRepo).Returns(mockStepRepo.Object);
 
             var mockApplicationRepo = MockApplicationRepository.GetApplicationRepository();
 
