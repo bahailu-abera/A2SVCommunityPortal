@@ -291,6 +291,8 @@ namespace Persistence.Migrations
                 });
 
             modelBuilder.Entity("Domain.StudentProfile", b =>
+            modelBuilder.Entity("Domain.Question", b =>
+            modelBuilder.Entity("Domain.Group", b =>
                 {
                     b.Property<long>("Id")
                         .ValueGeneratedOnAdd()
@@ -347,6 +349,10 @@ namespace Persistence.Migrations
                         .HasColumnType("text");
 
                     b.Property<string>("University")
+                    b.Property<List<long>>("Members")
+                        .HasColumnType("bigint[]");
+
+                    b.Property<string>("Name")
                         .HasColumnType("text");
 
                     b.HasKey("Id");
@@ -394,6 +400,11 @@ namespace Persistence.Migrations
                 });
 
             modelBuilder.Entity("Microsoft.AspNetCore.Identity.IdentityRole", b =>
+            modelBuilder.Entity("Domain.Standing", b =>
+                    b.ToTable("Groups");
+                });
+
+            modelBuilder.Entity("Domain.Notification", b =>
                 {
                     b.Property<string>("Id")
                         .HasColumnType("text");
@@ -405,6 +416,11 @@ namespace Persistence.Migrations
                     b.Property<string>("Name")
                         .HasMaxLength(256)
                         .HasColumnType("character varying(256)");
+                    b.Property<string>("Content")
+                        .HasColumnType("text");
+
+                    b.Property<DateTime>("DateCreated")
+                        .HasColumnType("timestamp without time zone");
 
                     b.Property<string>("NormalizedName")
                         .HasMaxLength(256)
