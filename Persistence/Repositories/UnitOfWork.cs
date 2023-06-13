@@ -13,6 +13,9 @@ namespace Persistence.Repositories
         private INotificationRepository _notificationRepository;
         private IGroupRepository _groupRepository;
         private ISubmissionRepository _submissionRepository;
+        private IStepRepository _stepRepository;
+        private ISubStepRepository _subStepRepository;
+
         private IApplicationRepository _applicationRepository;
         private IQuestionRepository _questionRepository;
         private IStandingRepository _standingRepository;
@@ -119,6 +122,25 @@ namespace Persistence.Repositories
                 if (_submissionRepository is null)
                     _submissionRepository = new SubmissionRepository(_dbContext);
                 return _submissionRepository;
+        public IStepRepository StepRepo
+        {
+            get
+            {
+                if (_stepRepository == null)
+                    _stepRepository = new StepRepository(_dbContext);
+
+                return _stepRepository;
+            }
+        }
+
+        public ISubStepRepository SubStepRepo
+        {
+            get
+            {
+                if (_subStepRepository == null)
+                _subStepRepository = new SubStepRepository(_dbContext);
+
+                return _subStepRepository;
             }
         }
 
