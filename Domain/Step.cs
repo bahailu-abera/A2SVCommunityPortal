@@ -7,7 +7,7 @@ namespace Domain
         public string StepName { get; set; }
         public string Description { get; set; }
         public int Order { get; set; }
-        public bool IsCompleted { get; set; } = false;
+        public bool IsCompleted { get; set; }
         public List<SubStep> SubSteps { get; set; }
         public Step()
         {

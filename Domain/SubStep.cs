@@ -8,7 +8,7 @@ namespace Domain
         public long MainStepId { get; set; }
         public int Order { get; set; }
         public string Description { get; set; }
-        public bool IsCompleted { get; set; } = false;
+        public bool IsCompleted { get; set; }
         public Step MainStep { get; set; }
     }
 }
