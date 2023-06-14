@@ -7,12 +7,12 @@ using MediatR;
 
 namespace Application.Features.Questions.Query
 {
-    public class GetAllQuestionsQuery:IRequest<CommonResponse<List<QuestionDto>>>
+    public class GetAllQuestionsQuery : IRequest<CommonResponse<List<QuestionDto>>>
     {
     }
 
 
-    public class GetAllQuestionsQueryHandler: IRequestHandler<GetAllQuestionsQuery, CommonResponse<List<QuestionDto>>>
+    public class GetAllQuestionsQueryHandler : IRequestHandler<GetAllQuestionsQuery, CommonResponse<List<QuestionDto>>>
     {
         private readonly IUnitOfWork _unitOfWork;
         private readonly IMapper _mapper;
@@ -24,7 +24,7 @@ namespace Application.Features.Questions.Query
         }
         public async Task<CommonResponse<List<QuestionDto>>> Handle(GetAllQuestionsQuery request, CancellationToken cancellationToken)
         {
-            var questions = await _unitOfWork.QuestionsRepo.GetAllAsyncPopulated();
+            var questions = await _unitOfWork.QuestionsRepo.GetAllPopulatedAsync();
 
             var result = _mapper.Map<List<QuestionDto>>(questions);
             return CommonResponse<List<QuestionDto>>.Success(result);

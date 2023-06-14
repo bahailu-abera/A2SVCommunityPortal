@@ -8,7 +8,7 @@ using MediatR;
 
 namespace Application.Features.Submissions.Command
 {
-    public class CreateSubmissionCommand:IRequest<CommonResponse<long>>
+    public class CreateSubmissionCommand : IRequest<CommonResponse<long>>
     {
         public CreateSubmissionDto Submission { get; set; }
     }
@@ -29,12 +29,12 @@ namespace Application.Features.Submissions.Command
         {
             var validator = new CreateSubmissionDtoValidator(_unitOfWork);
             var validationResult = await validator.ValidateAsync(request.Submission, cancellationToken);
-            if (!validationResult.IsValid) return  CommonResponse<long>.FailureWithError("Validation failed", validationResult.Errors);
+            if (!validationResult.IsValid) return CommonResponse<long>.FailureWithError("Validation failed", validationResult.Errors);
 
             var submission = _mapper.Map<Submission>(request.Submission);
             await _unitOfWork.SubmissionRepo.AddAsync(submission);
 
-            if (await _unitOfWork.SaveAsync() == 0) 
+            if (await _unitOfWork.SaveAsync() == 0)
                 return CommonResponse<long>.Failure("Error while saving changes");
 
             return CommonResponse<long>.Success(submission.Id);

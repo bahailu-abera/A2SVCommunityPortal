@@ -37,7 +37,7 @@ namespace Application.Features.Questions.Command
 
             var question = _mapper.Map<Question>(request.Question);
             question.Contest = Contest;
-            
+
             await _unitOfWork.QuestionsRepo.AddAsync(question);
 
             if (await _unitOfWork.SaveAsync() == 0)

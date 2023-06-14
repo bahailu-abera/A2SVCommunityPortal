@@ -6,7 +6,7 @@ using MediatR;
 
 namespace Application.Features.Submissions.Query
 {
-    public class GetSubmissionByIdQuery:IRequest<CommonResponse<SubmissionDto>>
+    public class GetSubmissionByIdQuery : IRequest<CommonResponse<SubmissionDto>>
     {
         public long Id { get; set; }
     }

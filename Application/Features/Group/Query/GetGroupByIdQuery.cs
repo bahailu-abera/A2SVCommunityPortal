@@ -6,7 +6,7 @@ using MediatR;
 
 namespace Application.Features.Groups.Query
 {
-    public class GetGroupByIdQuery:IRequest<CommonResponse<GroupDto>>
+    public class GetGroupByIdQuery : IRequest<CommonResponse<GroupDto>>
     {
         public long Id { get; set; }
     }

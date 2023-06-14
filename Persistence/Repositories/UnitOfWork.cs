@@ -6,7 +6,7 @@ namespace Persistence.Repositories
     public class UnitOfWork : IUnitOfWork
     {
         private readonly AppDbContext _dbContext;
-        
+
         private IContestRepository _contestRepositry;
         private IUserProfileRepository _userProfileRepository;
         private IWaitlistRepository _waitlistRepository;

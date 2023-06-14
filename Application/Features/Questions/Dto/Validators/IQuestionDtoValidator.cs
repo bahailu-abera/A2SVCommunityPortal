@@ -8,7 +8,7 @@ namespace Application.Features.Questions.Dto.Validators
     {
         private readonly IUnitOfWork _unitOfWork;
 
-        public IQuestionDtoValidator(IUnitOfWork unitOfWork )
+        public IQuestionDtoValidator(IUnitOfWork unitOfWork)
         {
             _unitOfWork = unitOfWork;
             RuleFor(q => q.Name)

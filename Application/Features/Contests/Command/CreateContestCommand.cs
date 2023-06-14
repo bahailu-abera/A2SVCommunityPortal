@@ -8,7 +8,7 @@ using MediatR;
 
 namespace Application.Features.Contests.Command
 {
-    public class CreateContestCommand:IRequest<CommonResponse<long>>
+    public class CreateContestCommand : IRequest<CommonResponse<long>>
     {
         public CreateContestDto Contest { get; set; }
     }
@@ -29,12 +29,12 @@ namespace Application.Features.Contests.Command
         {
             var validator = new CreateContestDtoValidator();
             var validationResult = await validator.ValidateAsync(request.Contest, cancellationToken);
-            if (!validationResult.IsValid) return  CommonResponse<long>.FailureWithError("Validation failed", validationResult.Errors);
+            if (!validationResult.IsValid) return CommonResponse<long>.FailureWithError("Validation failed", validationResult.Errors);
 
             var contest = _mapper.Map<Contest>(request.Contest);
             await _unitOfWork.ContestsRepo.AddAsync(contest);
 
-            if (await _unitOfWork.SaveAsync() == 0) 
+            if (await _unitOfWork.SaveAsync() == 0)
                 return CommonResponse<long>.Failure("Error while saving changes");
 
             return CommonResponse<long>.Success(contest.Id);

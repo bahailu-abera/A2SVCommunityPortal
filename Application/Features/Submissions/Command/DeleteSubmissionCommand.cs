@@ -23,7 +23,7 @@ namespace Application.Features.Submissions.Command
         public async Task<CommonResponse<Unit>> Handle(DeleteSubmissionCommand request, CancellationToken cancellationToken)
         {
             var submission = await _unitOfWork.SubmissionRepo.GetByIdAsync(request.Id);
-      
+
             if (submission == null) return null;
 
             _unitOfWork.SubmissionRepo.DeleteAsync(submission);

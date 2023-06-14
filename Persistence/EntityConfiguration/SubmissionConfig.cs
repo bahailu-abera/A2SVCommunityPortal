@@ -4,11 +4,11 @@ using Microsoft.EntityFrameworkCore.Metadata.Builders;
 
 namespace Persistence.EntityConfiguration;
 
-public class SubmissionConfig:IEntityTypeConfiguration<Submission>
+public class SubmissionConfig : IEntityTypeConfiguration<Submission>
 {
     public void Configure(EntityTypeBuilder<Submission> builder)
     {
-    
+
         builder.Property(o => o.Link);
         builder.Property(o => o.When);
         builder.Property(o => o.Verdict);
@@ -17,8 +17,8 @@ public class SubmissionConfig:IEntityTypeConfiguration<Submission>
             .WithMany()
             .HasForeignKey(p => p.ContestId)
             .IsRequired()
-            .OnDelete(DeleteBehavior.NoAction); 
-        
+            .OnDelete(DeleteBehavior.NoAction);
+
         builder.HasOne(p => p.Question)
             .WithMany()
             .HasForeignKey(p => p.QuestionId)

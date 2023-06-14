@@ -27,11 +27,11 @@ namespace Persistence.Repositories
 
         public async Task<Submission> GetByIdPopulatedAsync(long id)
         {
-            return  await _dbContext.Submissions
+            return await _dbContext.Submissions
                 .Include(p => p.Contest)
                 .Include(p => p.Question)
                 .AsNoTracking()
-                .FirstOrDefaultAsync( p => p.Id == id);
+                .FirstOrDefaultAsync(p => p.Id == id);
         }
     }
 }

@@ -13,7 +13,7 @@ namespace Persistence.Repositories
             _dbContext = dbContext;
         }
 
-        public async Task<Question> GetByIdAsyncPopulated(long id)
+        public async Task<Question> GetByIdPopulatedAsync(long id)
         {
             return await _dbContext.Questions
                 .Include(p => p.Contest)
@@ -21,7 +21,7 @@ namespace Persistence.Repositories
                 .FirstOrDefaultAsync(p => p.Id == id);
         }
 
-        public async Task<List<Question>> GetAllAsyncPopulated()
+        public async Task<List<Question>> GetAllPopulatedAsync()
         {
             return await _dbContext.Questions
                 .Include(p => p.Contest)

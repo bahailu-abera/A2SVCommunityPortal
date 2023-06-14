@@ -5,7 +5,7 @@ using Microsoft.AspNetCore.Http;
 
 namespace Infrastructure;
 
-public class FileUploader: IFileUploader
+public class FileUploader : IFileUploader
 {
     private readonly Cloudinary _cloudinary;
 
@@ -13,8 +13,8 @@ public class FileUploader: IFileUploader
     {
         _cloudinary = cloudinary;
     }
-    
-    public async Task<object> Upload(IFormFile file)    
+
+    public async Task<object> Upload(IFormFile file)
     {
         var fileParam = new ImageUploadParams
         {
@@ -24,8 +24,8 @@ public class FileUploader: IFileUploader
         var uploadResult = await _cloudinary.UploadAsync(fileParam);
 
         if (uploadResult.StatusCode != System.Net.HttpStatusCode.OK) return new();
-        
-        var uploadedFile = new 
+
+        var uploadedFile = new
         {
             Url = uploadResult.SecureUrl.ToString(),
             Type = file.ContentType.Split("/")[0],
@@ -38,7 +38,7 @@ public class FileUploader: IFileUploader
     public async Task<bool> Delete(string publicId)
     {
         var destroyResult = await _cloudinary.DestroyAsync(new DeletionParams(publicId));
-        
+
         return destroyResult.StatusCode != System.Net.HttpStatusCode.OK;
     }
 }

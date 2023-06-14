@@ -25,10 +25,10 @@ namespace Application.Features.Questions.Query
 
         public async Task<CommonResponse<QuestionDto>> Handle(GetQuestionByIdQuery request, CancellationToken cancellationToken)
         {
-            var question = await _unitOfWork.QuestionsRepo.GetByIdAsyncPopulated(request.Id);
+            var question = await _unitOfWork.QuestionsRepo.GetByIdPopulatedAsync(request.Id);
             var result = _mapper.Map<QuestionDto>(question);
             return CommonResponse<QuestionDto>.Success(result);
         }
     }
-  
+
 }

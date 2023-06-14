@@ -6,7 +6,7 @@ using MediatR;
 
 namespace Application.Features.Submissions.Query
 {
-    public class GetAllSubmissionQuery:IRequest<CommonResponse<List<SubmissionDto>>>
+    public class GetAllSubmissionQuery : IRequest<CommonResponse<List<SubmissionDto>>>
     {
     }
 
@@ -20,7 +20,7 @@ namespace Application.Features.Submissions.Query
             _unitOfWork = unitOfWork;
             _mapper = mapper;
         }
-        
+
         public async Task<CommonResponse<List<SubmissionDto>>> Handle(GetAllSubmissionQuery request, CancellationToken cancellationToken)
         {
             var Submissions = await _unitOfWork.SubmissionRepo.GetAllPopulatedAsync();

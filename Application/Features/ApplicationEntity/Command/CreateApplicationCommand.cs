@@ -20,7 +20,7 @@ namespace Application.Features.ApplicationEntity.Command
         private readonly IUnitOfWork _unitOfWork;
 
 
-        public CreateApplicationCommandHandler(IUnitOfWork unitOfWork ,IMapper mapper)
+        public CreateApplicationCommandHandler(IUnitOfWork unitOfWork, IMapper mapper)
         {
             _unitOfWork = unitOfWork;
             _mapper = mapper;

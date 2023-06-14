@@ -10,7 +10,7 @@ namespace Application.Features.Submissions.Dto.Validators
         public ISubmissionDtoValidator(IUnitOfWork unitOfWork)
         {
             _unitOfWork = unitOfWork;
-            
+
             RuleFor(p => p.ContestId)
                 .NotEmpty().NotNull().WithMessage("{PropertyName} is required.")
                 .MustAsync(async (Id, C) => await _unitOfWork.ContestsRepo.Exists(Id))
@@ -18,22 +18,22 @@ namespace Application.Features.Submissions.Dto.Validators
 
             RuleFor(p => p.UserId)
                 .NotEmpty().NotNull().WithMessage("{PropertyName} is required.");
-                /*.MustAsync(async (Id, C ) => await _unitOfWork.UserManager.Exists(Id))
-                .WithMessage("{Property Name} not found"); */
-            
+            /*.MustAsync(async (Id, C ) => await _unitOfWork.UserManager.Exists(Id))
+            .WithMessage("{Property Name} not found"); */
+
             RuleFor(p => p.QuestionId)
                 .NotEmpty().NotNull().WithMessage("{PropertyName} is required.")
-                .MustAsync(async (Id, C ) => await _unitOfWork.QuestionsRepo.Exists(Id))
+                .MustAsync(async (Id, C) => await _unitOfWork.QuestionsRepo.Exists(Id))
                 .WithMessage("{Property Name} not found");
-                
+
             RuleFor(p => p.Link)
                 .NotEmpty().NotNull()
                 .WithMessage("{PropertyName} is required.");
-            
+
             RuleFor(p => p.When)
                 .NotEmpty().NotNull()
                 .WithMessage("{PropertyName} is required.");
-            
+
             RuleFor(p => p.Verdict)
                 .NotEmpty().NotNull()
                 .WithMessage("{PropertyName} is required.");

@@ -7,11 +7,11 @@ using MediatR;
 
 namespace Application.Features.Groups.Command
 {
-    public class UpdateGroupCommand:IRequest<CommonResponse<Unit>>
+    public class UpdateGroupCommand : IRequest<CommonResponse<Unit>>
     {
         public UpdateGroupDto Group { get; set; }
     }
-    
+
     public class UpdateGroupCommandHandler : IRequestHandler<UpdateGroupCommand, CommonResponse<Unit>>
     {
         private readonly IUnitOfWork _unitOfWork;
@@ -32,7 +32,7 @@ namespace Application.Features.Groups.Command
             var group = await _unitOfWork.GroupRepo.GetByIdAsync(request.Group.Id);
             if (group == null) return null;
 
-            _mapper.Map(request.Group, group); 
+            _mapper.Map(request.Group, group);
 
             if (await _unitOfWork.SaveAsync() == 0) return CommonResponse<Unit>.Failure("Error while saving changes");
 

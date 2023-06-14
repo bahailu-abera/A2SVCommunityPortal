@@ -12,20 +12,20 @@ namespace Application.Features.Questions.Command
     {
         public UpdateQuestionDto Question { get; set; }
     }
-   
-   public class UpdateQuestionCommandHandler : IRequestHandler<UpdateQuestionCommand, CommonResponse<Unit>>
-   {
-       private readonly IUnitOfWork _unitOfWork;
-       private readonly IMapper _mapper;
 
-       public UpdateQuestionCommandHandler(IUnitOfWork unitOfWork, IMapper mapper)
-       {
-           _unitOfWork = unitOfWork;
-           _mapper = mapper;
-       }
+    public class UpdateQuestionCommandHandler : IRequestHandler<UpdateQuestionCommand, CommonResponse<Unit>>
+    {
+        private readonly IUnitOfWork _unitOfWork;
+        private readonly IMapper _mapper;
 
-       public async Task<CommonResponse<Unit>> Handle(UpdateQuestionCommand request, CancellationToken cancellationToken)
-       {
+        public UpdateQuestionCommandHandler(IUnitOfWork unitOfWork, IMapper mapper)
+        {
+            _mapper = mapper;
+            _unitOfWork = unitOfWork;
+        }
+
+        public async Task<CommonResponse<Unit>> Handle(UpdateQuestionCommand request, CancellationToken cancellationToken)
+        {
             var validator = new UpdateQuestionDtoValidator(_unitOfWork);
             var validationResult = await validator.ValidateAsync(request.Question, cancellationToken);
             if (!validationResult.IsValid) return CommonResponse<Unit>.FailureWithError("Validation failed", validationResult.Errors);
@@ -34,12 +34,12 @@ namespace Application.Features.Questions.Command
             if (question == null) return null;
 
             var Contest = await _unitOfWork.ContestsRepo.GetByIdAsync(request.Question.ContestId);
-            _mapper.Map(request.Question,question);
+            _mapper.Map(request.Question, question);
             question.Contest = Contest;
 
             if (await _unitOfWork.SaveAsync() == 0) return CommonResponse<Unit>.Failure("Error while saving changes");
 
             return CommonResponse<Unit>.Success(Unit.Value);
-       }
-   }
+        }
+    }
 }

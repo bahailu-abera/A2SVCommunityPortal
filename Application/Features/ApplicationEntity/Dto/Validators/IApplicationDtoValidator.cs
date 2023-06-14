@@ -1,7 +1,7 @@
 
 using Application.Features.ApplicationEntity.Dto;
-using FluentValidation;
 using Domain.Common;
+using FluentValidation;
 
 public class IApplicationDtoValidator : AbstractValidator<IApplicationDto>
 {
