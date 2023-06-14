@@ -4,6 +4,8 @@ using Application.Contracts.Infrastructure;
 using CloudinaryDotNet;
 using Infrastructure.Identity;
 using Microsoft.AspNetCore.Authentication.JwtBearer;
+using CloudinaryDotNet;
+using Infrastructure.codeforces;
 using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.IdentityModel.Tokens;
@@ -12,27 +14,9 @@ namespace Infrastructure;
 
 public static class InfrastructureServicesRegistration
 {
-
-    public static IServiceCollection ConfigureInfrastructureServices(this IServiceCollection services,
-        IConfiguration configuration)
+    public static IServiceCollection ConfigureInfrastructureServices(this IServiceCollection services, IConfiguration configuration)
     {
-        var Cloudinary = new
-        {
-            NAME = configuration.GetValue<string>("Cloudinary:NAME"),
-            API_KEY = configuration.GetValue<string>("Cloudinary:API_KEY"),
-            API_SECRET = configuration.GetValue<string>("Cloudinary:API_SECRET"),
-        };
 
-        services.AddSingleton<Cloudinary>(
-            new Cloudinary(
-                new Account(
-                    cloud: Cloudinary.NAME,
-                    apiKey: Cloudinary.API_KEY,
-                    apiSecret: Cloudinary.API_SECRET
-                )
-            ));
-
-        services.AddSingleton<IFileUploader, FileUploader>();
         services.Configure<JwtSettings>(configuration.GetSection("JwtSettings"));
         services.AddTransient<IJwtFactory, JwtFactory>();
         services.AddTransient<IAuthService, AuthService>();
@@ -57,6 +41,37 @@ public static class InfrastructureServicesRegistration
                         new SymmetricSecurityKey(Encoding.UTF8.GetBytes(configuration["JwtSettings:Key"]!))
                 };
             });
+
+        // cloudinary
+        var cloudinary = new
+        {
+            Name = configuration.GetValue<string>("Cloudinary:Name"),
+            ApiKey = configuration.GetValue<string>("Cloudinary:ApiKey"),
+            ApiSecret = configuration.GetValue<string>("Cloudinary:ApiSecret"),
+        };
+
+        services.AddSingleton<Cloudinary>(
+            new Cloudinary(
+                new Account(
+                    cloud: cloudinary.Name,
+                    apiKey: cloudinary.ApiKey,
+                    apiSecret: cloudinary.ApiSecret
+                )
+            ));
+
+        services.AddSingleton<IFileUploader, FileUploader>();
+        
+        // codeforces
+        var codeforces = new
+        {
+            HandleOrEmail = configuration.GetValue<string>("Codeforces:HandleOrEmail"),
+            Password = configuration.GetValue<string>("Codeforces:Password"),
+        };
+
+        services.AddSingleton<IContestLoader>(new ContestLoader(
+            handleOrEmail: codeforces.HandleOrEmail,
+            password: codeforces.Password));
+        services.AddSingleton<IContestParser, ContestParser>();
 
         return services;
     }
