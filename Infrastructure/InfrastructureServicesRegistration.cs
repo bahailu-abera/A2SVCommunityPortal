@@ -18,7 +18,7 @@ namespace Infrastructure
                 ));
 
             services.AddSingleton<IFileUploader, FileUploader>();
-            
+
             return services;
         }
     }

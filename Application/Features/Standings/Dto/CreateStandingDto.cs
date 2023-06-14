@@ -5,5 +5,8 @@ namespace Application.Features.Standings.Dto
     {
         public int Rank { get; set; }
         public int QuestionsSolved { get; set; } 
+
+        public int ContestId { get; set; } 
+
     }
 }

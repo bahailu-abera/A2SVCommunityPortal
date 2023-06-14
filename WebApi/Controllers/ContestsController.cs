@@ -13,7 +13,11 @@ namespace WebApi.Controllers
         {
             return HandleResult(await Mediator.Send(new GetAllContestQuery()));
         }
-
+        [HttpGet("ContestsWithStandings")] //api/ContestsWithStandings
+        public async Task<IActionResult> GetContestsWithStandings()
+        {
+            return HandleResult(await Mediator.Send(new GetAllContestWithStandingsQuery()));
+        }
 
         [HttpGet("{id}")]
         public async Task<IActionResult> GetContest(int id)
@@ -24,7 +28,7 @@ namespace WebApi.Controllers
         [HttpPost]
         public async Task<IActionResult> CreateContest(CreateContestDto Contest)
         {
-            return HandleResult(await Mediator.Send(new CreateContestCommand{ Contest  = Contest }));
+            return HandleResult(await Mediator.Send(new CreateContestCommand { Contest = Contest }));
         }
 
 
