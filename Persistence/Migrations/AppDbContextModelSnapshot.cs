@@ -91,15 +91,15 @@ namespace Persistence.Migrations
                         {
                             Id = "e6c52d57-24b6-4524-be10-eb7bce4d3217",
                             AccessFailedCount = 0,
-                            ConcurrencyStamp = "c1c58204-d5b2-4910-b586-102228636431",
+                            ConcurrencyStamp = "4a672eff-6d21-406f-9b97-519f93cc896d",
                             Email = "admin@localhost.com",
                             EmailConfirmed = true,
                             LockoutEnabled = false,
                             NormalizedEmail = "ADMIN@LOCALHOST.COM",
                             NormalizedUserName = "ADMIN@LOCALHOST.COM",
-                            PasswordHash = "AQAAAAIAAYagAAAAEIStdK1ghFD7ohjxW3nF5/h24qgcuXDccFwLfPPj1X0Bu3T4Es45vXqVw6cGsHKUYw==",
+                            PasswordHash = "AQAAAAIAAYagAAAAEFscbw8Y06UtKnOhdzEcuyvXcBCfM6SPnHi7+JJV6PAeFRYY36PfLKFTzMJg3SWvvA==",
                             PhoneNumberConfirmed = false,
-                            SecurityStamp = "497d64a8-fbfa-419c-9393-63417cb0af97",
+                            SecurityStamp = "53949d06-7f62-4c55-894f-d55b34182bef",
                             TwoFactorEnabled = false,
                             UserName = "admin@localhost.com"
                         });
@@ -243,9 +243,23 @@ namespace Persistence.Migrations
                     b.Property<DateTime>("When")
                         .HasColumnType("timestamp without time zone");
 
+                    b.Property<DateTime>("LastModifiedDate")
+                        .HasColumnType("timestamp without time zone");
+
+                    b.Property<int>("QuestionsSolved")
+                        .HasColumnType("integer");
+
+                    b.Property<int>("Rank")
+                        .HasColumnType("integer");
+
+                    b.Property<string>("UserId")
+                        .HasColumnType("text");
+
                     b.HasKey("Id");
 
-                    b.ToTable("Submissions");
+                    b.HasIndex("UserId");
+
+                    b.ToTable("Standings");
                 });
 
             modelBuilder.Entity("Domain.UploadedFile", b =>
@@ -527,6 +541,15 @@ namespace Persistence.Migrations
                     b.HasKey("UserId", "LoginProvider", "Name");
 
                     b.ToTable("AspNetUserTokens", (string)null);
+                });
+
+            modelBuilder.Entity("Domain.Standing", b =>
+                {
+                    b.HasOne("Domain.AppUser", "User")
+                        .WithMany()
+                        .HasForeignKey("UserId");
+
+                    b.Navigation("User");
                 });
 
             modelBuilder.Entity("Domain.UserProfile", b =>

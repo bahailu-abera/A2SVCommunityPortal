@@ -10,7 +10,7 @@ namespace Domain
         public Contest Contest { get; set; }
 
         public long ContestId { get; set; }
-
-
+        public string UserId { get; set; } // Foreign key for the User
+        public AppUser User { get; set; }
     }
 }

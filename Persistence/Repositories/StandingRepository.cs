@@ -1,5 +1,4 @@
 using Application.Contracts.Persistence;
-using Application.Features.Standings.Dto;
 using Microsoft.EntityFrameworkCore;
 using Domain;
 
@@ -17,8 +16,14 @@ namespace Persistence.Repositories
             return await _dbContext.Standings
                 .Where(s => s.ContestId == contestId)
                 .ToListAsync();
+        }
 
-
+        public async Task<List<Standing>> GetStandingsByUserId(string userId)
+        {
+            return await _dbContext.Set<Standing>()
+                .Include(s => s.User)
+                .Where(s => s.UserId == userId)
+                .ToListAsync();
         }
     }
 }

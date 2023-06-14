@@ -35,7 +35,12 @@ namespace Application.Features.Standings.Command
 
             if (!validationResult.IsValid) return CommonResponse<long>.FailureWithError("Validation failed", validationResult.Errors);
 
+            var user = await _unitOfWork.UserProfileRepository.GetByUserIdAsync(request.Standing.UserId);
+            if (user == null)
+            {
+                return CommonResponse<long>.Failure("user not found");
 
+            }
             var standing = _mapper.Map<Standing>(request.Standing);
             var isContestExit = await _unitOfWork.ContestsRepo.Exists(standing.ContestId);
             if (!isContestExit)
