@@ -22,7 +22,7 @@ public class ContestLoader: IContestLoader
         var cookieContainer = new CookieContainer();
         cookieContainer.Add(new Cookie("39ce7", "CFFD8Zol") { Domain = "codeforces.com" });
         cookieContainer.Add(new Cookie("JSESSIONID", "AF7BFB782F61BA8B3F1A6333D3E1579A-n1") { Domain = "codeforces.com" });
-        cookieContainer.Add(new Cookie("X-User-Sha1", "8e289d0af990a6d9e46312cf2cafb9a277e36bd") { Domain = "codeforces.com" });
+        cookieContainer.Add(new Cookie("X-User-Sha1", "8e289d0af990a6d9e46312cf2cafb9a277e36bde") { Domain = "codeforces.com" });
 
         var handler = new HttpClientHandler
         {
