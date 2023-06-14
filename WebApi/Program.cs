@@ -24,12 +24,9 @@ builder.Services.Configure<IdentityOptions>(options =>
 // Add services to the container.
 builder.Services.ConfigureApplicationServices();
 builder.Services.ConfigurePersistenceServices(builder.Configuration);
-// builder.Services.ConfigureInfrastructureServices(builder.Configuration);
-builder.Services.AddScoped<IAuthService, AuthService>();
-builder.Services.AddScoped<IJwtFactory, JwtFactory>();
+builder.Services.ConfigureInfrastructureServices(builder.Configuration);
 
-
-
+    
 builder.Services.AddControllers();
 // Learn more about configuring Swagger/OpenAPI at https://aka.ms/aspnetcore/swashbuckle
 builder.Services.AddEndpointsApiExplorer();

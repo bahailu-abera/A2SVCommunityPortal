@@ -12,11 +12,11 @@ namespace Application.Features.Waitlist.Dto.Validators
         public IWaitlistDtoValidator()
         {
             RuleFor(p => p.Status)
-               .NotEmpty().WithMessage("{PropertyName} is required.")
-                   .Must(BeValidWailistStatus)
-                   .WithMessage("Invalid Waitlist status");
+                 .NotEmpty().WithMessage("{PropertyName} is required.")
+                     .Must(BeValidApplicationStatus)
+                     .WithMessage("Invalid application status");
         }
-        private bool BeValidWailistStatus(string status)
+        private bool BeValidApplicationStatus(string status)
         {
             return Enum.IsDefined(typeof(WaitlistStatus), status);
         }
