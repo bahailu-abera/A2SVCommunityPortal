@@ -1,4 +1,4 @@
-using Application.Features.ApplicationEntity.Dto;
+﻿using Application.Features.ApplicationEntity.Dto;
 using Application.Features.Contests.Dto;
 using Application.Features.Profile.DTOs;
 using Application.Features.Waitlist.Dto;
@@ -31,7 +31,7 @@ namespace Application.Profiles
             #endregion
 
             #region Application mapping  
-            
+
             CreateMap<ApplicationEntity, ApplicationDto>()
                 .ForMember(dest => dest.Status, opt => opt.MapFrom(src => src.Status.ToString()))
                 .ReverseMap();
@@ -43,49 +43,57 @@ namespace Application.Profiles
             CreateMap<ApplicationEntity, CreateApplicationDto>()
                 .ForMember(dest => dest.Status, opt => opt.MapFrom(src => src.Status.ToString()))
                 .ReverseMap();
-            
+
             #endregion Application mapping
-            
+
             #region waitlist mapping  
-            
-            CreateMap<Waitlist, WaitlistDto>().ReverseMap();
-            CreateMap<Waitlist, UpdateWaitlistDto>().ReverseMap();
-            CreateMap<Waitlist, CreateWaitlistDto>().ReverseMap();
-            
+
+            CreateMap<Waitlist, WaitlistDto>()
+               .ForMember(dest => dest.Status, opt => opt.MapFrom(src => src.Status.ToString()))
+               .ReverseMap();
+
+            CreateMap<Waitlist, UpdateWaitlistDto>()
+                .ForMember(dest => dest.Status, opt => opt.MapFrom(src => src.Status.ToString()))
+                .ReverseMap();
+
+            CreateMap<Waitlist, CreateWaitlistDto>()
+                .ForMember(dest => dest.Status, opt => opt.MapFrom(src => src.Status.ToString()))
+                .ReverseMap();
+
             #endregion waitlist
-            
+
             #region notification mapping  
-            
+
             CreateMap<Notification, NotificationDto>().ReverseMap();
             CreateMap<Notification, UpdateNotificationDto>().ReverseMap();
             CreateMap<Notification, CreateNotificationDto>().ReverseMap();
             // CreateMap<Task<IEnumerable<Notification>>, List<NotificationDto>>().ReverseMap();
-           
+
             #endregion notification
 
             #region group mapping  
-            
+
             CreateMap<Group, GroupDto>().ReverseMap();
             CreateMap<Group, UpdateGroupDto>().ReverseMap();
             CreateMap<Group, CreateGroupDto>().ReverseMap();
             // CreateMap<Task<IEnumerable<Notification>>, List<NotificationDto>>().ReverseMap();
-            
+
             #endregion group
-            
+
             #region question mapping  
-            
+
             CreateMap<Question, QuestionDto>().ReverseMap();
             CreateMap<Question, UpdateQuestionDto>().ReverseMap();
             CreateMap<Question, CreateQuestionDto>().ReverseMap();
-            
+
             #endregion question 
 
             #region stainding mapping  
-            
+
             CreateMap<Standing, StandingDto>().ReverseMap();
             CreateMap<Standing, UpdateStandingDto>().ReverseMap();
             CreateMap<Standing, CreateStandingDto>().ReverseMap();
-            
+
             #endregion stainding 
         }
     }
