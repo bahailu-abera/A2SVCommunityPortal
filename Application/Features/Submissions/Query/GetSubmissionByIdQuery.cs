@@ -23,8 +23,8 @@ namespace Application.Features.Submissions.Query
         }
         public async Task<CommonResponse<SubmissionDto>> Handle(GetSubmissionByIdQuery request, CancellationToken cancellationToken)
         {
-            var contest = await _unitOfWork.SubmissionRepo.GetByIdAsyncPopulated(request.Id);
-            var result = _mapper.Map<SubmissionDto>(contest);
+            var Submission = await _unitOfWork.SubmissionRepo.GetByIdPopulatedAsync(request.Id);
+            var result = _mapper.Map<SubmissionDto>(Submission);
             return CommonResponse<SubmissionDto>.Success(result);
         }
     }

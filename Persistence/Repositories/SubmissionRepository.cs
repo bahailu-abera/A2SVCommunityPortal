@@ -16,7 +16,7 @@ namespace Persistence.Repositories
         }
 
 
-        public async Task<List<Submission>> GetAllAsyncPopulated()
+        public async Task<List<Submission>> GetAllPopulatedAsync()
         {
             return await _dbContext.Submissions
                 .Include(p => p.Contest)
@@ -25,7 +25,7 @@ namespace Persistence.Repositories
                 .ToListAsync();
         }
 
-        public async Task<Submission> GetByIdAsyncPopulated(long id)
+        public async Task<Submission> GetByIdPopulatedAsync(long id)
         {
             return  await _dbContext.Submissions
                 .Include(p => p.Contest)

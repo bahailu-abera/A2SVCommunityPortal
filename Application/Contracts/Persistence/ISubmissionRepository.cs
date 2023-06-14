@@ -6,7 +6,7 @@ namespace Application.Contracts.Persistence
 {
     public interface ISubmissionRepository : IGenericRepository<Submission>
     {
-        Task<List<Submission>> GetAllAsyncPopulated();
-        Task<Submission> GetByIdAsyncPopulated(long id);
+        Task<List<Submission>> GetAllPopulatedAsync();
+        Task<Submission> GetByIdPopulatedAsync(long id);
     }
 }
