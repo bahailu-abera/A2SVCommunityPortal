@@ -1,13 +1,17 @@
 
+using Application.Contracts.Persistence;
 using FluentValidation;
 
 namespace Application.Features.Questions.Dto.Validators
 {
     public class UpdateQuestionDtoValidator : AbstractValidator<UpdateQuestionDto>
     {
-        public UpdateQuestionDtoValidator()
+        private readonly IUnitOfWork _unitOfWork;
+
+        public UpdateQuestionDtoValidator(IUnitOfWork unitOfWork)
         {
-            Include(new IQuestionDtoValidator());
+            _unitOfWork = unitOfWork;
+            Include(new IQuestionDtoValidator(_unitOfWork));
             RuleFor(q => q.Id).NotNull().WithMessage("{PropertyName} is required");
 
         }

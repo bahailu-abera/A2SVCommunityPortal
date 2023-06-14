@@ -26,14 +26,16 @@ namespace Application.Features.Questions.Command
 
        public async Task<CommonResponse<Unit>> Handle(UpdateQuestionCommand request, CancellationToken cancellationToken)
        {
-            var validator = new UpdateQuestionDtoValidator();
+            var validator = new UpdateQuestionDtoValidator(_unitOfWork);
             var validationResult = await validator.ValidateAsync(request.Question, cancellationToken);
             if (!validationResult.IsValid) return CommonResponse<Unit>.FailureWithError("Validation failed", validationResult.Errors);
 
             var question = await _unitOfWork.QuestionsRepo.GetByIdAsync(request.Question.Id);
             if (question == null) return null;
 
+            var Contest = await _unitOfWork.ContestsRepo.GetByIdAsync(request.Question.ContestId);
             _mapper.Map(request.Question,question);
+            question.Contest = Contest;
 
             if (await _unitOfWork.SaveAsync() == 0) return CommonResponse<Unit>.Failure("Error while saving changes");
 
