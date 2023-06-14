@@ -1,9 +1,9 @@
 using System.Text;
 using Application.Contracts.Identity;
 using Application.Contracts.Infrastructure;
+using CloudinaryDotNet;
 using Infrastructure.Identity;
 using Microsoft.AspNetCore.Authentication.JwtBearer;
-using CloudinaryDotNet;
 using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.IdentityModel.Tokens;
