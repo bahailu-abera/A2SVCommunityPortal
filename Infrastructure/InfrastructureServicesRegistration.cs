@@ -44,17 +44,17 @@ public static class InfrastructureServicesRegistration
         // cloudinary
         var cloudinary = new
         {
-            name = configuration.GetValue<string>("Cloudinary:Name"),
-            apiKey = configuration.GetValue<string>("Cloudinary:ApiKey"),
-            apiSecret = configuration.GetValue<string>("Cloudinary:ApiSecret"),
+            Name = configuration.GetValue<string>("Cloudinary:Name"),
+            ApiKey = configuration.GetValue<string>("Cloudinary:ApiKey"),
+            ApiSecret = configuration.GetValue<string>("Cloudinary:ApiSecret"),
         };
 
         services.AddSingleton<Cloudinary>(
             new Cloudinary(
                 new Account(
-                    cloud: cloudinary.name,
-                    apiKey: cloudinary.apiKey,
-                    apiSecret: cloudinary.apiSecret
+                    cloud: cloudinary.Name,
+                    apiKey: cloudinary.ApiKey,
+                    apiSecret: cloudinary.ApiSecret
                 )
             ));
 
@@ -63,14 +63,14 @@ public static class InfrastructureServicesRegistration
         // codeforces
         var codeforces = new
         {
-            handleOrEmail = configuration.GetValue<string>("Codeforces:HandleOrEmail"),
-            password = configuration.GetValue<string>("Codeforces:Password"),
+            HandleOrEmail = configuration.GetValue<string>("Codeforces:HandleOrEmail"),
+            Password = configuration.GetValue<string>("Codeforces:Password"),
         };
 
         services.AddSingleton<ContestLoader>(
             new ContestLoader(
-                handleOrEmail: codeforces.handleOrEmail,
-                password: codeforces.password));
+                handleOrEmail: codeforces.HandleOrEmail,
+                password: codeforces.Password));
 
         services.AddSingleton<ContestParser>();
 
