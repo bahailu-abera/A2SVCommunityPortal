@@ -4,7 +4,7 @@ namespace Persistence.Repositories
 {
 
     // ITaskRepository.cs
-    public class ContestRepository : GenericRepository<Contest>,IContestRepository
+    public class ContestRepository : GenericRepository<Contest>, IContestRepository
     {
         private readonly AppDbContext _dbContext;
 

@@ -6,7 +6,7 @@ using MediatR;
 
 namespace Application.Features.Notifications.Query
 {
-    public class GetNotificationByIdQuery:IRequest<CommonResponse<NotificationDto>>
+    public class GetNotificationByIdQuery : IRequest<CommonResponse<NotificationDto>>
     {
         public long Id { get; set; }
     }

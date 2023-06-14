@@ -7,7 +7,7 @@ using MediatR;
 
 namespace Application.Features.Submissions.Command
 {
-    public class UpdateSubmissionCommand:IRequest<CommonResponse<Unit>>
+    public class UpdateSubmissionCommand : IRequest<CommonResponse<Unit>>
     {
         public UpdateSubmissionDto Submission { get; set; }
     }
@@ -32,7 +32,7 @@ namespace Application.Features.Submissions.Command
             var Submission = await _unitOfWork.SubmissionRepo.GetByIdAsync(request.Submission.Id);
             if (Submission == null) return null;
 
-            _mapper.Map(request.Submission,Submission); 
+            _mapper.Map(request.Submission, Submission);
 
             if (await _unitOfWork.SaveAsync() == 0) return CommonResponse<Unit>.Failure("Error while saving changes");
 

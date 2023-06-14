@@ -30,5 +30,5 @@ namespace Application.Features.Questions.Query
             return CommonResponse<QuestionDto>.Success(result);
         }
     }
-  
+
 }

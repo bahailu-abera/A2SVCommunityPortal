@@ -2,7 +2,7 @@
 
 namespace Domain;
 
-public class Submission:BaseEntity
+public class Submission : BaseEntity
 {
     public long ContestId { get; set; }
     public long UserId { get; set; }

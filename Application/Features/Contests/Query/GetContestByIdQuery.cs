@@ -6,7 +6,7 @@ using MediatR;
 
 namespace Application.Features.Contests.Query
 {
-    public class GetContestByIdQuery:IRequest<CommonResponse<ContestDto>>
+    public class GetContestByIdQuery : IRequest<CommonResponse<ContestDto>>
     {
         public long Id { get; set; }
     }

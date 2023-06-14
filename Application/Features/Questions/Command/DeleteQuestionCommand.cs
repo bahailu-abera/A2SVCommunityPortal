@@ -12,7 +12,7 @@ namespace Application.Features.Questions.Command
     }
 
 
-    public class DeleteQuestionCommandHandler: IRequestHandler<DeleteQuestionCommand, CommonResponse<Unit>>
+    public class DeleteQuestionCommandHandler : IRequestHandler<DeleteQuestionCommand, CommonResponse<Unit>>
     {
         private readonly IUnitOfWork _unitOfWork;
         private readonly IMapper _mapper;
@@ -26,7 +26,7 @@ namespace Application.Features.Questions.Command
         public async Task<CommonResponse<Unit>> Handle(DeleteQuestionCommand request, CancellationToken cancellationToken)
         {
             var question = await _unitOfWork.QuestionsRepo.GetByIdAsync(request.Id);
-      
+
             if (question == null) return null;
 
             _unitOfWork.QuestionsRepo.DeleteAsync(question);
@@ -38,5 +38,5 @@ namespace Application.Features.Questions.Command
 
         }
     }
- 
+
 }

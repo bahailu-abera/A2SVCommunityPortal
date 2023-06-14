@@ -7,12 +7,12 @@ using MediatR;
 
 namespace Application.Features.Questions.Query
 {
-    public class GetAllQuestionsQuery:IRequest<CommonResponse<List<QuestionDto>>>
+    public class GetAllQuestionsQuery : IRequest<CommonResponse<List<QuestionDto>>>
     {
     }
 
 
-    public class GetAllQuestionsQueryHandler: IRequestHandler<GetAllQuestionsQuery, CommonResponse<List<QuestionDto>>>
+    public class GetAllQuestionsQueryHandler : IRequestHandler<GetAllQuestionsQuery, CommonResponse<List<QuestionDto>>>
     {
         private readonly IUnitOfWork _unitOfWork;
         private readonly IMapper _mapper;

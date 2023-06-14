@@ -6,7 +6,7 @@ using MediatR;
 
 namespace Application.Features.Notifications.Query
 {
-    public class GetAllNotificationQuery:IRequest<CommonResponse<List<NotificationDto>>>
+    public class GetAllNotificationQuery : IRequest<CommonResponse<List<NotificationDto>>>
     {
     }
 
