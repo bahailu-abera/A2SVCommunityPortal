@@ -1,4 +1,6 @@
 ﻿using Application.Contracts.Persistence;
+using Domain;
+using Microsoft.AspNetCore.Identity;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
@@ -8,11 +10,15 @@ namespace Persistence
 {
     public static class PersistenceServicesRegistration
     {
-        public static IServiceCollection ConfigurePersistenceServices(this IServiceCollection services, IConfiguration configuration)
+        public static IServiceCollection ConfigurePersistenceServices(this IServiceCollection services,
+            IConfiguration configuration)
         {
             services.AddDbContext<AppDbContext>(opt =>
-            opt.UseNpgsql(configuration.GetConnectionString("AppConnectionString")));
+                opt.UseNpgsql(configuration.GetConnectionString("AppConnectionString")));
             services.AddScoped<IUnitOfWork, UnitOfWork>();
+            services.AddIdentity<AppUser, IdentityRole>()
+                .AddEntityFrameworkStores<AppDbContext>().AddDefaultTokenProviders();
+            services.AddScoped<IUserProfileRepository, UserProfileRepository>();
             return services;
         }
     }

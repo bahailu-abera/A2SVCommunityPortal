@@ -6,12 +6,15 @@ namespace Persistence.Repositories
     public class UnitOfWork : IUnitOfWork
     {
         private readonly AppDbContext _dbContext;
+        
         private IContestRepository _contestRepositry;
+        private IUserProfileRepository _userProfileRepository;
         private IWaitlistRepository _waitlistRepository;
         private INotificationRepository _notificationRepository;
         private IGroupRepository _groupRepository;
-
         private IApplicationRepository _applicationRepository;
+        private IQuestionRepository _questionRepository;
+        private IStandingRepository _standingRepository;
 
         public UnitOfWork(AppDbContext dbContext)
         {
@@ -26,6 +29,11 @@ namespace Persistence.Repositories
                     _contestRepositry = new ContestRepository(_dbContext);
                 return _contestRepositry;
             }
+        }
+
+        public IUserProfileRepository UserProfileRepository
+        {
+            get { return _userProfileRepository ??= new UserProfileRepository(_dbContext); }
         }
 
         public IApplicationRepository ApplicationRepo
@@ -67,6 +75,29 @@ namespace Persistence.Repositories
                 return _groupRepository;
             }
         }
+        public IQuestionRepository QuestionsRepo
+        {
+            get
+            {
+                if (_questionRepository == null)
+                    _questionRepository = new QuestionRepository(_dbContext);
+
+                return _questionRepository;
+            }
+        }
+
+
+        public IStandingRepository StandingsRepo
+        {
+            get
+            {
+                if (_standingRepository == null)
+                    _standingRepository = new StandingRepository(_dbContext);
+
+                return _standingRepository;
+            }
+        }
+
 
         public void Dispose()
         {
