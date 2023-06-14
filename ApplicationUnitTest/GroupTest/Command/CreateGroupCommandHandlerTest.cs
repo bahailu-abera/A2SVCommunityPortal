@@ -7,7 +7,6 @@ using Application.UnitTest.Mocks;
 using AutoMapper;
 using Moq;
 using Shouldly;
-using System.Globalization;
 
 namespace ApplicationUnitTest.GroupTest.Command
 {

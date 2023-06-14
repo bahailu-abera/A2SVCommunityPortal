@@ -8,6 +8,7 @@ using Application.Features.Questions.Dto;
 using Application.Features.Standings.Dto;
 using AutoMapper;
 using Domain;
+using Application.Features.Submissions.Dto;
 
 namespace Application.Profiles
 {
@@ -87,6 +88,12 @@ namespace Application.Profiles
             CreateMap<Standing, CreateStandingDto>().ReverseMap();
             
             #endregion stainding 
+
+            #region submission mapping
+            CreateMap<Submission, SubmissionDto>().ReverseMap();
+            CreateMap<Submission, UpdateSubmissionDto>().ReverseMap();
+            CreateMap<Submission, CreateSubmissionDto>().ReverseMap();
+            #endregion submission
         }
     }
 }

@@ -1,10 +1,7 @@
 using Application.Contracts.Infrastructure;
-using Application.Contracts.Persistence;
 using CloudinaryDotNet;
 using CloudinaryDotNet.Actions;
-using Domain;
 using Microsoft.AspNetCore.Http;
-using Microsoft.EntityFrameworkCore;
 
 namespace Infrastructure;
 
