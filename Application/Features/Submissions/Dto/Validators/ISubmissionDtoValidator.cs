@@ -12,19 +12,19 @@ namespace Application.Features.Submissions.Dto.Validators
             _unitOfWork = unitOfWork;
 
             RuleFor(p => p.ContestId)
-                .NotEmpty().NotNull().WithMessage("{PropertyName} is required.");
-            /*.MustAsync(async (Id, C) => await _unitOfWork.ContestsRepo.Exists(Id))
-            .WithMessage("{Property Name} not found");*/
+                .NotEmpty().NotNull().WithMessage("{PropertyName} is required.")
+                .MustAsync(async (Id, C) => await _unitOfWork.ContestsRepo.Exists(Id))
+                .WithMessage("{Property Name} not found");
 
             RuleFor(p => p.UserId)
                 .NotEmpty().NotNull().WithMessage("{PropertyName} is required.");
             /*.MustAsync(async (Id, C ) => await _unitOfWork.UserManager.Exists(Id))
             .WithMessage("{Property Name} not found"); */
 
-            RuleFor(p => p.ProblemId)
-                .NotEmpty().NotNull().WithMessage("{PropertyName} is required.");
-            /*.MustAsync(async (Id, C ) => await _unitOfWork.ProblemRepo.Exists(Id))
-            .WithMessage("{Property Name} not found");*/
+            RuleFor(p => p.QuestionId)
+                .NotEmpty().NotNull().WithMessage("{PropertyName} is required.")
+                .MustAsync(async (Id, C) => await _unitOfWork.QuestionsRepo.Exists(Id))
+                .WithMessage("{Property Name} not found");
 
             RuleFor(p => p.Link)
                 .NotEmpty().NotNull()

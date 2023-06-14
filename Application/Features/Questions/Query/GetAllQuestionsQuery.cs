@@ -24,7 +24,7 @@ namespace Application.Features.Questions.Query
         }
         public async Task<CommonResponse<List<QuestionDto>>> Handle(GetAllQuestionsQuery request, CancellationToken cancellationToken)
         {
-            var questions = await _unitOfWork.QuestionsRepo.GetAllAsync();
+            var questions = await _unitOfWork.QuestionsRepo.GetAllPopulatedAsync();
 
             var result = _mapper.Map<List<QuestionDto>>(questions);
             return CommonResponse<List<QuestionDto>>.Success(result);

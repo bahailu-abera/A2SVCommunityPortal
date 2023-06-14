@@ -12,6 +12,7 @@ namespace Infrastructure;
 
 public static class InfrastructureServicesRegistration
 {
+
     public static IServiceCollection ConfigureInfrastructureServices(this IServiceCollection services,
         IConfiguration configuration)
     {
@@ -21,6 +22,7 @@ public static class InfrastructureServicesRegistration
             API_KEY = configuration.GetValue<string>("Cloudinary:API_KEY"),
             API_SECRET = configuration.GetValue<string>("Cloudinary:API_SECRET"),
         };
+
         services.AddSingleton<Cloudinary>(
             new Cloudinary(
                 new Account(
@@ -55,16 +57,6 @@ public static class InfrastructureServicesRegistration
                         new SymmetricSecurityKey(Encoding.UTF8.GetBytes(configuration["JwtSettings:Key"]!))
                 };
             });
-
-        services.AddSingleton<Cloudinary>(
-            new Cloudinary(
-                new Account(
-                    cloud: configuration.GetValue<string>("CLOUDINARY_CLOUD_NAME"),
-                    apiKey: configuration.GetValue<string>("CLOUDINARY_CLOUD_NAME"),
-                    apiSecret: configuration.GetValue<string>("CLOUDINARY_CLOUD_NAME"))
-            ));
-
-        services.AddSingleton<IFileUploader, FileUploader>();
 
         return services;
     }

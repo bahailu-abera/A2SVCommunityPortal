@@ -1,5 +1,9 @@
+using Application.Common;
 using Application.Contracts.Persistence;
+using Application.Features.Submissions.Dto;
 using Domain;
+using Microsoft.EntityFrameworkCore;
+
 namespace Persistence.Repositories
 {
     public class SubmissionRepository : GenericRepository<Submission>, ISubmissionRepository
@@ -9,6 +13,25 @@ namespace Persistence.Repositories
         public SubmissionRepository(AppDbContext dbContext) : base(dbContext)
         {
             _dbContext = dbContext;
+        }
+
+
+        public async Task<List<Submission>> GetAllPopulatedAsync()
+        {
+            return await _dbContext.Submissions
+                .Include(p => p.Contest)
+                .Include(p => p.Question)
+                .AsNoTracking()
+                .ToListAsync();
+        }
+
+        public async Task<Submission> GetByIdPopulatedAsync(long id)
+        {
+            return await _dbContext.Submissions
+                .Include(p => p.Contest)
+                .Include(p => p.Question)
+                .AsNoTracking()
+                .FirstOrDefaultAsync(p => p.Id == id);
         }
     }
 }
