@@ -4,6 +4,6 @@ namespace Domain
 {
     public class Waitlist : BaseEntity
     {
-
+        public WaitlistStatus Status { get; set; }
     }
 }
