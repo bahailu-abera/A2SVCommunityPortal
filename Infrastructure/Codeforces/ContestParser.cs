@@ -1,28 +1,29 @@
 using System.Globalization;
+using Application.Common;
+using Application.Contracts.Infrastructure;
 using HtmlAgilityPack;
-using Infrastructure.codeforces.Models;
 
 namespace Infrastructure.codeforces;
 
-public class ContestParser
+public class ContestParser: IContestParser
 {
-    private readonly ContestLoader _contestLoader;
+    private readonly IContestLoader _contestLoader;
     
-    public ContestParser(ContestLoader contestLoader)
+    public ContestParser(IContestLoader contestLoader)
     {
         _contestLoader = contestLoader;
     }
 
-    public async Task<Contest> GetContest(int gymId)
+    public async Task<ContestParsed> GetContest(int gymId)
     {
         var numberOfStandingsPages = GetNumberOfPages(await _contestLoader.GetStandingsPage(gymId));
         var numberOfStatusPages = GetNumberOfPages(await _contestLoader.GetStatusPage(gymId));
 
-        var contest = new Contest()
+        var contest = new ContestParsed()
         {
             problems = GetProblems(await _contestLoader.GetProblemsPage(gymId)),
-            standings = new List<Standing>(),
-            status = new List<Submission>()
+            standings = new List<StandingParsed>(),
+            status = new List<SubmissionParsed>()
         };
 
         for (var page = 1; page <= numberOfStandingsPages; ++page)
@@ -67,7 +68,7 @@ public class ContestParser
         return pages.Any() ? pages.Count : 1;
     }
 
-    public List<Submission> GetContestStatus(string page)
+    public List<SubmissionParsed> GetContestStatus(string page)
     {
         var htmlDoc = new HtmlDocument();
         htmlDoc.LoadHtml(page);
@@ -78,7 +79,7 @@ public class ContestParser
         if (!submissions.Any())
             throw new Exception("No submissions found");
 
-        List<Submission> contestStatus = new();
+        List<SubmissionParsed> contestStatus = new();
         
         foreach (var submission in submissions)    
         {
@@ -93,14 +94,14 @@ public class ContestParser
             var problem = data[3].Split("-")[0].Trim();
             var verdict = data[5];
 
-            contestStatus.Add(new Submission()
+            contestStatus.Add(new SubmissionParsed()
                 { link = link, datetime = datetime, handle = handle, problem = problem, verdict = verdict });
         }
 
         return contestStatus;
     }
 
-    public List<Standing> GetContestStandings(string page)
+    public List<StandingParsed> GetContestStandings(string page)
     {
         var htmlDoc = new HtmlDocument();
         htmlDoc.LoadHtml(page);
@@ -112,7 +113,7 @@ public class ContestParser
             return data.Any() && int.TryParse(data[0].InnerText.Trim(), out dummy);
         });
         
-        List<Standing> contestStandings = new();
+        List<StandingParsed> contestStandings = new();
         
         foreach (var standing in standings)
         {
@@ -122,7 +123,7 @@ public class ContestParser
             var handle = data[1].SelectSingleNode("a").InnerText.Trim().ToLower();
             var solved = int.Parse(data[2].InnerText);
             
-            contestStandings.Add(new Standing(){rank = rank, handle = handle, solved = solved});
+            contestStandings.Add(new StandingParsed(){rank = rank, handle = handle, solved = solved});
         }
 
         return contestStandings;

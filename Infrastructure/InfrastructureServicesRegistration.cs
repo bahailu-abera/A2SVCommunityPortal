@@ -59,7 +59,7 @@ public static class InfrastructureServicesRegistration
             ));
 
         services.AddSingleton<IFileUploader, FileUploader>();
-
+        
         // codeforces
         var codeforces = new
         {
@@ -67,12 +67,10 @@ public static class InfrastructureServicesRegistration
             Password = configuration.GetValue<string>("Codeforces:Password"),
         };
 
-        services.AddSingleton<ContestLoader>(
-            new ContestLoader(
-                handleOrEmail: codeforces.HandleOrEmail,
-                password: codeforces.Password));
-
-        services.AddSingleton<ContestParser>();
+        services.AddSingleton<IContestLoader>(new ContestLoader(
+            handleOrEmail: codeforces.HandleOrEmail,
+            password: codeforces.Password));
+        services.AddSingleton<IContestParser, ContestParser>();
 
         return services;
     }

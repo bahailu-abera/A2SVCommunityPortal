@@ -1,11 +1,12 @@
 using System.Net;
 using System.Text;
 using System.Text.Json;
+using Application.Contracts.Infrastructure;
 using HtmlAgilityPack;
 
 namespace Infrastructure.codeforces;
 
-public class ContestLoader
+public class ContestLoader: IContestLoader
 {
     private const string BaseUrl = "https://codeforces.com/gym/";
         
