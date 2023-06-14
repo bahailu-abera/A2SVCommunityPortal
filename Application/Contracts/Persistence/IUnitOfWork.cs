@@ -3,6 +3,7 @@
     public interface IUnitOfWork
     {
         IContestRepository ContestsRepo { get; }
+        IUserProfileRepository UserProfileRepository { get; }
         IApplicationRepository ApplicationRepo { get; }
         IWaitlistRepository WaitlistRepo { get; }
         INotificationRepository NotificationRepo { get; }
