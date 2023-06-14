@@ -6,7 +6,7 @@ using Microsoft.AspNetCore.Http;
 
 namespace Infrastructure;
 
-public class FileUploader: IFileUploader
+public class FileUploader : IFileUploader
 {
     private readonly Cloudinary _cloudinary;
 
@@ -39,7 +39,7 @@ public class FileUploader: IFileUploader
     public async Task<bool> Delete(string publicId)
     {
         var destroyResult = await _cloudinary.DestroyAsync(new DeletionParams(publicId));
-        
+
         return destroyResult.StatusCode != System.Net.HttpStatusCode.OK;
     }
 }

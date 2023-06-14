@@ -8,7 +8,7 @@ using MediatR;
 
 namespace Application.Features.Notifications.Command
 {
-    public class CreateNotificationCommand:IRequest<CommonResponse<long>>
+    public class CreateNotificationCommand : IRequest<CommonResponse<long>>
     {
         public CreateNotificationDto Notification { get; set; }
     }
@@ -28,12 +28,12 @@ namespace Application.Features.Notifications.Command
         {
             var validator = new CreateNotificationDtoValidator();
             var validationResult = await validator.ValidateAsync(request.Notification, cancellationToken);
-            if (!validationResult.IsValid) return  CommonResponse<long>.FailureWithError("Validation failed", validationResult.Errors);
-            
+            if (!validationResult.IsValid) return CommonResponse<long>.FailureWithError("Validation failed", validationResult.Errors);
+
             var notification = _mapper.Map<Notification>(request.Notification);
             await _unitOfWork.NotificationRepo.AddAsync(notification);
 
-           if (await _unitOfWork.SaveAsync() == 0) 
+            if (await _unitOfWork.SaveAsync() == 0)
                 return CommonResponse<long>.Failure("Error while saving changes");
 
             return CommonResponse<long>.Success(notification.Id);

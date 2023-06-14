@@ -6,6 +6,6 @@ namespace Application.Features.Standings.Dto
     public class StandingDto : BaseDto
     {
         public int Rank { get; set; }
-        public int QuestionsSolved { get; set; } 
+        public int QuestionsSolved { get; set; }
     }
 }

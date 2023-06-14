@@ -6,12 +6,13 @@ namespace Persistence.Repositories
     public class UnitOfWork : IUnitOfWork
     {
         private readonly AppDbContext _dbContext;
-        
+
         private IContestRepository _contestRepositry;
         private IUserProfileRepository _userProfileRepository;
         private IWaitlistRepository _waitlistRepository;
         private INotificationRepository _notificationRepository;
         private IGroupRepository _groupRepository;
+        private ISubmissionRepository _submissionRepository;
         private IApplicationRepository _applicationRepository;
         private IQuestionRepository _questionRepository;
         private IStandingRepository _standingRepository;
@@ -98,6 +99,16 @@ namespace Persistence.Repositories
             }
         }
 
+
+        public ISubmissionRepository SubmissionRepo
+        {
+            get
+            {
+                if (_submissionRepository is null)
+                    _submissionRepository = new SubmissionRepository(_dbContext);
+                return _submissionRepository;
+            }
+        }
 
         public void Dispose()
         {

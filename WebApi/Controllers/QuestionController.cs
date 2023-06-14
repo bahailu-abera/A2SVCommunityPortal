@@ -22,7 +22,7 @@ namespace WebApi.Controllers
         {
             return HandleResult(await Mediator.Send(new GetQuestionByIdQuery { Id = id }));
         }
-     
+
 
         [HttpPost]
         public async Task<IActionResult> CreateQuestion(CreateQuestionDto question)

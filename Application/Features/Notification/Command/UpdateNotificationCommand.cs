@@ -7,11 +7,11 @@ using MediatR;
 
 namespace Application.Features.Notifications.Command
 {
-    public class UpdateNotificationCommand:IRequest<CommonResponse<Unit>>
+    public class UpdateNotificationCommand : IRequest<CommonResponse<Unit>>
     {
         public UpdateNotificationDto Notification { get; set; }
     }
-    
+
     public class UpdateNotificationCommandHandler : IRequestHandler<UpdateNotificationCommand, CommonResponse<Unit>>
     {
         private readonly IUnitOfWork _unitOfWork;
@@ -32,7 +32,7 @@ namespace Application.Features.Notifications.Command
             var notification = await _unitOfWork.NotificationRepo.GetByIdAsync(request.Notification.Id);
             if (notification == null) return null;
 
-            _mapper.Map(request.Notification, notification); 
+            _mapper.Map(request.Notification, notification);
 
             if (await _unitOfWork.SaveAsync() == 0) return CommonResponse<Unit>.Failure("Error while saving changes");
 

@@ -8,7 +8,6 @@ using AutoMapper;
 using MediatR;
 using Moq;
 using Shouldly;
-using System.Globalization;
 
 namespace ApplicationUnitTest.Grouptest.Command
 {

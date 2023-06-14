@@ -24,7 +24,7 @@ namespace WebApi.Controllers
         [HttpPost]
         public async Task<IActionResult> CreateContest(CreateContestDto Contest)
         {
-            return HandleResult(await Mediator.Send(new CreateContestCommand{ Contest  = Contest }));
+            return HandleResult(await Mediator.Send(new CreateContestCommand { Contest = Contest }));
         }
 
 

@@ -10,6 +10,7 @@
         IGroupRepository GroupRepo { get; }
         IQuestionRepository QuestionsRepo { get; }
         IStandingRepository StandingsRepo { get; }
+        ISubmissionRepository SubmissionRepo { get; }
         Task<int> SaveAsync();
         void Dispose();
     }
