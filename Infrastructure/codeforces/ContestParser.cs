@@ -50,8 +50,7 @@ public class ContestParser
         foreach (var row in table.Descendants("tr"))    
         {
             var tds = row.Descendants("td").ToList();
-            if (tds.Count <= 0) continue;
-            problems.Add(tds[0].InnerText.Trim());
+            if (tds.Any() && tds[0].InnerText.Trim().Any()) problems.Add(tds[0].InnerText.Trim());
         }
 
         return problems;
