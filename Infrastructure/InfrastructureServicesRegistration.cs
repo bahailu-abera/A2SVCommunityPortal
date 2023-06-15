@@ -71,7 +71,7 @@ public static class InfrastructureServicesRegistration
         services.AddSingleton<IContestLoader>(new ContestLoader(
             handleOrEmail: codeforces.HandleOrEmail,
             password: codeforces.Password));
-        services.AddSingleton<IContestParser, ContestParser>();
+        services.AddScoped<IContestParser, ContestParser>();
 
         return services;
     }
