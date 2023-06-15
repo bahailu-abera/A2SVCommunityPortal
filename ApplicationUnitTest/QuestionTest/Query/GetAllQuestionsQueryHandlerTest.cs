@@ -14,7 +14,7 @@ namespace ApplicationUnitTest.QuestionTest.Query
 {
     public class GetAllQuestionsQueryHandlerTest
     {
-        
+
         private readonly IMapper _mapper;
         private readonly Mock<IUnitOfWork> _mockRepo;
         private readonly GetAllQuestionsQueryHandler _handler;

@@ -36,7 +36,7 @@ namespace ApplicationUnitTest.WaitlistTest.Query
         [Fact]
         public async Task GetWaitlistById()
         {
-            var result = await _handler.Handle(new GetWaitlistByIdQuery{ Id = _id }, CancellationToken.None);
+            var result = await _handler.Handle(new GetWaitlistByIdQuery { Id = _id }, CancellationToken.None);
             result.ShouldBeOfType<CommonResponse<WaitlistDto>>();
             result.Value.Id.ShouldBe(_id);
         }

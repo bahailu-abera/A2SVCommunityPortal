@@ -16,11 +16,16 @@ namespace WebApi.Controllers
             return HandleResult(await Mediator.Send(new GetAllStandingsQuery()));
         }
 
-
+        //    get standing by Id 
         [HttpGet("{id}")]
         public async Task<IActionResult> GetStanding(int id)
         {
             return HandleResult(await Mediator.Send(new GetStandingByIdQuery { Id = id }));
+        }
+        [HttpGet("user/{userid}")]
+        public async Task<IActionResult> GetStandingsByUserId(string userid)
+        {
+            return HandleResult(await Mediator.Send(new GetStandingsByUserIdQuery { UserId = userid }));
         }
 
         [HttpPost]

@@ -20,10 +20,11 @@ namespace Persistence.Repositories
 
         public async Task<List<Standing>> GetStandingsByUserId(string userId)
         {
-            return await _dbContext.Set<Standing>()
+            var standings = await _dbContext.Standings
                 .Include(s => s.User)
-                .Where(s => s.UserId == userId)
+                .Where(s => s.User != null)
                 .ToListAsync();
+            return standings;
         }
     }
 }

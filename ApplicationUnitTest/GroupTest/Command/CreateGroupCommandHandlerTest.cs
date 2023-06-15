@@ -30,7 +30,7 @@ namespace ApplicationUnitTest.GroupTest.Command
             });
 
             _mapper = mapperConfig.CreateMapper();
-          
+
 
             _GroupDto = new CreateGroupDto
             {
