@@ -11,7 +11,7 @@ namespace Application.Features.Standings.Command
 {
     public class UpdateStandingCommand : IRequest<CommonResponse<Unit>>
     {
-     public UpdateStandingDto Standing { get; set; }   
+        public UpdateStandingDto Standing { get; set; }
     }
 
     public class UpdateStandingCommandHandler : IRequestHandler<UpdateStandingCommand, CommonResponse<Unit>>
@@ -35,7 +35,7 @@ namespace Application.Features.Standings.Command
             var standing = await _unitOfWork.StandingsRepo.GetByIdAsync(request.Standing.Id);
             if (standing == null) return null;
 
-            _mapper.Map(request.Standing,standing);
+            _mapper.Map(request.Standing, standing);
 
             if (await _unitOfWork.SaveAsync() == 0) return CommonResponse<Unit>.Failure("Error while saving changes");
             return CommonResponse<Unit>.Success(Unit.Value);

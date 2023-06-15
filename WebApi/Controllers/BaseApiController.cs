@@ -18,7 +18,7 @@ namespace WebApi.Controllers
                 return NotFound(CommonResponse<Unit>.Failure("Item not found"));
 
             if (result.IsSuccess)
-                return Ok(result);          
+                return Ok(result);
 
             return BadRequest(result);
         }

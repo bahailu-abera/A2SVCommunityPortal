@@ -3,7 +3,6 @@ using Application.Contracts.Persistence;
 using Application.Features.ApplicationEntity.Dto;
 using Application.Features.ApplicationEntity.Dto.Validators;
 using AutoMapper;
-using Domain;
 using MediatR;
 
 namespace Application.Features.ApplicationEntity.Command
@@ -21,7 +20,7 @@ namespace Application.Features.ApplicationEntity.Command
         private readonly IUnitOfWork _unitOfWork;
 
 
-        public CreateApplicationCommandHandler(IUnitOfWork unitOfWork ,IMapper mapper)
+        public CreateApplicationCommandHandler(IUnitOfWork unitOfWork, IMapper mapper)
         {
             _unitOfWork = unitOfWork;
             _mapper = mapper;

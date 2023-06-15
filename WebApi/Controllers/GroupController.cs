@@ -24,7 +24,7 @@ namespace WebApi.Controllers
         [HttpPost]
         public async Task<IActionResult> CreateGroup(CreateGroupDto Group)
         {
-            return HandleResult(await Mediator.Send(new CreateGroupCommand{ Group  = Group }));
+            return HandleResult(await Mediator.Send(new CreateGroupCommand { Group = Group }));
         }
 
 

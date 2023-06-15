@@ -7,7 +7,7 @@ using MediatR;
 
 namespace Application.Features.Contests.Command
 {
-    public class UpdateContestCommand:IRequest<CommonResponse<Unit>>
+    public class UpdateContestCommand : IRequest<CommonResponse<Unit>>
     {
         public UpdateContestDto Contest { get; set; }
     }
@@ -32,7 +32,7 @@ namespace Application.Features.Contests.Command
             var contest = await _unitOfWork.ContestsRepo.GetByIdAsync(request.Contest.Id);
             if (contest == null) return null;
 
-            _mapper.Map(request.Contest,contest); 
+            _mapper.Map(request.Contest, contest);
 
             if (await _unitOfWork.SaveAsync() == 0) return CommonResponse<Unit>.Failure("Error while saving changes");
 

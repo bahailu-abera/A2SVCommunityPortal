@@ -15,14 +15,14 @@ namespace WebApi.Controllers
         {
             return HandleResult(await Mediator.Send(new GetAllStandingsQuery()));
         }
-        
+
 
         [HttpGet("{id}")]
-        public  async Task<IActionResult> GetStanding(int id)
+        public async Task<IActionResult> GetStanding(int id)
         {
             return HandleResult(await Mediator.Send(new GetStandingByIdQuery { Id = id }));
         }
-        
+
         [HttpPost]
         public async Task<IActionResult> CreateStanding(CreateStandingDto Standing)
         {
@@ -34,7 +34,7 @@ namespace WebApi.Controllers
         {
             return HandleResult(await Mediator.Send(new UpdateStandingCommand { Standing = Standing }));
         }
-        
+
         [HttpDelete("{id}")]
         public async Task<IActionResult> DeleteStanding(int id)
         {

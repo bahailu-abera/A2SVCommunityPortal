@@ -1,5 +1,5 @@
-using Domain;
 using Application.Contracts.Persistence;
+using Domain;
 
 namespace Persistence.Repositories
 {

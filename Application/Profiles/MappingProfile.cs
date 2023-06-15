@@ -1,11 +1,12 @@
 ﻿using Application.Features.ApplicationEntity.Dto;
 using Application.Features.Contests.Dto;
-using Application.Features.Profile.DTOs;
-using Application.Features.Waitlist.Dto;
 using Application.Features.Groups.Dto;
 using Application.Features.Notifications.Dto;
+using Application.Features.Profile.DTOs;
 using Application.Features.Questions.Dto;
 using Application.Features.Standings.Dto;
+using Application.Features.Submissions.Dto;
+using Application.Features.Waitlist.Dto;
 using AutoMapper;
 using Domain;
 
@@ -95,6 +96,12 @@ namespace Application.Profiles
             CreateMap<Standing, CreateStandingDto>().ReverseMap();
 
             #endregion stainding 
+
+            #region submission mapping
+            CreateMap<Submission, SubmissionDto>().ReverseMap();
+            CreateMap<Submission, UpdateSubmissionDto>().ReverseMap();
+            CreateMap<Submission, CreateSubmissionDto>().ReverseMap();
+            #endregion submission
         }
     }
 }

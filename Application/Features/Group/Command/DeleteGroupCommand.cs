@@ -11,8 +11,8 @@ namespace Application.Features.Groups.Command
     }
     public class DeleteGroupCommandHandler : IRequestHandler<DeleteGroupCommand, CommonResponse<Unit>>
     {
-       private readonly IUnitOfWork _unitOfWork;
-       private readonly IMapper _mapper;
+        private readonly IUnitOfWork _unitOfWork;
+        private readonly IMapper _mapper;
 
         public DeleteGroupCommandHandler(IUnitOfWork unitOfWork, IMapper mapper)
         {
