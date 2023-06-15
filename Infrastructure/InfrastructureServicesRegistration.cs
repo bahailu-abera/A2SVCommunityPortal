@@ -5,6 +5,7 @@ using CloudinaryDotNet;
 using Infrastructure.Identity;
 using Microsoft.AspNetCore.Authentication.JwtBearer;
 using CloudinaryDotNet;
+using Domain;
 using Infrastructure.codeforces;
 using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
@@ -68,9 +69,10 @@ public static class InfrastructureServicesRegistration
             Password = configuration.GetValue<string>("Codeforces:Password"),
         };
 
-        services.AddSingleton<IContestLoader>(new ContestLoader(
+        services.AddScoped<IContestLoader>(serviceProvider => new ContestLoader(
             handleOrEmail: codeforces.HandleOrEmail,
-            password: codeforces.Password));
+            password: codeforces.Password
+        ));
         services.AddScoped<IContestParser, ContestParser>();
 
         return services;
