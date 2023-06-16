@@ -38,7 +38,6 @@ namespace Application.Features.SubSteps.Command
                 return CommonResponse<long>.Failure("Error while saving changes");
 
             return CommonResponse<long>.Success(subStep.Id);
-
         }
     }
 

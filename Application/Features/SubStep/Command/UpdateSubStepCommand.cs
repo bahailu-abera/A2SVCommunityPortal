@@ -34,10 +34,7 @@ namespace Application.Features.SubSteps.Command
 
             _mapper.Map(request.SubStep, subStep);
 
-            catch (Exception ex)
-            {
-                return CommonResponse<Unit>.Failure("An error occurred while saving the entity changes: " + ex.Message);
-            }
+            if (await _unitOfWork.SaveAsync() == 0) return CommonResponse<Unit>.Failure("Error while saving changes");
 
             return CommonResponse<Unit>.Success(Unit.Value);
 
