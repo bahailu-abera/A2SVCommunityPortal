@@ -1,7 +1,7 @@
-using Domain;
 using Application.Contracts.Persistence;
 using Application.Features.Standings.Dto;
 using Microsoft.EntityFrameworkCore;
+using Domain;
 
 namespace Persistence.Repositories
 {

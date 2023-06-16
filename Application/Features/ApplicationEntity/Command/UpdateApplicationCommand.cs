@@ -28,8 +28,9 @@ namespace Application.Features.ApplicationEntity.Command
         public async Task<CommonResponse<Unit>> Handle(UpdateApplicationCommand request, CancellationToken cancellationToken)
         {
             var validator = new UpdateApplicationDtoValidator();
-            var validationResult = validator.ValidateAsync(request.Application, cancellationToken);
-            if (validationResult == null) return CommonResponse<Unit>.FailureWithError("Validation failed", validationResult.Result);
+            var validationResult = await validator.ValidateAsync(request.Application, cancellationToken);
+            if (!validationResult.IsValid) return CommonResponse<Unit>.FailureWithError("Validation failed", validationResult);
+
 
             var application = await _unitofwork.ApplicationRepo.GetByIdAsync(request.Application.Id);
             if (application == null) return null;

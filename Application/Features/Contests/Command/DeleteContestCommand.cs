@@ -23,7 +23,7 @@ namespace Application.Features.Contests.Command
         public async Task<CommonResponse<Unit>> Handle(DeleteContestCommand request, CancellationToken cancellationToken)
         {
             var contest = await _unitOfWork.ContestsRepo.GetByIdAsync(request.Id);
-      
+
             if (contest == null) return null;
 
             _unitOfWork.ContestsRepo.DeleteAsync(contest);

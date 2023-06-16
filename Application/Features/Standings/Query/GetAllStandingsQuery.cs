@@ -10,7 +10,7 @@ namespace Application.Features.Standings.Query
 {
     public class GetAllStandingsQuery : IRequest<CommonResponse<List<StandingDto>>>
     {
-    } 
+    }
 
     public class GetAllStandingsQueryHandler : IRequestHandler<GetAllStandingsQuery, CommonResponse<List<StandingDto>>>
     {

@@ -11,8 +11,8 @@ namespace Application.Features.Notifications.Command
     }
     public class DeleteNotificationCommandHandler : IRequestHandler<DeleteNotificationCommand, CommonResponse<Unit>>
     {
-       private readonly IUnitOfWork _unitOfWork;
-       private readonly IMapper _mapper;
+        private readonly IUnitOfWork _unitOfWork;
+        private readonly IMapper _mapper;
 
         public DeleteNotificationCommandHandler(IUnitOfWork unitOfWork, IMapper mapper)
         {

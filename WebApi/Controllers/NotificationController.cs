@@ -24,7 +24,7 @@ namespace WebApi.Controllers
         [HttpPost]
         public async Task<IActionResult> CreateNotification(CreateNotificationDto Notification)
         {
-            return HandleResult(await Mediator.Send(new CreateNotificationCommand{ Notification  = Notification }));
+            return HandleResult(await Mediator.Send(new CreateNotificationCommand { Notification = Notification }));
         }
 
 

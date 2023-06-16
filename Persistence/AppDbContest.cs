@@ -17,7 +17,7 @@ namespace Persistence
         protected override void OnModelCreating(ModelBuilder builder)
         {
             base.OnModelCreating(builder);
-            
+
             builder.ApplyConfigurationsFromAssembly(typeof(AppDbContext).Assembly);
         }
 
@@ -44,5 +44,6 @@ namespace Persistence
         public DbSet<Group> Groups => Set<Group>();
         public DbSet<Question> Questions => Set<Question>();
         public DbSet<Standing> Standings => Set<Standing>();
+        public DbSet<Submission> Submissions => Set<Submission>();
     }
 }
