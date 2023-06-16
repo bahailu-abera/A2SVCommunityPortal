@@ -34,7 +34,7 @@ namespace ApplicationUnitTest.Grouptest.Query
         [Fact]
         public async Task GetGroupById()
         {
-            var result = await _handler.Handle(new GetGroupByIdQuery{ Id = _id }, CancellationToken.None);
+            var result = await _handler.Handle(new GetGroupByIdQuery { Id = _id }, CancellationToken.None);
             result.ShouldBeOfType<CommonResponse<GroupDto>>();
             result.Value.Id.ShouldBe(_id);
         }

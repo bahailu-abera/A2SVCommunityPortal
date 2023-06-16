@@ -8,9 +8,8 @@ namespace Domain
         public int Rank { get; set; }
         public int QuestionsSolved { get; set; }
         public Contest Contest { get; set; }
-
         public long ContestId { get; set; }
-
-
+        public string UserId { get; set; } // Foreign key for the User
+        public AppUser User { get; set; }
     }
 }

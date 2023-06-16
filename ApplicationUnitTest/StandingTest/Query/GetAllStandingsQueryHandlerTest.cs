@@ -41,6 +41,6 @@ namespace ApplicationUnitTest.StandingTest.Query
         }
 
 
-        
+
     }
 }

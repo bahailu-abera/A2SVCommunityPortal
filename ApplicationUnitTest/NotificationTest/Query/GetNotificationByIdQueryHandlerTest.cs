@@ -34,7 +34,7 @@ namespace ApplicationUnitTest.Notificationtest.Query
         [Fact]
         public async Task GetNotificationById()
         {
-            var result = await _handler.Handle(new GetNotificationByIdQuery{ Id = _id }, CancellationToken.None);
+            var result = await _handler.Handle(new GetNotificationByIdQuery { Id = _id }, CancellationToken.None);
             result.ShouldBeOfType<CommonResponse<NotificationDto>>();
             result.Value.Id.ShouldBe(_id);
         }

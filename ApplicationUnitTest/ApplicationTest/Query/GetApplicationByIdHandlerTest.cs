@@ -36,7 +36,7 @@ namespace ApplicationUnitTest.Applicationtest.Query
         [Fact]
         public async Task GetApplicationById()
         {
-            var result = await _handler.Handle(new GetApplicationByIdQuery{ Id = _id }, CancellationToken.None);
+            var result = await _handler.Handle(new GetApplicationByIdQuery { Id = _id }, CancellationToken.None);
             result.ShouldBeOfType<CommonResponse<ApplicationDto>>();
             result.Value.Id.ShouldBe(_id);
         }

@@ -39,7 +39,7 @@ namespace ApplicationUnitTest.QuestionTest.Command
         public async Task DeleteQuestion()
         {
 
-            var result = await _handler.Handle(new DeleteQuestionCommand{ Id = _id }, CancellationToken.None);
+            var result = await _handler.Handle(new DeleteQuestionCommand { Id = _id }, CancellationToken.None);
             result.ShouldBeOfType<CommonResponse<Unit>>();
 
             var questions = await _mockRepo.Object.QuestionsRepo.GetAllAsync();
@@ -53,7 +53,7 @@ namespace ApplicationUnitTest.QuestionTest.Command
         {
 
             _id = 0;
-            var result = await _handler.Handle(new DeleteQuestionCommand{ Id = _id }, CancellationToken.None);
+            var result = await _handler.Handle(new DeleteQuestionCommand { Id = _id }, CancellationToken.None);
             result.ShouldBe(null);
 
             var questions = await _mockRepo.Object.QuestionsRepo.GetAllAsync();

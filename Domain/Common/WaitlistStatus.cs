@@ -1,8 +1,8 @@
 namespace Domain.Common
 {
-     public enum WaitlistStatus
-        {
-            Pending,
-            Accepted
-        }
+    public enum WaitlistStatus
+    {
+        Pending,
+        Accepted
+    }
 }

@@ -16,14 +16,15 @@ namespace ApplicationUnitTest.QuestionTest.Command
 {
     public class UpdateQuestionCommandHandlerTest
     {
-        
+
         private readonly IMapper _mapper;
         private readonly Mock<IUnitOfWork> _mockUnitOfWork;
         private readonly UpdateQuestionDto _questionDto;
         private readonly UpdateQuestionCommandHandler _handler;
 
 
-        public UpdateQuestionCommandHandlerTest(){
+        public UpdateQuestionCommandHandlerTest()
+        {
             _mockUnitOfWork = MockUnitOfWork.GetUnitOfWork();
 
             var mapperConfig = new MapperConfiguration(c =>

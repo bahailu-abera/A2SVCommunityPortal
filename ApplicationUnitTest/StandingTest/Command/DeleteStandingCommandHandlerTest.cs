@@ -16,7 +16,7 @@ namespace ApplicationUnitTest.StandingTest.Command
     {
         private readonly IMapper _mapper;
         private readonly Mock<IUnitOfWork> _mockUnitOfWork;
-        private long _id {get;set;}
+        private long _id { get; set; }
         private readonly DeleteStandingCommandHandler _handler;
 
         public DeleteStandingCommandHandlerTest()

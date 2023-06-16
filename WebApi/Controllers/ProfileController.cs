@@ -55,4 +55,16 @@ public class ProfileController : BaseApiController
             UserId = userId
         }));
     }
+
+    [HttpPost("Apply")]
+    // [Authorize]
+    public async Task<ActionResult> Applay()
+    {
+        return HandleResult(await _mediator.Send(
+            new ApplyCommand
+            {
+                UserId = _userManager.GetUserId(User),
+            }));
+    }
+
 }

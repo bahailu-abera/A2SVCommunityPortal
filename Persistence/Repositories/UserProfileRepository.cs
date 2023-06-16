@@ -17,4 +17,38 @@ public class UserProfileRepository : GenericRepository<UserProfile>, IUserProfil
     {
         return _dbContext.UserProfiles.FirstOrDefaultAsync(u => u.AppUserId == userId);
     }
+    public async Task<bool> DoesUserMeetCriteria(string userId)
+    {
+        // Retrieve the user by ID from your data source (e.g., database)
+        UserProfile profile = await GetByUserIdAsync(userId);
+
+        // Check if the user exists and has a filled profile
+        if (profile != null)
+        {
+
+            // Check if all required fields are filled
+            if (!string.IsNullOrEmpty(profile.FullName) &&
+
+                !string.IsNullOrEmpty(profile.TelegramUsername) &&
+                !string.IsNullOrEmpty(profile.Country) &&
+                !string.IsNullOrEmpty(profile.PhoneNumber) &&
+                !string.IsNullOrEmpty(profile.University) &&
+                !string.IsNullOrEmpty(profile.Department) &&
+                profile.GraduationYear.HasValue &&
+                !string.IsNullOrEmpty(profile.FavoriteLanguage) &&
+                !string.IsNullOrEmpty(profile.Cv) &&
+                !string.IsNullOrEmpty(profile.ShortBio) &&
+                !string.IsNullOrEmpty(profile.LeetCodeHandle) &&
+                !string.IsNullOrEmpty(profile.HackerrankHandle) &&
+                !string.IsNullOrEmpty(profile.CodeforcesHandle) &&
+                (!string.IsNullOrEmpty(profile.GitHubHandle) || !string.IsNullOrEmpty(profile.LinkedInHandle)))
+            {
+
+                return true;
+
+            }
+        }
+
+        return false;
+    }
 }

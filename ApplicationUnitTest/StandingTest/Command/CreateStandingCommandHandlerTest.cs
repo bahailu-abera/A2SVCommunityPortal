@@ -31,8 +31,8 @@ namespace ApplicationUnitTest.StandingTest.Command
 
             _standingDto = new CreateStandingDto
             {
-              Rank = 1,
-              QuestionsSolved = 2
+                Rank = 1,
+                QuestionsSolved = 2
             };
 
             _handler = new CreateStandingCommandHandler(_mockUnitOfWork.Object, _mapper);
@@ -59,7 +59,7 @@ namespace ApplicationUnitTest.StandingTest.Command
             var standings = await _mockUnitOfWork.Object.StandingsRepo.GetAllAsync();
             standings.Count().ShouldBe(2);
         }
-  
+
     }
 
 

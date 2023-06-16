@@ -31,7 +31,7 @@ namespace ApplicationUnitTest.NotificationTest.Command
             });
 
             _mapper = mapperConfig.CreateMapper();
-          
+
 
             _notificationDto = new CreateNotificationDto
             {

@@ -31,7 +31,7 @@ namespace ApplicationUnitTest.ContestTest.Command
             });
 
             _mapper = mapperConfig.CreateMapper();
-          
+
 
             _contestDto = new CreateContestDto
             {

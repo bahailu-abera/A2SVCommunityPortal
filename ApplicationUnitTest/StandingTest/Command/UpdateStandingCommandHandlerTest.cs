@@ -43,7 +43,7 @@ namespace ApplicationUnitTest.StandingTest.Command
         [Fact]
         public async Task UpdateStanding()
         {
-            var result = await _handler.Handle(new UpdateStandingCommand() {Standing = _standingDto }, CancellationToken.None);
+            var result = await _handler.Handle(new UpdateStandingCommand() { Standing = _standingDto }, CancellationToken.None);
             result.ShouldBeOfType<CommonResponse<Unit>>();
 
             var standings = await _mockUnitOfWork.Object.StandingsRepo.GetByIdAsync(_standingDto.Id);

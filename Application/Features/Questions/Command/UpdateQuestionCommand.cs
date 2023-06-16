@@ -20,8 +20,8 @@ namespace Application.Features.Questions.Command
 
         public UpdateQuestionCommandHandler(IUnitOfWork unitOfWork, IMapper mapper)
         {
-            _mapper = mapper;
             _unitOfWork = unitOfWork;
+            _mapper = mapper;
         }
 
         public async Task<CommonResponse<Unit>> Handle(UpdateQuestionCommand request, CancellationToken cancellationToken)
@@ -36,6 +36,7 @@ namespace Application.Features.Questions.Command
             var Contest = await _unitOfWork.ContestsRepo.GetByIdAsync(request.Question.ContestId);
             _mapper.Map(request.Question, question);
             question.Contest = Contest;
+            _mapper.Map(request.Question, question);
 
             if (await _unitOfWork.SaveAsync() == 0) return CommonResponse<Unit>.Failure("Error while saving changes");
 
