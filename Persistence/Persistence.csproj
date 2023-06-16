@@ -19,7 +19,4 @@
   <ItemGroup>
     <ProjectReference Include="..\Application\Application.csproj" />
   </ItemGroup>
-  <Target Name="FormatBeforeBuild" BeforeTargets="Build">
-     <Exec Command="dotnet format" />
-  </Target>
 </Project>
