@@ -18,20 +18,6 @@ namespace Persistence
             base.OnModelCreating(modelBuilder);
 
             modelBuilder.ApplyConfigurationsFromAssembly(typeof(AppDbContext).Assembly);
-
-            modelBuilder.Entity<SubStep>()
-                .HasOne(s => s.MainStep)
-                .WithMany(s => s.SubSteps)
-                .HasForeignKey(s => s.MainStepId)
-                .OnDelete(DeleteBehavior.Cascade);
-
-            modelBuilder.Entity<Step>()
-                .HasIndex(s => s.Order)
-                .IsUnique();
-
-            modelBuilder.Entity<SubStep>()
-                .HasIndex(s => new { s.MainStepId, s.Order })
-                .IsUnique();
         }
 
         public override Task<int> SaveChangesAsync(CancellationToken cancellationToken = default)
