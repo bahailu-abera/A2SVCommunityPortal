@@ -25,9 +25,12 @@ namespace WebApi.Controllers
         [HttpGet("user/{userid}")]
         public async Task<IActionResult> GetStandingsByUserId(string userid)
         {
+            return HandleResult(await Mediator.Send(new GetStandingsByUserIdQuery { UserId = userid }));
         }
 
         [HttpPost]
+        public async Task<IActionResult> CreateStanding(CreateStandingDto Standing)
+        {
             return HandleResult(await Mediator.Send(new CreateStandingCommand { Standing = Standing }));
         }
 

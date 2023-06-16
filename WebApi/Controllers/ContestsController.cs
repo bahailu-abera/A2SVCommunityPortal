@@ -13,10 +13,12 @@ namespace WebApi.Controllers
         {
             return HandleResult(await Mediator.Send(new GetAllContestQuery()));
         }
+
         [HttpGet("ContestsWithStandings")] //api/ContestsWithStandings
         public async Task<IActionResult> GetContestsWithStandings()
         {
             return HandleResult(await Mediator.Send(new GetAllContestWithStandingsQuery()));
+        }
 
         [HttpGet]
         [Route("recent")]

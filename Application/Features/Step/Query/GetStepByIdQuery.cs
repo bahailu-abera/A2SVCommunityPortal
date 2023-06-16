@@ -26,8 +26,11 @@ namespace Application.Features.Steps.Query
             var step = await _unitOfWork.StepRepo.GetByIdWithSubStepsAsync(request.Id);
             var sortedSubSteps = step.SubSteps.OrderBy(s => s.Order).ToList();
 
+            step.SubSteps = sortedSubSteps;
 
             var result = _mapper.Map<StepDto>(step);
+
+            return CommonResponse<StepDto>.Success(result);
         }
     }
 }

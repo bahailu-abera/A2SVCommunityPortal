@@ -146,28 +146,6 @@ namespace Persistence.Repositories
             }
         }
 
-        public IStepRepository StepRepo
-        {
-            get
-            {
-                if (_stepRepository == null)
-                    _stepRepository = new StepRepository(_dbContext);
-
-                return _stepRepository;
-            }
-        }
-
-        public ISubStepRepository SubStepRepo
-        {
-            get
-            {
-                if (_subStepRepository == null)
-                    _subStepRepository = new SubStepRepository(_dbContext);
-
-                return _subStepRepository;
-            }
-        }
-
         public void Dispose()
         {
             _dbContext.Dispose();
