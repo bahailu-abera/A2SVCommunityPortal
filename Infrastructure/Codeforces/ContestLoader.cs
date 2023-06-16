@@ -11,18 +11,12 @@ public class ContestLoader: IContestLoader
     private const string BaseUrl = "https://codeforces.com/gym/";
         
     private readonly HttpClient _client;
+    private readonly HttpClientHandler _handler;
     private readonly string _handleOrEmail, _password; 
     
     public ContestLoader(string handleOrEmail, string password)
     {
-
-        _handleOrEmail = handleOrEmail;
-        _password = password;
-        
         var cookieContainer = new CookieContainer();
-        cookieContainer.Add(new Cookie("39ce7", "CFFD8Zol") { Domain = "codeforces.com" });
-        cookieContainer.Add(new Cookie("JSESSIONID", "AF7BFB782F61BA8B3F1A6333D3E1579A-n1") { Domain = "codeforces.com" });
-        cookieContainer.Add(new Cookie("X-User-Sha1", "8e289d0af990a6d9e46312cf2cafb9a277e36bde") { Domain = "codeforces.com" });
 
         var handler = new HttpClientHandler
         {
@@ -32,11 +26,16 @@ public class ContestLoader: IContestLoader
         };
         
         _client = new HttpClient(handler);
+        _handleOrEmail = handleOrEmail;
+        _password = password;
+        _handler = handler;
+
+        Login().ConfigureAwait(false);
     }
 
     public async Task Login()
     {
-        const string loginUrl = BaseUrl + "enter";
+        const string loginUrl = "https://codeforces.com/" + "enter";
         
         var response = await _client.GetAsync(loginUrl);
         	
@@ -44,16 +43,17 @@ public class ContestLoader: IContestLoader
         doc.LoadHtml(await response.Content.ReadAsStringAsync());
         
         var csrfToken = doc.DocumentNode.SelectSingleNode("/html/body/span").Attributes["data-csrf"].Value;
+
+        var form = new MultipartFormDataContent();
+        form.Add(new StringContent(_handleOrEmail), "handleOrEmail");
+        form.Add(new StringContent("enter"), "action");
+        form.Add(new StringContent(_password), "password");
+        form.Add(new StringContent(csrfToken), "csrf_token");
         
-        var data = new
-        {
-        	handleOrEmail = _handleOrEmail,
-        	action = "enter",
-        	password = _password,
-        	csrf_token = csrfToken
-        };	
-        
-        await _client.PostAsync(loginUrl, new StringContent(JsonSerializer.Serialize(data), Encoding.UTF8, "application/json"));         
+        var request = new HttpRequestMessage(HttpMethod.Post, loginUrl);
+        request.Content = form;
+
+        await _client.SendAsync(request);
     }
     
     public async Task<string> GetProblemsPage(long gymId) 
