@@ -61,7 +61,7 @@ public class ProfileController : BaseApiController
     public async Task<ActionResult> Applay()
     {
         return HandleResult(await _mediator.Send(
-            new ApplayCommand
+            new ApplyCommand
             {
                 UserId = _userManager.GetUserId(User),
             }));

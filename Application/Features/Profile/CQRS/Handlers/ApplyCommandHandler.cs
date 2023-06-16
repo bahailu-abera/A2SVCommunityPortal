@@ -12,18 +12,18 @@ using Microsoft.AspNetCore.Identity;
 
 namespace Application.Features.Profile.CQRS.Handlers
 {
-    public class ApplayCommandHandler : IRequestHandler<ApplayCommand, CommonResponse<WaitlistDto>>
+    public class ApplyCommandHandler : IRequestHandler<ApplyCommand, CommonResponse<WaitlistDto>>
     {
         private readonly IUnitOfWork _unitOfWork;
         private readonly IMapper _mapper;
 
-        public ApplayCommandHandler(IUnitOfWork unitOfWork, IMapper mapper)
+        public ApplyCommandHandler(IUnitOfWork unitOfWork, IMapper mapper)
         {
             _unitOfWork = unitOfWork;
             _mapper = mapper;
         }
 
-        public async Task<CommonResponse<WaitlistDto>> Handle(ApplayCommand request, CancellationToken cancellationToken)
+        public async Task<CommonResponse<WaitlistDto>> Handle(ApplyCommand request, CancellationToken cancellationToken)
         {
             var isuserProfileComplete = await _unitOfWork.UserProfileRepository.DoesUserMeetCriteria(request.UserId);
             if (!isuserProfileComplete)
