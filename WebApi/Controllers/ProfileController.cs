@@ -56,7 +56,7 @@ public class ProfileController : BaseApiController
         }));
     }
 
-    [HttpPost("Applay")]
+    [HttpPost("Apply")]
     // [Authorize]
     public async Task<ActionResult> Applay()
     {
