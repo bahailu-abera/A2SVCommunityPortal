@@ -1,0 +1,31 @@
+﻿using Application.Common;
+using Application.Contracts.Persistence;
+using Application.Features.SubSteps.Dto;
+using AutoMapper;
+using MediatR;
+
+namespace Application.Features.SubSteps.Query
+{
+    public class GetSubStepByIdQuery : IRequest<CommonResponse<SubStepDto>>
+    {
+        public long Id { get; set; }
+    }
+
+    public class GetSubStepByIdQueryHandler : IRequestHandler<GetSubStepByIdQuery, CommonResponse<SubStepDto>>
+    {
+        private readonly IUnitOfWork _unitOfWork;
+        private readonly IMapper _mapper;
+
+        public GetSubStepByIdQueryHandler(IUnitOfWork unitOfWork, IMapper mapper)
+        {
+            _unitOfWork = unitOfWork;
+            _mapper = mapper;
+        }
+        public async Task<CommonResponse<SubStepDto>> Handle(GetSubStepByIdQuery request, CancellationToken cancellationToken)
+        {
+            var subStep = await _unitOfWork.SubStepRepo.GetByIdAsync(request.Id);
+            var result = _mapper.Map<SubStepDto>(subStep);
+            return CommonResponse<SubStepDto>.Success(result);
+        }
+    }
+}

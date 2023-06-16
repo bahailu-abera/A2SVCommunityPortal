@@ -5,7 +5,7 @@ namespace Application.Features.Divisions.Dto.Validators
 {
     public class CreateDivisionDtoValidator : AbstractValidator<CreateDivisionDto>
     {
-        public CreateDivisionDtoValidator() 
+        public CreateDivisionDtoValidator()
         {
             Include(new IDivisionDtoValidator());
         }

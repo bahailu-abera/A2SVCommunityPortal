@@ -3,8 +3,8 @@ using Application.Contracts.Persistence;
 using Application.Features.Divisions.Dto;
 using Application.Features.Divisions.Dto.Validators;
 using AutoMapper;
-using MediatR;
 using Domain;
+using MediatR;
 
 namespace Application.Features.Divisions.Command
 {
