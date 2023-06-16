@@ -102,10 +102,7 @@ namespace Application.Profiles
             CreateMap<Division, DivisionDto>().ReverseMap();
             CreateMap<Division, UpdateDivisionDto>().ReverseMap();
             CreateMap<Division, CreateDivisionDto>().ReverseMap();
-
             #endregion division
-
-            #endregion stainding
 
             #region step mapping
             CreateMap<Step, StepDto>()

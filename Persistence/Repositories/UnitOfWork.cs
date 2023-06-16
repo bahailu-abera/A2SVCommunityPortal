@@ -122,28 +122,8 @@ namespace Persistence.Repositories
                 if (_submissionRepository is null)
                     _submissionRepository = new SubmissionRepository(_dbContext);
                 return _submissionRepository;
-        public IStepRepository StepRepo
-        {
-            get
-            {
-                if (_stepRepository == null)
-                    _stepRepository = new StepRepository(_dbContext);
-
-                return _stepRepository;
             }
         }
-
-        public ISubStepRepository SubStepRepo
-        {
-            get
-            {
-                if (_subStepRepository == null)
-                _subStepRepository = new SubStepRepository(_dbContext);
-
-                return _subStepRepository;
-            }
-        }
-
         public IStepRepository StepRepo
         {
             get

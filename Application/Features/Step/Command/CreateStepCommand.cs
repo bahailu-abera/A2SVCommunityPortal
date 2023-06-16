@@ -27,7 +27,7 @@ namespace Application.Features.Steps.Command
 
         public async Task<CommonResponse<long>> Handle(CreateStepCommand request, CancellationToken cancellationToken)
         {
-            var validator = new CreateStepDtoValidator();
+            var validator = new CreateStepDtoValidator(_unitOfWork);
             var validationResult = await validator.ValidateAsync(request.Step, cancellationToken);
             if (!validationResult.IsValid) return  CommonResponse<long>.FailureWithError("Validation failed", validationResult.Errors);
 
