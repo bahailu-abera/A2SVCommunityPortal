@@ -6,8 +6,11 @@ namespace Persistence.Repositories
 {
     public class StepRepository : GenericRepository<Step>, IStepRepository
     {
+        private readonly  AppDbContext _dbContext;
+
         public StepRepository(AppDbContext dbContext) : base(dbContext)
         {
+            _dbContext = dbContext;
         }
 
         public async Task<IEnumerable<Step>> GetAllStepsWithSubStepsAsync()
