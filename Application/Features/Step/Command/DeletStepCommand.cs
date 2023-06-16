@@ -11,8 +11,8 @@ namespace Application.Features.Steps.Command
     }
     public class DeleteStepCommandHandler : IRequestHandler<DeleteStepCommand, CommonResponse<Unit>>
     {
-       private readonly IUnitOfWork _unitOfWork;
-       private readonly IMapper _mapper;
+        private readonly IUnitOfWork _unitOfWork;
+        private readonly IMapper _mapper;
 
         public DeleteStepCommandHandler(IUnitOfWork unitOfWork, IMapper mapper)
         {
@@ -27,7 +27,7 @@ namespace Application.Features.Steps.Command
 
             _unitOfWork.StepRepo.DeleteAsync(step);
 
-            if (await _unitOfWork.SaveAsync() == 0) return CommonResponse<Unit>.Failure("Error while saving changes");
+            if (await _unitOfWork.SaveAsync() == 0) return CommonResponse<Unit>.Failure("Error while Deleting the object");
 
             return CommonResponse<Unit>.Success(Unit.Value);
         }

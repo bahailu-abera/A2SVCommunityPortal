@@ -9,7 +9,7 @@ using Microsoft.EntityFrameworkCore;
 
 namespace Application.Features.Steps.Command
 {
-    public class CreateStepCommand:IRequest<CommonResponse<long>>
+    public class CreateStepCommand : IRequest<CommonResponse<long>>
     {
         public CreateStepDto Step { get; set; }
     }
@@ -29,13 +29,13 @@ namespace Application.Features.Steps.Command
         {
             var validator = new CreateStepDtoValidator(_unitOfWork);
             var validationResult = await validator.ValidateAsync(request.Step, cancellationToken);
-            if (!validationResult.IsValid) return  CommonResponse<long>.FailureWithError("Validation failed", validationResult.Errors);
+            if (!validationResult.IsValid) return CommonResponse<long>.FailureWithError("Validation failed", validationResult.Errors);
 
             var step = _mapper.Map<Step>(request.Step);
             step.IsCompleted = false;
             await _unitOfWork.StepRepo.AddAsync(step);
 
-           if (await _unitOfWork.SaveAsync() == 0)
+            if (await _unitOfWork.SaveAsync() == 0)
                 return CommonResponse<long>.Failure("Error while saving changes");
 
             return CommonResponse<long>.Success(step.Id);

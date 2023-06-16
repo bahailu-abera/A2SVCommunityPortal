@@ -1,17 +1,17 @@
 ﻿using Application.Features.ApplicationEntity.Dto;
 using Application.Features.Contests.Dto;
+using Application.Features.Divisions.Dto;
 using Application.Features.Groups.Dto;
 using Application.Features.Notifications.Dto;
 using Application.Features.Profile.DTOs;
 using Application.Features.Questions.Dto;
 using Application.Features.Standings.Dto;
-using Application.Features.Submissions.Dto;
-using Application.Features.Waitlist.Dto;
 using Application.Features.Steps.Dto;
+using Application.Features.Submissions.Dto;
 using Application.Features.SubSteps.Dto;
+using Application.Features.Waitlist.Dto;
 using AutoMapper;
 using Domain;
-using Application.Features.Divisions.Dto;
 
 namespace Application.Profiles
 {

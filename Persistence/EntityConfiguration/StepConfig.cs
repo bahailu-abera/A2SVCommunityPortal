@@ -16,7 +16,7 @@ namespace Persistence.EntityConfiguration
             builder.HasIndex(s => s.Order)
                 .IsUnique();
 
-            builder.HasIndex(s => new { s.Id, s.Order})
+            builder.HasIndex(s => new { s.Id, s.Order })
                 .IsUnique();
         }
     }

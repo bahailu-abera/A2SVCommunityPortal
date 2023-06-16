@@ -6,7 +6,7 @@ using MediatR;
 
 namespace Application.Features.SubSteps.Query
 {
-    public class GetAllSubStepQuery:IRequest<CommonResponse<List<SubStepDto>>>
+    public class GetAllSubStepQuery : IRequest<CommonResponse<List<SubStepDto>>>
     {
     }
 

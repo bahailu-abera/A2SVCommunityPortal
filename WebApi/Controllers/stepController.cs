@@ -24,7 +24,7 @@ namespace WebApi.Controllers
         [HttpPost]
         public async Task<IActionResult> CreateStep(CreateStepDto Step)
         {
-            return HandleResult(await Mediator.Send(new CreateStepCommand{ Step  = Step }));
+            return HandleResult(await Mediator.Send(new CreateStepCommand { Step = Step }));
         }
 
 

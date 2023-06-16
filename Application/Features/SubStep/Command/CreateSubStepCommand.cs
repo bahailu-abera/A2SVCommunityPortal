@@ -9,7 +9,7 @@ using Microsoft.EntityFrameworkCore;
 
 namespace Application.Features.SubSteps.Command
 {
-    public class CreateSubStepCommand:IRequest<CommonResponse<long>>
+    public class CreateSubStepCommand : IRequest<CommonResponse<long>>
     {
         public CreateSubStepDto SubStep { get; set; }
     }
@@ -29,12 +29,12 @@ namespace Application.Features.SubSteps.Command
         {
             var validator = new CreateSubStepDtoValidator();
             var validationResult = await validator.ValidateAsync(request.SubStep, cancellationToken);
-            if (!validationResult.IsValid) return  CommonResponse<long>.FailureWithError("Validation failed", validationResult.Errors);
+            if (!validationResult.IsValid) return CommonResponse<long>.FailureWithError("Validation failed", validationResult.Errors);
 
             var subStep = _mapper.Map<SubStep>(request.SubStep);
             await _unitOfWork.SubStepRepo.AddAsync(subStep);
 
-           if (await _unitOfWork.SaveAsync() == 0)
+            if (await _unitOfWork.SaveAsync() == 0)
                 return CommonResponse<long>.Failure("Error while saving changes");
 
             return CommonResponse<long>.Success(subStep.Id);

@@ -8,7 +8,7 @@ using Microsoft.EntityFrameworkCore;
 
 namespace Application.Features.SubSteps.Command
 {
-    public class UpdateSubStepCommand:IRequest<CommonResponse<Unit>>
+    public class UpdateSubStepCommand : IRequest<CommonResponse<Unit>>
     {
         public UpdateSubStepDto SubStep { get; set; }
     }

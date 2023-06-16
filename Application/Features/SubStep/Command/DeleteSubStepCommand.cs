@@ -11,8 +11,8 @@ namespace Application.Features.SubSteps.Command
     }
     public class DeleteSubStepCommandHandler : IRequestHandler<DeleteSubStepCommand, CommonResponse<Unit>>
     {
-       private readonly IUnitOfWork _unitOfWork;
-       private readonly IMapper _mapper;
+        private readonly IUnitOfWork _unitOfWork;
+        private readonly IMapper _mapper;
 
         public DeleteSubStepCommandHandler(IUnitOfWork unitOfWork, IMapper mapper)
         {
@@ -27,7 +27,7 @@ namespace Application.Features.SubSteps.Command
 
             _unitOfWork.SubStepRepo.DeleteAsync(subStep);
 
-            if (await _unitOfWork.SaveAsync() == 0) return CommonResponse<Unit>.Failure("Error while saving changes");
+            if (await _unitOfWork.SaveAsync() == 0) return CommonResponse<Unit>.Failure("Error while deleting the object");
 
             return CommonResponse<Unit>.Success(Unit.Value);
         }

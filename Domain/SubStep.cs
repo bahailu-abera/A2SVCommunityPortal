@@ -2,7 +2,7 @@ using Domain.Common;
 
 namespace Domain
 {
-    public class SubStep: BaseEntity
+    public class SubStep : BaseEntity
     {
         public string SubStepName { get; set; }
         public long MainStepId { get; set; }

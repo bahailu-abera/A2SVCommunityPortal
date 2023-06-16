@@ -8,7 +8,7 @@ using Microsoft.EntityFrameworkCore;
 
 namespace Application.Features.Steps.Command
 {
-    public class UpdateStepCommand:IRequest<CommonResponse<Unit>>
+    public class UpdateStepCommand : IRequest<CommonResponse<Unit>>
     {
         public UpdateStepDto Step { get; set; }
     }

@@ -53,5 +53,7 @@ namespace Persistence
         public DbSet<Step> Steps => Set<Step>();
 
         public DbSet<SubStep> SubSteps => Set<SubStep>();
+        public DbSet<Submission> Submissions => Set<Submission>();
+        public DbSet<Division> Divisions => Set<Division>();
     }
 }

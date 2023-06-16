@@ -24,7 +24,7 @@ namespace WebApi.Controllers
         [HttpPost]
         public async Task<IActionResult> CreateSubStep(CreateSubStepDto SubStep)
         {
-            return HandleResult(await Mediator.Send(new CreateSubStepCommand{ SubStep  = SubStep }));
+            return HandleResult(await Mediator.Send(new CreateSubStepCommand { SubStep = SubStep }));
         }
 
 

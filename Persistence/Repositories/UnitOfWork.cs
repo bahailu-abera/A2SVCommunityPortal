@@ -140,7 +140,7 @@ namespace Persistence.Repositories
             get
             {
                 if (_subStepRepository == null)
-                _subStepRepository = new SubStepRepository(_dbContext);
+                    _subStepRepository = new SubStepRepository(_dbContext);
 
                 return _subStepRepository;
             }

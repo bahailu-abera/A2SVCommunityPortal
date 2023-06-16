@@ -1,12 +1,12 @@
-﻿using FluentValidation;
-using Application.Features.Groups.Dto.Validators;
+﻿using Application.Features.Groups.Dto.Validators;
+using FluentValidation;
 
 
 namespace Application.Features.Divisions.Dto.Validators
 {
     public class UpdateDivisionDtoValidator : AbstractValidator<UpdateDivisionDto>
     {
-        public UpdateDivisionDtoValidator() 
+        public UpdateDivisionDtoValidator()
         {
             Include(new IDivisionDtoValidator());
 

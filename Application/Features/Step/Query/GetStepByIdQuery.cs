@@ -6,7 +6,7 @@ using MediatR;
 
 namespace Application.Features.Steps.Query
 {
-    public class GetStepByIdQuery:IRequest<CommonResponse<StepDto>>
+    public class GetStepByIdQuery : IRequest<CommonResponse<StepDto>>
     {
         public long Id { get; set; }
     }

@@ -10,8 +10,8 @@ namespace Persistence.Repositories
         {
         }
 
-       public async Task<IEnumerable<Step>> GetAllStepsWithSubStepsAsync()
-       {
+        public async Task<IEnumerable<Step>> GetAllStepsWithSubStepsAsync()
+        {
             return await _dbContext.Steps
                 .Include(s => s.SubSteps)
                 .ToListAsync();
