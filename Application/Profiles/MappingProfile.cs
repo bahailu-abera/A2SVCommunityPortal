@@ -9,6 +9,7 @@ using Application.Features.Submissions.Dto;
 using Application.Features.Waitlist.Dto;
 using AutoMapper;
 using Domain;
+using Application.Features.Divisions.Dto;
 
 namespace Application.Profiles
 {
@@ -102,6 +103,14 @@ namespace Application.Profiles
             CreateMap<Submission, UpdateSubmissionDto>().ReverseMap();
             CreateMap<Submission, CreateSubmissionDto>().ReverseMap();
             #endregion submission
+            #region division mapping  
+
+            CreateMap<Division, DivisionDto>().ReverseMap();
+            CreateMap<Division, UpdateDivisionDto>().ReverseMap();
+            CreateMap<Division, CreateDivisionDto>().ReverseMap();
+
+            #endregion division 
+
         }
     }
 }

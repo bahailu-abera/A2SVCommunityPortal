@@ -45,5 +45,6 @@ namespace Persistence
         public DbSet<Question> Questions => Set<Question>();
         public DbSet<Standing> Standings => Set<Standing>();
         public DbSet<Submission> Submissions => Set<Submission>();
+        public DbSet<Division> Divisions => Set<Division>();    
     }
 }

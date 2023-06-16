@@ -16,6 +16,7 @@ namespace Persistence.Repositories
         private IApplicationRepository _applicationRepository;
         private IQuestionRepository _questionRepository;
         private IStandingRepository _standingRepository;
+        private IDivisionRepository _divisionRepository;
 
         public UnitOfWork(AppDbContext dbContext)
         {
@@ -96,6 +97,17 @@ namespace Persistence.Repositories
                     _standingRepository = new StandingRepository(_dbContext);
 
                 return _standingRepository;
+            }
+        }
+
+        public IDivisionRepository DivisionsRepo
+        {
+            get
+            {
+                if (_divisionRepository == null)
+                    _divisionRepository = new DivisionRepository(_dbContext);
+
+                return _divisionRepository;
             }
         }
 

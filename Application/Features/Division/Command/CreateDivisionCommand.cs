@@ -1,0 +1,42 @@
+﻿using Application.Common;
+using Application.Contracts.Persistence;
+using Application.Features.Divisions.Dto;
+using Application.Features.Divisions.Dto.Validators;
+using AutoMapper;
+using MediatR;
+using Domain;
+
+namespace Application.Features.Divisions.Command
+{
+    public class CreateDivisionCommand : IRequest<CommonResponse<long>>
+    {
+        public CreateDivisionDto Division { get; set; }
+    }
+    public class CreateDivisionCommandHandler : IRequestHandler<CreateDivisionCommand, CommonResponse<long>>
+    {
+        private readonly IUnitOfWork _unitOfWork;
+        private readonly IMapper _mapper;
+
+        public CreateDivisionCommandHandler(IUnitOfWork unitOfWork, IMapper mapper)
+        {
+            _unitOfWork = unitOfWork;
+            _mapper = mapper;
+        }
+
+        public async Task<CommonResponse<long>> Handle(CreateDivisionCommand request, CancellationToken cancellationToken)
+        {
+            var validator = new CreateDivisionDtoValidator();
+            var validationResult = await validator.ValidateAsync(request.Division, cancellationToken);
+            if (!validationResult.IsValid) return CommonResponse<long>.FailureWithError("Validation failed", validationResult.Errors);
+
+            var division = _mapper.Map<Division>(request.Division);
+            await _unitOfWork.DivisionsRepo.AddAsync(division);
+
+            if (await _unitOfWork.SaveAsync() == 0)
+                return CommonResponse<long>.Failure("Error while saving changes");
+
+            return CommonResponse<long>.Success(division.Id);
+
+        }
+    }
+}
