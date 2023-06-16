@@ -7,7 +7,7 @@ using MediatR;
 
 namespace Application.Features.Contests.Query
 {
-    public class GetAllUpcomingContestQuery: IRequest<CommonResponse<List<ContestDto>>>
+    public class GetAllUpcomingContestQuery : IRequest<CommonResponse<List<ContestDto>>>
     {
     }
 
