@@ -2,9 +2,11 @@ using Application.Features.Common;
 
 namespace Application.Features.Waitlist.Dto
 {
-    public class WaitlistDto : BaseDto, IWaitlistDto
+    public class WaitlistDto : IWaitlistDto
     {
         public string Status { get; set; }
+        public string UserId { get; set; }
+
 
     }
 }

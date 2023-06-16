@@ -1,5 +1,7 @@
 using Application.Contracts.Persistence;
 using Domain;
+using Microsoft.EntityFrameworkCore;
+
 namespace Persistence.Repositories
 {
 
@@ -11,6 +13,11 @@ namespace Persistence.Repositories
         public WaitlistRepository(AppDbContext dbContext) : base(dbContext)
         {
             _dbContext = dbContext;
+        }
+
+        public async Task<Waitlist> GetWaitlistByUserIdAsync(string UserId)
+        {
+            return await _dbContext.Waitlists.FirstOrDefaultAsync(w => w.UserId == UserId);
         }
     }
 }
