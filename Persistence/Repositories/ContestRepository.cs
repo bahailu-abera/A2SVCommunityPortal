@@ -8,8 +8,10 @@ namespace Persistence.Repositories
     // ITaskRepository.cs
     public class ContestRepository : GenericRepository<Contest>, IContestRepository
     {
+        private readonly AppDbContext _dbContext;
         public ContestRepository(AppDbContext dbContext) : base(dbContext)
         {
+            _dbContext = dbContext;
         }
 
         public async Task<IEnumerable<Contest>> GetAllRecentContestAsync()
@@ -29,7 +31,7 @@ namespace Persistence.Repositories
             DateTime currentDate = DateTime.Now;
 
             return await _dbContext.Contests
-                        .Where(c => c.Date > currentDate )
+                        .Where(c => c.Date > currentDate)
                         .ToListAsync();
         }
         public async Task<Contest> GetContestWithStandings(long id)

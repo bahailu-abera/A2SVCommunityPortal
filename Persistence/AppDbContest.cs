@@ -30,7 +30,7 @@ namespace Persistence
                 .IsUnique();
 
             modelBuilder.Entity<SubStep>()
-                .HasIndex(s => new { s.MainStepId, s.Order})
+                .HasIndex(s => new { s.MainStepId, s.Order })
                 .IsUnique();
         }
 

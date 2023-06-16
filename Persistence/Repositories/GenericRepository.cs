@@ -6,7 +6,7 @@ namespace Persistence.Repositories
     // IRepository.cs
     public class GenericRepository<T> : IGenericRepository<T> where T : class
     {
-        public readonly AppDbContext _dbContext;
+        private readonly AppDbContext _dbContext;
 
         public GenericRepository(AppDbContext dbContext)
         {
