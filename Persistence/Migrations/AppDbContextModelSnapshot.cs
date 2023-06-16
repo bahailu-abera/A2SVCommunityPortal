@@ -42,9 +42,6 @@ namespace Persistence.Migrations
                     b.Property<bool>("EmailConfirmed")
                         .HasColumnType("boolean");
 
-                    b.Property<string>("FullName")
-                        .HasColumnType("text");
-
                     b.Property<bool>("LockoutEnabled")
                         .HasColumnType("boolean");
 
@@ -67,9 +64,6 @@ namespace Persistence.Migrations
 
                     b.Property<bool>("PhoneNumberConfirmed")
                         .HasColumnType("boolean");
-
-                    b.Property<string>("ProfilePicture")
-                        .HasColumnType("text");
 
                     b.Property<string>("SecurityStamp")
                         .HasColumnType("text");
@@ -97,19 +91,40 @@ namespace Persistence.Migrations
                         {
                             Id = "e6c52d57-24b6-4524-be10-eb7bce4d3217",
                             AccessFailedCount = 0,
-                            ConcurrencyStamp = "10692744-df7c-4200-a2be-6b444461020a",
+                            ConcurrencyStamp = "c1c58204-d5b2-4910-b586-102228636431",
                             Email = "admin@localhost.com",
                             EmailConfirmed = true,
-                            FullName = "HoE",
                             LockoutEnabled = false,
                             NormalizedEmail = "ADMIN@LOCALHOST.COM",
                             NormalizedUserName = "ADMIN@LOCALHOST.COM",
-                            PasswordHash = "AQAAAAIAAYagAAAAECCXYoKpu76Ej0rHruaa76UwTYd5p7Jqs3M+NsUOZGHdPMpN16NVyC+1uLf3wkst6Q==",
+                            PasswordHash = "AQAAAAIAAYagAAAAEIStdK1ghFD7ohjxW3nF5/h24qgcuXDccFwLfPPj1X0Bu3T4Es45vXqVw6cGsHKUYw==",
                             PhoneNumberConfirmed = false,
-                            SecurityStamp = "330cbe43-4eeb-4e86-b20b-272bcf75a2d2",
+                            SecurityStamp = "497d64a8-fbfa-419c-9393-63417cb0af97",
                             TwoFactorEnabled = false,
                             UserName = "admin@localhost.com"
                         });
+                });
+
+            modelBuilder.Entity("Domain.ApplicationEntity", b =>
+                {
+                    b.Property<long>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("bigint");
+
+                    NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<long>("Id"));
+
+                    b.Property<DateTime>("DateCreated")
+                        .HasColumnType("timestamp without time zone");
+
+                    b.Property<DateTime>("LastModifiedDate")
+                        .HasColumnType("timestamp without time zone");
+
+                    b.Property<int>("Status")
+                        .HasColumnType("integer");
+
+                    b.HasKey("Id");
+
+                    b.ToTable("Applications");
                 });
 
             modelBuilder.Entity("Domain.Contest", b =>
@@ -272,7 +287,7 @@ namespace Persistence.Migrations
                     b.Property<string>("AppUserId")
                         .HasColumnType("text");
 
-                    b.Property<string>("Codeforces")
+                    b.Property<string>("CodeforcesHandle")
                         .HasColumnType("text");
 
                     b.Property<string>("Country")
@@ -287,25 +302,28 @@ namespace Persistence.Migrations
                     b.Property<string>("FavoriteLanguage")
                         .HasColumnType("text");
 
-                    b.Property<string>("GitHub")
+                    b.Property<string>("FullName")
+                        .HasColumnType("text");
+
+                    b.Property<string>("GitHubHandle")
                         .HasColumnType("text");
 
                     b.Property<int?>("GraduationYear")
                         .HasColumnType("integer");
 
-                    b.Property<long?>("GroupId")
-                        .HasColumnType("bigint");
-
-                    b.Property<string>("Hackerrank")
+                    b.Property<string>("HackerrankHandle")
                         .HasColumnType("text");
 
-                    b.Property<string>("LeetCode")
+                    b.Property<string>("LeetCodeHandle")
                         .HasColumnType("text");
 
-                    b.Property<string>("LinkedIn")
+                    b.Property<string>("LinkedInHandle")
                         .HasColumnType("text");
 
                     b.Property<string>("PhoneNumber")
+                        .HasColumnType("text");
+
+                    b.Property<string>("ProfilePicture")
                         .HasColumnType("text");
 
                     b.Property<string>("ShortBio")
@@ -322,7 +340,40 @@ namespace Persistence.Migrations
                     b.HasIndex("AppUserId")
                         .IsUnique();
 
-                    b.ToTable("StudentProfiles");
+                    b.ToTable("UserProfiles");
+
+                    b.HasData(
+                        new
+                        {
+                            Id = 1L,
+                            AppUserId = "e6c52d57-24b6-4524-be10-eb7bce4d3217",
+                            CodeforcesHandle = "a2sv",
+                            FullName = "Admin",
+                            PhoneNumber = "+251937363056",
+                            TelegramUsername = "a2sv_community_official"
+                        });
+                });
+
+            modelBuilder.Entity("Domain.Waitlist", b =>
+                {
+                    b.Property<long>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("bigint");
+
+                    NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<long>("Id"));
+
+                    b.Property<DateTime>("DateCreated")
+                        .HasColumnType("timestamp without time zone");
+
+                    b.Property<DateTime>("LastModifiedDate")
+                        .HasColumnType("timestamp without time zone");
+
+                    b.Property<int>("Status")
+                        .HasColumnType("integer");
+
+                    b.HasKey("Id");
+
+                    b.ToTable("Waitlists");
                 });
 
             modelBuilder.Entity("Microsoft.AspNetCore.Identity.IdentityRole", b =>
@@ -478,11 +529,11 @@ namespace Persistence.Migrations
                     b.ToTable("AspNetUserTokens", (string)null);
                 });
 
-            modelBuilder.Entity("Domain.StudentProfile", b =>
+            modelBuilder.Entity("Domain.UserProfile", b =>
                 {
                     b.HasOne("Domain.AppUser", "AppUser")
-                        .WithOne("StudentProfile")
-                        .HasForeignKey("Domain.StudentProfile", "AppUserId");
+                        .WithOne("UserProfile")
+                        .HasForeignKey("Domain.UserProfile", "AppUserId");
 
                     b.Navigation("AppUser");
                 });
@@ -540,7 +591,7 @@ namespace Persistence.Migrations
 
             modelBuilder.Entity("Domain.AppUser", b =>
                 {
-                    b.Navigation("StudentProfile");
+                    b.Navigation("UserProfile");
                 });
 
             modelBuilder.Entity("Domain.Submission", b =>

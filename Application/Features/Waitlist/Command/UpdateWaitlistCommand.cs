@@ -28,8 +28,8 @@ namespace Application.Features.Waitlist.Command
         public async Task<CommonResponse<Unit>> Handle(UpdateWaitlistCommand request, CancellationToken cancellationToken)
         {
             var validator = new UpdateWaitlistDtoValidator();
-            var validationResult = validator.ValidateAsync(request.Waitlist, cancellationToken);
-            if (validationResult == null) return CommonResponse<Unit>.FailureWithError("Validation failed", validationResult.Result);
+            var validationResult = await validator.ValidateAsync(request.Waitlist, cancellationToken);
+            if (!validationResult.IsValid) return CommonResponse<Unit>.FailureWithError("Validation failed", validationResult);
 
             var waitlist = await _unitofwork.WaitlistRepo.GetByIdAsync(request.Waitlist.Id);
             if (waitlist == null) return null;

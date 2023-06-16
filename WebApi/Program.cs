@@ -1,5 +1,7 @@
 using Application;
+using Application.Contracts.Identity;
 using Infrastructure;
+using Infrastructure.Identity;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.OpenApi.Models;
 using Persistence;

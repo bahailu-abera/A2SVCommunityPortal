@@ -1,4 +1,4 @@
-using Application.Features.ApplicationEntity.Dto;
+﻿using Application.Features.ApplicationEntity.Dto;
 using Application.Features.Contests.Dto;
 using Application.Features.Groups.Dto;
 using Application.Features.Notifications.Dto;
@@ -49,9 +49,17 @@ namespace Application.Profiles
 
             #region waitlist mapping  
 
-            CreateMap<Waitlist, WaitlistDto>().ReverseMap();
-            CreateMap<Waitlist, UpdateWaitlistDto>().ReverseMap();
-            CreateMap<Waitlist, CreateWaitlistDto>().ReverseMap();
+            CreateMap<Waitlist, WaitlistDto>()
+               .ForMember(dest => dest.Status, opt => opt.MapFrom(src => src.Status.ToString()))
+               .ReverseMap();
+
+            CreateMap<Waitlist, UpdateWaitlistDto>()
+                .ForMember(dest => dest.Status, opt => opt.MapFrom(src => src.Status.ToString()))
+                .ReverseMap();
+
+            CreateMap<Waitlist, CreateWaitlistDto>()
+                .ForMember(dest => dest.Status, opt => opt.MapFrom(src => src.Status.ToString()))
+                .ReverseMap();
 
             #endregion waitlist
 
