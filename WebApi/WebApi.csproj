@@ -20,8 +20,4 @@
     <ProjectReference Include="..\Infrastructure\Infrastructure.csproj" />
     <ProjectReference Include="..\Persistence\Persistence.csproj" />
   </ItemGroup>
-
-  <Target Name="FormatBeforeBuild" BeforeTargets="Build">
-     <Exec Command="dotnet format " />
-  </Target>
 </Project>
