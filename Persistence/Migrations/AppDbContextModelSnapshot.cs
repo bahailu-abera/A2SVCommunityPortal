@@ -91,15 +91,15 @@ namespace Persistence.Migrations
                         {
                             Id = "e6c52d57-24b6-4524-be10-eb7bce4d3217",
                             AccessFailedCount = 0,
-                            ConcurrencyStamp = "4a672eff-6d21-406f-9b97-519f93cc896d",
+                            ConcurrencyStamp = "f91f145b-eea0-42d0-80b4-c97a546d09bc",
                             Email = "admin@localhost.com",
                             EmailConfirmed = true,
                             LockoutEnabled = false,
                             NormalizedEmail = "ADMIN@LOCALHOST.COM",
                             NormalizedUserName = "ADMIN@LOCALHOST.COM",
-                            PasswordHash = "AQAAAAIAAYagAAAAEFscbw8Y06UtKnOhdzEcuyvXcBCfM6SPnHi7+JJV6PAeFRYY36PfLKFTzMJg3SWvvA==",
+                            PasswordHash = "AQAAAAIAAYagAAAAEHM4OqfYd0kfmNWvwE6Put337kDwYjmEZem+6S6q/zCLCZQyludQVkIwypknWnLmkQ==",
                             PhoneNumberConfirmed = false,
-                            SecurityStamp = "53949d06-7f62-4c55-894f-d55b34182bef",
+                            SecurityStamp = "73c21a40-1090-476b-8976-02dda85794dc",
                             TwoFactorEnabled = false,
                             UserName = "admin@localhost.com"
                         });
@@ -211,6 +211,63 @@ namespace Persistence.Migrations
                     b.ToTable("Notifications");
                 });
 
+            modelBuilder.Entity("Domain.Question", b =>
+                {
+                    b.Property<long>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("bigint");
+
+                    NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<long>("Id"));
+
+                    b.Property<long>("ContestId")
+                        .HasColumnType("bigint");
+
+                    b.Property<DateTime>("DateCreated")
+                        .HasColumnType("timestamp without time zone");
+
+                    b.Property<DateTime>("LastModifiedDate")
+                        .HasColumnType("timestamp without time zone");
+
+                    b.Property<string>("Name")
+                        .HasColumnType("text");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("ContestId");
+
+                    b.ToTable("Questions");
+                });
+
+            modelBuilder.Entity("Domain.Standing", b =>
+                {
+                    b.Property<long>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("bigint");
+
+                    NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<long>("Id"));
+
+                    b.Property<long>("ContestId")
+                        .HasColumnType("bigint");
+
+                    b.Property<DateTime>("DateCreated")
+                        .HasColumnType("timestamp without time zone");
+
+                    b.Property<DateTime>("LastModifiedDate")
+                        .HasColumnType("timestamp without time zone");
+
+                    b.Property<int>("QuestionsSolved")
+                        .HasColumnType("integer");
+
+                    b.Property<int>("Rank")
+                        .HasColumnType("integer");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("ContestId");
+
+                    b.ToTable("Standings");
+                });
+
             modelBuilder.Entity("Domain.Submission", b =>
                 {
                     b.Property<long>("Id")
@@ -231,7 +288,7 @@ namespace Persistence.Migrations
                     b.Property<string>("Link")
                         .HasColumnType("text");
 
-                    b.Property<long>("ProblemId")
+                    b.Property<long>("QuestionId")
                         .HasColumnType("bigint");
 
                     b.Property<long>("UserId")
@@ -257,9 +314,11 @@ namespace Persistence.Migrations
 
                     b.HasKey("Id");
 
-                    b.HasIndex("UserId");
+                    b.HasIndex("ContestId");
 
-                    b.ToTable("Standings");
+                    b.HasIndex("QuestionId");
+
+                    b.ToTable("Submissions");
                 });
 
             modelBuilder.Entity("Domain.UploadedFile", b =>
@@ -290,9 +349,7 @@ namespace Persistence.Migrations
                     b.ToTable("Files");
                 });
 
-            modelBuilder.Entity("Domain.StudentProfile", b =>
-            modelBuilder.Entity("Domain.Question", b =>
-            modelBuilder.Entity("Domain.Group", b =>
+            modelBuilder.Entity("Domain.UserProfile", b =>
                 {
                     b.Property<long>("Id")
                         .ValueGeneratedOnAdd()
@@ -348,7 +405,7 @@ namespace Persistence.Migrations
                     b.Property<string>("TelegramUsername")
                         .HasColumnType("text");
 
-                    b.Property<string>("University")
+                    b.Property<string>("University");
                     b.Property<List<long>>("Members")
                         .HasColumnType("bigint[]");
 
@@ -382,7 +439,7 @@ namespace Persistence.Migrations
 
                     NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<long>("Id"));
 
-                    b.Property<string>("Content")
+                    b.Property<string>("AppUserId")
                         .HasColumnType("text");
 
                     b.Property<DateTime>("DateCreated")
@@ -394,16 +451,18 @@ namespace Persistence.Migrations
                     b.Property<int>("Status")
                         .HasColumnType("integer");
 
+                    b.Property<string>("UserId")
+                        .HasColumnType("text");
+
                     b.HasKey("Id");
+
+                    b.HasIndex("AppUserId");
+
+                    b.HasIndex("UserId")
+                        .IsUnique();
 
                     b.ToTable("Waitlists");
                 });
-
-            modelBuilder.Entity("Microsoft.AspNetCore.Identity.IdentityRole", b =>
-            modelBuilder.Entity("Domain.Standing", b =>
-                    b.ToTable("Groups");
-                });
-
             modelBuilder.Entity("Domain.Notification", b =>
                 {
                     b.Property<string>("Id")
@@ -562,13 +621,45 @@ namespace Persistence.Migrations
                     b.ToTable("AspNetUserTokens", (string)null);
                 });
 
+            modelBuilder.Entity("Domain.Question", b =>
+                {
+                    b.HasOne("Domain.Contest", "Contest")
+                        .WithMany()
+                        .HasForeignKey("ContestId")
+                        .OnDelete(DeleteBehavior.NoAction)
+                        .IsRequired();
+
+                    b.Navigation("Contest");
+                });
+
             modelBuilder.Entity("Domain.Standing", b =>
                 {
-                    b.HasOne("Domain.AppUser", "User")
-                        .WithMany()
-                        .HasForeignKey("UserId");
+                    b.HasOne("Domain.Contest", "Contest")
+                        .WithMany("Standings")
+                        .HasForeignKey("ContestId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
 
-                    b.Navigation("User");
+                    b.Navigation("Contest");
+                });
+
+            modelBuilder.Entity("Domain.Submission", b =>
+                {
+                    b.HasOne("Domain.Contest", "Contest")
+                        .WithMany()
+                        .HasForeignKey("ContestId")
+                        .OnDelete(DeleteBehavior.NoAction)
+                        .IsRequired();
+
+                    b.HasOne("Domain.Question", "Question")
+                        .WithMany()
+                        .HasForeignKey("QuestionId")
+                        .OnDelete(DeleteBehavior.NoAction)
+                        .IsRequired();
+
+                    b.Navigation("Contest");
+
+                    b.Navigation("Question");
                 });
 
             modelBuilder.Entity("Domain.UserProfile", b =>
@@ -576,6 +667,19 @@ namespace Persistence.Migrations
                     b.HasOne("Domain.AppUser", "AppUser")
                         .WithOne("UserProfile")
                         .HasForeignKey("Domain.UserProfile", "AppUserId");
+
+                    b.Navigation("AppUser");
+                });
+
+            modelBuilder.Entity("Domain.Waitlist", b =>
+                {
+                    b.HasOne("Domain.AppUser", "AppUser")
+                        .WithMany()
+                        .HasForeignKey("AppUserId");
+
+                    b.HasOne("Domain.AppUser", null)
+                        .WithOne()
+                        .HasForeignKey("Domain.Waitlist", "UserId");
 
                     b.Navigation("AppUser");
                 });
@@ -634,182 +738,6 @@ namespace Persistence.Migrations
             modelBuilder.Entity("Domain.AppUser", b =>
                 {
                     b.Navigation("UserProfile");
-                });
-
-            modelBuilder.Entity("Domain.Submission", b =>
-                {
-                    b.Property<long>("Id")
-                        .ValueGeneratedOnAdd()
-                        .HasColumnType("bigint");
-
-                    NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<long>("Id"));
-
-                    b.Property<long>("ContestId")
-                        .HasColumnType("bigint");
-
-                    b.Property<DateTime>("DateCreated")
-                        .HasColumnType("timestamp without time zone");
-
-                    b.Property<DateTime>("LastModifiedDate")
-                        .HasColumnType("timestamp without time zone");
-
-                    b.Property<string>("Link")
-                        .HasColumnType("text");
-
-                    b.Property<long>("QuestionId")
-                        .HasColumnType("bigint");
-
-                    b.Property<long>("UserId")
-                        .HasColumnType("bigint");
-
-                    b.Property<string>("Verdict")
-                        .HasColumnType("text");
-
-                    b.Property<DateTime>("When")
-                        .HasColumnType("timestamp without time zone");
-
-                    b.HasKey("Id");
-
-                    b.HasIndex("ContestId");
-
-                    b.HasIndex("QuestionId");
-
-                    b.ToTable("Submissions");
-                });
-
-            modelBuilder.Entity("Domain.UploadedFile", b =>
-                {
-                    b.Property<long>("Id")
-                        .ValueGeneratedOnAdd()
-                        .HasColumnType("bigint");
-
-                    NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<long>("Id"));
-
-                    b.Property<DateTime>("DateCreated")
-                        .HasColumnType("timestamp without time zone");
-
-                    b.Property<DateTime>("LastModifiedDate")
-                        .HasColumnType("timestamp without time zone");
-
-                    b.Property<string>("PublicId")
-                        .HasColumnType("text");
-
-                    b.Property<string>("Type")
-                        .HasColumnType("text");
-
-                    b.Property<string>("Url")
-                        .HasColumnType("text");
-
-                    b.HasKey("Id");
-
-                    b.ToTable("Files");
-                });
-
-            modelBuilder.Entity("Domain.Waitlist", b =>
-                {
-                    b.Property<long>("Id")
-                        .ValueGeneratedOnAdd()
-                        .HasColumnType("bigint");
-
-                    NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<long>("Id"));
-
-                    b.Property<DateTime>("DateCreated")
-                        .HasColumnType("timestamp without time zone");
-
-                    b.Property<DateTime>("LastModifiedDate")
-                        .HasColumnType("timestamp without time zone");
-
-                    b.HasKey("Id");
-
-                    b.ToTable("Waitlists");
-                });
-
-            modelBuilder.Entity("Domain.Question", b =>
-                {
-                    b.HasOne("Domain.Contest", "Contest")
-                        .WithMany()
-                        .HasForeignKey("ContestId")
-                        .OnDelete(DeleteBehavior.Cascade)
-                        .IsRequired();
-
-                    b.Navigation("Contest");
-                });
-
-            modelBuilder.Entity("Domain.Submission", b =>
-                {
-                    b.HasOne("Domain.Contest", "Contest")
-                        .WithMany()
-                        .HasForeignKey("ContestId")
-                        .OnDelete(DeleteBehavior.Cascade)
-                        .IsRequired();
-
-                    b.HasOne("Domain.Question", "Question")
-                        .WithMany()
-                        .HasForeignKey("QuestionId")
-                        .OnDelete(DeleteBehavior.Cascade)
-                        .IsRequired();
-
-                    b.Navigation("Contest");
-
-                    b.Navigation("Question");
-                });
-
-            modelBuilder.Entity("Domain.UploadedFile", b =>
-                {
-                    b.Property<long>("Id")
-                        .ValueGeneratedOnAdd()
-                        .HasColumnType("bigint");
-
-                    NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<long>("Id"));
-
-                    b.Property<DateTime>("DateCreated")
-                        .HasColumnType("timestamp without time zone");
-
-                    b.Property<DateTime>("LastModifiedDate")
-                        .HasColumnType("timestamp without time zone");
-
-                    b.Property<string>("PublicId")
-                        .HasColumnType("text");
-
-                    b.Property<string>("Type")
-                        .HasColumnType("text");
-
-                    b.Property<string>("Url")
-                        .HasColumnType("text");
-
-                    b.HasKey("Id");
-
-                    b.ToTable("Files");
-                });
-
-            modelBuilder.Entity("Domain.Waitlist", b =>
-                {
-                    b.Property<long>("Id")
-                        .ValueGeneratedOnAdd()
-                        .HasColumnType("bigint");
-
-                    NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<long>("Id"));
-
-                    b.Property<DateTime>("DateCreated")
-                        .HasColumnType("timestamp without time zone");
-
-                    b.Property<DateTime>("LastModifiedDate")
-                        .HasColumnType("timestamp without time zone");
-
-                    b.HasKey("Id");
-
-                    b.ToTable("Waitlists");
-                });
-
-            modelBuilder.Entity("Domain.Standing", b =>
-                {
-                    b.HasOne("Domain.Contest", "Contest")
-                        .WithMany("Standings")
-                        .HasForeignKey("ContestId")
-                        .OnDelete(DeleteBehavior.Cascade)
-                        .IsRequired();
-
-                    b.Navigation("Contest");
                 });
 
             modelBuilder.Entity("Domain.Contest", b =>
