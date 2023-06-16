@@ -37,6 +37,12 @@ namespace Application.Features.Standings.Command
 
 
             var standing = _mapper.Map<Standing>(request.Standing);
+            var isContestExit = await _unitOfWork.ContestsRepo.Exists(standing.ContestId);
+            if (!isContestExit)
+            {
+                return CommonResponse<long>.Failure("Contest not found");
+
+            }
             await _unitOfWork.StandingsRepo.AddAsync(standing);
 
             if (await _unitOfWork.SaveAsync() == 0)

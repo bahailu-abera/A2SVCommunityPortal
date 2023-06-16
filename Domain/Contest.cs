@@ -8,5 +8,6 @@ namespace Domain
         public string Description { get; set; }
         public DateTime Date { get; set; }
         public string Link { get; set; }
+        public ICollection<Standing> Standings { get; set; }
     }
 }

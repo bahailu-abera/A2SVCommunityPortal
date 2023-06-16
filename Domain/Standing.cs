@@ -7,5 +7,10 @@ namespace Domain
     {
         public int Rank { get; set; }
         public int QuestionsSolved { get; set; }
+        public Contest Contest { get; set; }
+
+        public long ContestId { get; set; }
+
+
     }
 }

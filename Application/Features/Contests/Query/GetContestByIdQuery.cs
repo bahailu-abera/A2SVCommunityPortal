@@ -2,6 +2,7 @@
 using Application.Contracts.Persistence;
 using Application.Features.Contests.Dto;
 using AutoMapper;
+using Domain;
 using MediatR;
 
 namespace Application.Features.Contests.Query
@@ -23,7 +24,11 @@ namespace Application.Features.Contests.Query
         }
         public async Task<CommonResponse<ContestDto>> Handle(GetContestByIdQuery request, CancellationToken cancellationToken)
         {
-            var contest = await _unitOfWork.ContestsRepo.GetByIdAsync(request.Id);
+            var contest = await _unitOfWork.ContestsRepo.GetContestWithStandings(request.Id);
+            if (contest == null)
+            {
+                return null;
+            }
             var result = _mapper.Map<ContestDto>(contest);
             return CommonResponse<ContestDto>.Success(result);
         }
