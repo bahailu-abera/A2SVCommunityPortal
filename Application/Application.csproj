@@ -17,8 +17,8 @@
     <PackageReference Include="Microsoft.AspNetCore.Identity.EntityFrameworkCore" Version="7.0.5" />
   </ItemGroup>
 
-    <!-- <Target Name="FormatBeforeBuild" BeforeTargets="Build">
+  <Target Name="FormatBeforeBuild" BeforeTargets="Build">
      <Exec Command="dotnet format " />
-  </Target> -->
+  </Target>
 
 </Project>
