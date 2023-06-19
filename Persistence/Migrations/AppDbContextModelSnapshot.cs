@@ -91,15 +91,15 @@ namespace Persistence.Migrations
                         {
                             Id = "e6c52d57-24b6-4524-be10-eb7bce4d3217",
                             AccessFailedCount = 0,
-                            ConcurrencyStamp = "f7c6b3b7-2aa2-415e-b5b5-bd9dec2d3b1c",
+                            ConcurrencyStamp = "e395827b-f64b-41f3-a493-89c748541539",
                             Email = "admin@localhost.com",
                             EmailConfirmed = true,
                             LockoutEnabled = false,
                             NormalizedEmail = "ADMIN@LOCALHOST.COM",
                             NormalizedUserName = "ADMIN@LOCALHOST.COM",
-                            PasswordHash = "AQAAAAIAAYagAAAAEAo19XC2mu/pQqx1ZN+oT7qC4gaW7xeXvwW8U+vNeylqt9oZmgca8kZo79bLdbTS3A==",
+                            PasswordHash = "AQAAAAIAAYagAAAAEDlXUJIaAbRoRiiJfGrL4jynZYk/7O5Dp6hfrS7NeB3ZGF1IH5zEAMqeqHWITt1jgg==",
                             PhoneNumberConfirmed = false,
-                            SecurityStamp = "313c0b28-bf15-4ac4-b725-03a20a8da89c",
+                            SecurityStamp = "b5f6ba48-ad48-4969-b7af-71c981c71131",
                             TwoFactorEnabled = false,
                             UserName = "admin@localhost.com"
                         });
@@ -498,11 +498,7 @@ namespace Persistence.Migrations
                     b.Property<string>("TelegramUsername")
                         .HasColumnType("text");
 
-                    b.Property<string>("University");
-                    b.Property<List<long>>("Members")
-                        .HasColumnType("bigint[]");
-
-                    b.Property<string>("Name")
+                    b.Property<string>("University")
                         .HasColumnType("text");
 
                     b.HasKey("Id");
@@ -544,19 +540,15 @@ namespace Persistence.Migrations
                     b.Property<int>("Status")
                         .HasColumnType("integer");
 
-                    b.Property<string>("UserId")
-                        .HasColumnType("text");
-
                     b.HasKey("Id");
 
-                    b.HasIndex("AppUserId");
-
-                    b.HasIndex("UserId")
+                    b.HasIndex("AppUserId")
                         .IsUnique();
 
                     b.ToTable("Waitlists");
                 });
-            modelBuilder.Entity("Domain.Notification", b =>
+
+            modelBuilder.Entity("Microsoft.AspNetCore.Identity.IdentityRole", b =>
                 {
                     b.Property<string>("Id")
                         .HasColumnType("text");
@@ -568,11 +560,6 @@ namespace Persistence.Migrations
                     b.Property<string>("Name")
                         .HasMaxLength(256)
                         .HasColumnType("character varying(256)");
-                    b.Property<string>("Content")
-                        .HasColumnType("text");
-
-                    b.Property<DateTime>("DateCreated")
-                        .HasColumnType("timestamp without time zone");
 
                     b.Property<string>("NormalizedName")
                         .HasMaxLength(256)
@@ -791,12 +778,8 @@ namespace Persistence.Migrations
             modelBuilder.Entity("Domain.Waitlist", b =>
                 {
                     b.HasOne("Domain.AppUser", "AppUser")
-                        .WithMany()
-                        .HasForeignKey("AppUserId");
-
-                    b.HasOne("Domain.AppUser", null)
-                        .WithOne()
-                        .HasForeignKey("Domain.Waitlist", "UserId");
+                        .WithOne("Waitlist")
+                        .HasForeignKey("Domain.Waitlist", "AppUserId");
 
                     b.Navigation("AppUser");
                 });
@@ -855,6 +838,8 @@ namespace Persistence.Migrations
             modelBuilder.Entity("Domain.AppUser", b =>
                 {
                     b.Navigation("UserProfile");
+
+                    b.Navigation("Waitlist");
                 });
 
             modelBuilder.Entity("Domain.Contest", b =>

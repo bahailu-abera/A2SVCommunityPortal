@@ -1,5 +1,7 @@
 using Application.Contracts.Persistence;
+using Application.Features.Auth.DTOs;
 using Domain;
+using Domain.Common;
 using Microsoft.EntityFrameworkCore;
 
 namespace Persistence.Repositories
@@ -17,7 +19,40 @@ namespace Persistence.Repositories
 
         public async Task<Waitlist> GetWaitlistByUserIdAsync(string UserId)
         {
-            return await _dbContext.Waitlists.FirstOrDefaultAsync(w => w.UserId == UserId);
+            return await _dbContext.Waitlists.FirstOrDefaultAsync(w => w.AppUserId == UserId);
+        }
+
+        public async Task<PaginatedList<UserInWaitlistDto>> GetAllPendingUsers(int pageNumber, int pageSize)
+        {
+
+
+            var allWaitListInPendingState = _dbContext.Waitlists
+                                            .Include(w => w.AppUser)
+                                            .ThenInclude(a => a.UserProfile)
+                                            .Where(w => w.Status == WaitlistStatus.Pending);
+
+            var count = await allWaitListInPendingState.CountAsync();
+
+
+
+            var usersInRequiredPage = await allWaitListInPendingState
+                                    .OrderBy(w => w.DateCreated)
+                                    .Skip((pageNumber - 1) * pageSize)
+                                    .Take(pageSize)
+                                    .Select(w => new UserInWaitlistDto
+                                    {
+                                        UserId = w.AppUserId,
+                                        FullName = w.AppUser.UserProfile.FullName,
+                                        ProfilePhotoUrl = w.AppUser.UserProfile.ProfilePicture,
+                                        WaitlistCreationDate = w.DateCreated,
+                                    })
+                                    .ToListAsync();
+
+
+
+
+            return new PaginatedList<UserInWaitlistDto>(usersInRequiredPage, count, pageNumber, pageSize);
+
         }
     }
 }

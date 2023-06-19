@@ -18,6 +18,8 @@ namespace Persistence
             base.OnModelCreating(modelBuilder);
 
             modelBuilder.ApplyConfigurationsFromAssembly(typeof(AppDbContext).Assembly);
+
+            
         }
 
         public override Task<int> SaveChangesAsync(CancellationToken cancellationToken = default)

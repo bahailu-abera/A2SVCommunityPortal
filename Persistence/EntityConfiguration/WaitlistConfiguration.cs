@@ -12,9 +12,7 @@ namespace Persistence.EntityConfiguration
     {
         public void Configure(EntityTypeBuilder<Waitlist> builder)
         {
-            builder.HasOne<AppUser>()
-           .WithOne()
-           .HasForeignKey<Waitlist>(w => w.UserId);
+        
         }
     }
 }

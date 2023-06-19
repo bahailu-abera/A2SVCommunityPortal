@@ -14,6 +14,18 @@ namespace WebApi.Controllers
             return HandleResult(await Mediator.Send(new GetAllWaitlistQuery()));
         }
 
+        [HttpGet("pending-users")]
+        public async Task<IActionResult> GetPendingUsers([FromQuery] string searchTerm, [FromQuery] int pageNumber = 1, [FromQuery] int pageSize = 10)
+        {
+            var query = new GetAllUsersInPendingStateQuery
+            {
+                SearchTerm = searchTerm,
+                PageNumber = pageNumber,
+                PageSize = pageSize
+            };
+
+            return HandleResult(await Mediator.Send(query));
+        }
 
         [HttpGet("{id}")]
         public async Task<IActionResult> GetWaitlist(int id)

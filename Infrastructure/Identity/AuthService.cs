@@ -101,6 +101,8 @@ public class AuthService : IAuthService
 
         return new CommonResponse<LoginResponseDto>
         {
+            IsSuccess = true,
+
             Value = new LoginResponseDto()
             {
                 User = UserDto.FromUser(user, (await _userManager.GetRolesAsync(user)).First()),
