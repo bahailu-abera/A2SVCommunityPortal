@@ -4,13 +4,12 @@ using Application.Features.Waitlist.Dto;
 using Application.Features.Waitlist.Dto.Validators;
 using AutoMapper;
 using MediatR;
+
 namespace Application.Features.Waitlist.Command
 {
     public class CreateWaitlistCommand : IRequest<CommonResponse<long>>
     {
         public CreateWaitlistDto Waitlist { get; set; }
-
-
     }
 
     public class CreateWaitlistCommandHandler : IRequestHandler<CreateWaitlistCommand, CommonResponse<long>>
@@ -21,12 +20,11 @@ namespace Application.Features.Waitlist.Command
         {
             _mapper = mapper;
             _unitOfWork = unitOfWork;
-
         }
 
         public async Task<CommonResponse<long>> Handle(CreateWaitlistCommand request, CancellationToken cancellationToken)
         {
-            var validator = new CreateWaitlistDtoValidator();
+            var validator = new CreateWaitlistDtoValidator(_unitOfWork);
             var validationResult = await validator.ValidateAsync(request.Waitlist, cancellationToken);
             if (!validationResult.IsValid) return CommonResponse<long>.FailureWithError("Validation failed", validationResult);
 
@@ -39,6 +37,7 @@ namespace Application.Features.Waitlist.Command
             var waitlist = _mapper.Map<Domain.Waitlist>(request.Waitlist);
             waitlist.AppUserId = userProfile.AppUserId;
             await _unitOfWork.WaitlistRepo.AddAsync(waitlist);
+
             if (await _unitOfWork.SaveAsync() == 0)
                 return CommonResponse<long>.Failure("Error while saving changes");
 

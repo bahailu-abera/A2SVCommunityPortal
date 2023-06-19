@@ -6,8 +6,6 @@ using Microsoft.EntityFrameworkCore;
 
 namespace Persistence.Repositories
 {
-
-    // ITaskRepository.cs
     public class WaitlistRepository : GenericRepository<Waitlist>, IWaitlistRepository
     {
         private readonly AppDbContext _dbContext;

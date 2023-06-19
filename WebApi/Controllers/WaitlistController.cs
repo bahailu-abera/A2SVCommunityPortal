@@ -5,11 +5,10 @@ using Microsoft.AspNetCore.Mvc;
 
 namespace WebApi.Controllers
 {
-
     public class WaitlistController : BaseApiController
     {
-        [HttpGet] //api/Waitlist
-        public async Task<IActionResult> GetRates()
+        [HttpGet]
+        public async Task<IActionResult> GetAllWaitlist()
         {
             return HandleResult(await Mediator.Send(new GetAllWaitlistQuery()));
         }
@@ -28,17 +27,16 @@ namespace WebApi.Controllers
         }
 
         [HttpGet("{id}")]
-        public async Task<IActionResult> GetWaitlist(int id)
+        public async Task<IActionResult> GetWaitlist(long id)
         {
             return HandleResult(await Mediator.Send(new GetWaitlistByIdQuery { Id = id }));
         }
 
         [HttpPost]
-        public async Task<IActionResult> CreateWaitlist(CreateWaitlistDto waitlist)
+        public async Task<IActionResult> CreateWaitlist(CreateWaitlistDto createWaitlistDto)
         {
-            return HandleResult(await Mediator.Send(new CreateWaitlistCommand { Waitlist = waitlist }));
+            return HandleResult(await Mediator.Send(new CreateWaitlistCommand { Waitlist = createWaitlistDto }));
         }
-
 
         [HttpPut]
         public async Task<IActionResult> UpdateWaitlist(UpdateWaitlistDto waitlist)
