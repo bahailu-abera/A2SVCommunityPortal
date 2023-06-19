@@ -1,11 +1,10 @@
-using Application.Contracts.Persistence;
 using FluentValidation;
 
 namespace Application.Features.Waitlist.Dto.Validators
 {
     public class CreateWaitlistDtoValidator : AbstractValidator<CreateWaitlistDto>
     {
-        public CreateWaitlistDtoValidator(IUnitOfWork unitOfWork)
+        public CreateWaitlistDtoValidator()
         {
             // Include(new IWaitlistDtoValidator());
             RuleFor(p => p.UserId)
@@ -13,5 +12,6 @@ namespace Application.Features.Waitlist.Dto.Validators
               .NotNull();
 
         }
+
     }
 }
