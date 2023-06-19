@@ -20,20 +20,29 @@ namespace Persistence.Repositories
             return await _dbContext.Waitlists.FirstOrDefaultAsync(w => w.AppUserId == UserId);
         }
 
-        public async Task<PaginatedList<UserInWaitlistDto>> GetAllPendingUsers(int pageNumber, int pageSize)
+        public async Task<PaginatedList<UserInWaitlistDto>> GetAllPendingUsers(int pageNumber, int pageSize, string searchTerm)
         {
 
 
             var allWaitListInPendingState = _dbContext.Waitlists
                                             .Include(w => w.AppUser)
                                             .ThenInclude(a => a.UserProfile)
-                                            .Where(w => w.Status == WaitlistStatus.Pending);
+                                            .Where(w => w.Status == WaitlistStatus.Pending)
+                                              .AsEnumerable();
 
-            var count = await allWaitListInPendingState.CountAsync();
+            if (!string.IsNullOrWhiteSpace(searchTerm))
+            {
+                allWaitListInPendingState = allWaitListInPendingState
+                                                      .Where(w =>
+                                                           w.AppUser.UserProfile.FullName.Contains(searchTerm, StringComparison.OrdinalIgnoreCase)
+          );
+
+            }
+            var count = allWaitListInPendingState.Count();
 
 
 
-            var usersInRequiredPage = await allWaitListInPendingState
+            var usersInRequiredPage = allWaitListInPendingState
                                     .OrderBy(w => w.DateCreated)
                                     .Skip((pageNumber - 1) * pageSize)
                                     .Take(pageSize)
@@ -41,10 +50,10 @@ namespace Persistence.Repositories
                                     {
                                         UserId = w.AppUserId,
                                         FullName = w.AppUser.UserProfile.FullName,
-                                        ProfilePhotoUrl = w.AppUser.UserProfile.ProfilePicture,
+                                        ProfilePhotoUrl = w.AppUser.UserProfile.ProfilePicture.Url,
                                         WaitlistCreationDate = w.DateCreated,
                                     })
-                                    .ToListAsync();
+                                    .ToList();
 
 
 

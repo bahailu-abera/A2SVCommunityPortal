@@ -30,10 +30,9 @@ namespace Application.Features.Waitlist.Query
         public async Task<CommonResponse<PaginatedList<UserInWaitlistDto>>> Handle(GetAllUsersInPendingStateQuery request, CancellationToken cancellationToken)
         {
 
-            var usersInWaitList = await _unitOfWork.WaitlistRepo.GetAllPendingUsers(pageNumber: request.PageNumber, pageSize: request.PageSize);
+            var usersInWaitList = await _unitOfWork.WaitlistRepo.GetAllPendingUsers(pageNumber: request.PageNumber, pageSize: request.PageSize, request.SearchTerm);
 
             return CommonResponse<PaginatedList<UserInWaitlistDto>>.Success(usersInWaitList);
-
         }
     }
 }
