@@ -5,7 +5,6 @@ using Microsoft.AspNetCore.Mvc;
 
 namespace WebApi.Controllers
 {
-
     public class ContestsController : BaseApiController
     {
         [HttpGet] //api/Contests
@@ -13,7 +12,6 @@ namespace WebApi.Controllers
         {
             return HandleResult(await Mediator.Send(new GetAllContestQuery()));
         }
-
         [HttpGet("ContestsWithStandings")] //api/ContestsWithStandings
         public async Task<IActionResult> GetContestsWithStandings()
         {

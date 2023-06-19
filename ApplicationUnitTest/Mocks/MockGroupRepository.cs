@@ -10,19 +10,19 @@ namespace Application.UnitTest.Mocks
         {
             var Groups = new List<Group>
             {
-                 new Group
-                {
-                    Id = 1,
-                    Name = "group 1",
-                    Members = new List<long>()
-                 },
-
-                new Group
-                {
-                    Id = 2,
-                    Name = "Group 2",
-                    Members = new List<long>()
-                 }
+                //  new Group
+                // {
+                //     Id = 1,
+                //     Name = "group 1",
+                //     Members = new List<long>()
+                //  },
+                //
+                // new Group
+                // {
+                //     Id = 2,
+                //     Name = "Group 2",
+                //     Members = new List<long>()
+                //  }
             };
 
             var mockRepo = new Mock<IGroupRepository>();

@@ -1,15 +1,15 @@
 
+using Application.Common;
+using Application.Contracts.Persistence;
+using Application.Features.Contests.Query;
+using Application.Features.Standings.Dto;
+using Application.Features.Standings.Query;
+using Application.Profiles;
+using Application.UnitTest.Mocks;
 using AutoMapper;
 using Moq;
-using Shouldly;
 using Moq;
-using Application.Contracts.Persistence;
-using Application.Features.Standings.Query;
-using Application.UnitTest.Mocks;
-using Application.Profiles;
-using Application.Features.Contests.Query;
-using Application.Common;
-using Application.Features.Standings.Dto;
+using Shouldly;
 
 namespace ApplicationUnitTest.StandingTest.Query
 {

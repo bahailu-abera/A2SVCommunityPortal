@@ -1,6 +1,7 @@
 ﻿using Application.Common;
 using Application.Contracts.Persistence;
-using Application.Features.Groups.Command;
+using Application.Features.Group.Command;
+using Application.Features.Group.Dto;
 using Application.Features.Groups.Dto;
 using Application.Profiles;
 using Application.UnitTest.Mocks;
@@ -30,7 +31,6 @@ namespace ApplicationUnitTest.Grouptest.Command
             {
                 Id = 1,
                 Name = "group 12",
-                Members = new List<long>()
             };
 
             _handler = new UpdateGroupCommandHandler(_mockUnitOfWork.Object, _mapper);

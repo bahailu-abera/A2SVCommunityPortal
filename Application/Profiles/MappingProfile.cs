@@ -1,6 +1,7 @@
 ﻿using Application.Features.ApplicationEntity.Dto;
 using Application.Features.Contests.Dto;
 using Application.Features.Divisions.Dto;
+using Application.Features.Group.Dto;
 using Application.Features.Groups.Dto;
 using Application.Features.Notifications.Dto;
 using Application.Features.Profile.DTOs;
@@ -76,14 +77,31 @@ namespace Application.Profiles
                 .ReverseMap();
             #endregion
 
-            #region question mapping
-            CreateMap<Question, QuestionDto>()
-                .ReverseMap();
-            CreateMap<Question, UpdateQuestionDto>()
-                .ReverseMap();
-            CreateMap<Question, CreateQuestionDto>()
-                .ReverseMap();
-            #endregion
+            #region notification
+            CreateMap<Notification, NotificationDto>().ReverseMap();
+            CreateMap<Notification, UpdateNotificationDto>().ReverseMap();
+            CreateMap<Notification, CreateNotificationDto>().ReverseMap();
+            // CreateMap<Task<IEnumerable<Notification>>, List<NotificationDto>>().ReverseMap();
+
+            #endregion notification
+
+            #region group mapping
+
+            CreateMap<Group, GroupDto>();
+            CreateMap<UpdateGroupDto, Group>();
+            CreateMap<CreateGroupDto, Group>();
+
+            #endregion group
+
+            #region question mapping  
+
+            CreateMap<Question, QuestionDto>().ReverseMap();
+            CreateMap<Question, UpdateQuestionDto>().ReverseMap();
+            CreateMap<Question, CreateQuestionDto>().ReverseMap();
+
+            #endregion question 
+
+            #region stainding mapping  
 
             #region stainding mapping
             CreateMap<Standing, StandingDto>().ReverseMap();
@@ -91,6 +109,7 @@ namespace Application.Profiles
             CreateMap<Standing, CreateStandingDto>().ReverseMap();
 
             #endregion stainding
+            #endregion stainding mapping
 
             #region submission mapping
             CreateMap<Submission, SubmissionDto>().ReverseMap();

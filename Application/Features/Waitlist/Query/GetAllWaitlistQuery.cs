@@ -21,6 +21,7 @@ namespace Application.Features.Waitlist.Query
             _unitofwork = unitofwork;
             _mapper = mapper;
         }
+
         public async Task<CommonResponse<List<WaitlistDto>>> Handle(GetAllWaitlistQuery request, CancellationToken cancellationToken)
         {
             var waitlist = await _unitofwork.WaitlistRepo.GetAllAsync();

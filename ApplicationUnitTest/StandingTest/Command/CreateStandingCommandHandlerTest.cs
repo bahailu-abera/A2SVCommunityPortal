@@ -1,13 +1,13 @@
 
+using Application.Common;
+using Application.Contracts.Persistence;
+using Application.Features.Standings.Command;
+using Application.Features.Standings.Dto;
+using Application.Profiles;
+using Application.UnitTest.Mocks;
 using AutoMapper;
 using Moq;
 using Shouldly;
-using Application.Features.Standings.Dto;
-using Application.Features.Standings.Command;
-using Application.Contracts.Persistence;
-using Application.UnitTest.Mocks;
-using Application.Profiles;
-using Application.Common;
 
 namespace ApplicationUnitTest.StandingTest.Command
 {

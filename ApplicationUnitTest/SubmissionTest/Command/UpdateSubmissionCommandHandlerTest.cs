@@ -50,7 +50,7 @@ namespace ApplicationUnitTest.SubmissionTest.Command
             result.ShouldBeOfType<CommonResponse<Unit>>();
 
             var Task = await _mockUnitOfWork.Object.SubmissionRepo.GetByIdAsync(_SubmissionDto.Id);
-            
+
         }
 
         [Fact]

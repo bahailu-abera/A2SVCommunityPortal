@@ -33,7 +33,7 @@ namespace Application.Features.Waitlist.Query
             var usersInWaitList = await _unitOfWork.WaitlistRepo.GetAllPendingUsers(pageNumber: request.PageNumber, pageSize: request.PageSize);
 
             return CommonResponse<PaginatedList<UserInWaitlistDto>>.Success(usersInWaitList);
-        
+
         }
     }
 }

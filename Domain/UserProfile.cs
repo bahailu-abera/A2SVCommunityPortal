@@ -1,3 +1,4 @@
+#nullable enable
 namespace Domain;
 
 public class UserProfile
@@ -22,4 +23,6 @@ public class UserProfile
     public string CodeforcesHandle { get; set; }
     public string? GitHubHandle { get; set; }
     public string? LinkedInHandle { get; set; }
+    public Group? Group { get; set; }
+    public long? GroupId { get; set; }
 }
