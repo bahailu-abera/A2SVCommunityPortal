@@ -1,4 +1,5 @@
-﻿using Application.Features.ApplicationEntity.Dto;
+﻿using Application.Common;
+using Application.Features.ApplicationEntity.Dto;
 using Application.Features.Contests.Dto;
 using Application.Features.Divisions.Dto;
 using Application.Features.Groups.Dto;
@@ -27,7 +28,12 @@ namespace Application.Profiles
 
             #region UserProfile Mappings
             CreateMap<UserProfile, UserProfileDto>().ReverseMap();
-            CreateMap<UserProfile, UpdateUserProfileDto>().ReverseMap();
+            CreateMap<UpdateUserProfileDto, UserProfile>()
+                .ForMember(o => o.Cv, o => o.Ignore())
+                .ForMember(o => o.ProfilePicture, o => o.Ignore());
+
+            CreateMap<UploadedFile, UploadedFileDto>().ReverseMap();
+            
             #endregion
 
             #region Application mapping

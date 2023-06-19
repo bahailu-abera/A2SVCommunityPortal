@@ -36,7 +36,7 @@ public class ProfileController : BaseApiController
 
     [HttpPost("me")]
     [Authorize]
-    public async Task<ActionResult> UpdateProfile([FromBody] UpdateUserProfileDto updateUserProfileDto)
+   public async Task<ActionResult> UpdateProfile([FromForm] UpdateUserProfileDto updateUserProfileDto)
     {
         return HandleResult(await _mediator.Send(
             new UpdateUserProfileCommand
@@ -47,7 +47,6 @@ public class ProfileController : BaseApiController
     }
 
     [HttpGet]
-    [Authorize(Roles = "HeadOfEducation")]
     public async Task<ActionResult> GetProfile([FromQuery(Name = "userId")] string userId)
     {
         return HandleResult(await _mediator.Send(new GetUserProfileCommand
