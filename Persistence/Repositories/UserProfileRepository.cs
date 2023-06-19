@@ -15,7 +15,11 @@ public class UserProfileRepository : GenericRepository<UserProfile>, IUserProfil
 
     public Task<UserProfile> GetByUserIdAsync(string userId)
     {
-        return _dbContext.UserProfiles.FirstOrDefaultAsync(u => u.AppUserId == userId);
+        return _dbContext.UserProfiles
+            .AsNoTracking()
+            .Include(p => p.Cv)
+            .Include(p => p.ProfilePicture)
+            .FirstOrDefaultAsync(u => u.AppUserId == userId);
     }
     public async Task<bool> DoesUserMeetCriteria(string userId)
     {
@@ -36,7 +40,7 @@ public class UserProfileRepository : GenericRepository<UserProfile>, IUserProfil
                 !string.IsNullOrEmpty(profile.Department) &&
                 profile.GraduationYear.HasValue &&
                 !string.IsNullOrEmpty(profile.FavoriteLanguage) &&
-                !string.IsNullOrEmpty(profile.Cv) &&
+                profile.CvUploadedFileId != 0 && profile.Cv != null &&
                 !string.IsNullOrEmpty(profile.ShortBio) &&
                 !string.IsNullOrEmpty(profile.LeetCodeHandle) &&
                 !string.IsNullOrEmpty(profile.HackerrankHandle) &&

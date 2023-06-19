@@ -390,13 +390,127 @@ namespace Persistence.Migrations
                     b.Property<DateTime>("LastModifiedDate")
                         .HasColumnType("timestamp without time zone");
 
-                    b.Property<string>("Link")
+                    b.Property<string>("Name")
                         .HasColumnType("text");
 
                     b.Property<long>("QuestionId")
                         .HasColumnType("bigint");
 
-                    b.Property<long>("UserId")
+                    NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<long>("Id"));
+
+                    b.Property<long>("ContestId")
+                        .HasColumnType("bigint");
+
+                    b.Property<DateTime>("DateCreated")
+                        .HasColumnType("timestamp without time zone");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("ContestId");
+
+                    b.HasIndex("QuestionId");
+
+                    b.ToTable("Submissions");
+                });
+
+            modelBuilder.Entity("Domain.Step", b =>
+                {
+                    b.Property<long>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("bigint");
+
+                    NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<long>("Id"));
+
+                    b.Property<DateTime>("DateCreated")
+                        .HasColumnType("timestamp without time zone");
+
+                    b.Property<string>("Description")
+                        .HasColumnType("text");
+
+                    b.Property<bool>("IsCompleted")
+                        .HasColumnType("boolean");
+
+                    b.Property<DateTime>("LastModifiedDate")
+                        .HasColumnType("timestamp without time zone");
+
+                    b.Property<int>("Order")
+                        .HasColumnType("integer");
+
+                    b.Property<string>("StepName")
+                        .HasColumnType("text");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("Order")
+                        .IsUnique();
+
+                    b.HasIndex("Id", "Order")
+                        .IsUnique();
+
+                    b.ToTable("Steps");
+                });
+
+            modelBuilder.Entity("Domain.SubStep", b =>
+                {
+                    b.Property<long>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("bigint");
+
+                    NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<long>("Id"));
+
+                    b.Property<DateTime>("DateCreated")
+                        .HasColumnType("timestamp without time zone");
+
+                    b.Property<string>("Description")
+                        .HasColumnType("text");
+
+                    b.Property<bool>("IsCompleted")
+                        .HasColumnType("boolean");
+
+                    b.Property<DateTime>("LastModifiedDate")
+                        .HasColumnType("timestamp without time zone");
+
+                    b.Property<long>("MainStepId")
+                        .HasColumnType("bigint");
+
+                    b.Property<int>("Order")
+                        .HasColumnType("integer");
+
+                    b.Property<string>("SubStepName")
+                        .HasColumnType("text");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("MainStepId");
+
+                    b.ToTable("SubSteps");
+                });
+
+            modelBuilder.Entity("Domain.Submission", b =>
+                {
+                    b.Property<long>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("bigint");
+
+                    NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<long>("Id"));
+
+                    b.Property<string>("AppUserId")
+                        .IsRequired()
+                        .HasColumnType("text");
+
+                    b.Property<long>("ContestId")
+                        .HasColumnType("bigint");
+
+                    b.Property<DateTime>("DateCreated")
+                        .HasColumnType("timestamp without time zone");
+
+                    b.Property<DateTime>("LastModifiedDate")
+                        .HasColumnType("timestamp without time zone");
+
+                    b.Property<string>("Link")
+                        .HasColumnType("text");
+
+                    b.Property<long>("QuestionId")
                         .HasColumnType("bigint");
 
                     b.Property<string>("Verdict")
@@ -406,6 +520,8 @@ namespace Persistence.Migrations
                         .HasColumnType("timestamp without time zone");
 
                     b.HasKey("Id");
+
+                    b.HasIndex("AppUserId");
 
                     b.HasIndex("ContestId");
 
@@ -453,14 +569,17 @@ namespace Persistence.Migrations
                     b.Property<string>("AppUserId")
                         .HasColumnType("text");
 
+                    b.Property<long?>("AvatarUploadedFileId")
+                        .HasColumnType("bigint");
+
                     b.Property<string>("CodeforcesHandle")
                         .HasColumnType("text");
 
                     b.Property<string>("Country")
                         .HasColumnType("text");
 
-                    b.Property<string>("Cv")
-                        .HasColumnType("text");
+                    b.Property<long?>("CvUploadedFileId")
+                        .HasColumnType("bigint");
 
                     b.Property<string>("Department")
                         .HasColumnType("text");
@@ -489,9 +608,6 @@ namespace Persistence.Migrations
                     b.Property<string>("PhoneNumber")
                         .HasColumnType("text");
 
-                    b.Property<string>("ProfilePicture")
-                        .HasColumnType("text");
-
                     b.Property<string>("ShortBio")
                         .HasColumnType("text");
 
@@ -504,6 +620,12 @@ namespace Persistence.Migrations
                     b.HasKey("Id");
 
                     b.HasIndex("AppUserId")
+                        .IsUnique();
+
+                    b.HasIndex("AvatarUploadedFileId")
+                        .IsUnique();
+
+                    b.HasIndex("CvUploadedFileId")
                         .IsUnique();
 
                     b.ToTable("UserProfiles");
@@ -772,7 +894,21 @@ namespace Persistence.Migrations
                         .WithOne("UserProfile")
                         .HasForeignKey("Domain.UserProfile", "AppUserId");
 
+                    b.HasOne("Domain.UploadedFile", "ProfilePicture")
+                        .WithOne()
+                        .HasForeignKey("Domain.UserProfile", "AvatarUploadedFileId")
+                        .OnDelete(DeleteBehavior.Cascade);
+
+                    b.HasOne("Domain.UploadedFile", "Cv")
+                        .WithOne()
+                        .HasForeignKey("Domain.UserProfile", "CvUploadedFileId")
+                        .OnDelete(DeleteBehavior.Cascade);
+
                     b.Navigation("AppUser");
+
+                    b.Navigation("Cv");
+
+                    b.Navigation("ProfilePicture");
                 });
 
             modelBuilder.Entity("Domain.Waitlist", b =>

@@ -75,8 +75,7 @@ builder.Services.AddSwaggerGen(o =>
 
 var app = builder.Build();
 
-// Configure the HTTP request pipeline.
-app.UseMiddleware<ExceptionHandler>();
+
 
 if (app.Environment.IsDevelopment())
 {
@@ -84,7 +83,12 @@ if (app.Environment.IsDevelopment())
     app.UseSwaggerUI();
 }
 
+app.UseStaticFiles();
+// Configure the HTTP request pipeline.
+app.UseMiddleware<ExceptionHandler>();
+
 app.UseHttpsRedirection();
+
 
 app.UseAuthorization();
 
