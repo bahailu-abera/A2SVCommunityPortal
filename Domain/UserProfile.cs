@@ -30,6 +30,4 @@ public class UserProfile
     public string? LinkedInHandle { get; set; }
     public Group? Group { get; set; }
     public long? GroupId { get; set; }
-    public Waitlist? Waitlist { get; set; }
-    public long WaitlistId { get; set; }
 }
