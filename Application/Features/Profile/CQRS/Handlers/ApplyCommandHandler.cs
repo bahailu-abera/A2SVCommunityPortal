@@ -32,16 +32,32 @@ namespace Application.Features.Profile.CQRS.Handlers
             }
             var userId = request.UserId;
             var standings = await _unitOfWork.StandingsRepo.GetStandingsByUserId(userId);
+            // check is user is applied before or has a waitlist 
+            var waitlistexist = await _unitOfWork.WaitlistRepo.GetWaitlistByUserIdAsync(userId);
+            if (waitlistexist != null)
+            {
+                return CommonResponse<WaitlistDto>.Failure("You have been applied before :)");
 
+            }
             // Check if the user has attended two contests
             if (standings.Count >= 2)
             {
                 // User has attended two contests, update waitlist status to "accepted"
                 var user = await _unitOfWork.UserProfileRepository.GetByUserIdAsync(userId);
+                var waitlistDto = new WaitlistDto
+                {
+                    Status = "Pending",
+                    AppUserId = userId
+                };
+                var waitlist = _mapper.Map<Domain.Waitlist>(waitlistDto);
+                waitlist.AppUser = user.AppUser;
+                await _unitOfWork.WaitlistRepo.AddAsync(waitlist);
+                if (await _unitOfWork.SaveAsync() == 0)
+                    return CommonResponse<WaitlistDto>.Failure("Error while saving Waitlist");
 
 
                 // var waitlistDto = _mapper.Map<WaitlistDto>(user.WaitlistStatus);
-                return CommonResponse<WaitlistDto>.Failure("waitlistDto");
+                return CommonResponse<WaitlistDto>.Success(waitlistDto);
             }
             else
             {

@@ -14,8 +14,8 @@ public class FileUploader : IFileUploader
     {
         _cloudinary = cloudinary;
     }
-    
-    public async Task<UploadedFileInfo> Upload(IFormFile file)    
+
+    public async Task<UploadedFileInfo> Upload(IFormFile file)
     {
         var fileParam = new ImageUploadParams
         {
@@ -25,7 +25,7 @@ public class FileUploader : IFileUploader
         var uploadResult = await _cloudinary.UploadAsync(fileParam);
 
         if (uploadResult.StatusCode != System.Net.HttpStatusCode.OK) return new();
-        
+
         var uploadedFile = new UploadedFileInfo()
         {
             Url = uploadResult.SecureUrl.ToString(),

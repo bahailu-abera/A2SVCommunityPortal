@@ -29,7 +29,15 @@ namespace Application.Features.Waitlist.Command
             var validator = new CreateWaitlistDtoValidator();
             var validationResult = await validator.ValidateAsync(request.Waitlist, cancellationToken);
             if (!validationResult.IsValid) return CommonResponse<long>.FailureWithError("Validation failed", validationResult);
+
+            var userProfile = await _unitOfWork.UserProfileRepository.GetByUserIdAsync(request.Waitlist.UserId);
+            if (userProfile == null)
+            {
+                return CommonResponse<long>.Failure("User not found");
+            }
+
             var waitlist = _mapper.Map<Domain.Waitlist>(request.Waitlist);
+            waitlist.AppUserId = userProfile.AppUserId;
             await _unitOfWork.WaitlistRepo.AddAsync(waitlist);
             if (await _unitOfWork.SaveAsync() == 0)
                 return CommonResponse<long>.Failure("Error while saving changes");

@@ -6,7 +6,7 @@ namespace Persistence.Repositories
 {
     public class StepRepository : GenericRepository<Step>, IStepRepository
     {
-        private readonly  AppDbContext _dbContext;
+        private readonly AppDbContext _dbContext;
 
         public StepRepository(AppDbContext dbContext) : base(dbContext)
         {
