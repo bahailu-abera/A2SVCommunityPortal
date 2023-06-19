@@ -52,7 +52,7 @@ namespace Persistence.Repositories
                                     {
                                         UserId = w.AppUserId,
                                         FullName = w.AppUser.UserProfile.FullName,
-                                        ProfilePhotoUrl = w.AppUser.UserProfile.ProfilePicture,
+                                        ProfilePhotoUrl = w.AppUser.UserProfile.ProfilePicture.Url,
                                         WaitlistCreationDate = w.DateCreated,
                                     })
                                     .ToList();
