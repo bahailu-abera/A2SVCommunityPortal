@@ -31,16 +31,4 @@ jobs:
 
       - name: Deploy to Render
         run: |
-          curl -X POST https://api.render.com/v1/services \
-            -H "Authorization: Bearer ${{ secrets.RENDER_TOKEN }}" \
-            -H "Content-Type: application/json" \
-            -d '{
-              "service": {
-                "gitRepo": {
-                  "repo": "https://github.com/gadisamenu/CommunityPortal",
-                  "branch": "prod"
-                },
-                "buildCommand": "docker build -t brukted/a2sv-community-portal:latest .",
-                "startCommand": "docker run -p 8080:80 brukted/a2sv-community-portal:latest"
-              }
-            }'
+          curl -X POST "${{ secrets.DEPLOY_WEB_HOOK }}"
