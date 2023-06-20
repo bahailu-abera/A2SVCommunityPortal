@@ -1,6 +1,6 @@
 ﻿using FluentValidation;
 
-namespace Application.Features.Notifications.Dto.Validators
+namespace Application.Features.Notification.Dto.Validators
 {
     public class CreateNotificationDtoValidator : AbstractValidator<CreateNotificationDto>
     {
@@ -8,7 +8,7 @@ namespace Application.Features.Notifications.Dto.Validators
 
         public CreateNotificationDtoValidator()
         {
-            Include(new INotificationDtoValidator());
+            // Include(new INotificationDtoValidator());
         }
     }
 

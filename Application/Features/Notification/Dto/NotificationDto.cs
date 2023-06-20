@@ -1,9 +1,9 @@
-﻿namespace Application.Features.Notifications.Dto
+﻿namespace Application.Features.Notification.Dto
 {
     public class NotificationDto
     {
-        public long Id { get; set; }
+        public string Title { get; set; }
         public string Content { get; set; }
-        public DateTime NotifyTime { get; set; }
+        public string Type { get; set; }
     }
 }
