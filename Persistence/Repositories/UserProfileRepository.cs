@@ -55,4 +55,13 @@ public class UserProfileRepository : GenericRepository<UserProfile>, IUserProfil
 
         return false;
     }
+
+    public async Task<bool> CheckExistingCodeforceAccount(string userCodeforceUrl)
+    {
+        var result = await _dbContext.UserProfiles
+           .AsNoTracking()
+           .FirstOrDefaultAsync(u => u.CodeforcesHandle == userCodeforceUrl);
+
+        return result != null;
+    }
 }
