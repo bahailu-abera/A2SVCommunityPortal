@@ -91,15 +91,15 @@ namespace Persistence.Migrations
                         {
                             Id = "e6c52d57-24b6-4524-be10-eb7bce4d3217",
                             AccessFailedCount = 0,
-                            ConcurrencyStamp = "f7c6b3b7-2aa2-415e-b5b5-bd9dec2d3b1c",
+                            ConcurrencyStamp = "404a20b7-279d-46f0-ab4f-93e0394d90b7",
                             Email = "admin@localhost.com",
                             EmailConfirmed = true,
                             LockoutEnabled = false,
                             NormalizedEmail = "ADMIN@LOCALHOST.COM",
                             NormalizedUserName = "ADMIN@LOCALHOST.COM",
-                            PasswordHash = "AQAAAAIAAYagAAAAEAo19XC2mu/pQqx1ZN+oT7qC4gaW7xeXvwW8U+vNeylqt9oZmgca8kZo79bLdbTS3A==",
+                            PasswordHash = "AQAAAAIAAYagAAAAEHeJ1LMAa9VYSxUgJD8k9p7PQENLX91DTEFnuqqUQxq7pUQ+wnrRQwHYAnldWBRHvA==",
                             PhoneNumberConfirmed = false,
-                            SecurityStamp = "313c0b28-bf15-4ac4-b725-03a20a8da89c",
+                            SecurityStamp = "4c74c19c-1f55-4afd-aeb9-8fe1706b3ba3",
                             TwoFactorEnabled = false,
                             UserName = "admin@localhost.com"
                         });
@@ -498,11 +498,7 @@ namespace Persistence.Migrations
                     b.Property<string>("TelegramUsername")
                         .HasColumnType("text");
 
-                    b.Property<string>("University");
-                    b.Property<List<long>>("Members")
-                        .HasColumnType("bigint[]");
-
-                    b.Property<string>("Name")
+                    b.Property<string>("University")
                         .HasColumnType("text");
 
                     b.HasKey("Id");
@@ -556,7 +552,8 @@ namespace Persistence.Migrations
 
                     b.ToTable("Waitlists");
                 });
-            modelBuilder.Entity("Domain.Notification", b =>
+
+            modelBuilder.Entity("Microsoft.AspNetCore.Identity.IdentityRole", b =>
                 {
                     b.Property<string>("Id")
                         .HasColumnType("text");
@@ -568,11 +565,6 @@ namespace Persistence.Migrations
                     b.Property<string>("Name")
                         .HasMaxLength(256)
                         .HasColumnType("character varying(256)");
-                    b.Property<string>("Content")
-                        .HasColumnType("text");
-
-                    b.Property<DateTime>("DateCreated")
-                        .HasColumnType("timestamp without time zone");
 
                     b.Property<string>("NormalizedName")
                         .HasMaxLength(256)

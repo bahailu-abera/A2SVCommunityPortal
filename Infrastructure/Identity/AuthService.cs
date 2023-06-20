@@ -46,14 +46,12 @@ public class AuthService : IAuthService
 
         var jwtSecurityToken = await _jwtFactory.GenerateToken(user);
 
-        return new CommonResponse<LoginResponseDto>
-        {
-            Value = new LoginResponseDto
+        return CommonResponse<LoginResponseDto>.Success(new LoginResponseDto
             {
                 User = UserDto.FromUser(user, (await _userManager.GetRolesAsync(user)).First()),
                 Token = new JwtSecurityTokenHandler().WriteToken(jwtSecurityToken)
             }
-        };
+        );
     }
 
     public async Task<CommonResponse<LoginResponseDto>> Register(RegisterUserDto registrationRequest,
@@ -99,13 +97,12 @@ public class AuthService : IAuthService
 
         var jwtSecurityToken = await _jwtFactory.GenerateToken(user);
 
-        return new CommonResponse<LoginResponseDto>
-        {
-            Value = new LoginResponseDto()
+        return CommonResponse<LoginResponseDto>.Success(
+            new LoginResponseDto()
             {
                 User = UserDto.FromUser(user, (await _userManager.GetRolesAsync(user)).First()),
                 Token = new JwtSecurityTokenHandler().WriteToken(jwtSecurityToken)
             }
-        };
+        );
     }
 }
