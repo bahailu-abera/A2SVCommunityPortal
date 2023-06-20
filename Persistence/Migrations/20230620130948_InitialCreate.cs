@@ -1,5 +1,4 @@
 ﻿using System;
-using System.Collections.Generic;
 using Microsoft.EntityFrameworkCore.Migrations;
 using Npgsql.EntityFrameworkCore.PostgreSQL.Metadata;
 
@@ -117,23 +116,6 @@ namespace Persistence.Migrations
                 constraints: table =>
                 {
                     table.PrimaryKey("PK_Files", x => x.Id);
-                });
-
-            migrationBuilder.CreateTable(
-                name: "Notifications",
-                columns: table => new
-                {
-                    Id = table.Column<long>(type: "bigint", nullable: false)
-                        .Annotation("Npgsql:ValueGenerationStrategy", NpgsqlValueGenerationStrategy.IdentityByDefaultColumn),
-                    Content = table.Column<string>(type: "text", nullable: true),
-                    NotifyTime = table.Column<DateTime>(type: "timestamp without time zone", nullable: false),
-                    UserId = table.Column<long>(type: "bigint", nullable: false),
-                    DateCreated = table.Column<DateTime>(type: "timestamp without time zone", nullable: false),
-                    LastModifiedDate = table.Column<DateTime>(type: "timestamp without time zone", nullable: false)
-                },
-                constraints: table =>
-                {
-                    table.PrimaryKey("PK_Notifications", x => x.Id);
                 });
 
             migrationBuilder.CreateTable(
@@ -261,35 +243,25 @@ namespace Persistence.Migrations
                 });
 
             migrationBuilder.CreateTable(
-                name: "UserProfiles",
+                name: "Notifications",
                 columns: table => new
                 {
                     Id = table.Column<long>(type: "bigint", nullable: false)
                         .Annotation("Npgsql:ValueGenerationStrategy", NpgsqlValueGenerationStrategy.IdentityByDefaultColumn),
-                    AppUserId = table.Column<string>(type: "text", nullable: true),
-                    FullName = table.Column<string>(type: "text", nullable: true),
-                    ProfilePicture = table.Column<string>(type: "text", nullable: true),
-                    TelegramUsername = table.Column<string>(type: "text", nullable: true),
-                    Country = table.Column<string>(type: "text", nullable: true),
-                    PhoneNumber = table.Column<string>(type: "text", nullable: true),
-                    University = table.Column<string>(type: "text", nullable: true),
-                    Department = table.Column<string>(type: "text", nullable: true),
-                    GraduationYear = table.Column<int>(type: "integer", nullable: true),
-                    FavoriteLanguage = table.Column<string>(type: "text", nullable: true),
-                    Cv = table.Column<string>(type: "text", nullable: true),
-                    ShortBio = table.Column<string>(type: "text", nullable: true),
-                    LeetCodeHandle = table.Column<string>(type: "text", nullable: true),
-                    HackerrankHandle = table.Column<string>(type: "text", nullable: true),
-                    CodeforcesHandle = table.Column<string>(type: "text", nullable: true),
-                    GitHubHandle = table.Column<string>(type: "text", nullable: true),
-                    LinkedInHandle = table.Column<string>(type: "text", nullable: true)
+                    Title = table.Column<string>(type: "text", nullable: true),
+                    Content = table.Column<string>(type: "text", nullable: true),
+                    Type = table.Column<int>(type: "integer", nullable: false),
+                    IsRead = table.Column<bool>(type: "boolean", nullable: false),
+                    UserId = table.Column<string>(type: "text", nullable: true),
+                    DateCreated = table.Column<DateTime>(type: "timestamp without time zone", nullable: false),
+                    LastModifiedDate = table.Column<DateTime>(type: "timestamp without time zone", nullable: false)
                 },
                 constraints: table =>
                 {
-                    table.PrimaryKey("PK_UserProfiles", x => x.Id);
+                    table.PrimaryKey("PK_Notifications", x => x.Id);
                     table.ForeignKey(
-                        name: "FK_UserProfiles_AspNetUsers_AppUserId",
-                        column: x => x.AppUserId,
+                        name: "FK_Notifications_AspNetUsers_UserId",
+                        column: x => x.UserId,
                         principalTable: "AspNetUsers",
                         principalColumn: "Id");
                 });
@@ -301,7 +273,6 @@ namespace Persistence.Migrations
                     Id = table.Column<long>(type: "bigint", nullable: false)
                         .Annotation("Npgsql:ValueGenerationStrategy", NpgsqlValueGenerationStrategy.IdentityByDefaultColumn),
                     Status = table.Column<int>(type: "integer", nullable: false),
-                    UserId = table.Column<string>(type: "text", nullable: true),
                     AppUserId = table.Column<string>(type: "text", nullable: true),
                     DateCreated = table.Column<DateTime>(type: "timestamp without time zone", nullable: false),
                     LastModifiedDate = table.Column<DateTime>(type: "timestamp without time zone", nullable: false)
@@ -312,11 +283,6 @@ namespace Persistence.Migrations
                     table.ForeignKey(
                         name: "FK_Waitlists_AspNetUsers_AppUserId",
                         column: x => x.AppUserId,
-                        principalTable: "AspNetUsers",
-                        principalColumn: "Id");
-                    table.ForeignKey(
-                        name: "FK_Waitlists_AspNetUsers_UserId",
-                        column: x => x.UserId,
                         principalTable: "AspNetUsers",
                         principalColumn: "Id");
                 });
@@ -378,8 +344,10 @@ namespace Persistence.Migrations
                     Id = table.Column<long>(type: "bigint", nullable: false)
                         .Annotation("Npgsql:ValueGenerationStrategy", NpgsqlValueGenerationStrategy.IdentityByDefaultColumn),
                     Name = table.Column<string>(type: "text", nullable: true),
-                    Members = table.Column<List<long>>(type: "bigint[]", nullable: true),
-                    DivisionId = table.Column<long>(type: "bigint", nullable: true),
+                    Capacity = table.Column<int>(type: "integer", nullable: false),
+                    MembersCount = table.Column<int>(type: "integer", nullable: false),
+                    TelegramLink = table.Column<string>(type: "text", nullable: true),
+                    DivisionId = table.Column<long>(type: "bigint", nullable: false),
                     DateCreated = table.Column<DateTime>(type: "timestamp without time zone", nullable: false),
                     LastModifiedDate = table.Column<DateTime>(type: "timestamp without time zone", nullable: false)
                 },
@@ -390,7 +358,8 @@ namespace Persistence.Migrations
                         name: "FK_Groups_Divisions_DivisionId",
                         column: x => x.DivisionId,
                         principalTable: "Divisions",
-                        principalColumn: "Id");
+                        principalColumn: "Id",
+                        onDelete: ReferentialAction.Cascade);
                 });
 
             migrationBuilder.CreateTable(
@@ -448,6 +417,59 @@ namespace Persistence.Migrations
                         principalColumn: "Id");
                 });
 
+            migrationBuilder.CreateTable(
+                name: "UserProfiles",
+                columns: table => new
+                {
+                    Id = table.Column<long>(type: "bigint", nullable: false)
+                        .Annotation("Npgsql:ValueGenerationStrategy", NpgsqlValueGenerationStrategy.IdentityByDefaultColumn),
+                    AppUserId = table.Column<string>(type: "text", nullable: false),
+                    FullName = table.Column<string>(type: "text", nullable: false),
+                    AvatarUploadedFileId = table.Column<long>(type: "bigint", nullable: true),
+                    TelegramUsername = table.Column<string>(type: "text", nullable: false),
+                    Country = table.Column<string>(type: "text", nullable: true),
+                    PhoneNumber = table.Column<string>(type: "text", nullable: false),
+                    University = table.Column<string>(type: "text", nullable: true),
+                    Department = table.Column<string>(type: "text", nullable: true),
+                    GraduationYear = table.Column<int>(type: "integer", nullable: true),
+                    FavoriteLanguage = table.Column<string>(type: "text", nullable: true),
+                    CvUploadedFileId = table.Column<long>(type: "bigint", nullable: true),
+                    ShortBio = table.Column<string>(type: "text", nullable: true),
+                    LeetCodeHandle = table.Column<string>(type: "text", nullable: true),
+                    HackerrankHandle = table.Column<string>(type: "text", nullable: true),
+                    CodeforcesHandle = table.Column<string>(type: "text", nullable: false),
+                    GitHubHandle = table.Column<string>(type: "text", nullable: true),
+                    LinkedInHandle = table.Column<string>(type: "text", nullable: true),
+                    GroupId = table.Column<long>(type: "bigint", nullable: true)
+                },
+                constraints: table =>
+                {
+                    table.PrimaryKey("PK_UserProfiles", x => x.Id);
+                    table.ForeignKey(
+                        name: "FK_UserProfiles_AspNetUsers_AppUserId",
+                        column: x => x.AppUserId,
+                        principalTable: "AspNetUsers",
+                        principalColumn: "Id",
+                        onDelete: ReferentialAction.Cascade);
+                    table.ForeignKey(
+                        name: "FK_UserProfiles_Files_AvatarUploadedFileId",
+                        column: x => x.AvatarUploadedFileId,
+                        principalTable: "Files",
+                        principalColumn: "Id",
+                        onDelete: ReferentialAction.Cascade);
+                    table.ForeignKey(
+                        name: "FK_UserProfiles_Files_CvUploadedFileId",
+                        column: x => x.CvUploadedFileId,
+                        principalTable: "Files",
+                        principalColumn: "Id",
+                        onDelete: ReferentialAction.Cascade);
+                    table.ForeignKey(
+                        name: "FK_UserProfiles_Groups_GroupId",
+                        column: x => x.GroupId,
+                        principalTable: "Groups",
+                        principalColumn: "Id");
+                });
+
             migrationBuilder.InsertData(
                 table: "AspNetRoles",
                 columns: new[] { "Id", "ConcurrencyStamp", "Name", "NormalizedName" },
@@ -460,7 +482,7 @@ namespace Persistence.Migrations
             migrationBuilder.InsertData(
                 table: "AspNetUsers",
                 columns: new[] { "Id", "AccessFailedCount", "ConcurrencyStamp", "Email", "EmailConfirmed", "LockoutEnabled", "LockoutEnd", "NormalizedEmail", "NormalizedUserName", "PasswordHash", "PhoneNumber", "PhoneNumberConfirmed", "SecurityStamp", "TwoFactorEnabled", "UserName" },
-                values: new object[] { "e6c52d57-24b6-4524-be10-eb7bce4d3217", 0, "404a20b7-279d-46f0-ab4f-93e0394d90b7", "admin@localhost.com", true, false, null, "ADMIN@LOCALHOST.COM", "ADMIN@LOCALHOST.COM", "AQAAAAIAAYagAAAAEHeJ1LMAa9VYSxUgJD8k9p7PQENLX91DTEFnuqqUQxq7pUQ+wnrRQwHYAnldWBRHvA==", null, false, "4c74c19c-1f55-4afd-aeb9-8fe1706b3ba3", false, "admin@localhost.com" });
+                values: new object[] { "e6c52d57-24b6-4524-be10-eb7bce4d3217", 0, "020461a7-c63b-4dd1-ae48-5a13fcc9e7cd", "admin@localhost.com", true, false, null, "ADMIN@LOCALHOST.COM", "ADMIN@LOCALHOST.COM", "AQAAAAIAAYagAAAAEDzx33lgOtWPa8SkVDrtPHWlUC7hTG37zZENz4M80XmZJFb2g5jZ+okho3/1jrg5hg==", null, false, "4b18f06a-06a6-48d2-a4ca-675964e682df", false, "admin@localhost.com" });
 
             migrationBuilder.InsertData(
                 table: "AspNetUserRoles",
@@ -469,8 +491,8 @@ namespace Persistence.Migrations
 
             migrationBuilder.InsertData(
                 table: "UserProfiles",
-                columns: new[] { "Id", "AppUserId", "CodeforcesHandle", "Country", "Cv", "Department", "FavoriteLanguage", "FullName", "GitHubHandle", "GraduationYear", "HackerrankHandle", "LeetCodeHandle", "LinkedInHandle", "PhoneNumber", "ProfilePicture", "ShortBio", "TelegramUsername", "University" },
-                values: new object[] { 1L, "e6c52d57-24b6-4524-be10-eb7bce4d3217", "a2sv", null, null, null, null, "Admin", null, null, null, null, null, "+251937363056", null, null, "a2sv_community_official", null });
+                columns: new[] { "Id", "AppUserId", "AvatarUploadedFileId", "CodeforcesHandle", "Country", "CvUploadedFileId", "Department", "FavoriteLanguage", "FullName", "GitHubHandle", "GraduationYear", "GroupId", "HackerrankHandle", "LeetCodeHandle", "LinkedInHandle", "PhoneNumber", "ShortBio", "TelegramUsername", "University" },
+                values: new object[] { 1L, "e6c52d57-24b6-4524-be10-eb7bce4d3217", null, "a2sv", null, null, null, null, "Admin", null, null, null, null, null, null, "+251937363056", null, "a2sv_community_official", null });
 
             migrationBuilder.CreateIndex(
                 name: "IX_AspNetRoleClaims_RoleId",
@@ -513,6 +535,11 @@ namespace Persistence.Migrations
                 name: "IX_Groups_DivisionId",
                 table: "Groups",
                 column: "DivisionId");
+
+            migrationBuilder.CreateIndex(
+                name: "IX_Notifications_UserId",
+                table: "Notifications",
+                column: "UserId");
 
             migrationBuilder.CreateIndex(
                 name: "IX_Questions_ContestId",
@@ -563,14 +590,26 @@ namespace Persistence.Migrations
                 unique: true);
 
             migrationBuilder.CreateIndex(
-                name: "IX_Waitlists_AppUserId",
-                table: "Waitlists",
-                column: "AppUserId");
+                name: "IX_UserProfiles_AvatarUploadedFileId",
+                table: "UserProfiles",
+                column: "AvatarUploadedFileId",
+                unique: true);
 
             migrationBuilder.CreateIndex(
-                name: "IX_Waitlists_UserId",
+                name: "IX_UserProfiles_CvUploadedFileId",
+                table: "UserProfiles",
+                column: "CvUploadedFileId",
+                unique: true);
+
+            migrationBuilder.CreateIndex(
+                name: "IX_UserProfiles_GroupId",
+                table: "UserProfiles",
+                column: "GroupId");
+
+            migrationBuilder.CreateIndex(
+                name: "IX_Waitlists_AppUserId",
                 table: "Waitlists",
-                column: "UserId",
+                column: "AppUserId",
                 unique: true);
         }
 
@@ -596,12 +635,6 @@ namespace Persistence.Migrations
                 name: "AspNetUserTokens");
 
             migrationBuilder.DropTable(
-                name: "Files");
-
-            migrationBuilder.DropTable(
-                name: "Groups");
-
-            migrationBuilder.DropTable(
                 name: "Notifications");
 
             migrationBuilder.DropTable(
@@ -623,19 +656,25 @@ namespace Persistence.Migrations
                 name: "AspNetRoles");
 
             migrationBuilder.DropTable(
-                name: "Divisions");
-
-            migrationBuilder.DropTable(
                 name: "Questions");
 
             migrationBuilder.DropTable(
                 name: "Steps");
 
             migrationBuilder.DropTable(
+                name: "Files");
+
+            migrationBuilder.DropTable(
+                name: "Groups");
+
+            migrationBuilder.DropTable(
                 name: "AspNetUsers");
 
             migrationBuilder.DropTable(
                 name: "Contests");
+
+            migrationBuilder.DropTable(
+                name: "Divisions");
         }
     }
 }
