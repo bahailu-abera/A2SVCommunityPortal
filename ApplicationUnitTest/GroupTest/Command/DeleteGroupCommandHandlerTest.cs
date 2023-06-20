@@ -1,12 +1,12 @@
-﻿using AutoMapper;
+﻿using Application.Common;
+using Application.Contracts.Persistence;
+using Application.Features.Group.Command;
+using Application.Profiles;
+using Application.UnitTest.Mocks;
+using AutoMapper;
 using MediatR;
 using Moq;
 using Shouldly;
-using Application.UnitTest.Mocks;
-using Application.Profiles;
-using Application.Contracts.Persistence;
-using Application.Features.Groups.Command;
-using Application.Common;
 
 namespace ApplicationUnitTest.GroupTest.Command
 {

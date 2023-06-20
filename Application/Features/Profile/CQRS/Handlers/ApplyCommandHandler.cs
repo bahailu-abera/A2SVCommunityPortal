@@ -47,7 +47,7 @@ namespace Application.Features.Profile.CQRS.Handlers
                 var waitlistDto = new WaitlistDto
                 {
                     Status = "Pending",
-                    UserId = userId
+                    AppUserId = userId
                 };
                 var waitlist = _mapper.Map<Domain.Waitlist>(waitlistDto);
                 waitlist.AppUser = user.AppUser;

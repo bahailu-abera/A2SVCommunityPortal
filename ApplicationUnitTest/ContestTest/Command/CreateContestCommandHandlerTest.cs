@@ -1,4 +1,5 @@
-﻿using Application.Common;
+﻿using System.Globalization;
+using Application.Common;
 using Application.Contracts.Persistence;
 using Application.Features.Contests.Command;
 using Application.Features.Contests.Dto;
@@ -7,7 +8,6 @@ using Application.UnitTest.Mocks;
 using AutoMapper;
 using Moq;
 using Shouldly;
-using System.Globalization;
 
 namespace ApplicationUnitTest.ContestTest.Command
 {

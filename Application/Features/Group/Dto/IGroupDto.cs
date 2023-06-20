@@ -1,4 +1,4 @@
-﻿namespace Application.Features.Groups.Dto
+﻿namespace Application.Features.Group.Dto
 {
     public interface IGroupDto
     {

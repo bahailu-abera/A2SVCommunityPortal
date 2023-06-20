@@ -97,12 +97,15 @@ public class AuthService : IAuthService
 
         var jwtSecurityToken = await _jwtFactory.GenerateToken(user);
 
-        return CommonResponse<LoginResponseDto>.Success(
-            new LoginResponseDto()
+        return new CommonResponse<LoginResponseDto>
+        {
+            IsSuccess = true,
+
+            Value = new LoginResponseDto()
             {
                 User = UserDto.FromUser(user, (await _userManager.GetRolesAsync(user)).First()),
                 Token = new JwtSecurityTokenHandler().WriteToken(jwtSecurityToken)
             }
-        );
+        };
     }
 }

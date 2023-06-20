@@ -1,41 +1,60 @@
-﻿using Application.Features.Groups.Command;
+﻿using Application.Features.Group.Command;
+using Application.Features.Group.Dto;
+using Application.Features.Group.Query;
 using Application.Features.Groups.Dto;
-using Application.Features.Groups.Query;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 
 namespace WebApi.Controllers
 {
-
     public class GroupsController : BaseApiController
     {
-        [HttpGet] //api/Groups
+        [HttpGet]
+        [Authorize("AdminOnly")]
         public async Task<IActionResult> GetGroups()
         {
             return HandleResult(await Mediator.Send(new GetAllGroupQuery()));
         }
 
-
         [HttpGet("{id}")]
+        [Authorize("AdminOnly")]
         public async Task<IActionResult> GetGroup(int id)
         {
             return HandleResult(await Mediator.Send(new GetGroupByIdQuery { Id = id }));
         }
 
-        [HttpPost]
-        public async Task<IActionResult> CreateGroup(CreateGroupDto Group)
+        [HttpPost("add-members")]
+        [Authorize("AdminOnly")]
+        public async Task<IActionResult> AddMembers(AddMembersDto addMembersDto)
         {
-            return HandleResult(await Mediator.Send(new CreateGroupCommand { Group = Group }));
+            return HandleResult(await Mediator.Send(new AddMembersCommand() { AddMembersDto = addMembersDto }));
         }
 
 
-        [HttpPut]
-        public async Task<IActionResult> UpdateGroup(UpdateGroupDto Group)
+        [HttpPost("auto-fill-members")]
+        [Authorize("AdminOnly")]
+        public async Task<IActionResult> AddMembers(AutoFillMembersDto autoFillMembersDto)
         {
-            return HandleResult(await Mediator.Send(new UpdateGroupCommand { Group = Group }));
+            return HandleResult(await Mediator.Send(new AutoFillMembersCommand() { AutoFillMembersDto = autoFillMembersDto }));
+        }
+
+        [HttpPost]
+        [Authorize("AdminOnly")]
+        public async Task<IActionResult> CreateGroup(CreateGroupDto group)
+        {
+            return HandleResult(await Mediator.Send(new CreateGroupCommand { Group = group }));
+        }
+
+        [HttpPut]
+        [Authorize("AdminOnly")]
+        public async Task<IActionResult> UpdateGroup(UpdateGroupDto group)
+        {
+            return HandleResult(await Mediator.Send(new UpdateGroupCommand { Group = group }));
         }
 
         [HttpDelete("{id}")]
-        public async Task<IActionResult> DeleleteGroup(int id)
+        [Authorize("AdminOnly")]
+        public async Task<IActionResult> DeleteGroup(int id)
         {
             return HandleResult(await Mediator.Send(new DeleteGroupCommand { Id = id }));
         }

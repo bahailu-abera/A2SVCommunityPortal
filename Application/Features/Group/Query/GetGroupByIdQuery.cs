@@ -1,10 +1,10 @@
 ﻿using Application.Common;
 using Application.Contracts.Persistence;
-using Application.Features.Groups.Dto;
+using Application.Features.Group.Dto;
 using AutoMapper;
 using MediatR;
 
-namespace Application.Features.Groups.Query
+namespace Application.Features.Group.Query
 {
     public class GetGroupByIdQuery : IRequest<CommonResponse<GroupDto>>
     {
@@ -21,6 +21,7 @@ namespace Application.Features.Groups.Query
             _unitOfWork = unitOfWork;
             _mapper = mapper;
         }
+
         public async Task<CommonResponse<GroupDto>> Handle(GetGroupByIdQuery request, CancellationToken cancellationToken)
         {
             var group = await _unitOfWork.GroupRepo.GetByIdAsync(request.Id);

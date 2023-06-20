@@ -1,6 +1,7 @@
 using Application.Features.Submissions.Command;
 using Application.Features.Submissions.Dto;
 using Application.Features.Submissions.Query;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 
 namespace WebApi.Controllers
@@ -9,13 +10,14 @@ namespace WebApi.Controllers
     public class SubmissionController : BaseApiController
     {
         [HttpGet] //api/Submission
+        [Authorize]
         public async Task<IActionResult> GetRates()
         {
             return HandleResult(await Mediator.Send(new GetAllSubmissionQuery()));
         }
 
-
         [HttpGet("{id}")]
+        [Authorize("AdminOnly")]
         public async Task<IActionResult> GetSubmission(int id)
         {
             return HandleResult(await Mediator.Send(new GetSubmissionByIdQuery { Id = id }));

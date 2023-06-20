@@ -1,7 +1,7 @@
-﻿using Application.Contracts.Persistence;
+﻿using System.Globalization;
+using Application.Contracts.Persistence;
 using Domain;
 using Moq;
-using System.Globalization;
 
 namespace Application.UnitTest.Mocks
 {
@@ -14,14 +14,14 @@ namespace Application.UnitTest.Mocks
                  new Notification
                 {
                     Id = 1,
-                    NotifyTime = DateTime.ParseExact("20/02/2023 00:00", "dd/MM/yyyy hh:mm", CultureInfo.InvariantCulture),
+                    // NotifyTime = DateTime.ParseExact("20/02/2023 00:00", "dd/MM/yyyy hh:mm", CultureInfo.InvariantCulture),
                     Content = "Hello world"
                  },
 
                 new Notification
                 {
                     Id = 2,
-                    NotifyTime = DateTime.ParseExact("20/02/2023 00:00", "dd/MM/yyyy hh:mm", CultureInfo.InvariantCulture),
+                    // NotifyTime = DateTime.ParseExact("20/02/2023 00:00", "dd/MM/yyyy hh:mm", CultureInfo.InvariantCulture),
                     Content = "Hello world"
                  }
             };

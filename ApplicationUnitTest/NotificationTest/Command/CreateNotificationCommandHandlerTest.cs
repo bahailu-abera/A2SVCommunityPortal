@@ -1,4 +1,5 @@
-﻿using Application.Common;
+﻿using System.Globalization;
+using Application.Common;
 using Application.Contracts.Persistence;
 using Application.Features.Notifications.Command;
 using Application.Features.Notifications.Dto;
@@ -8,6 +9,8 @@ using AutoMapper;
 using Moq;
 using Shouldly;
 using System.Globalization;
+using Application.Features.Notification.Command;
+using Application.Features.Notification.Dto;
 
 namespace ApplicationUnitTest.NotificationTest.Command
 {
@@ -35,7 +38,7 @@ namespace ApplicationUnitTest.NotificationTest.Command
 
             _notificationDto = new CreateNotificationDto
             {
-                NotifyTime = DateTime.ParseExact("20/02/2023 00:00", "dd/MM/yyyy hh:mm", CultureInfo.InvariantCulture),
+                // NotifyTime = DateTime.ParseExact("20/02/2023 00:00", "dd/MM/yyyy hh:mm", CultureInfo.InvariantCulture),
                 Content = "Hello world"
             };
 
