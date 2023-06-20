@@ -38,7 +38,7 @@ namespace ApplicationUnitTest.NotificationTest.Command
 
             _notificationDto = new CreateNotificationDto
             {
-                NotifyTime = DateTime.ParseExact("20/02/2023 00:00", "dd/MM/yyyy hh:mm", CultureInfo.InvariantCulture),
+                // NotifyTime = DateTime.ParseExact("20/02/2023 00:00", "dd/MM/yyyy hh:mm", CultureInfo.InvariantCulture),
                 Content = "Hello world"
             };
 

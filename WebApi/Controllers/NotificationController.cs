@@ -1,4 +1,5 @@
 ﻿using System.Security.Claims;
+using Application.Features.Group.Command;
 using Application.Features.Notification.Command;
 using Application.Features.Notification.Dto;
 using Application.Features.Notification.Query;
@@ -10,31 +11,36 @@ using Microsoft.AspNetCore.Mvc;
 
 namespace WebApi.Controllers
 {
-
+    
+    [Authorize]
     public class NotificationsController : BaseApiController
     {
-        // [Authorize]
+        
         [HttpGet]
         public async Task<IActionResult> GetNotifications()
         {
-            // var userId = HttpContext.User.FindFirst(ClaimTypes.NameIdentifier)?.Value;
-            var userId = "e6c52d57-24b6-4524-be10-eb7bce4d3217";
+            var userId = HttpContext.User.FindFirst(ClaimTypes.NameIdentifier)?.Value;
             return HandleResult(await Mediator.Send(new GetAllNotificationQuery() { UserId = userId }));
         }
 
-        [HttpGet("{id}")]
-        public async Task<IActionResult> GetNotification(int id)
-        {
-            return HandleResult(await Mediator.Send(new GetNotificationByIdQuery { Id = id }));
-        }
+        // [HttpGet("{id}")]
+        // public async Task<IActionResult> GetNotification(int id)
+        // {
+        //     return HandleResult(await Mediator.Send(new GetNotificationByIdQuery { Id = id }));
+        // }
         
-        //TODO: Only for show case
+        // [HttpPost]
+        // public async Task<IActionResult> CreateNotification(CreateNotificationDto notification)
+        // {
+        //     return HandleResult(await Mediator.Send(new CreateNotificationCommand { Notification = notification }));
+        // }
+        
         [HttpPost]
-        public async Task<IActionResult> CreateNotification(CreateNotificationDto notification)
+        public async Task<IActionResult> ReadAllNotifications()
         {
-            return HandleResult(await Mediator.Send(new CreateNotificationCommand { Notification = notification }));
+            var userId = HttpContext.User.FindFirst(ClaimTypes.NameIdentifier)?.Value;
+            return HandleResult(await Mediator.Send(new ReadAllNotificationsCommand() { UserId = userId }));
         }
-
 
         // [HttpPut]
         // public async Task<IActionResult> UpdateNotification(UpdateNotificationDto Notification)

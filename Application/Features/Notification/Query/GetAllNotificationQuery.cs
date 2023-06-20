@@ -22,12 +22,10 @@ namespace Application.Features.Notification.Query
             _unitOfWork = unitOfWork;
             _mapper = mapper;
         }
+        
         public async Task<CommonResponse<List<NotificationDto>>> Handle(GetAllNotificationQuery request, CancellationToken cancellationToken)
         {
-            var notifications = await _unitOfWork.NotificationRepo
-                .GetAllAsync()
-                .Where;
-
+            var notifications = await _unitOfWork.NotificationRepo.GetUnreadNotifications(request.UserId);
             var result = _mapper.Map<List<NotificationDto>>(notifications);
             return CommonResponse<List<NotificationDto>>.Success(result);
         }
