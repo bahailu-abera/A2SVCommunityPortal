@@ -14,7 +14,6 @@ namespace WebApi.Controllers
             return HandleResult(await Mediator.Send(new GetAllNotificationQuery()));
         }
 
-
         [HttpGet("{id}")]
         public async Task<IActionResult> GetNotification(int id)
         {
