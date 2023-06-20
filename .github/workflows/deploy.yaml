@@ -27,7 +27,7 @@ jobs:
         with:
           context: .
           push: true
-          tags: brukted/portal-api:latest
+          tags: brukted/a2sv-community-portal:latest
 
       - name: Deploy to Render
         run: |
@@ -38,9 +38,9 @@ jobs:
               "service": {
                 "gitRepo": {
                   "repo": "https://github.com/gadisamenu/CommunityPortal",
-                  "branch": "main"
+                  "branch": "prod"
                 },
-                "buildCommand": "docker build -t brukted/portal-api:latest .",
-                "startCommand": "docker run -p 8080:80 brukted/portal-api:latest"
+                "buildCommand": "docker build -t brukted/a2sv-community-portal:latest .",
+                "startCommand": "docker run -p 8080:80 brukted/a2sv-community-portal:latest"
               }
             }'
