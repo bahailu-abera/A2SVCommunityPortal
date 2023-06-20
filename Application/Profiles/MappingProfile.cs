@@ -4,6 +4,7 @@ using Application.Features.Contests.Dto;
 using Application.Features.Divisions.Dto;
 using Application.Features.Group.Dto;
 using Application.Features.Groups.Dto;
+using Application.Features.Notification.Dto;
 using Application.Features.Notifications.Dto;
 using Application.Features.Profile.DTOs;
 using Application.Features.Questions.Dto;
@@ -66,8 +67,9 @@ namespace Application.Profiles
             #endregion
 
             #region notification mapping
+
             CreateMap<Notification, NotificationDto>()
-                .ReverseMap();
+                .ForMember(dest => dest.Type, opt => opt.MapFrom(src => src.Type.ToString()));
             CreateMap<Notification, UpdateNotificationDto>()
                 .ReverseMap();
             CreateMap<Notification, CreateNotificationDto>()

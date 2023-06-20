@@ -1,8 +1,11 @@
-﻿namespace Application.Features.Notifications.Dto
+﻿using Domain;
+
+namespace Application.Features.Notification.Dto
 {
-    public class CreateNotificationDto : INotificationDto
+    public class CreateNotificationDto
     {
+        public string Title { get; set; }
         public string Content { get; set; }
-        public DateTime NotifyTime { get; set; }
+        public string UserId { get; set; }
     }
 }

@@ -1,13 +1,15 @@
 ﻿using Application.Common;
 using Application.Contracts.Persistence;
+using Application.Features.Notification.Dto;
 using Application.Features.Notifications.Dto;
 using AutoMapper;
 using MediatR;
 
-namespace Application.Features.Notifications.Query
+namespace Application.Features.Notification.Query
 {
     public class GetAllNotificationQuery : IRequest<CommonResponse<List<NotificationDto>>>
     {
+        public string UserId { get; set; }
     }
 
     public class GetAllNotificationQueryHandler : IRequestHandler<GetAllNotificationQuery, CommonResponse<List<NotificationDto>>>
@@ -20,11 +22,11 @@ namespace Application.Features.Notifications.Query
             _unitOfWork = unitOfWork;
             _mapper = mapper;
         }
+        
         public async Task<CommonResponse<List<NotificationDto>>> Handle(GetAllNotificationQuery request, CancellationToken cancellationToken)
         {
-            var notification = await _unitOfWork.NotificationRepo.GetAllAsync();
-
-            var result = _mapper.Map<List<NotificationDto>>(notification);
+            var notifications = await _unitOfWork.NotificationRepo.GetUnreadNotifications(request.UserId);
+            var result = _mapper.Map<List<NotificationDto>>(notifications);
             return CommonResponse<List<NotificationDto>>.Success(result);
         }
     }
