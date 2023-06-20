@@ -18,6 +18,7 @@ namespace Persistence.Repositories
             var notifications =
                 await _dbContext.Notifications
                     .Where(waitlist => (waitlist.UserId == userId) && (waitlist.IsRead == false))
+                    .OrderBy(waitlist => waitlist.DateCreated)
                     .ToListAsync();
 
             return notifications;
