@@ -16,6 +16,7 @@ namespace WebApi.Controllers
         }
 
         [HttpGet("{id}")]
+        [Authorize("AdminOnly")]
         public async Task<IActionResult> GetGroup(int id)
         {
             return HandleResult(await Mediator.Send(new GetGroupByIdQuery { Id = id }));

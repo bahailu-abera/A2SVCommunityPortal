@@ -47,6 +47,7 @@ public class ProfileController : BaseApiController
     }
 
     [HttpGet]
+    [Authorize("AdminOnly")]
     public async Task<ActionResult> GetProfile([FromQuery(Name = "userId")] string userId)
     {
         return HandleResult(await _mediator.Send(new GetUserProfileCommand
@@ -56,7 +57,7 @@ public class ProfileController : BaseApiController
     }
 
     [HttpPost("Apply")]
-    // [Authorize]
+    [Authorize]
     public async Task<ActionResult> Applay()
     {
         return HandleResult(await _mediator.Send(

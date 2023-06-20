@@ -11,7 +11,6 @@ namespace WebApi.Controllers
     {
 
         [HttpGet] //api/Questions
-
         public async Task<IActionResult> GetRates()
         {
             return HandleResult(await Mediator.Send(new GetAllQuestionsQuery()));
@@ -37,7 +36,6 @@ namespace WebApi.Controllers
         }
 
         [HttpDelete("{id}")]
-
         public async Task<IActionResult> DeleteQuestion(int id)
         {
             return HandleResult(await Mediator.Send(new DeleteQuestionCommand { Id = id }));
