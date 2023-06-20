@@ -9,15 +9,6 @@ var builder = WebApplication.CreateBuilder(args);
 
 builder.Configuration.AddEnvironmentVariables("A2SV_PORTAL_");
 
-builder.Services.AddCors(o =>
-{
-    o.AddPolicy("CorsPolicy",
-        corsPolicyBuilder => corsPolicyBuilder.AllowAnyOrigin()
-            .AllowAnyMethod()
-            .AllowAnyHeader());
-});
-
-
 // Configure Identity
 builder.Services.Configure<IdentityOptions>(options =>
 {
@@ -84,7 +75,10 @@ if (app.Environment.IsDevelopment())
 app.UseHttpsRedirection();
 
 app.UseAuthorization();
-
+app.UseCors(x => x
+    .AllowAnyOrigin()
+    .AllowAnyMethod()
+    .AllowAnyHeader());
 app.MapControllers();
 
 app.Run();
