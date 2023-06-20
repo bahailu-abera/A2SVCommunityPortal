@@ -1,10 +1,12 @@
 ﻿using Application.Features.Common;
 
-namespace Application.Features.Groups.Dto
+namespace Application.Features.Group.Dto
 {
-    public class UpdateGroupDto : BaseDto, IGroupDto
+    public class UpdateGroupDto
     {
+        public long Id { get; set; }
         public string Name { get; set; }
-        public List<long> Members { get; set; }
+        public string TelegramLink { get; set; }
+        public long DivisionId { get; set; }
     }
 }

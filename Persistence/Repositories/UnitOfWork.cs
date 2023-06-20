@@ -43,12 +43,7 @@ namespace Persistence.Repositories
 
         public IApplicationRepository ApplicationRepo
         {
-            get
-            {
-                if (_applicationRepository == null)
-                    _applicationRepository = new ApplicationRepository(_dbContext);
-                return _applicationRepository;
-            }
+            get { return _applicationRepository ??= new ApplicationRepository(_dbContext); }
         }
         public IWaitlistRepository WaitlistRepo
         {

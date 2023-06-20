@@ -1,14 +1,14 @@
 
+using Application.Common;
+using Application.Contracts.Persistence;
+using Application.Features.Standings.Command;
+using Application.Features.Standings.Dto;
+using Application.Profiles;
+using Application.UnitTest.Mocks;
 using AutoMapper;
 using MediatR;
 using Moq;
 using Shouldly;
-using Application.Contracts.Persistence;
-using Application.Features.Standings.Dto;
-using Application.Profiles;
-using Application.Features.Standings.Command;
-using Application.UnitTest.Mocks;
-using Application.Common;
 
 namespace ApplicationUnitTest.StandingTest.Command
 {

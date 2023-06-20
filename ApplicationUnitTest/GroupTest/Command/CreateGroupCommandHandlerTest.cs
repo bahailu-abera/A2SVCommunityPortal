@@ -1,6 +1,7 @@
 ﻿using Application.Common;
 using Application.Contracts.Persistence;
-using Application.Features.Groups.Command;
+using Application.Features.Group.Command;
+using Application.Features.Group.Dto;
 using Application.Features.Groups.Dto;
 using Application.Profiles;
 using Application.UnitTest.Mocks;
@@ -35,7 +36,7 @@ namespace ApplicationUnitTest.GroupTest.Command
             _GroupDto = new CreateGroupDto
             {
                 Name = "Group 3",
-                Members = new List<long>()
+                // Members = new List<long>()
             };
 
             _handler = new CreateGroupCommandHandler(_mockUnitOfWork.Object, _mapper);

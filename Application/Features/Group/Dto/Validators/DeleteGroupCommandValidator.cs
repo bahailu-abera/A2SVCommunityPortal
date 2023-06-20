@@ -1,0 +1,15 @@
+using Application.Contracts.Persistence;
+using Application.Features.Group.Command;
+using FluentValidation;
+
+namespace Application.Features.Group.Dto.Validators;
+
+public class DeleteGroupCommandValidator : AbstractValidator<DeleteGroupCommand>
+{
+    public DeleteGroupCommandValidator(IUnitOfWork unitOfWork)
+    {
+        RuleFor(p => p.Id)
+            .MustAsync(async (id, token) => await unitOfWork.GroupRepo.Exists(id))
+            .WithMessage("Group doesn't exist");
+    }
+}

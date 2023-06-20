@@ -12,7 +12,7 @@ namespace Persistence.EntityConfiguration
     {
         public void Configure(EntityTypeBuilder<Waitlist> builder)
         {
-        
+
         }
     }
 }

@@ -31,7 +31,7 @@ namespace ApplicationUnitTest.SubmissionTest.Command
             });
 
             _mapper = mapperConfig.CreateMapper();
-          
+
 
             _SubmissionDto = new CreateSubmissionDto
             {

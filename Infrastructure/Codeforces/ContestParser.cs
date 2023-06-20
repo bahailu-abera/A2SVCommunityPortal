@@ -5,10 +5,10 @@ using HtmlAgilityPack;
 
 namespace Infrastructure.codeforces;
 
-public class ContestParser: IContestParser
+public class ContestParser : IContestParser
 {
     private readonly IContestLoader _contestLoader;
-    
+
     public ContestParser(IContestLoader contestLoader)
     {
         _contestLoader = contestLoader;
@@ -30,12 +30,12 @@ public class ContestParser: IContestParser
         {
             contest.standings.AddRange(GetContestStandings(await _contestLoader.GetStandingsPage(gymId, page)));
         }
-        
+
         for (var page = 1; page <= numberOfStatusPages; ++page)
         {
             contest.status.AddRange(GetContestStatus(await _contestLoader.GetStatusPage(gymId, page)));
         }
-        
+
         return contest;
     }
 
@@ -43,12 +43,12 @@ public class ContestParser: IContestParser
     {
         var htmlDoc = new HtmlDocument();
         htmlDoc.LoadHtml(problemsPage);
-        
+
         var table = htmlDoc.DocumentNode.SelectSingleNode("//*[@id=\"pageContent\"]/div[2]/div[6]/table");
 
         List<string> problems = new();
-        
-        foreach (var row in table.Descendants("tr"))    
+
+        foreach (var row in table.Descendants("tr"))
         {
             var tds = row.Descendants("td").ToList();
             if (tds.Any() && tds[0].InnerText.Trim().Any()) problems.Add(tds[0].InnerText.Trim());
@@ -75,19 +75,19 @@ public class ContestParser: IContestParser
 
         var submissions = htmlDoc.DocumentNode.Descendants()
             .Where(n => n.Attributes["data-submission-id"] != null).ToList();
-        
+
         if (!submissions.Any())
             throw new Exception("No submissions found");
 
         List<SubmissionParsed> contestStatus = new();
-        
-        foreach (var submission in submissions)    
+
+        foreach (var submission in submissions)
         {
             var data = submission.Descendants("td").Select(x => x.InnerText.Trim()).ToList();
-            
+
             if (!data.Any())
                 throw new Exception("No Data found for a submission");
-            
+
             var link = data[0];
             var datetime = DateTime.ParseExact(data[1], "MMM/dd/yyyy HH:mm", CultureInfo.InvariantCulture);
             var handle = data[2].ToLower();
@@ -95,7 +95,7 @@ public class ContestParser: IContestParser
             var verdict = data[5];
 
             contestStatus.Add(new SubmissionParsed()
-                { link = link, datetime = datetime, handle = handle, problem = problem, verdict = verdict });
+            { link = link, datetime = datetime, handle = handle, problem = problem, verdict = verdict });
         }
 
         return contestStatus;
@@ -112,18 +112,18 @@ public class ContestParser: IContestParser
             int dummy;
             return data.Any() && int.TryParse(data[0].InnerText.Trim(), out dummy);
         });
-        
+
         List<StandingParsed> contestStandings = new();
-        
+
         foreach (var standing in standings)
         {
             var data = standing.Descendants("td").ToList();
-            
+
             var rank = int.Parse(data[0].InnerText);
             var handle = data[1].SelectSingleNode("a").InnerText.Trim().ToLower();
             var solved = int.Parse(data[2].InnerText);
-            
-            contestStandings.Add(new StandingParsed(){rank = rank, handle = handle, solved = solved});
+
+            contestStandings.Add(new StandingParsed() { rank = rank, handle = handle, solved = solved });
         }
 
         return contestStandings;

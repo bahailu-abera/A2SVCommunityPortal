@@ -9,8 +9,6 @@ namespace Application.Features.Waitlist.Command
     public class CreateWaitlistCommand : IRequest<CommonResponse<long>>
     {
         public CreateWaitlistDto Waitlist { get; set; }
-
-
     }
 
     public class CreateWaitlistCommandHandler : IRequestHandler<CreateWaitlistCommand, CommonResponse<long>>
