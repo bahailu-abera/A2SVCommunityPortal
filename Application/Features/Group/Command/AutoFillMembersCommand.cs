@@ -3,6 +3,7 @@ using Application.Contracts.Persistence;
 using Application.Features.Group.Dto;
 using Application.Features.Group.Dto.Validators;
 using AutoMapper;
+using Domain.Common;
 using MediatR;
 
 namespace Application.Features.Group.Command;
@@ -32,7 +33,9 @@ public class AutoFillMembersCommandHandler : IRequestHandler<AutoFillMembersComm
         var group = await _unitOfWork.GroupRepo.GetByIdAsync(request.AutoFillMembersDto.Id);
 
         var waitlists = (await _unitOfWork.WaitlistRepo.GetAllAsync())
+            .Where(waitlist => waitlist.Status == WaitlistStatus.Pending)
             .OrderBy(waitlist => waitlist.DateCreated)
+            
             .Take(group.Capacity - group.MembersCount);
 
         foreach (var waitlist in waitlists)
