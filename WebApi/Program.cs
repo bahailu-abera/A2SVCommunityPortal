@@ -37,6 +37,10 @@ builder.Services.ConfigureInfrastructureServices(builder.Configuration);
 builder.Services.AddTransient<IJwtFactory, JwtFactory>();
 builder.Services.AddTransient<IAuthService, AuthService>();
 
+builder.Services.AddAuthorization(options =>
+{
+    options.AddPolicy("AdminOnly", policy => policy.RequireRole("HeadOfEducation"));
+});
 
 builder.Services.AddControllers();
 // Learn more about configuring Swagger/OpenAPI at https://aka.ms/aspnetcore/swashbuckle

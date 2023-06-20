@@ -10,18 +10,21 @@ namespace WebApi.Controllers
     public class GroupsController : BaseApiController
     {
         [HttpGet]
+        [Authorize("AdminOnly")]
         public async Task<IActionResult> GetGroups()
         {
             return HandleResult(await Mediator.Send(new GetAllGroupQuery()));
         }
 
         [HttpGet("{id}")]
+        [Authorize("AdminOnly")]
         public async Task<IActionResult> GetGroup(int id)
         {
             return HandleResult(await Mediator.Send(new GetGroupByIdQuery { Id = id }));
         }
 
         [HttpPost("add-members")]
+        [Authorize("AdminOnly")]
         public async Task<IActionResult> AddMembers(AddMembersDto addMembersDto)
         {
             return HandleResult(await Mediator.Send(new AddMembersCommand() { AddMembersDto = addMembersDto }));
@@ -29,24 +32,28 @@ namespace WebApi.Controllers
 
 
         [HttpPost("auto-fill-members")]
+        [Authorize("AdminOnly")]
         public async Task<IActionResult> AddMembers(AutoFillMembersDto autoFillMembersDto)
         {
             return HandleResult(await Mediator.Send(new AutoFillMembersCommand() { AutoFillMembersDto = autoFillMembersDto }));
         }
 
         [HttpPost]
+        [Authorize("AdminOnly")]
         public async Task<IActionResult> CreateGroup(CreateGroupDto group)
         {
             return HandleResult(await Mediator.Send(new CreateGroupCommand { Group = group }));
         }
 
         [HttpPut]
+        [Authorize("AdminOnly")]
         public async Task<IActionResult> UpdateGroup(UpdateGroupDto group)
         {
             return HandleResult(await Mediator.Send(new UpdateGroupCommand { Group = group }));
         }
 
         [HttpDelete("{id}")]
+        [Authorize("AdminOnly")]
         public async Task<IActionResult> DeleteGroup(int id)
         {
             return HandleResult(await Mediator.Send(new DeleteGroupCommand { Id = id }));
