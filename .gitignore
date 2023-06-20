@@ -489,7 +489,5 @@ $RECYCLE.BIN/
 !.vscode/launch.json
 !.vscode/extensions.json
 
-## Migrations
-*/Migrations/*
-!*/Migrations/AppDbContextModelSnapshot.cs
-../Migrations/*
+# Docker build
+out/

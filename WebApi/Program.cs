@@ -1,7 +1,5 @@
 using Application;
-using Application.Contracts.Identity;
 using Infrastructure;
-using Infrastructure.Identity;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.OpenApi.Models;
 using Persistence;
@@ -9,14 +7,7 @@ using WebApi.Middlewares;
 
 var builder = WebApplication.CreateBuilder(args);
 
-builder.Services.AddCors(o =>
-{
-    o.AddPolicy("CorsPolicy",
-        corsPolicyBuilder => corsPolicyBuilder.AllowAnyOrigin()
-            .AllowAnyMethod()
-            .AllowAnyHeader());
-});
-
+builder.Configuration.AddEnvironmentVariables("A2SV_PORTAL_");
 
 // Configure Identity
 builder.Services.Configure<IdentityOptions>(options =>
@@ -34,9 +25,6 @@ builder.Services.Configure<IdentityOptions>(options =>
 builder.Services.ConfigureApplicationServices();
 builder.Services.ConfigurePersistenceServices(builder.Configuration);
 builder.Services.ConfigureInfrastructureServices(builder.Configuration);
-builder.Services.AddTransient<IJwtFactory, JwtFactory>();
-builder.Services.AddTransient<IAuthService, AuthService>();
-
 builder.Services.AddAuthorization(options =>
 {
     options.AddPolicy("AdminOnly", policy => policy.RequireRole("HeadOfEducation"));
@@ -93,9 +81,11 @@ app.UseMiddleware<ExceptionHandler>();
 
 app.UseHttpsRedirection();
 
-
 app.UseAuthorization();
-
+app.UseCors(x => x
+    .AllowAnyOrigin()
+    .AllowAnyMethod()
+    .AllowAnyHeader());
 app.MapControllers();
 
 app.Run();

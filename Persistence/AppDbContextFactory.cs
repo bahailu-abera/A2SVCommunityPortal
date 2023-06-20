@@ -9,18 +9,14 @@ namespace Persistence
         public AppDbContext CreateDbContext(string[] args)
         {
             IConfigurationRoot configuration = new ConfigurationBuilder()
-             .SetBasePath(Path.Combine(Directory.GetCurrentDirectory(), "../WebApi"))
-             .AddJsonFile("appsettings.json")
-             .Build();
-
+                .AddEnvironmentVariables("A2SV_PORTAL_")
+                .Build();
 
             var builder = new DbContextOptionsBuilder<AppDbContext>();
             var connectionString = configuration.GetConnectionString("AppConnectionString");
-
             builder.UseNpgsql(connectionString);
 
             return new AppDbContext(builder.Options);
-
         }
     }
 }
