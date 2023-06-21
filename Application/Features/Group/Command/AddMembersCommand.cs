@@ -3,6 +3,7 @@ using Application.Contracts.Persistence;
 using Application.Features.Group.Dto;
 using Application.Features.Group.Dto.Validators;
 using AutoMapper;
+using Domain.Common;
 using MediatR;
 
 namespace Application.Features.Group.Command;
@@ -28,13 +29,31 @@ public class AddMembersCommandHandler : IRequestHandler<AddMembersCommand, Commo
         var validator = new AddMembersDtoValidator(_unitOfWork);
         var validationResult = await validator.ValidateAsync(request.AddMembersDto, cancellationToken);
         if (!validationResult.IsValid) return CommonResponse<Unit>.FailureWithError("Validation failed", validationResult.Errors);
+        var flag = true;
 
         foreach (var member in request.AddMembersDto.Members)
-            await _unitOfWork.GroupRepo.AssignGroup(request.AddMembersDto.GroupId, member);
+        {
+            var waitlistMember = await _unitOfWork.WaitlistRepo.GetWaitlistByUserIdAsync(member);
+            if (waitlistMember == null || waitlistMember.Status != WaitlistStatus.Pending)
+            {
+                flag = false;
+                break;
+            }
+        }
 
-        if (await _unitOfWork.SaveAsync() == 0)
-            return CommonResponse<Unit>.Failure("Error while saving changes");
+        if (flag)
+        {
+            foreach (var member in request.AddMembersDto.Members)
+                await _unitOfWork.GroupRepo.AssignGroup(request.AddMembersDto.GroupId, member);
 
-        return CommonResponse<Unit>.Success(new Unit());
+            if (await _unitOfWork.SaveAsync() == 0)
+                return CommonResponse<Unit>.Failure("Error while saving changes");
+
+            return CommonResponse<Unit>.Success(new Unit());
+        }
+        else   
+        {
+            return CommonResponse<Unit>.Failure("Request is not satisifed"); 
+        }       
     }
 }
