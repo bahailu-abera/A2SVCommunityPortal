@@ -1,5 +1,6 @@
 ﻿using Application.Common;
 using Application.Features.ApplicationEntity.Dto;
+using Application.Features.Blogs.Dto;
 using Application.Features.Contests.Dto;
 using Application.Features.Divisions.Dto;
 using Application.Features.Group.Dto;
@@ -35,7 +36,7 @@ namespace Application.Profiles
                 .ForMember(o => o.ProfilePicture, o => o.Ignore());
 
             CreateMap<UploadedFile, UploadedFileDto>().ReverseMap();
-            
+
             #endregion
 
             #region AppUser mappings
@@ -104,15 +105,15 @@ namespace Application.Profiles
 
             #endregion group
 
-            #region question mapping  
+            #region question mapping
 
             CreateMap<Question, QuestionDto>().ReverseMap();
             CreateMap<Question, UpdateQuestionDto>().ReverseMap();
             CreateMap<Question, CreateQuestionDto>().ReverseMap();
 
-            #endregion question 
+            #endregion question
 
-            #region stainding mapping  
+            #region stainding mapping
 
             #region stainding mapping
             CreateMap<Standing, StandingDto>().ReverseMap();
@@ -151,6 +152,12 @@ namespace Application.Profiles
             CreateMap<SubStep, CreateSubStepDto>()
                 .ReverseMap();
             #endregion
+
+            #region Blog mapping
+            CreateMap<Blog, BlogDto>().ReverseMap();
+            CreateMap<Blog, UpdateBlogDto>().ReverseMap();
+            CreateMap<Blog, CreateBlogDto>().ReverseMap();
+            #endregion blog
         }
     }
 }
