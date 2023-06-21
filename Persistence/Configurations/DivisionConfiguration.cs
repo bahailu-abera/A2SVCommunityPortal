@@ -9,8 +9,8 @@ public class DivisionConfiguration : IEntityTypeConfiguration<Division>
     public void Configure(EntityTypeBuilder<Division> builder)
     {
         builder.HasData( 
-            new Division { Level = 1 }, 
-            new Division { Level = 2 },  
-            new Division { Level = 3 });
+            new Division { Id = 1, Level = 1 }, 
+            new Division { Id = 2, Level = 2 },  
+            new Division { Id = 3, Level = 3 });
     }
 }

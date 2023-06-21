@@ -90,15 +90,15 @@ namespace Persistence.Migrations
                         {
                             Id = "e6c52d57-24b6-4524-be10-eb7bce4d3217",
                             AccessFailedCount = 0,
-                            ConcurrencyStamp = "020461a7-c63b-4dd1-ae48-5a13fcc9e7cd",
+                            ConcurrencyStamp = "02a0980c-aa9b-4734-9dce-2e985d634e28",
                             Email = "admin@localhost.com",
                             EmailConfirmed = true,
                             LockoutEnabled = false,
                             NormalizedEmail = "ADMIN@LOCALHOST.COM",
                             NormalizedUserName = "ADMIN@LOCALHOST.COM",
-                            PasswordHash = "AQAAAAIAAYagAAAAEDzx33lgOtWPa8SkVDrtPHWlUC7hTG37zZENz4M80XmZJFb2g5jZ+okho3/1jrg5hg==",
+                            PasswordHash = "AQAAAAIAAYagAAAAEOmFSQDJ+T8cdjArO/7kZePQICH/liBHMTevWIezZigGmDE7zGOoCb2YwTWHmo+37A==",
                             PhoneNumberConfirmed = false,
-                            SecurityStamp = "4b18f06a-06a6-48d2-a4ca-675964e682df",
+                            SecurityStamp = "bfd39761-d1c6-4889-9de8-5fa76bfe1262",
                             TwoFactorEnabled = false,
                             UserName = "admin@localhost.com"
                         });
@@ -177,6 +177,29 @@ namespace Persistence.Migrations
                     b.HasKey("Id");
 
                     b.ToTable("Divisions");
+
+                    b.HasData(
+                        new
+                        {
+                            Id = 1L,
+                            DateCreated = new DateTime(1, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            LastModifiedDate = new DateTime(1, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            Level = 1
+                        },
+                        new
+                        {
+                            Id = 2L,
+                            DateCreated = new DateTime(1, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            LastModifiedDate = new DateTime(1, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            Level = 2
+                        },
+                        new
+                        {
+                            Id = 3L,
+                            DateCreated = new DateTime(1, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            LastModifiedDate = new DateTime(1, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            Level = 3
+                        });
                 });
 
             modelBuilder.Entity("Domain.Group", b =>
