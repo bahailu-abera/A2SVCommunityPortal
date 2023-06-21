@@ -1,6 +1,7 @@
 ﻿using Application.Features.Blogs.Command;
 using Application.Features.Blogs.Dto;
 using Application.Features.Blogs.Query;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 
 namespace WebApi.Controllers
@@ -22,6 +23,7 @@ namespace WebApi.Controllers
         }
 
         [HttpPost]
+        [Authorize("AdminOnly")]
         public async Task<IActionResult> CreateBlog(CreateBlogDto Blog)
         {
             return HandleResult(await Mediator.Send(new CreateBlogCommand { Blog = Blog }));
@@ -29,12 +31,14 @@ namespace WebApi.Controllers
 
 
         [HttpPut]
+        [Authorize("AdminOnly")]
         public async Task<IActionResult> UpdateBlog(UpdateBlogDto Blog)
         {
             return HandleResult(await Mediator.Send(new UpdateBlogCommand { Blog = Blog }));
         }
 
         [HttpDelete("{id}")]
+        [Authorize("AdminOnly")]
         public async Task<IActionResult> DeleteBlog(int id)
         {
             return HandleResult(await Mediator.Send(new DeleteBlogCommand { Id = id }));
