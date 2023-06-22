@@ -14,15 +14,6 @@ namespace Persistence.EntityConfiguration
     {
         public void Configure(EntityTypeBuilder<Waitlist> builder)
         {
-            builder.HasData(
-                SeedUtil.GetUsers().Take(10).Select((user, index) => new Waitlist
-                    {
-                        Id = index + 1,
-                        AppUserId = user["id"]!,
-                        Status = WaitlistStatus.Pending
-                    }
-                )
-            );
         }
     }
 }

@@ -16,14 +16,5 @@ public class UserRoleConfiguration : IEntityTypeConfiguration<IdentityUserRole<s
                 UserId = "e6c52d57-24b6-4524-be10-eb7bce4d3217"
             }
         );
-
-        builder.HasData(
-            SeedUtil.GetUsers().ConvertAll(user => new IdentityUserRole<string>
-            {
-                // Student
-                RoleId = "6123c2b5bf21e81f7ccf9385",
-                UserId = user["id"]!
-            })
-        );
     }
 }
