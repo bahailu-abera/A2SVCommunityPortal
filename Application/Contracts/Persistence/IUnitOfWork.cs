@@ -19,6 +19,7 @@ namespace Application.Contracts.Persistence
         ISubStepRepository SubStepRepo { get; }
         IFileRepository FileRepository { get; }
         UserManager<AppUser> UserManager { get; }
+        IBlogRepository BlogRepo { get; }
         Task<int> SaveAsync();
         void Dispose();
     }
