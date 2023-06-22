@@ -24,5 +24,11 @@ public class SubmissionConfig : IEntityTypeConfiguration<Submission>
             .HasForeignKey(p => p.QuestionId)
             .IsRequired()
             .OnDelete(DeleteBehavior.NoAction);
+
+        builder.HasOne(p => p.AppUser)
+            .WithMany()
+            .HasForeignKey(p => p.AppUserId)
+            .IsRequired()
+            .OnDelete(DeleteBehavior.NoAction);
     }
 }

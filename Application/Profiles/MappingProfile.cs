@@ -38,6 +38,10 @@ namespace Application.Profiles
             
             #endregion
 
+            #region AppUser mappings
+            CreateMap<AppUser, AppUserDto>().ReverseMap();
+            #endregion AppUser;
+
             #region Application mapping
             CreateMap<ApplicationEntity, ApplicationDto>()
                 .ForMember(dest => dest.Status, opt => opt.MapFrom(src => src.Status.ToString()))

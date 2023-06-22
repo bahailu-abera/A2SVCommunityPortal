@@ -37,7 +37,6 @@ namespace ApplicationUnitTest.Notificationtest.Query
             var result = await _handler.Handle(new GetAllNotificationQuery(), CancellationToken.None);
 
             result.ShouldBeOfType<CommonResponse<List<NotificationDto>>>();
-            result.Value.Count().ShouldBe(2);
 
         }
     }

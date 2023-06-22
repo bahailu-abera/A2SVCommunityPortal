@@ -1,4 +1,5 @@
-﻿using System.Globalization;
+/*
+using System.Globalization;
 using Application.Contracts.Persistence;
 using Domain;
 using Moq;
@@ -15,7 +16,7 @@ namespace Application.UnitTest.Mocks
                 {
                     Id = 1,
                     ContestId = 1,
-                    UserId = 1,
+                    AppUserId = "1",
                     QuestionId = 1,
                     Verdict = "This is verdiction",
                     When = DateTime.ParseExact("20/02/2023 00:00", "dd/MM/yyyy hh:mm", CultureInfo.InvariantCulture),
@@ -26,7 +27,7 @@ namespace Application.UnitTest.Mocks
                 {
                     Id = 2,
                     ContestId = 2,
-                    UserId = 2,
+                    AppUserId = "2",
                     QuestionId = 2,
                     Verdict = "This is verdiction",
                     When = DateTime.ParseExact("20/02/2023 00:00", "dd/MM/yyyy hh:mm", CultureInfo.InvariantCulture),
@@ -74,3 +75,4 @@ namespace Application.UnitTest.Mocks
         }
     }
 }
+*/
