@@ -2,16 +2,12 @@ namespace Domain.Common;
 
 public class PaginatedList<T>
 {
-    public PaginatedList(List<T> items, int count, int pageNumber, int pageSize)
+    public PaginatedList(List<T> items, int count)
     {
-        PageNumber = pageNumber;
-        TotalPages = (int)Math.Ceiling(count / (double)pageSize);
         TotalCount = count;
         Items = items;
     }
 
     public List<T> Items { get; }
-    public int PageNumber { get; }
-    public int TotalPages { get; }
     public int TotalCount { get; }
 }

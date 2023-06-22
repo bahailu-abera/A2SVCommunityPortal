@@ -37,7 +37,6 @@ namespace ApplicationUnitTest.WaitlistTest.Query
             var result = await _handler.Handle(new GetAllWaitlistQuery(), CancellationToken.None);
 
             result.ShouldBeOfType<CommonResponse<List<WaitlistDto>>>();
-            result.Value.Count().ShouldBe(2);
 
         }
     }

@@ -6,28 +6,18 @@ using Microsoft.AspNetCore.Mvc;
 
 namespace WebApi.Controllers
 {
-
     public class WaitlistController : BaseApiController
     {
         [HttpGet] //api/Waitlist
         [Authorize("AdminOnly")]
-        public async Task<IActionResult> GetRates()
+        public async Task<IActionResult> GetWaitlists([FromQuery] string searchTerm = "", [FromQuery] int pageNumber = 1, [FromQuery] int pageSize = 10)
         {
-            return HandleResult(await Mediator.Send(new GetAllWaitlistQuery()));
-        }
-
-        [HttpGet("pending-users")]
-        [Authorize("AdminOnly")]
-        public async Task<IActionResult> GetPendingUsers([FromQuery] string searchTerm, [FromQuery] int pageNumber = 1, [FromQuery] int pageSize = 10)
-        {
-            var query = new GetAllUsersInPendingStateQuery
+            return HandleResult(await Mediator.Send(new GetAllWaitlistQuery()
             {
                 SearchTerm = searchTerm,
                 PageNumber = pageNumber,
-                PageSize = pageSize
-            };
-
-            return HandleResult(await Mediator.Send(query));
+                PageSize = pageSize,
+            }));
         }
 
         [HttpGet("{id}")]

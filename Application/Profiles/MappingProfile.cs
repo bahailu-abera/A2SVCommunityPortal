@@ -54,7 +54,6 @@ namespace Application.Profiles
 
             #region waitlist mapping
             CreateMap<Waitlist, WaitlistDto>()
-                .ForMember(dest => dest.Status, opt => opt.MapFrom(src => src.Status.ToString()))
                 .ReverseMap();
 
             CreateMap<Waitlist, UpdateWaitlistDto>()

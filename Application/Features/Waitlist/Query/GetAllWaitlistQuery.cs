@@ -1,35 +1,40 @@
 using Application.Common;
 using Application.Contracts.Persistence;
+using Application.Features.Auth.DTOs;
 using Application.Features.Waitlist.Dto;
 using AutoMapper;
+using Domain.Common;
 using MediatR;
 
 namespace Application.Features.Waitlist.Query
 {
-    public class GetAllWaitlistQuery : IRequest<CommonResponse<List<WaitlistDto>>>
+    public class GetAllWaitlistQuery : IRequest<CommonResponse<PaginatedList<UserInWaitlistDto>>>
     {
-
+        public string SearchTerm { get; set; }
+        public int PageNumber { get; set; }
+        public int PageSize { get; set; }   
     }
 
-    public class GetAllWaitlistQueryHandler : IRequestHandler<GetAllWaitlistQuery, CommonResponse<List<WaitlistDto>>>
+    public class GetAllWaitlistQueryHandler : IRequestHandler<GetAllWaitlistQuery, CommonResponse<PaginatedList<UserInWaitlistDto>>>
     {
-        private readonly IUnitOfWork _unitofwork;
+        private readonly IUnitOfWork _unitOfWork;
         private readonly IMapper _mapper;
 
-        public GetAllWaitlistQueryHandler(IUnitOfWork unitofwork, IMapper mapper)
+        public GetAllWaitlistQueryHandler(IUnitOfWork unitOfWork, IMapper mapper)
         {
-            _unitofwork = unitofwork;
+            _unitOfWork = unitOfWork;
             _mapper = mapper;
         }
-        public async Task<CommonResponse<List<WaitlistDto>>> Handle(GetAllWaitlistQuery request, CancellationToken cancellationToken)
+        public async Task<CommonResponse<PaginatedList<UserInWaitlistDto>>> Handle(GetAllWaitlistQuery request, CancellationToken cancellationToken)
         {
-            var waitlist = await _unitofwork.WaitlistRepo.GetAllAsync();
+            //TODO: Add validation such as pagesize limit
+            
+            var waitlist = await _unitOfWork.WaitlistRepo.GetAllPendingUsers(
+                pageNumber: request.PageNumber,
+                pageSize: request.PageSize, 
+                searchTerm: request.SearchTerm);
 
-            var result = _mapper.Map<List<WaitlistDto>>(waitlist);
-            return CommonResponse<List<WaitlistDto>>.Success(result);
-
+            return CommonResponse<PaginatedList<UserInWaitlistDto>>.Success(waitlist);
         }
     }
-
-
 }
