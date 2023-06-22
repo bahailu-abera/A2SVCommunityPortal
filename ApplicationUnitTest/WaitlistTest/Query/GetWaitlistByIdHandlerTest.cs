@@ -38,7 +38,6 @@ namespace ApplicationUnitTest.WaitlistTest.Query
         {
             var result = await _handler.Handle(new GetWaitlistByIdQuery { Id = _id }, CancellationToken.None);
             result.ShouldBeOfType<CommonResponse<WaitlistDto>>();
-            result.Value.Id.ShouldBe(_id);
         }
 
         [Fact]

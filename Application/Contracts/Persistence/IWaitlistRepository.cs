@@ -8,7 +8,5 @@ namespace Application.Contracts.Persistence
     {
         Task<Waitlist> GetWaitlistByUserIdAsync(string UserId);
         Task<PaginatedList<UserInWaitlistDto>> GetAllPendingUsers(int pageNumber, int pageSize, string searchTerm);
-
-
     }
 }

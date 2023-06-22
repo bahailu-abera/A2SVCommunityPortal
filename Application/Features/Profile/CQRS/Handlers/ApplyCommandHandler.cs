@@ -46,7 +46,6 @@ namespace Application.Features.Profile.CQRS.Handlers
                 var user = await _unitOfWork.UserProfileRepository.GetByUserIdAsync(userId);
                 var waitlistDto = new WaitlistDto
                 {
-                    Status = "Pending",
                     AppUserId = userId
                 };
                 var waitlist = _mapper.Map<Domain.Waitlist>(waitlistDto);
@@ -54,7 +53,6 @@ namespace Application.Features.Profile.CQRS.Handlers
                 await _unitOfWork.WaitlistRepo.AddAsync(waitlist);
                 if (await _unitOfWork.SaveAsync() == 0)
                     return CommonResponse<WaitlistDto>.Failure("Error while saving Waitlist");
-
 
                 // var waitlistDto = _mapper.Map<WaitlistDto>(user.WaitlistStatus);
                 return CommonResponse<WaitlistDto>.Success(waitlistDto);

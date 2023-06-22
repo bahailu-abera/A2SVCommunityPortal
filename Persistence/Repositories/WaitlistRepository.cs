@@ -22,25 +22,22 @@ namespace Persistence.Repositories
 
         public async Task<PaginatedList<UserInWaitlistDto>> GetAllPendingUsers(int pageNumber, int pageSize, string searchTerm)
         {
-
-
+            
             var allWaitListInPendingState = _dbContext.Waitlists
                                             .Include(w => w.AppUser)
                                             .ThenInclude(a => a.UserProfile)
                                             .Where(w => w.Status == WaitlistStatus.Pending)
                                               .AsEnumerable();
 
-            if (!string.IsNullOrWhiteSpace(searchTerm))
+            if (searchTerm.Any())
             {
                 allWaitListInPendingState = allWaitListInPendingState
                                                       .Where(w =>
-                                                           w.AppUser.UserProfile.FullName.Contains(searchTerm, StringComparison.OrdinalIgnoreCase)
-          );
-
+                                                           w.AppUser.UserProfile.FullName.Contains(searchTerm, StringComparison.OrdinalIgnoreCase));
+            
             }
+            
             var count = allWaitListInPendingState.Count();
-
-
 
             var usersInRequiredPage = allWaitListInPendingState
                                     .OrderBy(w => w.DateCreated)
@@ -50,15 +47,12 @@ namespace Persistence.Repositories
                                     {
                                         UserId = w.AppUserId,
                                         FullName = w.AppUser.UserProfile.FullName,
-                                        ProfilePhotoUrl = w.AppUser.UserProfile.ProfilePicture.Url,
+                                        ProfilePhotoUrl = w.AppUser.UserProfile.ProfilePicture?.Url,
                                         WaitlistCreationDate = w.DateCreated,
                                     })
                                     .ToList();
-
-
-
-
-            return new PaginatedList<UserInWaitlistDto>(usersInRequiredPage, count, pageNumber, pageSize);
+            
+            return new PaginatedList<UserInWaitlistDto>(usersInRequiredPage, count);
 
         }
     }
