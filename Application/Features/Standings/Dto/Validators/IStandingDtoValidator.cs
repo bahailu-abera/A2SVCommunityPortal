@@ -8,11 +8,11 @@ namespace Application.Features.Standings.Dto.Validators
         public IStandingDtoValidator()
         {
             RuleFor(s => s.Rank)
-                .NotEmpty().WithMessage("{PropertyName} is required.")
+                .GreaterThanOrEqualTo(0).WithMessage("{PropertyName} must be greater than or equal to 0.")
                 .NotNull();
 
             RuleFor(s => s.QuestionsSolved)
-                .NotEmpty().WithMessage("{PropertyName} is required.")
+                .GreaterThanOrEqualTo(0).WithMessage("{PropertyName} must be greater than or equal to 0.")
                 .NotNull();
         }
     }
