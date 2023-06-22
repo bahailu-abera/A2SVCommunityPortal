@@ -1,4 +1,7 @@
-﻿namespace Application.Contracts.Persistence
+﻿using Domain;
+using Microsoft.AspNetCore.Identity;
+
+namespace Application.Contracts.Persistence
 {
     public interface IUnitOfWork
     {
@@ -14,6 +17,7 @@
         IDivisionRepository DivisionsRepo { get; }
         IStepRepository StepRepo { get; }
         ISubStepRepository SubStepRepo { get; }
+        UserManager<AppUser> UserManager { get; }
         Task<int> SaveAsync();
         void Dispose();
     }

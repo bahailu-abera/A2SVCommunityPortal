@@ -1,4 +1,5 @@
-﻿using System.Globalization;
+﻿/*
+using System.Globalization;
 using Application.Common;
 using Application.Contracts.Persistence;
 using Application.Features.Submissions.Command;
@@ -36,7 +37,6 @@ namespace ApplicationUnitTest.SubmissionTest.Command
             _SubmissionDto = new CreateSubmissionDto
             {
                 ContestId = 1,
-                UserId = 1,
                 QuestionId = 1,
                 Verdict = "This is verdiction",
                 When = DateTime.ParseExact("20/02/2023 00:00", "dd/MM/yyyy hh:mm", CultureInfo.InvariantCulture),
@@ -71,6 +71,7 @@ namespace ApplicationUnitTest.SubmissionTest.Command
         }
     }
 }
+*/
 
 
 

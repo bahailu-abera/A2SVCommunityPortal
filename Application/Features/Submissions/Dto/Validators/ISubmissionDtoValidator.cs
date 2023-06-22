@@ -16,10 +16,10 @@ namespace Application.Features.Submissions.Dto.Validators
                 .MustAsync(async (Id, C) => await _unitOfWork.ContestsRepo.Exists(Id))
                 .WithMessage("{Property Name} not found");
 
-            RuleFor(p => p.UserId)
-                .NotEmpty().NotNull().WithMessage("{PropertyName} is required.");
-            /*.MustAsync(async (Id, C ) => await _unitOfWork.UserManager.Exists(Id))
-            .WithMessage("{Property Name} not found"); */
+            RuleFor(p => p.AppUserId)
+                .NotEmpty().NotNull().WithMessage("{PropertyName} is required.")
+                .MustAsync(async (Id, C ) => await _unitOfWork.UserManager.FindByIdAsync(Id) != null)
+                .WithMessage("{Property Name} not found"); 
 
             RuleFor(p => p.QuestionId)
                 .NotEmpty().NotNull().WithMessage("{PropertyName} is required.")
