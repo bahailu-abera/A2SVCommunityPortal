@@ -1,6 +1,7 @@
 using System.IdentityModel.Tokens.Jwt;
 using Application.Common;
 using Application.Contracts.Identity;
+using Application.Contracts.Persistence;
 using Application.Features.Auth.DTOs;
 using Domain;
 using Microsoft.AspNetCore.Identity;
@@ -12,20 +13,22 @@ public class AuthService : IAuthService
     private readonly IJwtFactory _jwtFactory;
     private readonly SignInManager<AppUser> _signInManager;
     private readonly UserManager<AppUser> _userManager;
+    private readonly IUnitOfWork _unitOfWork;
 
     public AuthService(UserManager<AppUser> userManager,
-        SignInManager<AppUser> signInManager, IJwtFactory jwtFactory)
+        SignInManager<AppUser> signInManager, IJwtFactory jwtFactory, IUnitOfWork unitOfWork)
     {
         _userManager = userManager;
         _jwtFactory = jwtFactory;
         _signInManager = signInManager;
+        _unitOfWork = unitOfWork;
     }
 
     public async Task<CommonResponse<LoginResponseDto>> Login(LoginUserDto authRequest,
         CancellationToken cancellationToken)
     {
         var user = await _userManager.FindByEmailAsync(authRequest.Email);
-
+        
         if (user == null)
             return new CommonResponse<LoginResponseDto>
             {
@@ -48,7 +51,7 @@ public class AuthService : IAuthService
 
         return CommonResponse<LoginResponseDto>.Success(new LoginResponseDto
             {
-                User = UserDto.FromUser(user, (await _userManager.GetRolesAsync(user)).First()),
+                User = await UserDto.FromUserAsync(user, (await _userManager.GetRolesAsync(user)).First(), _unitOfWork),
                 Token = new JwtSecurityTokenHandler().WriteToken(jwtSecurityToken)
             }
         );
@@ -103,7 +106,7 @@ public class AuthService : IAuthService
 
             Value = new LoginResponseDto()
             {
-                User = UserDto.FromUser(user, (await _userManager.GetRolesAsync(user)).First()),
+                User = await UserDto.FromUserAsync(user, (await _userManager.GetRolesAsync(user)).First(), _unitOfWork),
                 Token = new JwtSecurityTokenHandler().WriteToken(jwtSecurityToken)
             }
         };
