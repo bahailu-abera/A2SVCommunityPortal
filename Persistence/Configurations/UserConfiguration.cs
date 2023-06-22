@@ -14,19 +14,6 @@ public class UserConfiguration : IEntityTypeConfiguration<AppUser>
     {
         var hasher = new PasswordHasher<AppUser>();
 
-        builder.HasData(
-            SeedUtil.GetUsers().ConvertAll(user =>
-                new AppUser
-                {
-                    Id = user["id"]!,
-                    Email = user["email"]!,
-                    UserName = user["email"]!,
-                    PasswordHash = hasher.HashPassword(null, user["password"]!),
-                    EmailConfirmed = true,
-                }
-            )
-        );
-
         // TODO: Change to A2SV Community email
         builder.HasData(
             new AppUser
