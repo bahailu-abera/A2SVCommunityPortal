@@ -3,7 +3,7 @@
     public class CreateSubmissionDto : ISubmissionDto
     {
         public long ContestId { get; set; }
-        public long UserId { get; set; }
+        public string AppUserId { get; set; }
         public long QuestionId { get; set; }
         public string Link { get; set; }
         public DateTime When { get; set; }

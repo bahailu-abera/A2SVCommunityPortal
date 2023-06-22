@@ -71,6 +71,7 @@ public static class InfrastructureServicesRegistration
             password: codeforces.Password
         ));
         services.AddScoped<IContestParser, ContestParser>();
+        services.AddScoped<IAppUserAccessor, AppUserAccesssor>();
 
         return services;
     }

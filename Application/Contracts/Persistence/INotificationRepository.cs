@@ -1,4 +1,5 @@
 ﻿using Domain;
+using Domain.Common;
 
 namespace Application.Contracts.Persistence
 {
@@ -6,5 +7,6 @@ namespace Application.Contracts.Persistence
     {
         public Task<List<Notification>> GetUnreadNotifications(string userId);
         public Task MarkAsRead(string userId);
+        public Task<PaginatedList<Notification>> GetAllNotifications(string userId, int pageNumber, int pageSize);
     }
 }

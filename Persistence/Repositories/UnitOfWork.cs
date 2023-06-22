@@ -1,5 +1,7 @@
 ﻿using Application.Contracts.Persistence;
-
+using Domain;
+using Microsoft.AspNetCore.Identity;
+using Microsoft.Extensions.DependencyInjection;
 
 namespace Persistence.Repositories
 {
@@ -20,9 +22,14 @@ namespace Persistence.Repositories
         private IQuestionRepository _questionRepository;
         private IStandingRepository _standingRepository;
         private IDivisionRepository _divisionRepository;
+        private IFileRepository _fileRepository;
+        private UserManager<AppUser> _userManager;
+        private readonly IServiceProvider _services;
+        private IBlogRepository _blogRepository;
 
-        public UnitOfWork(AppDbContext dbContext)
+        public UnitOfWork(AppDbContext dbContext,IServiceProvider services)
         {
+            _services = services;
             _dbContext = dbContext;
         }
 
@@ -140,7 +147,36 @@ namespace Persistence.Repositories
                 return _subStepRepository;
             }
         }
+        public IFileRepository FileRepository {
+            get
+            {
+                if (_fileRepository == null)
+                    _fileRepository = new FileRepository(_dbContext);
+                return _fileRepository;
+            }
+        }
 
+        public UserManager<AppUser> UserManager
+        {
+            get
+            {
+                if (_userManager == null)
+                    _userManager = _services.GetService<UserManager<AppUser>>();
+                return _userManager;
+
+            }
+        }
+
+        public IBlogRepository BlogRepo
+        {
+            get
+            {
+                if (_blogRepository == null)
+                    _blogRepository = new BlogRepository(_dbContext);
+
+                return _blogRepository;
+            }
+        }
         public void Dispose()
         {
             _dbContext.Dispose();

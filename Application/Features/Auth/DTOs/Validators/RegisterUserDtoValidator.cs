@@ -1,10 +1,11 @@
+using Application.Contracts.Persistence;
 using FluentValidation;
 
 namespace Application.Features.Auth.DTOs.Validators;
 
 public class RegisterUserDtoValidator : AbstractValidator<RegisterUserDto>
 {
-    public RegisterUserDtoValidator()
+    public RegisterUserDtoValidator(IUnitOfWork unitOfWork)
     {
         RuleFor(x => x.FullName)
             .NotEmpty().WithMessage("Full name is required")
@@ -20,7 +21,12 @@ public class RegisterUserDtoValidator : AbstractValidator<RegisterUserDto>
 
         RuleFor(x => x.Codeforces)
             .NotEmpty().WithMessage("Codeforces handle is required")
-            .Matches(@"^[a-zA-Z0-9_]{3,24}$").WithMessage("Codeforces handle is not valid");
+            .Matches(@"^[a-zA-Z0-9_]{3,24}$").WithMessage("Codeforces handle is not valid")
+            .MustAsync(async (codeforces, cancellationToken) =>
+                {
+                    return !await unitOfWork.UserProfileRepository.CheckExistingCodeforceAccount(codeforces);
+                }).WithMessage("Codeforces username already exists");
+
 
         RuleFor(x => x.Telegram)
             .NotEmpty().WithMessage("Telegram handle is required")
