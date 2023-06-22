@@ -1,0 +1,44 @@
+﻿using Application.Common;
+using Application.Contracts.Persistence;
+using Application.Features.Blogs.Dto;
+using Application.Features.Blogs.Dto.Validators;
+using AutoMapper;
+using Domain;
+using MediatR;
+
+namespace Application.Features.Blogs.Command
+{
+    public class CreateBlogCommand : IRequest<CommonResponse<long>>
+    {
+        public CreateBlogDto Blog { get; set; }
+    }
+
+    public class CreateBlogCommandHandler : IRequestHandler<CreateBlogCommand, CommonResponse<long>>
+    {
+        private readonly IUnitOfWork _unitOfWork;
+        private readonly IMapper _mapper;
+
+        public CreateBlogCommandHandler(IUnitOfWork unitOfWork, IMapper mapper)
+        {
+            _unitOfWork = unitOfWork;
+            _mapper = mapper;
+        }
+
+        public async Task<CommonResponse<long>> Handle(CreateBlogCommand request, CancellationToken cancellationToken)
+        {
+            var validator = new CreateBlogDtoValidator();
+            var validationResult = await validator.ValidateAsync(request.Blog, cancellationToken);
+            if (!validationResult.IsValid) return CommonResponse<long>.FailureWithError("Validation failed", validationResult.Errors);
+
+            var Blog = _mapper.Map<Blog>(request.Blog);
+            await _unitOfWork.BlogRepo.AddAsync(Blog);
+
+            if (await _unitOfWork.SaveAsync() == 0)
+                return CommonResponse<long>.Failure("Error while saving changes");
+
+            return CommonResponse<long>.Success(Blog.Id);
+
+        }
+    }
+
+}

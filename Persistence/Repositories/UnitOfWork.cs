@@ -25,6 +25,7 @@ namespace Persistence.Repositories
         private IFileRepository _fileRepository;
         private UserManager<AppUser> _userManager;
         private readonly IServiceProvider _services;
+        private IBlogRepository _blogRepository;
 
         public UnitOfWork(AppDbContext dbContext,IServiceProvider services)
         {
@@ -166,6 +167,16 @@ namespace Persistence.Repositories
             }
         }
 
+        public IBlogRepository BlogRepo
+        {
+            get
+            {
+                if (_blogRepository == null)
+                    _blogRepository = new BlogRepository(_dbContext);
+
+                return _blogRepository;
+            }
+        }
         public void Dispose()
         {
             _dbContext.Dispose();
