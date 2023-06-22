@@ -17,6 +17,7 @@ namespace Application.Contracts.Persistence
         IDivisionRepository DivisionsRepo { get; }
         IStepRepository StepRepo { get; }
         ISubStepRepository SubStepRepo { get; }
+        IFileRepository FileRepository { get; }
         UserManager<AppUser> UserManager { get; }
         Task<int> SaveAsync();
         void Dispose();

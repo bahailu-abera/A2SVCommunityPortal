@@ -22,6 +22,7 @@ namespace Persistence.Repositories
         private IQuestionRepository _questionRepository;
         private IStandingRepository _standingRepository;
         private IDivisionRepository _divisionRepository;
+        private IFileRepository _fileRepository;
         private UserManager<AppUser> _userManager;
         private readonly IServiceProvider _services;
 
@@ -143,6 +144,14 @@ namespace Persistence.Repositories
                     _subStepRepository = new SubStepRepository(_dbContext);
 
                 return _subStepRepository;
+            }
+        }
+        public IFileRepository FileRepository {
+            get
+            {
+                if (_fileRepository == null)
+                    _fileRepository = new FileRepository(_dbContext);
+                return _fileRepository;
             }
         }
 

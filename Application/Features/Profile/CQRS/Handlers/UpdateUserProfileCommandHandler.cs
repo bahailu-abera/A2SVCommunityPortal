@@ -53,12 +53,19 @@ public class UpdateUserProfileCommandHandler : IRequestHandler<UpdateUserProfile
         if (request.UpdateUserProfileDto.Cv is IFormFile)
         {
             var cv_result = await _fileUploader.Upload(request.UpdateUserProfileDto.Cv);
-            profile.Cv = new UploadedFile { Url = cv_result.Url, Type = cv_result.Type, PublicId = cv_result.PublicId };
+            var uploadedFile =  new UploadedFile { Url = cv_result.Url, Type = cv_result.Type, PublicId = cv_result.PublicId };
+            uploadedFile = await _unitOfWork.FileRepository.AddAsync(uploadedFile);
+
+            profile.Cv = uploadedFile;
+            profile.CvUploadedFileId = uploadedFile.Id;
         }
         if (request.UpdateUserProfileDto.ProfilePicture is IFormFile)
         {
             var pr_result = await _fileUploader.Upload(request.UpdateUserProfileDto.ProfilePicture);
-            profile.ProfilePicture = new UploadedFile { Url = pr_result.Url, Type = pr_result.Type, PublicId = pr_result.PublicId };
+            var uploadedFile = new UploadedFile { Url = pr_result.Url, Type = pr_result.Type, PublicId = pr_result.PublicId };
+            uploadedFile = await _unitOfWork.FileRepository.AddAsync(uploadedFile);
+            profile.AvatarUploadedFileId = uploadedFile.Id;
+            profile.ProfilePicture = uploadedFile;
         }
         _unitOfWork.UserProfileRepository.UpdateAsync(profile);
 
