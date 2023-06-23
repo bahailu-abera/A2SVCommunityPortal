@@ -6,6 +6,6 @@ namespace Application.Contracts.Persistence
     {
         Task<List<Standing>> GetStandingsByContestAsync(long contestId);
         Task<List<Standing>> GetStandingsByUserId(string userId);
-
+        int GetStandingsCountByUserId(string userId);
     }
 }
