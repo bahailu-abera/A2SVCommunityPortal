@@ -30,8 +30,9 @@ namespace Application.Profiles
 
             #region UserProfile Mappings
             CreateMap<UserProfile, UserProfileDto>()
-                .ForMember(o => o.CvUrl, o => o.MapFrom(o => o.Cv  != null? o.Cv.Url:null))
-                .ForMember(o => o.CvUrl, o => o.MapFrom(o => o.Cv  != null? o.Cv.Url:null));
+                .ForMember(o => o.Cv, o => o.MapFrom(o => o.Cv  != null? o.Cv.Url:null))
+                .ForMember(o => o.ProfilePicture, o => o.MapFrom(o => o.ProfilePicture  != null? o.ProfilePicture.Url:null));
+                
             CreateMap<UpdateUserProfileDto, UserProfile>()
                 .ForMember(o => o.Cv, o => o.Ignore())
                 .ForMember(o => o.ProfilePicture, o => o.Ignore());

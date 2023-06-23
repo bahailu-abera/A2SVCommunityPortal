@@ -7,7 +7,6 @@ public class UserProfileDto
 {
     public string FullName { get; set; }
     public string Email { get; set; }
-    public long? AvatarUploadedFileId { get; set; }
     public string TelegramUsername { get; set; }
     public string? Country { get; set; }
     public string PhoneNumber { get; set; }
@@ -21,6 +20,6 @@ public class UserProfileDto
     public string CodeforcesHandle { get; set; }
     public string? GitHubHandle { get; set; }
     public string? LinkedInHandle { get; set; }
-    public string? ProfilePictureUrl { get; set; }
-    public string? CvUrl { get; set; }
+    public string? ProfilePicture { get; set; }
+    public string? Cv { get; set; }
 }

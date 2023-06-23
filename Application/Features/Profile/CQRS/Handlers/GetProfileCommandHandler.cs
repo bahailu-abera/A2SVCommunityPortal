@@ -34,17 +34,6 @@ public class
         var profile = await _userProfileRepository.GetByUserIdAsync(request.UserId);
         var profileDto = _mapper.Map<UserProfileDto>(profile);
         profileDto.Email = user.Email;
-
-      /*  /if (profileDto.ProfilePicture != null)
-        {
-            profileDto.ProfilePictureUrl = profileDto.ProfilePicture.Url;
-        }
-
-        if (profileDto.Cv != null)
-        {
-            profileDto.CvUrl = profileDto.Cv.Url;
-        }*/
-
         return CommonResponse<UserProfileDto>.Success(profileDto);
     }
 }
