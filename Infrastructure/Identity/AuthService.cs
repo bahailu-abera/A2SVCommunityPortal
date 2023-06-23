@@ -109,6 +109,6 @@ public class AuthService : IAuthService
                 User = await UserDto.FromUserAsync(user, (await _userManager.GetRolesAsync(user)).First(), _unitOfWork),
                 Token = new JwtSecurityTokenHandler().WriteToken(jwtSecurityToken)
             }
-        );
+        };
     }
 }
