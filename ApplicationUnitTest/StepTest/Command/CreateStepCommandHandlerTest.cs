@@ -1,4 +1,3 @@
-
 using Application.Common;
 using Application.Contracts.Persistence;
 using Application.Features.Steps.Command;
@@ -22,10 +21,7 @@ namespace ApplicationUnitTest.StepTest.Command
         {
             _mockUnitOfWork = MockUnitOfWork.GetUnitOfWork();
 
-            var mapperConfig = new MapperConfiguration(c =>
-            {
-                c.AddProfile<MappingProfile>();
-            });
+            var mapperConfig = new MapperConfiguration(c => { c.AddProfile<MappingProfile>(); });
 
             _mapper = mapperConfig.CreateMapper();
             _stepDto = new CreateStepDto

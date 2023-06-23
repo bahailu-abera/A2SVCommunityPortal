@@ -4,7 +4,6 @@ using Application.Features.Blogs.Dto;
 using Application.Features.Contests.Dto;
 using Application.Features.Divisions.Dto;
 using Application.Features.Group.Dto;
-using Application.Features.Groups.Dto;
 using Application.Features.Notification.Dto;
 using Application.Features.Notifications.Dto;
 using Application.Features.Profile.DTOs;
@@ -30,7 +29,10 @@ namespace Application.Profiles
             #endregion
 
             #region UserProfile Mappings
-            CreateMap<UserProfile, UserProfileDto>().ReverseMap();
+            CreateMap<UserProfile, UserProfileDto>()
+                .ForMember(o => o.Cv, o => o.MapFrom(o => o.Cv  != null? o.Cv.Url:null))
+                .ForMember(o => o.ProfilePicture, o => o.MapFrom(o => o.ProfilePicture  != null? o.ProfilePicture.Url:null));
+                
             CreateMap<UpdateUserProfileDto, UserProfile>()
                 .ForMember(o => o.Cv, o => o.Ignore())
                 .ForMember(o => o.ProfilePicture, o => o.Ignore());

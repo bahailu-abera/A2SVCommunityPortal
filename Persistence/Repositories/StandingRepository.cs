@@ -8,10 +8,12 @@ namespace Persistence.Repositories
     public class StandingRepository : GenericRepository<Standing>, IStandingRepository
     {
         private readonly AppDbContext _dbContext;
+
         public StandingRepository(AppDbContext dbContext) : base(dbContext)
         {
             _dbContext = dbContext;
         }
+
         public async Task<List<Standing>> GetStandingsByContestAsync(long contestId)
         {
             return await _dbContext.Standings
@@ -26,6 +28,11 @@ namespace Persistence.Repositories
                 .Where(s => s.User != null)
                 .ToListAsync();
             return standings;
+        }
+
+        public int GetStandingsCountByUserId(string userId)
+        {
+            return _dbContext.Standings.Count(t => t.UserId == userId);
         }
     }
 }

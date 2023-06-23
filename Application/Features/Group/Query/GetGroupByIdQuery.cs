@@ -1,6 +1,7 @@
 ﻿using Application.Common;
 using Application.Contracts.Persistence;
 using Application.Features.Group.Dto;
+using Application.Features.Profile.DTOs;
 using AutoMapper;
 using MediatR;
 
@@ -22,10 +23,13 @@ namespace Application.Features.Group.Query
             _mapper = mapper;
         }
 
-        public async Task<CommonResponse<GroupDto>> Handle(GetGroupByIdQuery request, CancellationToken cancellationToken)
+        public async Task<CommonResponse<GroupDto>> Handle(GetGroupByIdQuery request,
+            CancellationToken cancellationToken)
         {
             var group = await _unitOfWork.GroupRepo.GetByIdAsync(request.Id);
+            var groupMembers = await _unitOfWork.GroupRepo.GetMembersOfGroup(request.Id);
             var result = _mapper.Map<GroupDto>(group);
+            result.Members = groupMembers.ConvertAll(member => _mapper.Map<UserProfileDto>(member));
             return CommonResponse<GroupDto>.Success(result);
         }
     }
