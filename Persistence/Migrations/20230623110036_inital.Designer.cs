@@ -12,8 +12,13 @@ using Persistence;
 namespace Persistence.Migrations
 {
     [DbContext(typeof(AppDbContext))]
+<<<<<<<< HEAD:Persistence/Migrations/20230623110036_inital.Designer.cs
     [Migration("20230623110036_inital")]
     partial class inital
+========
+    [Migration("20230623113404_initial")]
+    partial class initial
+>>>>>>>> 0d98fc8 (fix(backend-dawit)fix-group-delete):Persistence/Migrations/20230623113404_initial.Designer.cs
     {
         /// <inheritdoc />
         protected override void BuildTargetModel(ModelBuilder modelBuilder)
@@ -93,15 +98,25 @@ namespace Persistence.Migrations
                         {
                             Id = "e6c52d57-24b6-4524-be10-eb7bce4d3217",
                             AccessFailedCount = 0,
+<<<<<<<< HEAD:Persistence/Migrations/20230623110036_inital.Designer.cs
                             ConcurrencyStamp = "1aa3d514-1e07-4742-9d7f-05a3f3e90319",
+========
+                            ConcurrencyStamp = "0d4337b1-eba5-4198-ad6c-b507ff0db473",
+>>>>>>>> 0d98fc8 (fix(backend-dawit)fix-group-delete):Persistence/Migrations/20230623113404_initial.Designer.cs
                             Email = "admin@localhost.com",
                             EmailConfirmed = true,
                             LockoutEnabled = false,
                             NormalizedEmail = "ADMIN@LOCALHOST.COM",
                             NormalizedUserName = "ADMIN@LOCALHOST.COM",
+<<<<<<<< HEAD:Persistence/Migrations/20230623110036_inital.Designer.cs
                             PasswordHash = "AQAAAAIAAYagAAAAEAcUI+4hcKo9uFUegKPTIzc8YoxrHzW3CA4W+T5ZefSUGIo8AJm0s6RblApzFT1D+g==",
                             PhoneNumberConfirmed = false,
                             SecurityStamp = "caa3427f-9245-456a-9907-4a8a961b4e64",
+========
+                            PasswordHash = "AQAAAAIAAYagAAAAEM3YUZqZk+c5uHl4anKUgde1EsjYxAmoYrRCQ90XqRyo3eLv7/BHIgDKmyNNoVul6A==",
+                            PhoneNumberConfirmed = false,
+                            SecurityStamp = "412f307a-81b3-4fee-9671-4c4958bcb8c0",
+>>>>>>>> 0d98fc8 (fix(backend-dawit)fix-group-delete):Persistence/Migrations/20230623113404_initial.Designer.cs
                             TwoFactorEnabled = false,
                             UserName = "admin@localhost.com"
                         });
@@ -300,41 +315,6 @@ namespace Persistence.Migrations
                     b.HasIndex("UserId");
 
                     b.ToTable("Notifications");
-
-                    b.HasData(
-                        new
-                        {
-                            Id = 1L,
-                            Content = "Notification Content 1",
-                            DateCreated = new DateTime(1, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
-                            IsRead = false,
-                            LastModifiedDate = new DateTime(1, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
-                            Title = "Notification Title 1",
-                            Type = 0,
-                            UserId = "e6c52d57-24b6-4524-be10-eb7bce4d3217"
-                        },
-                        new
-                        {
-                            Id = 2L,
-                            Content = "Notification Content 2",
-                            DateCreated = new DateTime(1, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
-                            IsRead = false,
-                            LastModifiedDate = new DateTime(1, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
-                            Title = "Notification Title 2",
-                            Type = 0,
-                            UserId = "e6c52d57-24b6-4524-be10-eb7bce4d3217"
-                        },
-                        new
-                        {
-                            Id = 3L,
-                            Content = "Notification Content 3",
-                            DateCreated = new DateTime(1, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
-                            IsRead = false,
-                            LastModifiedDate = new DateTime(1, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
-                            Title = "Notification Title 3",
-                            Type = 0,
-                            UserId = "e6c52d57-24b6-4524-be10-eb7bce4d3217"
-                        });
                 });
 
             modelBuilder.Entity("Domain.Question", b =>
@@ -922,7 +902,8 @@ namespace Persistence.Migrations
 
                     b.HasOne("Domain.Group", "Group")
                         .WithMany("Members")
-                        .HasForeignKey("GroupId");
+                        .HasForeignKey("GroupId")
+                        .OnDelete(DeleteBehavior.SetNull);
 
                     b.Navigation("AppUser");
 

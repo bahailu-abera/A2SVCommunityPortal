@@ -17,5 +17,10 @@ public class UserProfileConfig : IEntityTypeConfiguration<UserProfile>
             .WithOne()
             .HasForeignKey<UserProfile>(p => p.AvatarUploadedFileId)
             .OnDelete(DeleteBehavior.Cascade);
+
+        builder.HasOne(u => u.Group)
+        .WithMany(g => g.Members)
+        .HasForeignKey(u => u.GroupId)
+        .OnDelete(DeleteBehavior.SetNull);
     }
 }

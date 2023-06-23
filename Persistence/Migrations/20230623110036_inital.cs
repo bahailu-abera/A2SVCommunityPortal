@@ -9,7 +9,11 @@ using Npgsql.EntityFrameworkCore.PostgreSQL.Metadata;
 namespace Persistence.Migrations
 {
     /// <inheritdoc />
+<<<<<<<< HEAD:Persistence/Migrations/20230623110036_inital.cs
     public partial class inital : Migration
+========
+    public partial class initial : Migration
+>>>>>>>> 0d98fc8 (fix(backend-dawit)fix-group-delete):Persistence/Migrations/20230623113404_initial.cs
     {
         /// <inheritdoc />
         protected override void Up(MigrationBuilder migrationBuilder)
@@ -487,7 +491,8 @@ namespace Persistence.Migrations
                         name: "FK_UserProfiles_Groups_GroupId",
                         column: x => x.GroupId,
                         principalTable: "Groups",
-                        principalColumn: "Id");
+                        principalColumn: "Id",
+                        onDelete: ReferentialAction.SetNull);
                 });
 
             migrationBuilder.InsertData(
@@ -502,7 +507,11 @@ namespace Persistence.Migrations
             migrationBuilder.InsertData(
                 table: "AspNetUsers",
                 columns: new[] { "Id", "AccessFailedCount", "ConcurrencyStamp", "Email", "EmailConfirmed", "LockoutEnabled", "LockoutEnd", "NormalizedEmail", "NormalizedUserName", "PasswordHash", "PhoneNumber", "PhoneNumberConfirmed", "SecurityStamp", "TwoFactorEnabled", "UserName" },
+<<<<<<<< HEAD:Persistence/Migrations/20230623110036_inital.cs
                 values: new object[] { "e6c52d57-24b6-4524-be10-eb7bce4d3217", 0, "1aa3d514-1e07-4742-9d7f-05a3f3e90319", "admin@localhost.com", true, false, null, "ADMIN@LOCALHOST.COM", "ADMIN@LOCALHOST.COM", "AQAAAAIAAYagAAAAEAcUI+4hcKo9uFUegKPTIzc8YoxrHzW3CA4W+T5ZefSUGIo8AJm0s6RblApzFT1D+g==", null, false, "caa3427f-9245-456a-9907-4a8a961b4e64", false, "admin@localhost.com" });
+========
+                values: new object[] { "e6c52d57-24b6-4524-be10-eb7bce4d3217", 0, "0d4337b1-eba5-4198-ad6c-b507ff0db473", "admin@localhost.com", true, false, null, "ADMIN@LOCALHOST.COM", "ADMIN@LOCALHOST.COM", "AQAAAAIAAYagAAAAEM3YUZqZk+c5uHl4anKUgde1EsjYxAmoYrRCQ90XqRyo3eLv7/BHIgDKmyNNoVul6A==", null, false, "412f307a-81b3-4fee-9671-4c4958bcb8c0", false, "admin@localhost.com" });
+>>>>>>>> 0d98fc8 (fix(backend-dawit)fix-group-delete):Persistence/Migrations/20230623113404_initial.cs
 
             migrationBuilder.InsertData(
                 table: "Divisions",
@@ -518,16 +527,6 @@ namespace Persistence.Migrations
                 table: "AspNetUserRoles",
                 columns: new[] { "RoleId", "UserId" },
                 values: new object[] { "6123c2c9bf21e81f7ccf9386", "e6c52d57-24b6-4524-be10-eb7bce4d3217" });
-
-            migrationBuilder.InsertData(
-                table: "Notifications",
-                columns: new[] { "Id", "Content", "DateCreated", "IsRead", "LastModifiedDate", "Title", "Type", "UserId" },
-                values: new object[,]
-                {
-                    { 1L, "Notification Content 1", new DateTime(1, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified), false, new DateTime(1, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified), "Notification Title 1", 0, "e6c52d57-24b6-4524-be10-eb7bce4d3217" },
-                    { 2L, "Notification Content 2", new DateTime(1, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified), false, new DateTime(1, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified), "Notification Title 2", 0, "e6c52d57-24b6-4524-be10-eb7bce4d3217" },
-                    { 3L, "Notification Content 3", new DateTime(1, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified), false, new DateTime(1, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified), "Notification Title 3", 0, "e6c52d57-24b6-4524-be10-eb7bce4d3217" }
-                });
 
             migrationBuilder.InsertData(
                 table: "UserProfiles",
