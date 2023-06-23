@@ -28,7 +28,7 @@ public class AuthService : IAuthService
         CancellationToken cancellationToken)
     {
         var user = await _userManager.FindByEmailAsync(authRequest.Email);
-        
+
         if (user == null)
             return new CommonResponse<LoginResponseDto>
             {
@@ -109,6 +109,6 @@ public class AuthService : IAuthService
                 User = await UserDto.FromUserAsync(user, (await _userManager.GetRolesAsync(user)).First(), _unitOfWork),
                 Token = new JwtSecurityTokenHandler().WriteToken(jwtSecurityToken)
             }
-        };
+        );
     }
 }

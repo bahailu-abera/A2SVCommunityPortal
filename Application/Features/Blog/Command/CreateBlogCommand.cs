@@ -2,6 +2,7 @@
 using Application.Contracts.Persistence;
 using Application.Features.Blogs.Dto;
 using Application.Features.Blogs.Dto.Validators;
+using Application.Features.Notification.Dto;
 using AutoMapper;
 using Domain;
 using MediatR;
@@ -33,10 +34,25 @@ namespace Application.Features.Blogs.Command
             var Blog = _mapper.Map<Blog>(request.Blog);
             await _unitOfWork.BlogRepo.AddAsync(Blog);
 
-            if (await _unitOfWork.SaveAsync() == 0)
-                return CommonResponse<long>.Failure("Error while saving changes");
+            var users = _unitOfWork.UserManager.Users;
 
-            return CommonResponse<long>.Success(Blog.Id);
+            foreach(var user in users)
+            {
+                var notification = new Domain.Notification()
+                {
+                    Title = Blog.Title,
+                    UserId = user.Id,
+                    Content = Blog.Description
+                };
+
+                await _unitOfWork.NotificationRepo.AddAsync(notification);
+
+            }
+
+            if (await _unitOfWork.SaveAsync() > 0)
+                return CommonResponse<long>.Success(Blog.Id);
+
+            return CommonResponse<long>.Failure("Error while saving changes");
 
         }
     }
