@@ -35,12 +35,28 @@ public class AutoFillMembersCommandHandler : IRequestHandler<AutoFillMembersComm
         var waitlists = (await _unitOfWork.WaitlistRepo.GetAllAsync())
             .Where(waitlist => waitlist.Status == WaitlistStatus.Pending)
             .OrderBy(waitlist => waitlist.DateCreated)
-            
+
             .Take(group.Capacity - group.MembersCount);
 
         foreach (var waitlist in waitlists)
         {
             await _unitOfWork.GroupRepo.AssignGroup(request.AutoFillMembersDto.Id, waitlist.AppUserId);
+
+            // update waitlist status to accepted 
+            var waitlistMember = await _unitOfWork.WaitlistRepo.GetWaitlistByUserIdAsync(waitlist.AppUserId);
+            waitlistMember.Status = WaitlistStatus.Accepted;
+            _unitOfWork.WaitlistRepo.UpdateAsync(waitlistMember);
+
+            // Create a notification for the user
+            var notification = new Domain.Notification
+            {
+                Title = "Group Assignment",
+                Content = $"You have been assigned to the group '{group.Name}'.",
+                // User = await _unitOfWork.AppUserRepo.GetByIdAsync(waitlist.AppUserId),
+                UserId = waitlist.AppUserId
+            };
+
+            await _unitOfWork.NotificationRepo.AddAsync(notification);
         }
 
         if (await _unitOfWork.SaveAsync() == 0)

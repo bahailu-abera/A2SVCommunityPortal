@@ -47,12 +47,17 @@ public class AddMembersCommandHandler : IRequestHandler<AddMembersCommand, Commo
             {
                 await _unitOfWork.GroupRepo.AssignGroup(request.AddMembersDto.GroupId, member);
 
+                // update waitlist status to accepted 
+                var waitlistMember = await _unitOfWork.WaitlistRepo.GetWaitlistByUserIdAsync(member);
+                waitlistMember.Status = WaitlistStatus.Accepted;
+                _unitOfWork.WaitlistRepo.UpdateAsync(waitlistMember);
 
                 // Create and save a notification for each member
                 var notification = new Domain.Notification
                 {
                     Title = "New Group Membership",
-                    Content = "You have been added to a group.",
+                    Content = "You have been assigned to a group.",
+
                     UserId = member
                 };
 
@@ -67,7 +72,7 @@ public class AddMembersCommandHandler : IRequestHandler<AddMembersCommand, Commo
         }
         else
         {
-            return CommonResponse<Unit>.Failure("Request is not satisifed");
+            return CommonResponse<Unit>.Failure("This user has been added to a group or not in a waitlist");
         }
     }
 }
