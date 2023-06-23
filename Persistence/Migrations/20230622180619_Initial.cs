@@ -9,7 +9,7 @@ using Npgsql.EntityFrameworkCore.PostgreSQL.Metadata;
 namespace Persistence.Migrations
 {
     /// <inheritdoc />
-    public partial class Yeab : Migration
+    public partial class Initial : Migration
     {
         /// <inheritdoc />
         protected override void Up(MigrationBuilder migrationBuilder)
@@ -66,6 +66,22 @@ namespace Persistence.Migrations
                 constraints: table =>
                 {
                     table.PrimaryKey("PK_AspNetUsers", x => x.Id);
+                });
+
+            migrationBuilder.CreateTable(
+                name: "Blogs",
+                columns: table => new
+                {
+                    Id = table.Column<long>(type: "bigint", nullable: false)
+                        .Annotation("Npgsql:ValueGenerationStrategy", NpgsqlValueGenerationStrategy.IdentityByDefaultColumn),
+                    Title = table.Column<string>(type: "text", nullable: true),
+                    Description = table.Column<string>(type: "text", nullable: true),
+                    DateCreated = table.Column<DateTime>(type: "timestamp without time zone", nullable: false),
+                    LastModifiedDate = table.Column<DateTime>(type: "timestamp without time zone", nullable: false)
+                },
+                constraints: table =>
+                {
+                    table.PrimaryKey("PK_Blogs", x => x.Id);
                 });
 
             migrationBuilder.CreateTable(
@@ -394,7 +410,7 @@ namespace Persistence.Migrations
                     Id = table.Column<long>(type: "bigint", nullable: false)
                         .Annotation("Npgsql:ValueGenerationStrategy", NpgsqlValueGenerationStrategy.IdentityByDefaultColumn),
                     ContestId = table.Column<long>(type: "bigint", nullable: false),
-                    UserId = table.Column<long>(type: "bigint", nullable: false),
+                    AppUserId = table.Column<string>(type: "text", nullable: false),
                     QuestionId = table.Column<long>(type: "bigint", nullable: false),
                     Link = table.Column<string>(type: "text", nullable: true),
                     When = table.Column<DateTime>(type: "timestamp without time zone", nullable: false),
@@ -405,6 +421,11 @@ namespace Persistence.Migrations
                 constraints: table =>
                 {
                     table.PrimaryKey("PK_Submissions", x => x.Id);
+                    table.ForeignKey(
+                        name: "FK_Submissions_AspNetUsers_AppUserId",
+                        column: x => x.AppUserId,
+                        principalTable: "AspNetUsers",
+                        principalColumn: "Id");
                     table.ForeignKey(
                         name: "FK_Submissions_Contests_ContestId",
                         column: x => x.ContestId,
@@ -482,7 +503,7 @@ namespace Persistence.Migrations
             migrationBuilder.InsertData(
                 table: "AspNetUsers",
                 columns: new[] { "Id", "AccessFailedCount", "ConcurrencyStamp", "Email", "EmailConfirmed", "LockoutEnabled", "LockoutEnd", "NormalizedEmail", "NormalizedUserName", "PasswordHash", "PhoneNumber", "PhoneNumberConfirmed", "SecurityStamp", "TwoFactorEnabled", "UserName" },
-                values: new object[] { "e6c52d57-24b6-4524-be10-eb7bce4d3217", 0, "975d6c1b-9e9f-4f7a-b4b2-d8b310ec1060", "admin@localhost.com", true, false, null, "ADMIN@LOCALHOST.COM", "ADMIN@LOCALHOST.COM", "AQAAAAIAAYagAAAAEMOdrnFNVNEZ7nhfftIwK73hEqUikbilP7McyY86xa4ZwX+jB82T5AeS1Lpr0pnHBA==", null, false, "6feb8f12-ede1-405b-b614-88fdabc1a222", false, "admin@localhost.com" });
+                values: new object[] { "e6c52d57-24b6-4524-be10-eb7bce4d3217", 0, "4d1db3d4-2566-43d8-8b3e-8c7293d5700e", "admin@localhost.com", true, false, null, "ADMIN@LOCALHOST.COM", "ADMIN@LOCALHOST.COM", "AQAAAAIAAYagAAAAEOJfxCsVMPqC9d9niF25Ld4ZJ0zD4xck4pGgxm9BBpt1fiw2a9Soiq+R80HeYvUJpw==", null, false, "ba679050-3b03-4de3-b297-cfa124412a5a", false, "admin@localhost.com" });
 
             migrationBuilder.InsertData(
                 table: "Divisions",
@@ -589,6 +610,11 @@ namespace Persistence.Migrations
                 unique: true);
 
             migrationBuilder.CreateIndex(
+                name: "IX_Submissions_AppUserId",
+                table: "Submissions",
+                column: "AppUserId");
+
+            migrationBuilder.CreateIndex(
                 name: "IX_Submissions_ContestId",
                 table: "Submissions",
                 column: "ContestId");
@@ -653,6 +679,9 @@ namespace Persistence.Migrations
 
             migrationBuilder.DropTable(
                 name: "AspNetUserTokens");
+
+            migrationBuilder.DropTable(
+                name: "Blogs");
 
             migrationBuilder.DropTable(
                 name: "Notifications");

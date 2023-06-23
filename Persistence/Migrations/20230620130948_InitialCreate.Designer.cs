@@ -12,8 +12,8 @@ using Persistence;
 namespace Persistence.Migrations
 {
     [DbContext(typeof(AppDbContext))]
-    [Migration("20230622130235_Yeab")]
-    partial class Yeab
+    [Migration("20230620130948_InitialCreate")]
+    partial class InitialCreate
     {
         /// <inheritdoc />
         protected override void BuildTargetModel(ModelBuilder modelBuilder)
@@ -93,15 +93,15 @@ namespace Persistence.Migrations
                         {
                             Id = "e6c52d57-24b6-4524-be10-eb7bce4d3217",
                             AccessFailedCount = 0,
-                            ConcurrencyStamp = "975d6c1b-9e9f-4f7a-b4b2-d8b310ec1060",
+                            ConcurrencyStamp = "020461a7-c63b-4dd1-ae48-5a13fcc9e7cd",
                             Email = "admin@localhost.com",
                             EmailConfirmed = true,
                             LockoutEnabled = false,
                             NormalizedEmail = "ADMIN@LOCALHOST.COM",
                             NormalizedUserName = "ADMIN@LOCALHOST.COM",
-                            PasswordHash = "AQAAAAIAAYagAAAAEMOdrnFNVNEZ7nhfftIwK73hEqUikbilP7McyY86xa4ZwX+jB82T5AeS1Lpr0pnHBA==",
+                            PasswordHash = "AQAAAAIAAYagAAAAEDzx33lgOtWPa8SkVDrtPHWlUC7hTG37zZENz4M80XmZJFb2g5jZ+okho3/1jrg5hg==",
                             PhoneNumberConfirmed = false,
-                            SecurityStamp = "6feb8f12-ede1-405b-b614-88fdabc1a222",
+                            SecurityStamp = "4b18f06a-06a6-48d2-a4ca-675964e682df",
                             TwoFactorEnabled = false,
                             UserName = "admin@localhost.com"
                         });
@@ -180,29 +180,6 @@ namespace Persistence.Migrations
                     b.HasKey("Id");
 
                     b.ToTable("Divisions");
-
-                    b.HasData(
-                        new
-                        {
-                            Id = 1L,
-                            DateCreated = new DateTime(1, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
-                            LastModifiedDate = new DateTime(1, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
-                            Level = 1
-                        },
-                        new
-                        {
-                            Id = 2L,
-                            DateCreated = new DateTime(1, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
-                            LastModifiedDate = new DateTime(1, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
-                            Level = 2
-                        },
-                        new
-                        {
-                            Id = 3L,
-                            DateCreated = new DateTime(1, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
-                            LastModifiedDate = new DateTime(1, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
-                            Level = 3
-                        });
                 });
 
             modelBuilder.Entity("Domain.Group", b =>
@@ -275,41 +252,6 @@ namespace Persistence.Migrations
                     b.HasIndex("UserId");
 
                     b.ToTable("Notifications");
-
-                    b.HasData(
-                        new
-                        {
-                            Id = 1L,
-                            Content = "Notification Content 1",
-                            DateCreated = new DateTime(1, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
-                            IsRead = false,
-                            LastModifiedDate = new DateTime(1, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
-                            Title = "Notification Title 1",
-                            Type = 0,
-                            UserId = "e6c52d57-24b6-4524-be10-eb7bce4d3217"
-                        },
-                        new
-                        {
-                            Id = 2L,
-                            Content = "Notification Content 2",
-                            DateCreated = new DateTime(1, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
-                            IsRead = false,
-                            LastModifiedDate = new DateTime(1, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
-                            Title = "Notification Title 2",
-                            Type = 0,
-                            UserId = "e6c52d57-24b6-4524-be10-eb7bce4d3217"
-                        },
-                        new
-                        {
-                            Id = 3L,
-                            Content = "Notification Content 3",
-                            DateCreated = new DateTime(1, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
-                            IsRead = false,
-                            LastModifiedDate = new DateTime(1, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
-                            Title = "Notification Title 3",
-                            Type = 0,
-                            UserId = "e6c52d57-24b6-4524-be10-eb7bce4d3217"
-                        });
                 });
 
             modelBuilder.Entity("Domain.Question", b =>

@@ -12,8 +12,8 @@ using Persistence;
 namespace Persistence.Migrations
 {
     [DbContext(typeof(AppDbContext))]
-    [Migration("20230622072733_InitialMigration")]
-    partial class InitialMigration
+    [Migration("20230622180619_Initial")]
+    partial class Initial
     {
         /// <inheritdoc />
         protected override void BuildTargetModel(ModelBuilder modelBuilder)
@@ -93,15 +93,15 @@ namespace Persistence.Migrations
                         {
                             Id = "e6c52d57-24b6-4524-be10-eb7bce4d3217",
                             AccessFailedCount = 0,
-                            ConcurrencyStamp = "119e2f2f-6187-4838-bc70-bb545323c821",
+                            ConcurrencyStamp = "4d1db3d4-2566-43d8-8b3e-8c7293d5700e",
                             Email = "admin@localhost.com",
                             EmailConfirmed = true,
                             LockoutEnabled = false,
                             NormalizedEmail = "ADMIN@LOCALHOST.COM",
                             NormalizedUserName = "ADMIN@LOCALHOST.COM",
-                            PasswordHash = "AQAAAAIAAYagAAAAEO8J1vhsyKl/0mhZYx0vargaZb8E2fNBj08NsJzIWY98eLzMiMXEbYOrG5o21RQ/vA==",
+                            PasswordHash = "AQAAAAIAAYagAAAAEOJfxCsVMPqC9d9niF25Ld4ZJ0zD4xck4pGgxm9BBpt1fiw2a9Soiq+R80HeYvUJpw==",
                             PhoneNumberConfirmed = false,
-                            SecurityStamp = "e692ec10-9899-40ff-87d5-38b93a582eac",
+                            SecurityStamp = "ba679050-3b03-4de3-b297-cfa124412a5a",
                             TwoFactorEnabled = false,
                             UserName = "admin@localhost.com"
                         });
@@ -300,6 +300,41 @@ namespace Persistence.Migrations
                     b.HasIndex("UserId");
 
                     b.ToTable("Notifications");
+
+                    b.HasData(
+                        new
+                        {
+                            Id = 1L,
+                            Content = "Notification Content 1",
+                            DateCreated = new DateTime(1, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            IsRead = false,
+                            LastModifiedDate = new DateTime(1, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            Title = "Notification Title 1",
+                            Type = 0,
+                            UserId = "e6c52d57-24b6-4524-be10-eb7bce4d3217"
+                        },
+                        new
+                        {
+                            Id = 2L,
+                            Content = "Notification Content 2",
+                            DateCreated = new DateTime(1, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            IsRead = false,
+                            LastModifiedDate = new DateTime(1, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            Title = "Notification Title 2",
+                            Type = 0,
+                            UserId = "e6c52d57-24b6-4524-be10-eb7bce4d3217"
+                        },
+                        new
+                        {
+                            Id = 3L,
+                            Content = "Notification Content 3",
+                            DateCreated = new DateTime(1, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            IsRead = false,
+                            LastModifiedDate = new DateTime(1, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            Title = "Notification Title 3",
+                            Type = 0,
+                            UserId = "e6c52d57-24b6-4524-be10-eb7bce4d3217"
+                        });
                 });
 
             modelBuilder.Entity("Domain.Question", b =>
@@ -445,6 +480,10 @@ namespace Persistence.Migrations
 
                     NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<long>("Id"));
 
+                    b.Property<string>("AppUserId")
+                        .IsRequired()
+                        .HasColumnType("text");
+
                     b.Property<long>("ContestId")
                         .HasColumnType("bigint");
 
@@ -460,9 +499,6 @@ namespace Persistence.Migrations
                     b.Property<long>("QuestionId")
                         .HasColumnType("bigint");
 
-                    b.Property<long>("UserId")
-                        .HasColumnType("bigint");
-
                     b.Property<string>("Verdict")
                         .HasColumnType("text");
 
@@ -470,6 +506,8 @@ namespace Persistence.Migrations
                         .HasColumnType("timestamp without time zone");
 
                     b.HasKey("Id");
+
+                    b.HasIndex("AppUserId");
 
                     b.HasIndex("ContestId");
 
@@ -842,6 +880,12 @@ namespace Persistence.Migrations
 
             modelBuilder.Entity("Domain.Submission", b =>
                 {
+                    b.HasOne("Domain.AppUser", "AppUser")
+                        .WithMany()
+                        .HasForeignKey("AppUserId")
+                        .OnDelete(DeleteBehavior.NoAction)
+                        .IsRequired();
+
                     b.HasOne("Domain.Contest", "Contest")
                         .WithMany()
                         .HasForeignKey("ContestId")
@@ -853,6 +897,8 @@ namespace Persistence.Migrations
                         .HasForeignKey("QuestionId")
                         .OnDelete(DeleteBehavior.NoAction)
                         .IsRequired();
+
+                    b.Navigation("AppUser");
 
                     b.Navigation("Contest");
 
