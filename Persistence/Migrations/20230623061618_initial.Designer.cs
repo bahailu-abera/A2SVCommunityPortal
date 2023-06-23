@@ -12,8 +12,13 @@ using Persistence;
 namespace Persistence.Migrations
 {
     [DbContext(typeof(AppDbContext))]
+<<<<<<<< HEAD:Persistence/Migrations/20230623061618_initial.Designer.cs
     [Migration("20230623061618_initial")]
     partial class initial
+========
+    [Migration("20230622115701_InitialCreate")]
+    partial class InitialCreate
+>>>>>>>> fe6ffce7dfb097d284fa20ca0154f4d277289212:Persistence/Migrations/20230622115701_InitialCreate.Designer.cs
     {
         /// <inheritdoc />
         protected override void BuildTargetModel(ModelBuilder modelBuilder)
@@ -93,6 +98,7 @@ namespace Persistence.Migrations
                         {
                             Id = "f3ed2dcd-fbb3-4545-85ca-4709c0624818",
                             AccessFailedCount = 0,
+<<<<<<<< HEAD:Persistence/Migrations/20230623061618_initial.Designer.cs
                             ConcurrencyStamp = "f8114286-3532-4ba0-9d88-54bf497611cd",
                             Email = "jmyrick0@edublogs.org",
                             EmailConfirmed = true,
@@ -100,6 +106,15 @@ namespace Persistence.Migrations
                             PasswordHash = "AQAAAAIAAYagAAAAEEDqQdOk+WmtoKUtECMbQmzkTkyAIqMNeQ8lGyyitPfJLarALHVgkn6ZOJLU6E+Ocg==",
                             PhoneNumberConfirmed = false,
                             SecurityStamp = "5f5be510-11c5-4a7a-b88a-46100b5a0634",
+========
+                            ConcurrencyStamp = "de63fc58-8d15-4302-8c8b-d7faedc0e4cc",
+                            Email = "jmyrick0@edublogs.org",
+                            EmailConfirmed = true,
+                            LockoutEnabled = false,
+                            PasswordHash = "AQAAAAIAAYagAAAAEPeH4GCUlVq0cYOp3ARhuIE2Xwy944doYoU5MSFgSToXSK/QP/WFud5RP1PKI9bfRQ==",
+                            PhoneNumberConfirmed = false,
+                            SecurityStamp = "d71a1c1f-dfaf-49f2-839d-9c5f60c91985",
+>>>>>>>> fe6ffce7dfb097d284fa20ca0154f4d277289212:Persistence/Migrations/20230622115701_InitialCreate.Designer.cs
                             TwoFactorEnabled = false,
                             UserName = "jmyrick0@edublogs.org"
                         },
@@ -107,6 +122,7 @@ namespace Persistence.Migrations
                         {
                             Id = "31c1d68b-c465-4883-8387-9d9cacac22f0",
                             AccessFailedCount = 0,
+<<<<<<<< HEAD:Persistence/Migrations/20230623061618_initial.Designer.cs
                             ConcurrencyStamp = "84d1270c-11e2-42c9-b210-90e6dd2ecf2e",
                             Email = "jringham1@skyrock.com",
                             EmailConfirmed = true,
@@ -114,6 +130,15 @@ namespace Persistence.Migrations
                             PasswordHash = "AQAAAAIAAYagAAAAEK533eMocF0ernqlfYdZFFK5InZFDHLPjNOMDhHzuABYCiKzGkwG2JzZBzZWTWMw4A==",
                             PhoneNumberConfirmed = false,
                             SecurityStamp = "b718104d-8ab7-4c28-82d8-2742f3a2c459",
+========
+                            ConcurrencyStamp = "2e65d721-46bb-48fc-a3db-74058d2a7832",
+                            Email = "jringham1@skyrock.com",
+                            EmailConfirmed = true,
+                            LockoutEnabled = false,
+                            PasswordHash = "AQAAAAIAAYagAAAAEAn08gfZwTFpJPD8Hti1C11yUMOpQdb/95QrZbLGOa9Jza5I6ALzUbOhKA0yH5+GiQ==",
+                            PhoneNumberConfirmed = false,
+                            SecurityStamp = "bd6f9ed0-d72e-426f-b96a-d9f84b4f174a",
+>>>>>>>> fe6ffce7dfb097d284fa20ca0154f4d277289212:Persistence/Migrations/20230622115701_InitialCreate.Designer.cs
                             TwoFactorEnabled = false,
                             UserName = "jringham1@skyrock.com"
                         },
@@ -121,6 +146,7 @@ namespace Persistence.Migrations
                         {
                             Id = "541fd999-f49c-4bd9-a779-78001287765f",
                             AccessFailedCount = 0,
+<<<<<<<< HEAD:Persistence/Migrations/20230623061618_initial.Designer.cs
                             ConcurrencyStamp = "eef861e6-5dee-4e3b-934f-da1247dced4e",
                             Email = "jsmales2@webeden.co.uk",
                             EmailConfirmed = true,
@@ -128,6 +154,15 @@ namespace Persistence.Migrations
                             PasswordHash = "AQAAAAIAAYagAAAAEGQnIqJCLvlmSPAXXCjnuwdS14nCQI5jvY3dBO58vflZg7fZFmsaqYQZonyxBbazAQ==",
                             PhoneNumberConfirmed = false,
                             SecurityStamp = "12767c3a-c11e-4298-bb1c-d27298240432",
+========
+                            ConcurrencyStamp = "7fe4eecf-1d94-4adc-a90f-926c15320ce1",
+                            Email = "jsmales2@webeden.co.uk",
+                            EmailConfirmed = true,
+                            LockoutEnabled = false,
+                            PasswordHash = "AQAAAAIAAYagAAAAEFAtn/j4K2luxd1NI6ilhMT1WbAZrJj0luSiUjthz9jPCyqbRD2iyLig7cHiTkvSig==",
+                            PhoneNumberConfirmed = false,
+                            SecurityStamp = "d24c2a08-6cdb-48da-b026-7ab1ede86ada",
+>>>>>>>> fe6ffce7dfb097d284fa20ca0154f4d277289212:Persistence/Migrations/20230622115701_InitialCreate.Designer.cs
                             TwoFactorEnabled = false,
                             UserName = "jsmales2@webeden.co.uk"
                         },
@@ -135,6 +170,7 @@ namespace Persistence.Migrations
                         {
                             Id = "c3b94c40-d5c3-45d9-b6fb-6035a05b1daf",
                             AccessFailedCount = 0,
+<<<<<<<< HEAD:Persistence/Migrations/20230623061618_initial.Designer.cs
                             ConcurrencyStamp = "b40cdc1f-033c-414f-ad49-718c87d9d450",
                             Email = "hwitt3@creativecommons.org",
                             EmailConfirmed = true,
@@ -142,6 +178,15 @@ namespace Persistence.Migrations
                             PasswordHash = "AQAAAAIAAYagAAAAEFRun75hGIzpjqBWE0QA5nXw3jWpExZkB56hHSs72rV7Ujz0OlTV/4g7iQgc8eWVrg==",
                             PhoneNumberConfirmed = false,
                             SecurityStamp = "6d251543-3cc3-4386-b5f1-1a933b01f350",
+========
+                            ConcurrencyStamp = "31d40ba1-c1ad-4519-ab31-1b5ca15430ee",
+                            Email = "hwitt3@creativecommons.org",
+                            EmailConfirmed = true,
+                            LockoutEnabled = false,
+                            PasswordHash = "AQAAAAIAAYagAAAAEFTJh9t3YufKw5jxMypbqJenq9WXzfV6YEt0NvbAKHsA4WuzP/5LJi8rVVsejoqfVw==",
+                            PhoneNumberConfirmed = false,
+                            SecurityStamp = "cedd6cb5-375f-4fdf-8d1a-2c828fc4d0d8",
+>>>>>>>> fe6ffce7dfb097d284fa20ca0154f4d277289212:Persistence/Migrations/20230622115701_InitialCreate.Designer.cs
                             TwoFactorEnabled = false,
                             UserName = "hwitt3@creativecommons.org"
                         },
@@ -149,6 +194,7 @@ namespace Persistence.Migrations
                         {
                             Id = "3d610054-1ffb-48ae-9198-94d62c1e428e",
                             AccessFailedCount = 0,
+<<<<<<<< HEAD:Persistence/Migrations/20230623061618_initial.Designer.cs
                             ConcurrencyStamp = "03f744d8-dd99-4c6e-ba58-1986c4ee9e5a",
                             Email = "vsimpkin4@elpais.com",
                             EmailConfirmed = true,
@@ -156,6 +202,15 @@ namespace Persistence.Migrations
                             PasswordHash = "AQAAAAIAAYagAAAAEKxvLgQC6Rhm5Cy1nQdRYTNPIsSrPFdn6WiqHJqBwBm4q3bJepJ5XCpCAOtujXc1Jw==",
                             PhoneNumberConfirmed = false,
                             SecurityStamp = "7e6324b9-c1f8-442d-a401-70845786121a",
+========
+                            ConcurrencyStamp = "d3b30e21-5648-4245-8996-687a0679d685",
+                            Email = "vsimpkin4@elpais.com",
+                            EmailConfirmed = true,
+                            LockoutEnabled = false,
+                            PasswordHash = "AQAAAAIAAYagAAAAEOVcrbon3TnbTiG/qV1Yx9HbZGILS83uurt8weORcZnX1Wvj2AC4aetA1fWl0yvgKw==",
+                            PhoneNumberConfirmed = false,
+                            SecurityStamp = "4a2b8c37-0afe-4c21-b41f-650fb454f350",
+>>>>>>>> fe6ffce7dfb097d284fa20ca0154f4d277289212:Persistence/Migrations/20230622115701_InitialCreate.Designer.cs
                             TwoFactorEnabled = false,
                             UserName = "vsimpkin4@elpais.com"
                         },
@@ -163,6 +218,7 @@ namespace Persistence.Migrations
                         {
                             Id = "51004c20-8451-40af-92a7-86d6ce8bc432",
                             AccessFailedCount = 0,
+<<<<<<<< HEAD:Persistence/Migrations/20230623061618_initial.Designer.cs
                             ConcurrencyStamp = "940c02fc-faa8-44c9-8091-ee8dfd4bffb9",
                             Email = "kcarrington5@163.com",
                             EmailConfirmed = true,
@@ -170,6 +226,15 @@ namespace Persistence.Migrations
                             PasswordHash = "AQAAAAIAAYagAAAAEB3W3/VLLLNNrxPG4lLO1H89JaI2MuwBFFjexXREHriuusGtLvrlVSXkfdgzMIRebw==",
                             PhoneNumberConfirmed = false,
                             SecurityStamp = "06f3a1b4-0782-46f9-a32a-9bcb1c8cd061",
+========
+                            ConcurrencyStamp = "8596e336-bc27-4ee3-9581-031d6a58020d",
+                            Email = "kcarrington5@163.com",
+                            EmailConfirmed = true,
+                            LockoutEnabled = false,
+                            PasswordHash = "AQAAAAIAAYagAAAAEAQqYMT2GN3Dfa0yd6OkbTmC25mUgpebAp77tdJ+lHbSBOvYnA2QuyB9YBHeZppUrA==",
+                            PhoneNumberConfirmed = false,
+                            SecurityStamp = "9d80e961-fd6d-4d9e-88cb-8094fc7eb30d",
+>>>>>>>> fe6ffce7dfb097d284fa20ca0154f4d277289212:Persistence/Migrations/20230622115701_InitialCreate.Designer.cs
                             TwoFactorEnabled = false,
                             UserName = "kcarrington5@163.com"
                         },
@@ -177,6 +242,7 @@ namespace Persistence.Migrations
                         {
                             Id = "9c46ab79-52e6-4c40-ada0-09653f370f3b",
                             AccessFailedCount = 0,
+<<<<<<<< HEAD:Persistence/Migrations/20230623061618_initial.Designer.cs
                             ConcurrencyStamp = "608d4375-ba56-4b71-a37b-a4361e5f5b10",
                             Email = "dspere6@artisteer.com",
                             EmailConfirmed = true,
@@ -184,6 +250,15 @@ namespace Persistence.Migrations
                             PasswordHash = "AQAAAAIAAYagAAAAEBS7LX7WDPv+7hcWkr+qzOntCdDyu7Q2tGzr4AC8ld6utoo5DXr4uJEKNxjs3W9UvA==",
                             PhoneNumberConfirmed = false,
                             SecurityStamp = "e12e1249-2398-4963-8721-dd54de923e06",
+========
+                            ConcurrencyStamp = "cfb4eaba-b081-4a32-9392-2788760d3202",
+                            Email = "dspere6@artisteer.com",
+                            EmailConfirmed = true,
+                            LockoutEnabled = false,
+                            PasswordHash = "AQAAAAIAAYagAAAAEAevhDE/vNdS6uZCIPyoUC73upHq4zLm5E54KHuIOrGRHvkk5lHXdYIuQb7fhuJ1Gg==",
+                            PhoneNumberConfirmed = false,
+                            SecurityStamp = "7bb97a10-1d75-4fe5-b4d3-5728c44bc486",
+>>>>>>>> fe6ffce7dfb097d284fa20ca0154f4d277289212:Persistence/Migrations/20230622115701_InitialCreate.Designer.cs
                             TwoFactorEnabled = false,
                             UserName = "dspere6@artisteer.com"
                         },
@@ -191,6 +266,7 @@ namespace Persistence.Migrations
                         {
                             Id = "3a94b9e9-dbae-4bbb-a704-22db0e7e416d",
                             AccessFailedCount = 0,
+<<<<<<<< HEAD:Persistence/Migrations/20230623061618_initial.Designer.cs
                             ConcurrencyStamp = "b5c39319-7e7c-4b94-8444-dd1c5aff17c4",
                             Email = "cdeakins7@slashdot.org",
                             EmailConfirmed = true,
@@ -198,6 +274,15 @@ namespace Persistence.Migrations
                             PasswordHash = "AQAAAAIAAYagAAAAEDz+y+DzNloaIIL6zxyT22pxNplbqHI5RQDk2KQtjbKSGe9G08+kHgNRutOTeA63iQ==",
                             PhoneNumberConfirmed = false,
                             SecurityStamp = "c3f6736b-f86d-453d-b6b5-c5c26d709c7d",
+========
+                            ConcurrencyStamp = "a9019b70-40e3-4f8b-9eea-88ae5077aaff",
+                            Email = "cdeakins7@slashdot.org",
+                            EmailConfirmed = true,
+                            LockoutEnabled = false,
+                            PasswordHash = "AQAAAAIAAYagAAAAEBl79PSN3LL/xpoTfpeazavrxUzxu9LcT0EA2zk4o4D3rtvsuL84ibfZ3RowabmiAw==",
+                            PhoneNumberConfirmed = false,
+                            SecurityStamp = "a11086be-7d5d-4edc-a5eb-239cfb4d895e",
+>>>>>>>> fe6ffce7dfb097d284fa20ca0154f4d277289212:Persistence/Migrations/20230622115701_InitialCreate.Designer.cs
                             TwoFactorEnabled = false,
                             UserName = "cdeakins7@slashdot.org"
                         },
@@ -205,6 +290,7 @@ namespace Persistence.Migrations
                         {
                             Id = "9eedbdcb-8be5-409a-97e5-877123342df9",
                             AccessFailedCount = 0,
+<<<<<<<< HEAD:Persistence/Migrations/20230623061618_initial.Designer.cs
                             ConcurrencyStamp = "e696713d-74c7-4996-a924-46582fa42ead",
                             Email = "lloney8@istockphoto.com",
                             EmailConfirmed = true,
@@ -212,6 +298,15 @@ namespace Persistence.Migrations
                             PasswordHash = "AQAAAAIAAYagAAAAEG9kWbCQOp7FcZ1+zPwIwuf2RTBVtLLHEWvlLE2IqzJY+dPmwh0KGOl+/b1bWfcSsg==",
                             PhoneNumberConfirmed = false,
                             SecurityStamp = "9a26f5c1-c6ce-47fd-89c3-1d00f37022f0",
+========
+                            ConcurrencyStamp = "39db92e6-9fb9-4c66-af4e-9e0508fd1ecf",
+                            Email = "lloney8@istockphoto.com",
+                            EmailConfirmed = true,
+                            LockoutEnabled = false,
+                            PasswordHash = "AQAAAAIAAYagAAAAECtARoyxe5UK7d41I3S4ZXJPNZMJf1ueQ7zmihaTittmxg0Ev+f9ZVMjqrg0NVAxrw==",
+                            PhoneNumberConfirmed = false,
+                            SecurityStamp = "68ea035b-c21d-41b4-8484-03f898133119",
+>>>>>>>> fe6ffce7dfb097d284fa20ca0154f4d277289212:Persistence/Migrations/20230622115701_InitialCreate.Designer.cs
                             TwoFactorEnabled = false,
                             UserName = "lloney8@istockphoto.com"
                         },
@@ -219,6 +314,7 @@ namespace Persistence.Migrations
                         {
                             Id = "fc3d628c-963e-4038-9ce4-60df84e978a4",
                             AccessFailedCount = 0,
+<<<<<<<< HEAD:Persistence/Migrations/20230623061618_initial.Designer.cs
                             ConcurrencyStamp = "886aab67-4ac0-49c5-aa68-c1840200c0d0",
                             Email = "pmanuelli9@samsung.com",
                             EmailConfirmed = true,
@@ -226,6 +322,15 @@ namespace Persistence.Migrations
                             PasswordHash = "AQAAAAIAAYagAAAAEMTAOlSMoCmhbGzoYzcuBVvg53Pl6QxsbFCVV/t29re6dIEjInimp0t/PzwKkyVuag==",
                             PhoneNumberConfirmed = false,
                             SecurityStamp = "6807b51b-eb45-4024-9772-20ea4658f7ae",
+========
+                            ConcurrencyStamp = "62ec528b-d91f-4984-96c3-2e286ceb7fae",
+                            Email = "pmanuelli9@samsung.com",
+                            EmailConfirmed = true,
+                            LockoutEnabled = false,
+                            PasswordHash = "AQAAAAIAAYagAAAAECNm3miSo1JY2rRwBo4V0KR/ImkiOTA9rGw3t5DRyEJKrE3y9BVU20GwodiGsRvz9A==",
+                            PhoneNumberConfirmed = false,
+                            SecurityStamp = "dbd3b3a3-eb3a-41b2-b2bc-2b69efb0e39b",
+>>>>>>>> fe6ffce7dfb097d284fa20ca0154f4d277289212:Persistence/Migrations/20230622115701_InitialCreate.Designer.cs
                             TwoFactorEnabled = false,
                             UserName = "pmanuelli9@samsung.com"
                         },
@@ -233,6 +338,7 @@ namespace Persistence.Migrations
                         {
                             Id = "7f8e50b6-02dd-4a82-bdc2-87432466460c",
                             AccessFailedCount = 0,
+<<<<<<<< HEAD:Persistence/Migrations/20230623061618_initial.Designer.cs
                             ConcurrencyStamp = "8a04dc6b-420e-4568-a586-d89412df0cad",
                             Email = "emcavina@google.nl",
                             EmailConfirmed = true,
@@ -240,6 +346,15 @@ namespace Persistence.Migrations
                             PasswordHash = "AQAAAAIAAYagAAAAEBVXu2aaDEVGHW9hYBTHXCQAadmpE2M07qFOYaMa1JqxKkJJaq1TRDgDETVVGNEEKw==",
                             PhoneNumberConfirmed = false,
                             SecurityStamp = "b4ff2164-0953-436b-82f2-3ac879ee7a3f",
+========
+                            ConcurrencyStamp = "21c74779-7376-4d9f-bbc3-4a551e5ad45a",
+                            Email = "emcavina@google.nl",
+                            EmailConfirmed = true,
+                            LockoutEnabled = false,
+                            PasswordHash = "AQAAAAIAAYagAAAAENfUmi1e9KzELvGqcAHnJTzSS86rz0+orgoy/4SjE/HjUhOhIaxw7qBvduU9v08OsQ==",
+                            PhoneNumberConfirmed = false,
+                            SecurityStamp = "b8e81d95-0d14-4a2c-8811-01a299d5d4a2",
+>>>>>>>> fe6ffce7dfb097d284fa20ca0154f4d277289212:Persistence/Migrations/20230622115701_InitialCreate.Designer.cs
                             TwoFactorEnabled = false,
                             UserName = "emcavina@google.nl"
                         },
@@ -247,6 +362,7 @@ namespace Persistence.Migrations
                         {
                             Id = "6a0d3ebc-ca9b-4582-bbba-8734d0223b41",
                             AccessFailedCount = 0,
+<<<<<<<< HEAD:Persistence/Migrations/20230623061618_initial.Designer.cs
                             ConcurrencyStamp = "7b20a5f2-71e1-413c-b7f6-8047d62ea457",
                             Email = "gklugeb@microsoft.com",
                             EmailConfirmed = true,
@@ -254,6 +370,15 @@ namespace Persistence.Migrations
                             PasswordHash = "AQAAAAIAAYagAAAAEEPDFtdpJXxJD6N/D48lTWMl2ksLzVM6N4OH+4Tx1hldcDIecrxa/BK0fyYCiPIapQ==",
                             PhoneNumberConfirmed = false,
                             SecurityStamp = "6fdc9486-9874-47da-bf5f-cb3e8f5f0430",
+========
+                            ConcurrencyStamp = "7902a30b-72d3-4156-b088-57e71c99281c",
+                            Email = "gklugeb@microsoft.com",
+                            EmailConfirmed = true,
+                            LockoutEnabled = false,
+                            PasswordHash = "AQAAAAIAAYagAAAAEOX8RjXSI1iTn62cGJ4JvoBL9zRyuzVORyzLR0t40ej2mWnJ3Fx1ZeLNvQJdPuiuQQ==",
+                            PhoneNumberConfirmed = false,
+                            SecurityStamp = "32306ecb-f351-48e5-bf36-0d7320742e63",
+>>>>>>>> fe6ffce7dfb097d284fa20ca0154f4d277289212:Persistence/Migrations/20230622115701_InitialCreate.Designer.cs
                             TwoFactorEnabled = false,
                             UserName = "gklugeb@microsoft.com"
                         },
@@ -261,6 +386,7 @@ namespace Persistence.Migrations
                         {
                             Id = "9ab0426b-6314-44fc-8fdc-1b953ab97ce9",
                             AccessFailedCount = 0,
+<<<<<<<< HEAD:Persistence/Migrations/20230623061618_initial.Designer.cs
                             ConcurrencyStamp = "502f6c5b-1a01-45ca-b115-a90afd81970b",
                             Email = "kkollasc@ucsd.edu",
                             EmailConfirmed = true,
@@ -268,6 +394,15 @@ namespace Persistence.Migrations
                             PasswordHash = "AQAAAAIAAYagAAAAEPIDJOVQQ6gEN7U3XHUwbd/XEjFqwDtWlQBrHDDfsHm3bgVE3DQppG638SL3kY4opQ==",
                             PhoneNumberConfirmed = false,
                             SecurityStamp = "6a238497-7af1-4579-8b4d-72ba4690d704",
+========
+                            ConcurrencyStamp = "4029c470-e1c2-49f2-a546-7ea6f862acf9",
+                            Email = "kkollasc@ucsd.edu",
+                            EmailConfirmed = true,
+                            LockoutEnabled = false,
+                            PasswordHash = "AQAAAAIAAYagAAAAEEWYOb8CSPJGoUbiiYr0OiDaEXbh6XFJ15pbUss3gnmsfy9Vji6h6tEdzAjPSa+KHw==",
+                            PhoneNumberConfirmed = false,
+                            SecurityStamp = "ced46bcd-67ce-4600-9d6e-9139c99edb65",
+>>>>>>>> fe6ffce7dfb097d284fa20ca0154f4d277289212:Persistence/Migrations/20230622115701_InitialCreate.Designer.cs
                             TwoFactorEnabled = false,
                             UserName = "kkollasc@ucsd.edu"
                         },
@@ -275,6 +410,7 @@ namespace Persistence.Migrations
                         {
                             Id = "a3a770a5-cfe8-47b2-9842-0620438be419",
                             AccessFailedCount = 0,
+<<<<<<<< HEAD:Persistence/Migrations/20230623061618_initial.Designer.cs
                             ConcurrencyStamp = "ab2df0a1-8616-4689-a399-2945fdd357fd",
                             Email = "kgarretd@gnu.org",
                             EmailConfirmed = true,
@@ -282,6 +418,15 @@ namespace Persistence.Migrations
                             PasswordHash = "AQAAAAIAAYagAAAAELq4pL6Oa5Mb/t77GyAK7iPjno/BnY+rXoTCQb/fcbM/vVeucVQYL2DWirkdPY9fMA==",
                             PhoneNumberConfirmed = false,
                             SecurityStamp = "fa72e8c2-79b2-425b-a2d0-d04fe7fdfa4c",
+========
+                            ConcurrencyStamp = "0c5c8dcd-6bd8-4479-9608-7b1fe2677c4a",
+                            Email = "kgarretd@gnu.org",
+                            EmailConfirmed = true,
+                            LockoutEnabled = false,
+                            PasswordHash = "AQAAAAIAAYagAAAAEKsk3NUgQ81tvR0tpsamoBzL0pY6u7fMYVaEJTUQnHMbhEtkuTr67D1NRkPJH9OYsQ==",
+                            PhoneNumberConfirmed = false,
+                            SecurityStamp = "08b52f4f-5f54-4106-8de2-02c7a3097355",
+>>>>>>>> fe6ffce7dfb097d284fa20ca0154f4d277289212:Persistence/Migrations/20230622115701_InitialCreate.Designer.cs
                             TwoFactorEnabled = false,
                             UserName = "kgarretd@gnu.org"
                         },
@@ -289,6 +434,7 @@ namespace Persistence.Migrations
                         {
                             Id = "67eca40d-b9b1-4fc8-9cc6-49b2fa770bd2",
                             AccessFailedCount = 0,
+<<<<<<<< HEAD:Persistence/Migrations/20230623061618_initial.Designer.cs
                             ConcurrencyStamp = "e831c474-bc33-4b28-9b16-07a9df118ae6",
                             Email = "gfyfielde@cafepress.com",
                             EmailConfirmed = true,
@@ -296,6 +442,15 @@ namespace Persistence.Migrations
                             PasswordHash = "AQAAAAIAAYagAAAAEBbyTAdOmbYRlgLzKyRXtAKeAnZVZ+BEqG5+c3UjStnav+awYTrZBuAZVmtRA7cFJw==",
                             PhoneNumberConfirmed = false,
                             SecurityStamp = "2fa34a16-fc3a-4e84-9066-cc4c2dfa600a",
+========
+                            ConcurrencyStamp = "0c93fdc0-2780-4b7f-a31b-61bf6fc2e216",
+                            Email = "gfyfielde@cafepress.com",
+                            EmailConfirmed = true,
+                            LockoutEnabled = false,
+                            PasswordHash = "AQAAAAIAAYagAAAAEF94bBm7H0rOG3esL/1jsLDyBwGCsSu8unTO1s3Yfk+GJ0M4+URIZaElAhlYbRKazQ==",
+                            PhoneNumberConfirmed = false,
+                            SecurityStamp = "eb6e2e83-4b2a-4622-9702-410b3b8f618e",
+>>>>>>>> fe6ffce7dfb097d284fa20ca0154f4d277289212:Persistence/Migrations/20230622115701_InitialCreate.Designer.cs
                             TwoFactorEnabled = false,
                             UserName = "gfyfielde@cafepress.com"
                         },
@@ -303,6 +458,7 @@ namespace Persistence.Migrations
                         {
                             Id = "c5df019c-86fc-421c-a21a-7b6b616c1170",
                             AccessFailedCount = 0,
+<<<<<<<< HEAD:Persistence/Migrations/20230623061618_initial.Designer.cs
                             ConcurrencyStamp = "df4cc743-cec3-4c85-b8fd-cff7d6a6cb91",
                             Email = "jarstingallf@mediafire.com",
                             EmailConfirmed = true,
@@ -310,6 +466,15 @@ namespace Persistence.Migrations
                             PasswordHash = "AQAAAAIAAYagAAAAECxQZ7FSappeWCKg4OceXO7SIgNGW40ZDmJG2O6BXjcP0ANXBdp173Rtw0+kIiwutA==",
                             PhoneNumberConfirmed = false,
                             SecurityStamp = "ee245067-bf13-4325-9503-6fadc1e6cb71",
+========
+                            ConcurrencyStamp = "5830ec98-3c35-4617-97dd-3eeaeff1c9e0",
+                            Email = "jarstingallf@mediafire.com",
+                            EmailConfirmed = true,
+                            LockoutEnabled = false,
+                            PasswordHash = "AQAAAAIAAYagAAAAEEa5hhX20PatJxgws4Wt7tGE6rIoU/A/sOge24TzBWChD3Sy2hY9NQxKlg93pmOoHw==",
+                            PhoneNumberConfirmed = false,
+                            SecurityStamp = "ae9b62aa-1f71-427c-b02f-ad3500166999",
+>>>>>>>> fe6ffce7dfb097d284fa20ca0154f4d277289212:Persistence/Migrations/20230622115701_InitialCreate.Designer.cs
                             TwoFactorEnabled = false,
                             UserName = "jarstingallf@mediafire.com"
                         },
@@ -317,6 +482,7 @@ namespace Persistence.Migrations
                         {
                             Id = "1b614202-8c1a-4514-af7b-697f7d28ec45",
                             AccessFailedCount = 0,
+<<<<<<<< HEAD:Persistence/Migrations/20230623061618_initial.Designer.cs
                             ConcurrencyStamp = "f44fc2c0-7f9c-44dd-bcf9-c59743f69a1e",
                             Email = "eneedhamg@meetup.com",
                             EmailConfirmed = true,
@@ -324,6 +490,15 @@ namespace Persistence.Migrations
                             PasswordHash = "AQAAAAIAAYagAAAAEP/VDrSomzKDrKVhOg3ZjZQLqREz5Ong01OD6M7zdkh718MdbHqkxnkI+V7e8mxMUg==",
                             PhoneNumberConfirmed = false,
                             SecurityStamp = "545c7d19-dff2-4e5d-beb8-28d1c238bb9e",
+========
+                            ConcurrencyStamp = "fb96cd25-7258-4864-8f4d-e872724fd9d7",
+                            Email = "eneedhamg@meetup.com",
+                            EmailConfirmed = true,
+                            LockoutEnabled = false,
+                            PasswordHash = "AQAAAAIAAYagAAAAEHWOuAobx1qvmvWfYia86wl5thWb9bRP/pmq5BTha+kehrLRK7tj9/svb6xAvc8z2A==",
+                            PhoneNumberConfirmed = false,
+                            SecurityStamp = "49c5dfa6-184c-43bf-9962-7007d1202a48",
+>>>>>>>> fe6ffce7dfb097d284fa20ca0154f4d277289212:Persistence/Migrations/20230622115701_InitialCreate.Designer.cs
                             TwoFactorEnabled = false,
                             UserName = "eneedhamg@meetup.com"
                         },
@@ -331,6 +506,7 @@ namespace Persistence.Migrations
                         {
                             Id = "e8d25102-d07d-4f11-9f86-b2b79d69db7c",
                             AccessFailedCount = 0,
+<<<<<<<< HEAD:Persistence/Migrations/20230623061618_initial.Designer.cs
                             ConcurrencyStamp = "44acad11-172a-4280-89c2-925d85761f79",
                             Email = "ksheekeyh@dot.gov",
                             EmailConfirmed = true,
@@ -338,6 +514,15 @@ namespace Persistence.Migrations
                             PasswordHash = "AQAAAAIAAYagAAAAEPWoiRcq54sOTsj7KPouAsDm5pb6LgbCw7N7Zlx63v9iOxVxLD0cqXKzzXYivBa7GQ==",
                             PhoneNumberConfirmed = false,
                             SecurityStamp = "a13410c7-3383-4e5e-b429-9bf6c5f6803d",
+========
+                            ConcurrencyStamp = "99bedccb-da0e-479b-9330-a5ceac7b9d7e",
+                            Email = "ksheekeyh@dot.gov",
+                            EmailConfirmed = true,
+                            LockoutEnabled = false,
+                            PasswordHash = "AQAAAAIAAYagAAAAEAEB1OirkIvev0B9RAmNC5hfKrmI/Ah/ERkMek9/bhmf07UkhxnT9TYehBMvGmwvmg==",
+                            PhoneNumberConfirmed = false,
+                            SecurityStamp = "dbf0b3cb-91f7-4beb-a59a-9fafb964988e",
+>>>>>>>> fe6ffce7dfb097d284fa20ca0154f4d277289212:Persistence/Migrations/20230622115701_InitialCreate.Designer.cs
                             TwoFactorEnabled = false,
                             UserName = "ksheekeyh@dot.gov"
                         },
@@ -345,6 +530,7 @@ namespace Persistence.Migrations
                         {
                             Id = "d31378ea-d07e-4fe6-b16d-57b9f8d7ea5c",
                             AccessFailedCount = 0,
+<<<<<<<< HEAD:Persistence/Migrations/20230623061618_initial.Designer.cs
                             ConcurrencyStamp = "39dd02aa-7b14-4fca-b0ff-1e7a506f99ee",
                             Email = "sartoisi@about.me",
                             EmailConfirmed = true,
@@ -352,6 +538,15 @@ namespace Persistence.Migrations
                             PasswordHash = "AQAAAAIAAYagAAAAEFVoXlU3P/vzBwsbtLfYxpfz7QUHPcOrmnon6/MTnlpof2kfFzVpqvUIBGyAL3dlGg==",
                             PhoneNumberConfirmed = false,
                             SecurityStamp = "42ef21bd-0c73-4793-8342-eab6c393ac68",
+========
+                            ConcurrencyStamp = "f9ae821b-e43d-4617-b445-b2bbd74f20c0",
+                            Email = "sartoisi@about.me",
+                            EmailConfirmed = true,
+                            LockoutEnabled = false,
+                            PasswordHash = "AQAAAAIAAYagAAAAENGX5jNjWKPbH7AoyNneLTSYh5ZfqQ8UCDZ6jlwmN92EzDwLBO864sIRt8nrL8guqg==",
+                            PhoneNumberConfirmed = false,
+                            SecurityStamp = "5050a387-6a21-4864-9331-51f109b25e03",
+>>>>>>>> fe6ffce7dfb097d284fa20ca0154f4d277289212:Persistence/Migrations/20230622115701_InitialCreate.Designer.cs
                             TwoFactorEnabled = false,
                             UserName = "sartoisi@about.me"
                         },
@@ -359,6 +554,7 @@ namespace Persistence.Migrations
                         {
                             Id = "a2f81a56-16d2-45cf-a804-8b2c7190ebcc",
                             AccessFailedCount = 0,
+<<<<<<<< HEAD:Persistence/Migrations/20230623061618_initial.Designer.cs
                             ConcurrencyStamp = "659b1167-0582-4f9c-a96e-48fc51311513",
                             Email = "ccalderheadj@wikia.com",
                             EmailConfirmed = true,
@@ -366,6 +562,15 @@ namespace Persistence.Migrations
                             PasswordHash = "AQAAAAIAAYagAAAAEGXmZK0yFUGo/FlRzi1TnqSN2VluwHWgtoFaEyLGlC8xqhqzLvqCQMVRCRHjtCcwWQ==",
                             PhoneNumberConfirmed = false,
                             SecurityStamp = "04462981-4d3c-4d98-955f-8e079ccb3d1b",
+========
+                            ConcurrencyStamp = "44fb2374-e83b-4130-85b7-e259f9cd2c98",
+                            Email = "ccalderheadj@wikia.com",
+                            EmailConfirmed = true,
+                            LockoutEnabled = false,
+                            PasswordHash = "AQAAAAIAAYagAAAAEC1SAqrtn7sO6A+kVq6pPDR2Yktj8xngVJrKPlG2ok4cjRkj4ZKeu2UACeREbOn1Mw==",
+                            PhoneNumberConfirmed = false,
+                            SecurityStamp = "233b6988-badc-4be5-b64d-e0c029e8b696",
+>>>>>>>> fe6ffce7dfb097d284fa20ca0154f4d277289212:Persistence/Migrations/20230622115701_InitialCreate.Designer.cs
                             TwoFactorEnabled = false,
                             UserName = "ccalderheadj@wikia.com"
                         },
@@ -373,6 +578,7 @@ namespace Persistence.Migrations
                         {
                             Id = "67174e9f-431a-466e-a57c-6427067bfc69",
                             AccessFailedCount = 0,
+<<<<<<<< HEAD:Persistence/Migrations/20230623061618_initial.Designer.cs
                             ConcurrencyStamp = "6e7552f4-43fb-4561-a5b7-7b8a1792cdb8",
                             Email = "hcosgreavek@over-blog.com",
                             EmailConfirmed = true,
@@ -380,6 +586,15 @@ namespace Persistence.Migrations
                             PasswordHash = "AQAAAAIAAYagAAAAEBEdI2hlb8NvJFx50OzexLvjxMx19hhK6HAQf7xzeq3mxv8tCywly4Ai+ZHtIRyn5g==",
                             PhoneNumberConfirmed = false,
                             SecurityStamp = "77d7259f-d0e3-4ab6-bbb6-41d5efc0f367",
+========
+                            ConcurrencyStamp = "e3b5b798-8df5-438d-8d71-5ecaf8ffa839",
+                            Email = "hcosgreavek@over-blog.com",
+                            EmailConfirmed = true,
+                            LockoutEnabled = false,
+                            PasswordHash = "AQAAAAIAAYagAAAAELIWPqKOIb5MzdCtYhrEuI4GEsPxofYF1MGt6ZxdCMLFg3c5U++bGGuG3q/6ZaFkLQ==",
+                            PhoneNumberConfirmed = false,
+                            SecurityStamp = "e0161bb0-ebd4-42c3-ba56-146281742df8",
+>>>>>>>> fe6ffce7dfb097d284fa20ca0154f4d277289212:Persistence/Migrations/20230622115701_InitialCreate.Designer.cs
                             TwoFactorEnabled = false,
                             UserName = "hcosgreavek@over-blog.com"
                         },
@@ -387,6 +602,7 @@ namespace Persistence.Migrations
                         {
                             Id = "662c4660-0e4d-44ca-900c-0baef565c6e6",
                             AccessFailedCount = 0,
+<<<<<<<< HEAD:Persistence/Migrations/20230623061618_initial.Designer.cs
                             ConcurrencyStamp = "02cd59c1-6c59-4d6b-b564-5558797abfe4",
                             Email = "rdarvillel@theatlantic.com",
                             EmailConfirmed = true,
@@ -394,6 +610,15 @@ namespace Persistence.Migrations
                             PasswordHash = "AQAAAAIAAYagAAAAEB3gsTt+RCXeeeGpVdks1vv8lknrRUDJS8RsjM3e7fFrEnEBVk5QZNmZX2QgaRsBAg==",
                             PhoneNumberConfirmed = false,
                             SecurityStamp = "7ebffa5b-ece5-4c56-9b55-599895dc321a",
+========
+                            ConcurrencyStamp = "7889df0c-42c4-409a-867d-d177211638f8",
+                            Email = "rdarvillel@theatlantic.com",
+                            EmailConfirmed = true,
+                            LockoutEnabled = false,
+                            PasswordHash = "AQAAAAIAAYagAAAAENPUACen54OzC5byqlwkGOXDO8L1vY6NZsZr+Q1vKx58BnzvXao+8cFHJnsEacQq+g==",
+                            PhoneNumberConfirmed = false,
+                            SecurityStamp = "c229c194-e2e5-4e16-9977-5298d6e6eef1",
+>>>>>>>> fe6ffce7dfb097d284fa20ca0154f4d277289212:Persistence/Migrations/20230622115701_InitialCreate.Designer.cs
                             TwoFactorEnabled = false,
                             UserName = "rdarvillel@theatlantic.com"
                         },
@@ -401,6 +626,7 @@ namespace Persistence.Migrations
                         {
                             Id = "6decce51-2744-42db-94e8-7294b113f9c7",
                             AccessFailedCount = 0,
+<<<<<<<< HEAD:Persistence/Migrations/20230623061618_initial.Designer.cs
                             ConcurrencyStamp = "359c4337-cb33-4baf-a761-3235a8b71078",
                             Email = "mtennisonm@ezinearticles.com",
                             EmailConfirmed = true,
@@ -408,6 +634,15 @@ namespace Persistence.Migrations
                             PasswordHash = "AQAAAAIAAYagAAAAEKtcmagI1NN5oaYGOma3yyjcGseriMVhbClGBlr3iQP4+0ioVDSGO48YhdCL6I4HDA==",
                             PhoneNumberConfirmed = false,
                             SecurityStamp = "b80ae7df-d349-44fb-9ec3-98cef5255d8f",
+========
+                            ConcurrencyStamp = "8b02545b-348a-44ac-82ad-df7474768efa",
+                            Email = "mtennisonm@ezinearticles.com",
+                            EmailConfirmed = true,
+                            LockoutEnabled = false,
+                            PasswordHash = "AQAAAAIAAYagAAAAELQK5qK8DRVBaWoHxMA4fuTaeJy/UxQKHI9gwsliyNpMakRxdeKHj5ILBFfSE2Es8g==",
+                            PhoneNumberConfirmed = false,
+                            SecurityStamp = "1eb02a1a-7481-4fb2-9ebc-55a4c07ea581",
+>>>>>>>> fe6ffce7dfb097d284fa20ca0154f4d277289212:Persistence/Migrations/20230622115701_InitialCreate.Designer.cs
                             TwoFactorEnabled = false,
                             UserName = "mtennisonm@ezinearticles.com"
                         },
@@ -415,6 +650,7 @@ namespace Persistence.Migrations
                         {
                             Id = "a4ef47c3-6294-4fd1-a655-f176f857413d",
                             AccessFailedCount = 0,
+<<<<<<<< HEAD:Persistence/Migrations/20230623061618_initial.Designer.cs
                             ConcurrencyStamp = "74d899ac-ea94-4d09-95f0-6e5552629de8",
                             Email = "bmabbottn@sfgate.com",
                             EmailConfirmed = true,
@@ -422,6 +658,15 @@ namespace Persistence.Migrations
                             PasswordHash = "AQAAAAIAAYagAAAAEJKY6n4VfNXvOVaVNCJ4asgc0La+YdCx2I0vQVhDFtbqX+VRT/HecaAHbKItwjQvmQ==",
                             PhoneNumberConfirmed = false,
                             SecurityStamp = "a362799e-90c3-4af3-a6ea-6d6b380acd63",
+========
+                            ConcurrencyStamp = "50962be1-d826-4878-b40e-22cffb508b71",
+                            Email = "bmabbottn@sfgate.com",
+                            EmailConfirmed = true,
+                            LockoutEnabled = false,
+                            PasswordHash = "AQAAAAIAAYagAAAAEL50KcKEbkoFz8H5V33a5rnzOpGnE/65pbL+LOyvIn3z0GABJuXsnh4ca7/M0TGr9g==",
+                            PhoneNumberConfirmed = false,
+                            SecurityStamp = "4b2068ea-241d-4d27-8563-aff08034762b",
+>>>>>>>> fe6ffce7dfb097d284fa20ca0154f4d277289212:Persistence/Migrations/20230622115701_InitialCreate.Designer.cs
                             TwoFactorEnabled = false,
                             UserName = "bmabbottn@sfgate.com"
                         },
@@ -429,6 +674,7 @@ namespace Persistence.Migrations
                         {
                             Id = "708c6e2e-d98a-4ecd-a2b1-7790bac1ff62",
                             AccessFailedCount = 0,
+<<<<<<<< HEAD:Persistence/Migrations/20230623061618_initial.Designer.cs
                             ConcurrencyStamp = "67b697f5-b38e-4323-bd11-a9aaedfe784a",
                             Email = "dnovaceko@bizjournals.com",
                             EmailConfirmed = true,
@@ -436,6 +682,15 @@ namespace Persistence.Migrations
                             PasswordHash = "AQAAAAIAAYagAAAAEOqCSOzEtlJmWXFNUraewQKfehb2pDOUYI8Rni4ErL4JyPCBJ7h5V6wwbPABn1J5QA==",
                             PhoneNumberConfirmed = false,
                             SecurityStamp = "174f7dd5-0c17-49c5-9075-bf9b6f6e4d4e",
+========
+                            ConcurrencyStamp = "38285b79-0e7d-41b6-80a0-04c2faf970ae",
+                            Email = "dnovaceko@bizjournals.com",
+                            EmailConfirmed = true,
+                            LockoutEnabled = false,
+                            PasswordHash = "AQAAAAIAAYagAAAAEFyAuI6iTslby3jCQlg+tLbJu3JocDAy0QovDqcpMSVZ56ijBxyyApOWCCJlomOt3A==",
+                            PhoneNumberConfirmed = false,
+                            SecurityStamp = "03b80c08-a03e-4edd-9cdd-f86e9305cac9",
+>>>>>>>> fe6ffce7dfb097d284fa20ca0154f4d277289212:Persistence/Migrations/20230622115701_InitialCreate.Designer.cs
                             TwoFactorEnabled = false,
                             UserName = "dnovaceko@bizjournals.com"
                         },
@@ -443,6 +698,7 @@ namespace Persistence.Migrations
                         {
                             Id = "2c41ec58-5a5b-4724-a111-ac8660eff8d6",
                             AccessFailedCount = 0,
+<<<<<<<< HEAD:Persistence/Migrations/20230623061618_initial.Designer.cs
                             ConcurrencyStamp = "9c9c321a-d298-4197-90f6-58f4a951ac73",
                             Email = "llimmingp@imgur.com",
                             EmailConfirmed = true,
@@ -450,6 +706,15 @@ namespace Persistence.Migrations
                             PasswordHash = "AQAAAAIAAYagAAAAEDjxJxu2FDMiMx1U1lkbyOdxFyiINrfAqFRvDfeN8p9suXbTgT0rncJ8HeUDciTS/w==",
                             PhoneNumberConfirmed = false,
                             SecurityStamp = "32c440c3-4d9d-44a2-8e7b-4b549e48d38b",
+========
+                            ConcurrencyStamp = "30149193-4f5b-42fd-8554-efa6b29ddcde",
+                            Email = "llimmingp@imgur.com",
+                            EmailConfirmed = true,
+                            LockoutEnabled = false,
+                            PasswordHash = "AQAAAAIAAYagAAAAENW9DDS0plq5J0C+Ci13necaSlElJVNbyAyl3wNiv9NqyaNh2zv2oiNEc1y4DfdcZw==",
+                            PhoneNumberConfirmed = false,
+                            SecurityStamp = "6dd030ab-43ac-428b-81d5-d751e5585828",
+>>>>>>>> fe6ffce7dfb097d284fa20ca0154f4d277289212:Persistence/Migrations/20230622115701_InitialCreate.Designer.cs
                             TwoFactorEnabled = false,
                             UserName = "llimmingp@imgur.com"
                         },
@@ -457,6 +722,7 @@ namespace Persistence.Migrations
                         {
                             Id = "f0add835-acd5-4e6b-b50b-7956945a44ca",
                             AccessFailedCount = 0,
+<<<<<<<< HEAD:Persistence/Migrations/20230623061618_initial.Designer.cs
                             ConcurrencyStamp = "e573e923-d136-463e-863d-9ca5252edcde",
                             Email = "kdablinq@wikia.com",
                             EmailConfirmed = true,
@@ -464,6 +730,15 @@ namespace Persistence.Migrations
                             PasswordHash = "AQAAAAIAAYagAAAAEN1bdDkC7uQnkg9JHaK0bzWy/VkqKnjSTQH9CEq6pzytmqqoqCOr5MNibLqZL7mycA==",
                             PhoneNumberConfirmed = false,
                             SecurityStamp = "042135bb-91b0-4ced-9707-422208bdcf5a",
+========
+                            ConcurrencyStamp = "5eceb2f9-a80f-441a-9fef-73075a9f859d",
+                            Email = "kdablinq@wikia.com",
+                            EmailConfirmed = true,
+                            LockoutEnabled = false,
+                            PasswordHash = "AQAAAAIAAYagAAAAEOHbiPQ2ybnareJ0JEJzGzrvirMPf7ufvsrTDqU/PoV3unrwwZoPzRyPB13t/WXQlg==",
+                            PhoneNumberConfirmed = false,
+                            SecurityStamp = "2195fe14-2ebc-4676-a034-545f7fa3006e",
+>>>>>>>> fe6ffce7dfb097d284fa20ca0154f4d277289212:Persistence/Migrations/20230622115701_InitialCreate.Designer.cs
                             TwoFactorEnabled = false,
                             UserName = "kdablinq@wikia.com"
                         },
@@ -471,6 +746,7 @@ namespace Persistence.Migrations
                         {
                             Id = "66fc10fd-e393-4f0a-84b0-98f3b5a3d143",
                             AccessFailedCount = 0,
+<<<<<<<< HEAD:Persistence/Migrations/20230623061618_initial.Designer.cs
                             ConcurrencyStamp = "7b4baf24-e93d-415b-9f93-17960e0ffdfa",
                             Email = "wbearwardr@comsenz.com",
                             EmailConfirmed = true,
@@ -478,6 +754,15 @@ namespace Persistence.Migrations
                             PasswordHash = "AQAAAAIAAYagAAAAEBXmUYYuJ8K1umcqPt18WzIbAykTWdeeIvNTXacj/GvxSfG4fbRuZ0d9xWXfR43MFQ==",
                             PhoneNumberConfirmed = false,
                             SecurityStamp = "30652abb-1427-416b-8c44-77e6acb10589",
+========
+                            ConcurrencyStamp = "fad4b198-f88a-4c49-a01b-0ad1d3a09c80",
+                            Email = "wbearwardr@comsenz.com",
+                            EmailConfirmed = true,
+                            LockoutEnabled = false,
+                            PasswordHash = "AQAAAAIAAYagAAAAEJ3o0Fpfdf4TgQ2RL7HX86JM00oKM7kWGGitZFfFz8axeFh83tw9/+R7eYpQ8BQrRQ==",
+                            PhoneNumberConfirmed = false,
+                            SecurityStamp = "7ea72583-cbce-44a0-b67e-bbc47bcca07f",
+>>>>>>>> fe6ffce7dfb097d284fa20ca0154f4d277289212:Persistence/Migrations/20230622115701_InitialCreate.Designer.cs
                             TwoFactorEnabled = false,
                             UserName = "wbearwardr@comsenz.com"
                         },
@@ -485,6 +770,7 @@ namespace Persistence.Migrations
                         {
                             Id = "490d3988-e765-4cd2-ac85-93f349ac7451",
                             AccessFailedCount = 0,
+<<<<<<<< HEAD:Persistence/Migrations/20230623061618_initial.Designer.cs
                             ConcurrencyStamp = "d3f818fd-52b7-4fd5-b311-6f4d2822ad59",
                             Email = "ctozers@engadget.com",
                             EmailConfirmed = true,
@@ -492,6 +778,15 @@ namespace Persistence.Migrations
                             PasswordHash = "AQAAAAIAAYagAAAAEPGKYKEBwb+XVlPryuB6gKkczLN3z8RQ6j9gtGbx7vbTowK+glpEyU6Ir4kn71m9jw==",
                             PhoneNumberConfirmed = false,
                             SecurityStamp = "787167b4-cee1-433c-8228-2be327a097c8",
+========
+                            ConcurrencyStamp = "0c8e7bf3-aa80-43c6-87ef-60e4bdb4880b",
+                            Email = "ctozers@engadget.com",
+                            EmailConfirmed = true,
+                            LockoutEnabled = false,
+                            PasswordHash = "AQAAAAIAAYagAAAAEOH6sZCf59FDKadjdFDgF3vyhpNrpxO0mBWoz63dTRT4nZ7RuzSD/tyJOpx1p+pyfg==",
+                            PhoneNumberConfirmed = false,
+                            SecurityStamp = "9ae582ab-1a6a-40bf-86f8-8436e4c8ea60",
+>>>>>>>> fe6ffce7dfb097d284fa20ca0154f4d277289212:Persistence/Migrations/20230622115701_InitialCreate.Designer.cs
                             TwoFactorEnabled = false,
                             UserName = "ctozers@engadget.com"
                         },
@@ -499,6 +794,7 @@ namespace Persistence.Migrations
                         {
                             Id = "cf5b10cf-683a-4050-8ef3-7dd90dee43cc",
                             AccessFailedCount = 0,
+<<<<<<<< HEAD:Persistence/Migrations/20230623061618_initial.Designer.cs
                             ConcurrencyStamp = "52cc7330-d5c3-4b77-b0bc-78cf73c8b7ae",
                             Email = "asedwortht@phoca.cz",
                             EmailConfirmed = true,
@@ -506,6 +802,15 @@ namespace Persistence.Migrations
                             PasswordHash = "AQAAAAIAAYagAAAAEM2UyzAOB+HVBFzsEgh/8D20tuLmpoepML9P5yp0roszOYP+/YFZzIwwaFUWmqRfiw==",
                             PhoneNumberConfirmed = false,
                             SecurityStamp = "c531551c-cc29-4066-a7b8-765f17d71665",
+========
+                            ConcurrencyStamp = "dae762f1-6dbc-40f9-a6b1-df85f81883c0",
+                            Email = "asedwortht@phoca.cz",
+                            EmailConfirmed = true,
+                            LockoutEnabled = false,
+                            PasswordHash = "AQAAAAIAAYagAAAAEPh63qPYHqO171A5O50d1tQmtAgtmj4YKdRCveStiF1bJp2DvH0d5k+AZUw8TpZkFw==",
+                            PhoneNumberConfirmed = false,
+                            SecurityStamp = "c96aee48-cd59-4ed2-8e0f-9283911ebb36",
+>>>>>>>> fe6ffce7dfb097d284fa20ca0154f4d277289212:Persistence/Migrations/20230622115701_InitialCreate.Designer.cs
                             TwoFactorEnabled = false,
                             UserName = "asedwortht@phoca.cz"
                         },
@@ -513,6 +818,7 @@ namespace Persistence.Migrations
                         {
                             Id = "56c6f41b-3305-4444-8642-0cbf75e16fa9",
                             AccessFailedCount = 0,
+<<<<<<<< HEAD:Persistence/Migrations/20230623061618_initial.Designer.cs
                             ConcurrencyStamp = "d0d7d0d5-92b8-4054-8e8f-8001a14b3ccc",
                             Email = "kdogetu@bbc.co.uk",
                             EmailConfirmed = true,
@@ -520,6 +826,15 @@ namespace Persistence.Migrations
                             PasswordHash = "AQAAAAIAAYagAAAAEIYw4m8iOgZynkmp97SONyok0t2X3bQIN/fM8/O6KPzquaKclWDBWoSyRhPQyt5KqQ==",
                             PhoneNumberConfirmed = false,
                             SecurityStamp = "35512c2b-bf53-4500-9ea5-315e7ce6b724",
+========
+                            ConcurrencyStamp = "c4db6e06-47b9-4dd2-9c7e-7f5a77d4e5a5",
+                            Email = "kdogetu@bbc.co.uk",
+                            EmailConfirmed = true,
+                            LockoutEnabled = false,
+                            PasswordHash = "AQAAAAIAAYagAAAAEH+pSQtuIjkVkJZLv7T7ETYSzXppe83hKDxkjX4WqW/7CUh9JAThkX/2CbYzATth3Q==",
+                            PhoneNumberConfirmed = false,
+                            SecurityStamp = "42ac7bdd-1619-475a-92f1-96837a6b77d5",
+>>>>>>>> fe6ffce7dfb097d284fa20ca0154f4d277289212:Persistence/Migrations/20230622115701_InitialCreate.Designer.cs
                             TwoFactorEnabled = false,
                             UserName = "kdogetu@bbc.co.uk"
                         },
@@ -527,6 +842,7 @@ namespace Persistence.Migrations
                         {
                             Id = "f7355c55-1d35-4a22-8b9d-f1eae76a6d64",
                             AccessFailedCount = 0,
+<<<<<<<< HEAD:Persistence/Migrations/20230623061618_initial.Designer.cs
                             ConcurrencyStamp = "36022b60-1d6a-4794-bdda-7295133d1a57",
                             Email = "emolinesv@stanford.edu",
                             EmailConfirmed = true,
@@ -534,6 +850,15 @@ namespace Persistence.Migrations
                             PasswordHash = "AQAAAAIAAYagAAAAEGUW8v3ZH9nh9bMN4V2kU0rNE/GDoDM02PLJh4aJ/mc1U/0vtLe77cSLz95OeW7b9g==",
                             PhoneNumberConfirmed = false,
                             SecurityStamp = "44a50b24-069d-4e2d-af14-9be200598ebd",
+========
+                            ConcurrencyStamp = "79b07880-9b91-4a2e-a10c-8ad7626585f8",
+                            Email = "emolinesv@stanford.edu",
+                            EmailConfirmed = true,
+                            LockoutEnabled = false,
+                            PasswordHash = "AQAAAAIAAYagAAAAEBsKReQnC7jz6IicALNQSF1tEToIL0MCHVyX93Ny4KIXKMPuwKTeHeKqk1v6HeLIjg==",
+                            PhoneNumberConfirmed = false,
+                            SecurityStamp = "a8f2772d-1e32-4c6c-9604-fffbdd3db69a",
+>>>>>>>> fe6ffce7dfb097d284fa20ca0154f4d277289212:Persistence/Migrations/20230622115701_InitialCreate.Designer.cs
                             TwoFactorEnabled = false,
                             UserName = "emolinesv@stanford.edu"
                         },
@@ -541,6 +866,7 @@ namespace Persistence.Migrations
                         {
                             Id = "bba3514d-0def-46d0-b040-a0ea166de427",
                             AccessFailedCount = 0,
+<<<<<<<< HEAD:Persistence/Migrations/20230623061618_initial.Designer.cs
                             ConcurrencyStamp = "054144a9-66dc-4d21-b88b-61bbdb1626cc",
                             Email = "dtomaellow@statcounter.com",
                             EmailConfirmed = true,
@@ -548,6 +874,15 @@ namespace Persistence.Migrations
                             PasswordHash = "AQAAAAIAAYagAAAAEKO8/DrcSNLhasjY0EkwVtQKumlmCHVuWq6+wRreSA6FvBXsW22cE1bJodEaWWgDEw==",
                             PhoneNumberConfirmed = false,
                             SecurityStamp = "a15c85d7-b260-4f82-8948-d60a4d29abae",
+========
+                            ConcurrencyStamp = "a62fb2fd-1add-4556-a73b-5f54f0f92483",
+                            Email = "dtomaellow@statcounter.com",
+                            EmailConfirmed = true,
+                            LockoutEnabled = false,
+                            PasswordHash = "AQAAAAIAAYagAAAAEPW+4CNCT/7phk8fKTuP4QCQruVGmhICmf25i5scA9MQXpKkPpRgjkOyXJ1sFy066g==",
+                            PhoneNumberConfirmed = false,
+                            SecurityStamp = "34ed173b-6c17-4b3c-98e6-9c3d357bb2ff",
+>>>>>>>> fe6ffce7dfb097d284fa20ca0154f4d277289212:Persistence/Migrations/20230622115701_InitialCreate.Designer.cs
                             TwoFactorEnabled = false,
                             UserName = "dtomaellow@statcounter.com"
                         },
@@ -555,6 +890,7 @@ namespace Persistence.Migrations
                         {
                             Id = "b539e698-e163-4256-9d8a-8b0914f4b562",
                             AccessFailedCount = 0,
+<<<<<<<< HEAD:Persistence/Migrations/20230623061618_initial.Designer.cs
                             ConcurrencyStamp = "2324be3d-244e-40b0-8549-e168e6f9d790",
                             Email = "fguilliattx@businessweek.com",
                             EmailConfirmed = true,
@@ -562,6 +898,15 @@ namespace Persistence.Migrations
                             PasswordHash = "AQAAAAIAAYagAAAAED+BJVMhzAiPWSS0NiMu0huC+eS5FHjIE1T8Qe3usiR6Te+qmzUamoSuALkY2Lk7cQ==",
                             PhoneNumberConfirmed = false,
                             SecurityStamp = "985ddc19-3994-44d1-b81e-2ce2a5125782",
+========
+                            ConcurrencyStamp = "157f6fce-59e1-4784-ad47-d8129386a97a",
+                            Email = "fguilliattx@businessweek.com",
+                            EmailConfirmed = true,
+                            LockoutEnabled = false,
+                            PasswordHash = "AQAAAAIAAYagAAAAENj/1EbhLOLK0zDrZoXYYlQZPJgJxBjsmYOSaON5egc1y4ZPKWJrK6F6ldbhyM3d1g==",
+                            PhoneNumberConfirmed = false,
+                            SecurityStamp = "361d7428-0def-4ed1-9082-d58cec7d81c8",
+>>>>>>>> fe6ffce7dfb097d284fa20ca0154f4d277289212:Persistence/Migrations/20230622115701_InitialCreate.Designer.cs
                             TwoFactorEnabled = false,
                             UserName = "fguilliattx@businessweek.com"
                         },
@@ -569,6 +914,7 @@ namespace Persistence.Migrations
                         {
                             Id = "24169c34-a24a-46f8-a725-932e6f2978bc",
                             AccessFailedCount = 0,
+<<<<<<<< HEAD:Persistence/Migrations/20230623061618_initial.Designer.cs
                             ConcurrencyStamp = "7e6463ed-081d-44ec-abea-41a75264d898",
                             Email = "ischmuhly@ibm.com",
                             EmailConfirmed = true,
@@ -576,6 +922,15 @@ namespace Persistence.Migrations
                             PasswordHash = "AQAAAAIAAYagAAAAEM26S1VLlkH1tWTDfSUJd2BGk51qcRTj7U3UMzQA45AIOUPy4fJ0x1pSi9q15FOizw==",
                             PhoneNumberConfirmed = false,
                             SecurityStamp = "246b2489-4782-45c9-8d52-03e2c40dc961",
+========
+                            ConcurrencyStamp = "44ca7839-4188-43c0-9752-6ccf3cef2065",
+                            Email = "ischmuhly@ibm.com",
+                            EmailConfirmed = true,
+                            LockoutEnabled = false,
+                            PasswordHash = "AQAAAAIAAYagAAAAEFRRSoIGC66HuNWJFhI81XT+AR8dpbLQFR1rZYLv2pLIUu5z7rp9ZkB2wMAVkNs+VA==",
+                            PhoneNumberConfirmed = false,
+                            SecurityStamp = "afb1f9c0-3c30-438e-aff6-8999d2d53033",
+>>>>>>>> fe6ffce7dfb097d284fa20ca0154f4d277289212:Persistence/Migrations/20230622115701_InitialCreate.Designer.cs
                             TwoFactorEnabled = false,
                             UserName = "ischmuhly@ibm.com"
                         },
@@ -583,6 +938,7 @@ namespace Persistence.Migrations
                         {
                             Id = "820477e9-5fb2-4706-85e2-bf83dfb4a343",
                             AccessFailedCount = 0,
+<<<<<<<< HEAD:Persistence/Migrations/20230623061618_initial.Designer.cs
                             ConcurrencyStamp = "3c18c76a-e92a-49b3-bf50-78bfb45b0801",
                             Email = "myurinovz@lulu.com",
                             EmailConfirmed = true,
@@ -590,6 +946,15 @@ namespace Persistence.Migrations
                             PasswordHash = "AQAAAAIAAYagAAAAEDz5gVJ0kNAcghj4yYaDAl2m9w3ilmcTt4ubLMTfZI3i0dcotk7lmUfaCxRcPYrUcA==",
                             PhoneNumberConfirmed = false,
                             SecurityStamp = "159521c2-23de-4dbf-aba9-297794546b2f",
+========
+                            ConcurrencyStamp = "5c70e790-f510-41db-a5bf-13adfb6ee201",
+                            Email = "myurinovz@lulu.com",
+                            EmailConfirmed = true,
+                            LockoutEnabled = false,
+                            PasswordHash = "AQAAAAIAAYagAAAAENXkATck84xBouqSyo9NulcY4I8ioBSO6OLXUtwbhLOZtWMGDt4FEviklYErsdiBnA==",
+                            PhoneNumberConfirmed = false,
+                            SecurityStamp = "8a24e7f3-00e6-45f9-9c6a-0565cdc3305e",
+>>>>>>>> fe6ffce7dfb097d284fa20ca0154f4d277289212:Persistence/Migrations/20230622115701_InitialCreate.Designer.cs
                             TwoFactorEnabled = false,
                             UserName = "myurinovz@lulu.com"
                         },
@@ -597,6 +962,7 @@ namespace Persistence.Migrations
                         {
                             Id = "45fbd00f-0876-44aa-a600-c3bed051f081",
                             AccessFailedCount = 0,
+<<<<<<<< HEAD:Persistence/Migrations/20230623061618_initial.Designer.cs
                             ConcurrencyStamp = "b32d1f33-0d42-4eb4-8c90-9665589828eb",
                             Email = "dmanske10@prnewswire.com",
                             EmailConfirmed = true,
@@ -604,6 +970,15 @@ namespace Persistence.Migrations
                             PasswordHash = "AQAAAAIAAYagAAAAEB1s4huykdiuPPXFTzYzSvipRRREpFFinwfFXsfNBYBj7x50Fo8h1gS2BNixSU2eTQ==",
                             PhoneNumberConfirmed = false,
                             SecurityStamp = "70678245-f293-4ec9-83e7-54330d66c5c0",
+========
+                            ConcurrencyStamp = "c2c86af9-b21d-4a36-a286-b6ff8a4ede23",
+                            Email = "dmanske10@prnewswire.com",
+                            EmailConfirmed = true,
+                            LockoutEnabled = false,
+                            PasswordHash = "AQAAAAIAAYagAAAAEDWwt35RtHYe4cEpg/BtwY9UIRCItPGyQkai+2goya4Hyrd5GL64+jVyQUs9yN/rXQ==",
+                            PhoneNumberConfirmed = false,
+                            SecurityStamp = "501f06de-8e56-4e42-942c-d9eb600b3ae9",
+>>>>>>>> fe6ffce7dfb097d284fa20ca0154f4d277289212:Persistence/Migrations/20230622115701_InitialCreate.Designer.cs
                             TwoFactorEnabled = false,
                             UserName = "dmanske10@prnewswire.com"
                         },
@@ -611,6 +986,7 @@ namespace Persistence.Migrations
                         {
                             Id = "6cda3a2f-7220-4937-9b87-785f49f07e5d",
                             AccessFailedCount = 0,
+<<<<<<<< HEAD:Persistence/Migrations/20230623061618_initial.Designer.cs
                             ConcurrencyStamp = "7393996c-0e4a-4295-919a-cffb19f3d24c",
                             Email = "gnewton11@samsung.com",
                             EmailConfirmed = true,
@@ -618,6 +994,15 @@ namespace Persistence.Migrations
                             PasswordHash = "AQAAAAIAAYagAAAAEHNLe3N7sfpPbFhI8rkWDjwIwecBuDiR90btj2LBNbFNEUgfuFCWuncktPG92Z40OQ==",
                             PhoneNumberConfirmed = false,
                             SecurityStamp = "481d5eb8-f4e2-4e08-beb5-e04b6a4698fa",
+========
+                            ConcurrencyStamp = "ad627aa9-b67c-4cca-aedf-cd3f7c3ecf73",
+                            Email = "gnewton11@samsung.com",
+                            EmailConfirmed = true,
+                            LockoutEnabled = false,
+                            PasswordHash = "AQAAAAIAAYagAAAAECe1ASLypp3jIKFeTg5KAqSC6xn4XDm6a9bg87MhjBBMxIOgms5XcBvIZTuAWcw7nQ==",
+                            PhoneNumberConfirmed = false,
+                            SecurityStamp = "ba2eee3c-c038-463e-8e84-5bdfc0eb96d6",
+>>>>>>>> fe6ffce7dfb097d284fa20ca0154f4d277289212:Persistence/Migrations/20230622115701_InitialCreate.Designer.cs
                             TwoFactorEnabled = false,
                             UserName = "gnewton11@samsung.com"
                         },
@@ -625,6 +1010,7 @@ namespace Persistence.Migrations
                         {
                             Id = "8a8a6fcd-d73d-4e1f-8e60-669e1bbc2e0d",
                             AccessFailedCount = 0,
+<<<<<<<< HEAD:Persistence/Migrations/20230623061618_initial.Designer.cs
                             ConcurrencyStamp = "b40baee1-051d-46c4-ab12-0c966c1385a8",
                             Email = "bhanning12@washington.edu",
                             EmailConfirmed = true,
@@ -632,6 +1018,15 @@ namespace Persistence.Migrations
                             PasswordHash = "AQAAAAIAAYagAAAAEBm17CTa8l4n4J1Wu/j7sIKxiksJREIzG/PZsSz8nD0DPaHefOCdNR0Wc2M0dfQdow==",
                             PhoneNumberConfirmed = false,
                             SecurityStamp = "a58d1c68-5b92-4f01-a474-0b12ef0c3dfa",
+========
+                            ConcurrencyStamp = "f7282aff-6616-4c3b-8bfb-57691a4c6d93",
+                            Email = "bhanning12@washington.edu",
+                            EmailConfirmed = true,
+                            LockoutEnabled = false,
+                            PasswordHash = "AQAAAAIAAYagAAAAEIjmLQ7YvxITM1dcD98//U77zKvxxI4Zi4UL3Cxj8vDNeiwuJOlQ4hU7m7T8eqDxIA==",
+                            PhoneNumberConfirmed = false,
+                            SecurityStamp = "acb773c2-dab6-4f10-a10b-9d1212edecd8",
+>>>>>>>> fe6ffce7dfb097d284fa20ca0154f4d277289212:Persistence/Migrations/20230622115701_InitialCreate.Designer.cs
                             TwoFactorEnabled = false,
                             UserName = "bhanning12@washington.edu"
                         },
@@ -639,6 +1034,7 @@ namespace Persistence.Migrations
                         {
                             Id = "a56db660-2f77-4362-95ed-87db84c1d324",
                             AccessFailedCount = 0,
+<<<<<<<< HEAD:Persistence/Migrations/20230623061618_initial.Designer.cs
                             ConcurrencyStamp = "5712aabe-5076-4965-bd1f-85d4289f33aa",
                             Email = "jpashler13@mozilla.org",
                             EmailConfirmed = true,
@@ -646,6 +1042,15 @@ namespace Persistence.Migrations
                             PasswordHash = "AQAAAAIAAYagAAAAEOGWc7iMarDdEobyKinS/Dhlr6Gqw4SKQAsrEjJFmiIR1gQAVM1Xe8dW+V9Y4xD6IA==",
                             PhoneNumberConfirmed = false,
                             SecurityStamp = "3a175ae7-b273-45a2-8c0c-678fc64baeca",
+========
+                            ConcurrencyStamp = "c2730e98-5e4e-4c35-85b8-7f0a6711af56",
+                            Email = "jpashler13@mozilla.org",
+                            EmailConfirmed = true,
+                            LockoutEnabled = false,
+                            PasswordHash = "AQAAAAIAAYagAAAAEL3qbLGcGCv/AdNMFQYdPKHi6MEzyMdyavDSB4B6nU6S79ft1tr+wcbuydjE0JKeHQ==",
+                            PhoneNumberConfirmed = false,
+                            SecurityStamp = "51685149-b0b6-421a-a7d3-8845db19f3d9",
+>>>>>>>> fe6ffce7dfb097d284fa20ca0154f4d277289212:Persistence/Migrations/20230622115701_InitialCreate.Designer.cs
                             TwoFactorEnabled = false,
                             UserName = "jpashler13@mozilla.org"
                         },
@@ -653,6 +1058,7 @@ namespace Persistence.Migrations
                         {
                             Id = "2ad6c356-cec4-4a53-b3d7-dd8bae7c22b8",
                             AccessFailedCount = 0,
+<<<<<<<< HEAD:Persistence/Migrations/20230623061618_initial.Designer.cs
                             ConcurrencyStamp = "1f9840fc-680a-4195-a9a8-55dd14ea6560",
                             Email = "kwenban14@earthlink.net",
                             EmailConfirmed = true,
@@ -660,6 +1066,15 @@ namespace Persistence.Migrations
                             PasswordHash = "AQAAAAIAAYagAAAAEC07s6YuXatQ4I+8yktdSaV8gXHU44b2gPyaLDe6m0SiQCeetcnc7rX0wd1uCRWMuA==",
                             PhoneNumberConfirmed = false,
                             SecurityStamp = "2e0e4d4d-698c-4e32-a93d-e8168a9677ea",
+========
+                            ConcurrencyStamp = "7fadac85-9cd5-4c16-bf69-cb079a94e8aa",
+                            Email = "kwenban14@earthlink.net",
+                            EmailConfirmed = true,
+                            LockoutEnabled = false,
+                            PasswordHash = "AQAAAAIAAYagAAAAEBSF66hH+GfhrsZ8a0+1XDw9HQvjQYlewymFOtEUNp0u4ExkLiSGq6n1zxkJSGLGdw==",
+                            PhoneNumberConfirmed = false,
+                            SecurityStamp = "82bf91a5-ba1f-4a33-8df8-3d99b514384d",
+>>>>>>>> fe6ffce7dfb097d284fa20ca0154f4d277289212:Persistence/Migrations/20230622115701_InitialCreate.Designer.cs
                             TwoFactorEnabled = false,
                             UserName = "kwenban14@earthlink.net"
                         },
@@ -667,6 +1082,7 @@ namespace Persistence.Migrations
                         {
                             Id = "ebc07865-a3c0-41c5-aee6-d6159538212c",
                             AccessFailedCount = 0,
+<<<<<<<< HEAD:Persistence/Migrations/20230623061618_initial.Designer.cs
                             ConcurrencyStamp = "56711ac5-a510-4cc5-949f-547d36fa334f",
                             Email = "mcreek15@cpanel.net",
                             EmailConfirmed = true,
@@ -674,6 +1090,15 @@ namespace Persistence.Migrations
                             PasswordHash = "AQAAAAIAAYagAAAAEB8xVI8dIr7qnkehLC4isaXEesg8jL/7Ol4UhDc+oAzoaGRyl9vJYyJsphFu575wFw==",
                             PhoneNumberConfirmed = false,
                             SecurityStamp = "81d65df9-dfe5-47e2-a6fa-4dae2875bcb5",
+========
+                            ConcurrencyStamp = "d896443a-a4ba-4133-98d4-6f936bee5e68",
+                            Email = "mcreek15@cpanel.net",
+                            EmailConfirmed = true,
+                            LockoutEnabled = false,
+                            PasswordHash = "AQAAAAIAAYagAAAAEA/6qq0EN2isQbH0/CRJzUS5R30HDWEi+sGBUgKo/KhV5XwOJO0g0WWyv+MZVqQGkQ==",
+                            PhoneNumberConfirmed = false,
+                            SecurityStamp = "fec0f691-e2e1-40a5-acdd-ff4c7d3ce545",
+>>>>>>>> fe6ffce7dfb097d284fa20ca0154f4d277289212:Persistence/Migrations/20230622115701_InitialCreate.Designer.cs
                             TwoFactorEnabled = false,
                             UserName = "mcreek15@cpanel.net"
                         },
@@ -681,6 +1106,7 @@ namespace Persistence.Migrations
                         {
                             Id = "3434e104-0710-4df9-b827-10cfddbecb27",
                             AccessFailedCount = 0,
+<<<<<<<< HEAD:Persistence/Migrations/20230623061618_initial.Designer.cs
                             ConcurrencyStamp = "d64e4718-9d9a-4022-b60f-7b7abb3bbaff",
                             Email = "rguillon16@indiatimes.com",
                             EmailConfirmed = true,
@@ -688,6 +1114,15 @@ namespace Persistence.Migrations
                             PasswordHash = "AQAAAAIAAYagAAAAEJ/wT9hV23fyACfdFapU4pwMWrlKy7avyxceVoAv+vSf88xeYZHaDacCj5oOQGViMQ==",
                             PhoneNumberConfirmed = false,
                             SecurityStamp = "4f7524bb-b304-42ac-af67-13067eb7b400",
+========
+                            ConcurrencyStamp = "19b2c8b7-5f8a-46b1-974f-7864b43c9c5d",
+                            Email = "rguillon16@indiatimes.com",
+                            EmailConfirmed = true,
+                            LockoutEnabled = false,
+                            PasswordHash = "AQAAAAIAAYagAAAAECPBuq2jyxhZABRPis03Ef08qvB5gfCkljmeAaZ3vl9b8hvR9eno63Rt9yVzqvSiig==",
+                            PhoneNumberConfirmed = false,
+                            SecurityStamp = "eacb315f-274b-46a9-b6f9-b156e6ccf220",
+>>>>>>>> fe6ffce7dfb097d284fa20ca0154f4d277289212:Persistence/Migrations/20230622115701_InitialCreate.Designer.cs
                             TwoFactorEnabled = false,
                             UserName = "rguillon16@indiatimes.com"
                         },
@@ -695,6 +1130,7 @@ namespace Persistence.Migrations
                         {
                             Id = "800f6b1c-3b08-4711-b604-6e943ac4fa70",
                             AccessFailedCount = 0,
+<<<<<<<< HEAD:Persistence/Migrations/20230623061618_initial.Designer.cs
                             ConcurrencyStamp = "2c5df00e-2d49-4703-acd3-7bd4d967c402",
                             Email = "npett17@kickstarter.com",
                             EmailConfirmed = true,
@@ -702,6 +1138,15 @@ namespace Persistence.Migrations
                             PasswordHash = "AQAAAAIAAYagAAAAEMhYZ/HqsV9ulnFvXTWgBg71FYBoQZVWutDArJsO9kdnN1x/mOGMJMqrlRQotlSa2Q==",
                             PhoneNumberConfirmed = false,
                             SecurityStamp = "0a4e097c-889e-49e1-9f63-f839a1035a04",
+========
+                            ConcurrencyStamp = "96a571db-9d7c-4f8e-92d8-d5a56db8ef82",
+                            Email = "npett17@kickstarter.com",
+                            EmailConfirmed = true,
+                            LockoutEnabled = false,
+                            PasswordHash = "AQAAAAIAAYagAAAAEPeInSfDl4tjIHhXy9zJEfN75MgQLS+vUZ8F35oYwRieMGQ7zhtBfvQfrUlHytutqw==",
+                            PhoneNumberConfirmed = false,
+                            SecurityStamp = "2f02691c-2d7f-4dac-92ce-b109e55829fb",
+>>>>>>>> fe6ffce7dfb097d284fa20ca0154f4d277289212:Persistence/Migrations/20230622115701_InitialCreate.Designer.cs
                             TwoFactorEnabled = false,
                             UserName = "npett17@kickstarter.com"
                         },
@@ -709,6 +1154,7 @@ namespace Persistence.Migrations
                         {
                             Id = "a8fd9551-d644-42ae-a2b9-a158c410295f",
                             AccessFailedCount = 0,
+<<<<<<<< HEAD:Persistence/Migrations/20230623061618_initial.Designer.cs
                             ConcurrencyStamp = "283169ca-6de9-4488-80d0-0a8123231226",
                             Email = "tcamilletti18@addtoany.com",
                             EmailConfirmed = true,
@@ -716,6 +1162,15 @@ namespace Persistence.Migrations
                             PasswordHash = "AQAAAAIAAYagAAAAEOc6R1T7p/4KzXihUp9M9DTE5ZhyWtXGoinGuBrs9RBwFbGwSfGSukFhk3qeBaA+rg==",
                             PhoneNumberConfirmed = false,
                             SecurityStamp = "20844782-c86b-49c9-a183-0d755c6e3b44",
+========
+                            ConcurrencyStamp = "5bf12df9-021a-44c7-8014-1f816ab5c25f",
+                            Email = "tcamilletti18@addtoany.com",
+                            EmailConfirmed = true,
+                            LockoutEnabled = false,
+                            PasswordHash = "AQAAAAIAAYagAAAAEPUzfKcWmulyy+DghVUFL1QCToz7umSUdaiU+/6UfonwLOWmxmcQUbbtmhXpaE2QVg==",
+                            PhoneNumberConfirmed = false,
+                            SecurityStamp = "5d79a2ed-1d60-470c-b472-cca54442b1b5",
+>>>>>>>> fe6ffce7dfb097d284fa20ca0154f4d277289212:Persistence/Migrations/20230622115701_InitialCreate.Designer.cs
                             TwoFactorEnabled = false,
                             UserName = "tcamilletti18@addtoany.com"
                         },
@@ -723,6 +1178,7 @@ namespace Persistence.Migrations
                         {
                             Id = "6e122525-7fa5-4325-b688-af91c12283b6",
                             AccessFailedCount = 0,
+<<<<<<<< HEAD:Persistence/Migrations/20230623061618_initial.Designer.cs
                             ConcurrencyStamp = "ccb95975-aebe-4aad-9d0f-9c5e3f1c9ffd",
                             Email = "fhellyer19@quantcast.com",
                             EmailConfirmed = true,
@@ -730,6 +1186,15 @@ namespace Persistence.Migrations
                             PasswordHash = "AQAAAAIAAYagAAAAEEE2foFNYZYRRbu/OKMn6Xi6LJ7v+XXkNy0Veb+usnWy4Ry5M1Bgt8Sd36ORDQbmSw==",
                             PhoneNumberConfirmed = false,
                             SecurityStamp = "83737e61-ed93-4777-b732-ef17d6e5a5cc",
+========
+                            ConcurrencyStamp = "5477b3be-2f40-4a3e-b282-88655d5695e3",
+                            Email = "fhellyer19@quantcast.com",
+                            EmailConfirmed = true,
+                            LockoutEnabled = false,
+                            PasswordHash = "AQAAAAIAAYagAAAAEHT8rXsM6RtOFIWpZPNJLuaHChZW26lbeNv3BQexg2+/+iR2g0+lR3gyvORFrG33zQ==",
+                            PhoneNumberConfirmed = false,
+                            SecurityStamp = "c7a27b55-2fa8-463d-93b1-f382bf055459",
+>>>>>>>> fe6ffce7dfb097d284fa20ca0154f4d277289212:Persistence/Migrations/20230622115701_InitialCreate.Designer.cs
                             TwoFactorEnabled = false,
                             UserName = "fhellyer19@quantcast.com"
                         },
@@ -737,6 +1202,7 @@ namespace Persistence.Migrations
                         {
                             Id = "8bfc7072-d0c6-432d-85ca-97074d55b4ab",
                             AccessFailedCount = 0,
+<<<<<<<< HEAD:Persistence/Migrations/20230623061618_initial.Designer.cs
                             ConcurrencyStamp = "2708b72d-e148-4dca-9535-a15c23ecf7b3",
                             Email = "bstanier1a@archive.org",
                             EmailConfirmed = true,
@@ -744,6 +1210,15 @@ namespace Persistence.Migrations
                             PasswordHash = "AQAAAAIAAYagAAAAECImhfrTwf22lEqXaOH1REbprEshXHCIJvQmAGkDt10/6AMyvSsZZ+YkH2DueAISnw==",
                             PhoneNumberConfirmed = false,
                             SecurityStamp = "4e561f28-72b6-49e9-ab73-298bd8ff1cce",
+========
+                            ConcurrencyStamp = "bd91dd5e-65a9-41e2-8259-90b847a9f400",
+                            Email = "bstanier1a@archive.org",
+                            EmailConfirmed = true,
+                            LockoutEnabled = false,
+                            PasswordHash = "AQAAAAIAAYagAAAAECSWf4kwKyAnzZhuDZ3x+aqjyyaIYGRAMYaV6jWBEQZqKvOKTuevuZ++mmyqlwbC5w==",
+                            PhoneNumberConfirmed = false,
+                            SecurityStamp = "64213243-e01a-46c2-9efe-4441ea525f40",
+>>>>>>>> fe6ffce7dfb097d284fa20ca0154f4d277289212:Persistence/Migrations/20230622115701_InitialCreate.Designer.cs
                             TwoFactorEnabled = false,
                             UserName = "bstanier1a@archive.org"
                         },
@@ -751,6 +1226,7 @@ namespace Persistence.Migrations
                         {
                             Id = "081a6808-340a-4e59-b8b5-4ef0f7aa7329",
                             AccessFailedCount = 0,
+<<<<<<<< HEAD:Persistence/Migrations/20230623061618_initial.Designer.cs
                             ConcurrencyStamp = "95e85ba9-8148-47b7-a379-73ec620fdf1f",
                             Email = "fizzat1b@jimdo.com",
                             EmailConfirmed = true,
@@ -758,6 +1234,15 @@ namespace Persistence.Migrations
                             PasswordHash = "AQAAAAIAAYagAAAAEMALPnM33h5c4xBtHmpjeTio1o/W+ctUtJT/xxE9aLoLhc/29owsvIPhxidAxgq3oA==",
                             PhoneNumberConfirmed = false,
                             SecurityStamp = "ea0a3d80-c3bc-4e82-aa7e-8323cac2bcb2",
+========
+                            ConcurrencyStamp = "6ce70387-be53-4ae6-8d2d-1f16e0e277d5",
+                            Email = "fizzat1b@jimdo.com",
+                            EmailConfirmed = true,
+                            LockoutEnabled = false,
+                            PasswordHash = "AQAAAAIAAYagAAAAEIerrQGXHsvxoraSp+h7st99h9fsv3coN6uHcGOHkzm9EWULQykBTo9YXjCOi/61bg==",
+                            PhoneNumberConfirmed = false,
+                            SecurityStamp = "fcb1c8e1-55c2-40e4-8ba5-99247b047fa9",
+>>>>>>>> fe6ffce7dfb097d284fa20ca0154f4d277289212:Persistence/Migrations/20230622115701_InitialCreate.Designer.cs
                             TwoFactorEnabled = false,
                             UserName = "fizzat1b@jimdo.com"
                         },
@@ -765,6 +1250,7 @@ namespace Persistence.Migrations
                         {
                             Id = "28278874-1884-481e-9793-81b9e94c215c",
                             AccessFailedCount = 0,
+<<<<<<<< HEAD:Persistence/Migrations/20230623061618_initial.Designer.cs
                             ConcurrencyStamp = "bd0e6e5b-9b6b-46c9-b2e4-28bd886dd26b",
                             Email = "fstanes1c@hubpages.com",
                             EmailConfirmed = true,
@@ -772,6 +1258,15 @@ namespace Persistence.Migrations
                             PasswordHash = "AQAAAAIAAYagAAAAEOz6XynwqSYrPYgjuvwabbUgGLA2XWgFea1l80lKfxgxVyVvzYG8V2IcT87mvBDBIQ==",
                             PhoneNumberConfirmed = false,
                             SecurityStamp = "be367afc-f7fb-4161-9232-16d5afe3a02e",
+========
+                            ConcurrencyStamp = "092e9000-3322-4033-abbe-10dbb0651cfa",
+                            Email = "fstanes1c@hubpages.com",
+                            EmailConfirmed = true,
+                            LockoutEnabled = false,
+                            PasswordHash = "AQAAAAIAAYagAAAAEKw/SMHLK1izULKLnVmbWsSdvuYFJfby0O+IrOEoOvSyfHi/NF7dMOgOTB6bxyzYXg==",
+                            PhoneNumberConfirmed = false,
+                            SecurityStamp = "4e1b008e-2d64-4240-8172-a49cb0fe0aa1",
+>>>>>>>> fe6ffce7dfb097d284fa20ca0154f4d277289212:Persistence/Migrations/20230622115701_InitialCreate.Designer.cs
                             TwoFactorEnabled = false,
                             UserName = "fstanes1c@hubpages.com"
                         },
@@ -779,6 +1274,7 @@ namespace Persistence.Migrations
                         {
                             Id = "90a95bfb-284f-45a8-a7dd-3fcbf897adf0",
                             AccessFailedCount = 0,
+<<<<<<<< HEAD:Persistence/Migrations/20230623061618_initial.Designer.cs
                             ConcurrencyStamp = "1022f695-fb45-4fab-9660-c5ef42807b87",
                             Email = "tplewman1d@cpanel.net",
                             EmailConfirmed = true,
@@ -786,6 +1282,15 @@ namespace Persistence.Migrations
                             PasswordHash = "AQAAAAIAAYagAAAAELOh3z8YuvwcYHSZM/JaaXwnql2qPdQkqXREwI+fOkJsOf75AdN7MFpR3+Nv1NkapA==",
                             PhoneNumberConfirmed = false,
                             SecurityStamp = "6793cdb7-e55c-412a-b57a-e4c46d44d239",
+========
+                            ConcurrencyStamp = "63b8cdc9-57ee-423f-9701-257ebdae8f64",
+                            Email = "tplewman1d@cpanel.net",
+                            EmailConfirmed = true,
+                            LockoutEnabled = false,
+                            PasswordHash = "AQAAAAIAAYagAAAAEJFBTkbinXTNQA4C22SvCh1oc2SIZEuwz2ijhoNzSAID3CWfWavaNjpmfpM0dHQhpQ==",
+                            PhoneNumberConfirmed = false,
+                            SecurityStamp = "2463f6ff-0fc2-46be-96b8-74a14feb75f7",
+>>>>>>>> fe6ffce7dfb097d284fa20ca0154f4d277289212:Persistence/Migrations/20230622115701_InitialCreate.Designer.cs
                             TwoFactorEnabled = false,
                             UserName = "tplewman1d@cpanel.net"
                         },
@@ -793,15 +1298,25 @@ namespace Persistence.Migrations
                         {
                             Id = "e6c52d57-24b6-4524-be10-eb7bce4d3217",
                             AccessFailedCount = 0,
+<<<<<<<< HEAD:Persistence/Migrations/20230623061618_initial.Designer.cs
                             ConcurrencyStamp = "47ebb9df-94f4-4e54-bd6c-ea55033700da",
+========
+                            ConcurrencyStamp = "d179bbb2-ca7f-48c4-a69f-282e37e2f97e",
+>>>>>>>> fe6ffce7dfb097d284fa20ca0154f4d277289212:Persistence/Migrations/20230622115701_InitialCreate.Designer.cs
                             Email = "admin@localhost.com",
                             EmailConfirmed = true,
                             LockoutEnabled = false,
                             NormalizedEmail = "ADMIN@LOCALHOST.COM",
                             NormalizedUserName = "ADMIN@LOCALHOST.COM",
+<<<<<<<< HEAD:Persistence/Migrations/20230623061618_initial.Designer.cs
                             PasswordHash = "AQAAAAIAAYagAAAAEAXkCNyvUyVm/ihE57jfo4MC50hVWKSFrCa/JjiibYyMrZ24IvRfnqffEwAFawUIGg==",
                             PhoneNumberConfirmed = false,
                             SecurityStamp = "4711001f-3523-4606-afeb-714714ff7bc9",
+========
+                            PasswordHash = "AQAAAAIAAYagAAAAEL2yQMoIciSfWVGL3/Rx7CRS/11H8iWEnoMgyKR23fnaUobMl8PFwlzIYGMZ5+XIOg==",
+                            PhoneNumberConfirmed = false,
+                            SecurityStamp = "e4752691-7914-460f-8b5f-0650ae4bc319",
+>>>>>>>> fe6ffce7dfb097d284fa20ca0154f4d277289212:Persistence/Migrations/20230622115701_InitialCreate.Designer.cs
                             TwoFactorEnabled = false,
                             UserName = "admin@localhost.com"
                         });
