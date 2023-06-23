@@ -25,4 +25,6 @@ public class UserProfileDto
     public string CodeforcesHandle { get; set; }
     public string? GitHubHandle { get; set; }
     public string? LinkedInHandle { get; set; }
+    public string? ProfilePictureUrl { get; set; }
+    public string? CvUrl { get; set; }
 }
