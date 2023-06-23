@@ -34,7 +34,6 @@ public class
         var profile = await _userProfileRepository.GetByUserIdAsync(request.UserId);
         var profileDto = _mapper.Map<UserProfileDto>(profile);
         profileDto.Email = user.Email;
-
         return CommonResponse<UserProfileDto>.Success(profileDto);
     }
 }

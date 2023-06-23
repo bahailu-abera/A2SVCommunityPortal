@@ -1,4 +1,6 @@
-﻿namespace Application.Features.Group.Dto
+﻿using Application.Features.Profile.DTOs;
+
+namespace Application.Features.Group.Dto
 {
     public class GroupDto
     {
@@ -8,5 +10,6 @@
         public int MembersCount { get; set; }
         public string TelegramLink { get; set; }
         public long DivisionId { get; set; }
+        public List<UserProfileDto> Members { get; set; }
     }
 }
