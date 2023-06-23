@@ -9,7 +9,7 @@ using Npgsql.EntityFrameworkCore.PostgreSQL.Metadata;
 namespace Persistence.Migrations
 {
     /// <inheritdoc />
-    public partial class InitialCreate : Migration
+    public partial class initial : Migration
     {
         /// <inheritdoc />
         protected override void Up(MigrationBuilder migrationBuilder)
@@ -66,6 +66,22 @@ namespace Persistence.Migrations
                 constraints: table =>
                 {
                     table.PrimaryKey("PK_AspNetUsers", x => x.Id);
+                });
+
+            migrationBuilder.CreateTable(
+                name: "Blogs",
+                columns: table => new
+                {
+                    Id = table.Column<long>(type: "bigint", nullable: false)
+                        .Annotation("Npgsql:ValueGenerationStrategy", NpgsqlValueGenerationStrategy.IdentityByDefaultColumn),
+                    Title = table.Column<string>(type: "text", nullable: true),
+                    Description = table.Column<string>(type: "text", nullable: true),
+                    DateCreated = table.Column<DateTime>(type: "timestamp without time zone", nullable: false),
+                    LastModifiedDate = table.Column<DateTime>(type: "timestamp without time zone", nullable: false)
+                },
+                constraints: table =>
+                {
+                    table.PrimaryKey("PK_Blogs", x => x.Id);
                 });
 
             migrationBuilder.CreateTable(
@@ -394,7 +410,7 @@ namespace Persistence.Migrations
                     Id = table.Column<long>(type: "bigint", nullable: false)
                         .Annotation("Npgsql:ValueGenerationStrategy", NpgsqlValueGenerationStrategy.IdentityByDefaultColumn),
                     ContestId = table.Column<long>(type: "bigint", nullable: false),
-                    UserId = table.Column<long>(type: "bigint", nullable: false),
+                    AppUserId = table.Column<string>(type: "text", nullable: false),
                     QuestionId = table.Column<long>(type: "bigint", nullable: false),
                     Link = table.Column<string>(type: "text", nullable: true),
                     When = table.Column<DateTime>(type: "timestamp without time zone", nullable: false),
@@ -405,6 +421,11 @@ namespace Persistence.Migrations
                 constraints: table =>
                 {
                     table.PrimaryKey("PK_Submissions", x => x.Id);
+                    table.ForeignKey(
+                        name: "FK_Submissions_AspNetUsers_AppUserId",
+                        column: x => x.AppUserId,
+                        principalTable: "AspNetUsers",
+                        principalColumn: "Id");
                     table.ForeignKey(
                         name: "FK_Submissions_Contests_ContestId",
                         column: x => x.ContestId,
@@ -484,57 +505,67 @@ namespace Persistence.Migrations
                 columns: new[] { "Id", "AccessFailedCount", "ConcurrencyStamp", "Email", "EmailConfirmed", "LockoutEnabled", "LockoutEnd", "NormalizedEmail", "NormalizedUserName", "PasswordHash", "PhoneNumber", "PhoneNumberConfirmed", "SecurityStamp", "TwoFactorEnabled", "UserName" },
                 values: new object[,]
                 {
-                    { "081a6808-340a-4e59-b8b5-4ef0f7aa7329", 0, "4bb04f64-fb0d-4850-9e88-633d64b6f26e", "fizzat1b@jimdo.com", true, false, null, null, null, "AQAAAAIAAYagAAAAEGPyS2UGM8MVm0KvFUFOUFDMODRtTrRTYitSLagYojnv0WMw5DUWoK34bjki3BoXPg==", null, false, "77a24138-2064-41c4-bce0-4ac3ecd4eb06", false, "fizzat1b@jimdo.com" },
-                    { "1b614202-8c1a-4514-af7b-697f7d28ec45", 0, "156270b1-6782-48e6-b7e4-c9d32bbc1520", "eneedhamg@meetup.com", true, false, null, null, null, "AQAAAAIAAYagAAAAEM8YvvYe/w+jShFPNxqpYBwi3x/rLGS8aeh63jcpYeATj3cnbhERiXwsf37gVbR39Q==", null, false, "ad9e8342-82a2-4745-b65b-61199a4bd384", false, "eneedhamg@meetup.com" },
-                    { "24169c34-a24a-46f8-a725-932e6f2978bc", 0, "2c0e2ff9-136a-4dfb-a49e-cbb9b4a0ece1", "ischmuhly@ibm.com", true, false, null, null, null, "AQAAAAIAAYagAAAAEIQsfD0PxLVSlXvaW/E/6L3IIRQ2sxe0dZo+8Q02ebembu6CG83tnfd2+7uJ8s3qCQ==", null, false, "41c4178f-99a5-4452-ad95-d1ad0302f512", false, "ischmuhly@ibm.com" },
-                    { "28278874-1884-481e-9793-81b9e94c215c", 0, "467229eb-3cc5-44b2-9e39-c2897c8397c4", "fstanes1c@hubpages.com", true, false, null, null, null, "AQAAAAIAAYagAAAAENJvNGIFynon//PJTY9OXg3djrFS1ddFmTnBSRU9hv3FZ/3tAzgq8yCN3p4Jy1t1oQ==", null, false, "3a4526b7-4fec-4527-9908-35c3948d7920", false, "fstanes1c@hubpages.com" },
-                    { "2ad6c356-cec4-4a53-b3d7-dd8bae7c22b8", 0, "062b0975-3e83-4cdc-89c2-0a3940ccf812", "kwenban14@earthlink.net", true, false, null, null, null, "AQAAAAIAAYagAAAAEGadSZ7tvJnEySCsFJFHTQOrjcI1/0FTt8skPCx8AqC41HOrcficiiw2BsAK27Ly2w==", null, false, "cd069e8d-7e64-45eb-bb9f-46db345ccbb8", false, "kwenban14@earthlink.net" },
-                    { "2c41ec58-5a5b-4724-a111-ac8660eff8d6", 0, "a1d9fd58-f1fe-4553-bf1b-0cd62b4969ba", "llimmingp@imgur.com", true, false, null, null, null, "AQAAAAIAAYagAAAAEKDMytAVkSXJDS9Sp4pV8WI4VaeWGXUXzv+Ev7H6JclkFHGeTJcF9illtYGo0jmXEQ==", null, false, "af648e29-33a1-4b15-93ab-9aa3cc20bddf", false, "llimmingp@imgur.com" },
-                    { "31c1d68b-c465-4883-8387-9d9cacac22f0", 0, "3a5a4794-c5c5-4068-9a50-25643382631d", "jringham1@skyrock.com", true, false, null, null, null, "AQAAAAIAAYagAAAAEPpDu87YKAZ2RTUyA3Wnt4CIdaO4AWoZ5RpDRDyQLxRpJb4gJp8L+IT90wIZZL3k4Q==", null, false, "d4154f8b-a784-4ff7-bbb9-1bc6ef51e304", false, "jringham1@skyrock.com" },
-                    { "3434e104-0710-4df9-b827-10cfddbecb27", 0, "e613a7a2-cd5f-4fa2-984d-9496694693f0", "rguillon16@indiatimes.com", true, false, null, null, null, "AQAAAAIAAYagAAAAEJCwc2cd5JlFcfZGGNXH3XfYgS0oRzHBT0A5uNjNqBgUC8OWby/9GNNdr1SYgJkVFA==", null, false, "c51f5f63-7629-42ce-b397-536671111b37", false, "rguillon16@indiatimes.com" },
-                    { "3a94b9e9-dbae-4bbb-a704-22db0e7e416d", 0, "5a6bda02-7fd1-407c-9706-cdd9ff5c2c17", "cdeakins7@slashdot.org", true, false, null, null, null, "AQAAAAIAAYagAAAAEB23+o5yW8pI5rSplF7S5S1mOpMZ/gQbHpyD0JL1iB+GY59D4gQkwPImPPbn0uohgg==", null, false, "9ba48b74-0720-404c-8e90-741a71b61e50", false, "cdeakins7@slashdot.org" },
-                    { "3d610054-1ffb-48ae-9198-94d62c1e428e", 0, "17cf2bb9-a47c-4087-9a20-6c19695682d2", "vsimpkin4@elpais.com", true, false, null, null, null, "AQAAAAIAAYagAAAAEL0YChXnCTWB7R9a/hVRv13yplEmPtk002CizihZ69d263bjpv3lG9VJzE/6Uni/6g==", null, false, "578a640a-0d14-4eec-8f1d-2283159dc1f0", false, "vsimpkin4@elpais.com" },
-                    { "45fbd00f-0876-44aa-a600-c3bed051f081", 0, "3bc1fef7-726b-4e44-a96f-7d371eebca74", "dmanske10@prnewswire.com", true, false, null, null, null, "AQAAAAIAAYagAAAAECFMfPFD5v2VMAnGj/vViu7yVvT2SrIBpDt+1cYfkL1LWO4ruJwPkzduGPWmUlSAcg==", null, false, "7dc3f6a9-88d8-42bb-89ae-22e1e71d56bb", false, "dmanske10@prnewswire.com" },
-                    { "490d3988-e765-4cd2-ac85-93f349ac7451", 0, "25a2adc3-31a7-474a-b0e5-da800c4c689d", "ctozers@engadget.com", true, false, null, null, null, "AQAAAAIAAYagAAAAEABGJsGKTzQf5Btn4BKUmuzkd3REZ42WIHRp7ZOJHLiID1lJkNEP42dhnLoCiSA9Cw==", null, false, "d62c4a5b-0288-4bd8-a534-c8c1905cc8d3", false, "ctozers@engadget.com" },
-                    { "51004c20-8451-40af-92a7-86d6ce8bc432", 0, "0a00858f-ab08-43cc-8b4c-901ae11e7dff", "kcarrington5@163.com", true, false, null, null, null, "AQAAAAIAAYagAAAAECtM4KIgyWcUsY4Jrbp+Gl47NFVLTlhnVOY8uydWI8+PujunzwGrHBh7qngyLZ3Yqg==", null, false, "dd51a4bb-04b5-4f16-b35e-c3d19c817a78", false, "kcarrington5@163.com" },
-                    { "541fd999-f49c-4bd9-a779-78001287765f", 0, "ac921c6a-9dec-4e6c-8e11-cb3014739e45", "jsmales2@webeden.co.uk", true, false, null, null, null, "AQAAAAIAAYagAAAAEHDsBuO5IZ7kR35CmsWXjEKCkM8QSHf2LaKxgRcU1o+b1eW2r4+hpnOL6o5DolTEfg==", null, false, "0c4b87a8-9fe5-484f-93a9-dfea93ea4eb7", false, "jsmales2@webeden.co.uk" },
-                    { "56c6f41b-3305-4444-8642-0cbf75e16fa9", 0, "4cf2cc52-2e9f-49b8-95cf-4273bab75f56", "kdogetu@bbc.co.uk", true, false, null, null, null, "AQAAAAIAAYagAAAAEBJ6/jXHV98g7etk6ZBrMZ+BNTXcEPLrMzTGpkFQ34s5j2FEOZN3l3f7vNIv9mfYEA==", null, false, "caafdb67-7123-48b6-9a88-b45dcb7bf5c8", false, "kdogetu@bbc.co.uk" },
-                    { "662c4660-0e4d-44ca-900c-0baef565c6e6", 0, "7d8bcce6-4daf-4e0b-a784-e156e6d87208", "rdarvillel@theatlantic.com", true, false, null, null, null, "AQAAAAIAAYagAAAAEOF8nMigjumIMeNVTjULxWmdrEmUDFYO+1nK2GpFY2xMCKVv8i3rbafJAieUNH4BOQ==", null, false, "6d8a34e0-8d52-4744-a07b-de57fb20a8bd", false, "rdarvillel@theatlantic.com" },
-                    { "66fc10fd-e393-4f0a-84b0-98f3b5a3d143", 0, "9371eb26-25ff-471b-8e86-24bbbd24a647", "wbearwardr@comsenz.com", true, false, null, null, null, "AQAAAAIAAYagAAAAECLe3/2dV9AgOKuw7H6b1pNrDKeQFwtlEUceEDoPYiHCj4W21JqPsdXslaaCh6y2yA==", null, false, "f4628937-8609-46b1-854a-e6f7e95f5cca", false, "wbearwardr@comsenz.com" },
-                    { "67174e9f-431a-466e-a57c-6427067bfc69", 0, "7682958c-68c9-4583-96a9-624c21f8f27b", "hcosgreavek@over-blog.com", true, false, null, null, null, "AQAAAAIAAYagAAAAEOtuzCug1KcRB7REui0aO/SKY/dMHp+wrW/YcKmE0sd/8bX7SiNEy2kmL98JyFACLg==", null, false, "26a8e5dd-1dc6-456b-9f43-1daa9f3b5275", false, "hcosgreavek@over-blog.com" },
-                    { "67eca40d-b9b1-4fc8-9cc6-49b2fa770bd2", 0, "54321273-3a0c-42b0-8c7a-8f45225fdc8d", "gfyfielde@cafepress.com", true, false, null, null, null, "AQAAAAIAAYagAAAAEG+b+jLVURmycKxFS4a9tr9JbYFHcpSPQlbwgg/gEGRSo4HlTPzIlyCCrUBkWzAfmg==", null, false, "a8f0c7ab-a3e9-4c00-a654-5c8339f5e517", false, "gfyfielde@cafepress.com" },
-                    { "6a0d3ebc-ca9b-4582-bbba-8734d0223b41", 0, "5c8253c4-dcfd-424a-98c4-795bfbbebeaf", "gklugeb@microsoft.com", true, false, null, null, null, "AQAAAAIAAYagAAAAEOUdvs8WURUTOVET0110nJ1yjJF93/fnSxVcMMeBprKeb+1doxFD8S9GzWym70Kt6Q==", null, false, "b7db60bf-ed39-42c7-bfd6-dd1669d48fb9", false, "gklugeb@microsoft.com" },
-                    { "6cda3a2f-7220-4937-9b87-785f49f07e5d", 0, "9dd769bc-c04f-46b0-b9c7-ba24ce2f14a9", "gnewton11@samsung.com", true, false, null, null, null, "AQAAAAIAAYagAAAAEK1iQiAkNONj0tB6MpZmJpa0TK8uEzzisx9gQ+t+1pV8RHQp5mes5u5kFCvTPYiFmQ==", null, false, "420ae2d8-3c01-4a31-a8b2-033e52afd2ae", false, "gnewton11@samsung.com" },
-                    { "6decce51-2744-42db-94e8-7294b113f9c7", 0, "661f9676-3eae-4412-964c-4c9ec2f4844d", "mtennisonm@ezinearticles.com", true, false, null, null, null, "AQAAAAIAAYagAAAAEJIHM8rg0SDIBYimh04+RHWwHDwFF9ByVvZMEUT7w30Pjtio2Zs3o0UtkNYXbEwM4g==", null, false, "e273d2c4-b890-47e1-b910-019961606ec8", false, "mtennisonm@ezinearticles.com" },
-                    { "6e122525-7fa5-4325-b688-af91c12283b6", 0, "fd879ae4-1237-4795-ad4e-75ab1f804b21", "fhellyer19@quantcast.com", true, false, null, null, null, "AQAAAAIAAYagAAAAEHIfdqWA2sr9J8zuR6NDvaz3JdIN2JyPEnvQfKzf3MH4AM6wCxcnqxPZA72LXKhgLQ==", null, false, "89e20abc-38f4-426f-9307-9f3e4ba44085", false, "fhellyer19@quantcast.com" },
-                    { "708c6e2e-d98a-4ecd-a2b1-7790bac1ff62", 0, "b8ea6cad-7630-4629-8b03-e90064ad29f2", "dnovaceko@bizjournals.com", true, false, null, null, null, "AQAAAAIAAYagAAAAEG8lCNsVcodqLyvR6tBiNEAVYJpqUndj+hkX5H5iSRF330gCJoubTL4icOsWGCVHzQ==", null, false, "8cd26142-2695-4e4f-95d8-6ce5be2d58b9", false, "dnovaceko@bizjournals.com" },
-                    { "7f8e50b6-02dd-4a82-bdc2-87432466460c", 0, "9b1e66fa-5edb-443b-9594-b21705f5ac68", "emcavina@google.nl", true, false, null, null, null, "AQAAAAIAAYagAAAAEMJ2qZAxIfoUF9hdJlAgnBarJyGKrxYPJbeTPjNn20gWBDIh2ifdJQzISDPpdnGsmQ==", null, false, "98d86d18-e369-4ece-9b49-b2004c818811", false, "emcavina@google.nl" },
-                    { "800f6b1c-3b08-4711-b604-6e943ac4fa70", 0, "40b262d0-c394-41b7-a9e4-c5991b1635cf", "npett17@kickstarter.com", true, false, null, null, null, "AQAAAAIAAYagAAAAEGEvfTTT/h/xi/KApIugMjR08PWxoaItsPxzX5j00YDIkXY0vtkvYX1mk/zSwFKLJQ==", null, false, "17b88ed6-6d5e-40d1-bdd6-4e7b5f9ae29e", false, "npett17@kickstarter.com" },
-                    { "820477e9-5fb2-4706-85e2-bf83dfb4a343", 0, "9cea66ec-315d-42cb-b26f-a773a08f40de", "myurinovz@lulu.com", true, false, null, null, null, "AQAAAAIAAYagAAAAECfGuAdmWhONHRNyUIzT4yugcNmgtPatR+5tgMe6XFTLPVsGlN9/xfgQi55HFZA+WQ==", null, false, "241e5e3f-4aa7-4613-84f6-a75813980afb", false, "myurinovz@lulu.com" },
-                    { "8a8a6fcd-d73d-4e1f-8e60-669e1bbc2e0d", 0, "3879e239-8adf-479d-a634-2145832c5662", "bhanning12@washington.edu", true, false, null, null, null, "AQAAAAIAAYagAAAAEBfMGdF3WXM+OGkk7RV9Jp/g6EiYNcp3KU6WJS3/DBaOZ8lMuoEcJhQ6EMG/NsdIdg==", null, false, "2aa729ba-8c1b-4ac6-95c9-2459f519f00b", false, "bhanning12@washington.edu" },
-                    { "8bfc7072-d0c6-432d-85ca-97074d55b4ab", 0, "cbadc1cf-7324-48e2-ae36-bafc92813b43", "bstanier1a@archive.org", true, false, null, null, null, "AQAAAAIAAYagAAAAECqKJrEcrCkZbpOyM3uP3rp9K4BNNh23Z04FZNa9ha4rMGGYYtGV8tg9dL5q2AjE7Q==", null, false, "205b3d78-9595-49af-b174-45975e3914d7", false, "bstanier1a@archive.org" },
-                    { "90a95bfb-284f-45a8-a7dd-3fcbf897adf0", 0, "03e6cb3c-55b3-4831-915d-813468a2a590", "tplewman1d@cpanel.net", true, false, null, null, null, "AQAAAAIAAYagAAAAEB2l2kqMRMjAsTUa8VnbHABI/ProV5pOS4jPre75rKWL2A19dNf/qqqGqlFJlm4ZZQ==", null, false, "6a1a454e-fb77-415b-a5c3-5002d370215d", false, "tplewman1d@cpanel.net" },
-                    { "9ab0426b-6314-44fc-8fdc-1b953ab97ce9", 0, "0e148347-b4fb-454c-8d1e-a624baf8349d", "kkollasc@ucsd.edu", true, false, null, null, null, "AQAAAAIAAYagAAAAEEjZr5o/xjnGkzxhGctY2ykcPVldTM4hYWNsH10lWVVbaDOVGfEbTW8urRdxwhT3Xg==", null, false, "112770a6-1adf-4db8-8b4a-1bffa8ec5601", false, "kkollasc@ucsd.edu" },
-                    { "9c46ab79-52e6-4c40-ada0-09653f370f3b", 0, "ac1e8fcd-0bae-4584-9a21-c0baec9d0da1", "dspere6@artisteer.com", true, false, null, null, null, "AQAAAAIAAYagAAAAEKCTScDIj6UgEp7llo1K8BYNxtE9W27HRzOGZgP/GUHK4x52A6MbYKt+CY0GXGF94w==", null, false, "a755b5ec-602a-4ac6-9327-d40c26165803", false, "dspere6@artisteer.com" },
-                    { "9eedbdcb-8be5-409a-97e5-877123342df9", 0, "d4f22eca-4872-4c00-9c78-6e8b43f04d63", "lloney8@istockphoto.com", true, false, null, null, null, "AQAAAAIAAYagAAAAEMdpjWgTeyXL5NsjDUtCiUrwK4+dM2wpOsF9ocrEAn8GLspDDr9vGe++jf/NubVQ1Q==", null, false, "561b7a24-623d-4a19-ac72-44cb072876f5", false, "lloney8@istockphoto.com" },
-                    { "a2f81a56-16d2-45cf-a804-8b2c7190ebcc", 0, "9ef84e95-d268-4d32-81a6-8770b773f4eb", "ccalderheadj@wikia.com", true, false, null, null, null, "AQAAAAIAAYagAAAAEOAFcf7g5sUa5g8lM8zIdiEXsrMwWF8Jn8FYEqh2x8kik65bsY3C4F7lYaCD9XdE2A==", null, false, "89be3350-a76e-418a-8a8f-e046d0f33f89", false, "ccalderheadj@wikia.com" },
-                    { "a3a770a5-cfe8-47b2-9842-0620438be419", 0, "991ef3df-4fec-45c1-b318-8bc1300db06b", "kgarretd@gnu.org", true, false, null, null, null, "AQAAAAIAAYagAAAAEH+f1/dI0EGMuKJUOOwQ7plYFE/PD7aVJ80Jfy0Sj9wyO0EBiWzqyHTgJrPIQRhwZw==", null, false, "972dc4d9-1c4b-4fd4-a6f9-821f6d536cb2", false, "kgarretd@gnu.org" },
-                    { "a4ef47c3-6294-4fd1-a655-f176f857413d", 0, "884941b3-8bda-41e5-99b2-b3aaef51de36", "bmabbottn@sfgate.com", true, false, null, null, null, "AQAAAAIAAYagAAAAEDbtV/lCFyesKJJXPa8CLwZVU+1lNyF19rF6I7Om0OJEpx1MDsTshykRH/BmKGnI2g==", null, false, "e2f0b4cc-cc8b-4a58-bc5c-448fc1575e49", false, "bmabbottn@sfgate.com" },
-                    { "a56db660-2f77-4362-95ed-87db84c1d324", 0, "e65e8394-e74a-40a0-9585-965e52446d48", "jpashler13@mozilla.org", true, false, null, null, null, "AQAAAAIAAYagAAAAEHn8dXkTyO/GSdYRLHbul0XuVLRk1zaK9PB8SYAZAsjjS09yAKZ1jJZjjvHqw389JA==", null, false, "a423b81f-af99-451d-abba-6ae9f4f69c8b", false, "jpashler13@mozilla.org" },
-                    { "a8fd9551-d644-42ae-a2b9-a158c410295f", 0, "8de81e18-43a1-4832-98e1-ea67a1591d80", "tcamilletti18@addtoany.com", true, false, null, null, null, "AQAAAAIAAYagAAAAEHw/cCFDnNz6TGqf6I2XnJkg/jL2f6q8/STaw8/X05dW8a2FgeZGj7MOIiglTd+Glg==", null, false, "ca3638e5-31ce-4ba2-8f19-c191fa31b58c", false, "tcamilletti18@addtoany.com" },
-                    { "b539e698-e163-4256-9d8a-8b0914f4b562", 0, "08074086-30be-429d-8d6c-152ce9d28b80", "fguilliattx@businessweek.com", true, false, null, null, null, "AQAAAAIAAYagAAAAEI9yxWvhh71zZxDEr+hGCEONsPaj9f3X+GcK24vRY1dod3mdyWrrQSQE86uevuGI8g==", null, false, "c5b91d80-690d-4cff-b471-8a55aa6eb1f0", false, "fguilliattx@businessweek.com" },
-                    { "bba3514d-0def-46d0-b040-a0ea166de427", 0, "a789bb0c-044e-4e42-8d09-85836949c45a", "dtomaellow@statcounter.com", true, false, null, null, null, "AQAAAAIAAYagAAAAEDdw7MPPVNkkRJEPiu9YWkYk5dogIMVLfBstfHJyguet4WeebVwOLNEzrGSwFirr3g==", null, false, "53a36e7f-2b4a-4ad2-934a-d2730e65fe05", false, "dtomaellow@statcounter.com" },
-                    { "c3b94c40-d5c3-45d9-b6fb-6035a05b1daf", 0, "5e138b55-1d11-4c5e-a00f-63769ec18927", "hwitt3@creativecommons.org", true, false, null, null, null, "AQAAAAIAAYagAAAAEDHjFFIdreuFNBhGI3Y0ISYTS/LMMosSJejCBq1qkcrLdlOuVvL+BX5+rutK/ZBHjQ==", null, false, "38767750-2715-48fd-97fb-d087319c51c4", false, "hwitt3@creativecommons.org" },
-                    { "c5df019c-86fc-421c-a21a-7b6b616c1170", 0, "a652356c-61f1-43dc-a4e4-bfcccd8db0c2", "jarstingallf@mediafire.com", true, false, null, null, null, "AQAAAAIAAYagAAAAEJ5r0te42B0xERwHJkyecMNWuJVEYRFokrphDQAWjT/CTvUgr7rfyfQAMHxq2THIDg==", null, false, "2f01d0e8-2c56-4bad-9469-1974ef7a1583", false, "jarstingallf@mediafire.com" },
-                    { "cf5b10cf-683a-4050-8ef3-7dd90dee43cc", 0, "9a327063-30c1-4492-b199-d7a6fd669971", "asedwortht@phoca.cz", true, false, null, null, null, "AQAAAAIAAYagAAAAEKTOZmyqmgp2YV3gs+xyuKmDOAYGSfZdcuLIAzWbe0d8STx7GjOtTsxqqHlg6GdFqA==", null, false, "17beb6a8-1bfe-475f-a9d4-96f69471bc6e", false, "asedwortht@phoca.cz" },
-                    { "d31378ea-d07e-4fe6-b16d-57b9f8d7ea5c", 0, "2e4d135b-da19-41be-a346-d818c80d3d69", "sartoisi@about.me", true, false, null, null, null, "AQAAAAIAAYagAAAAEB1YROqkHHm5hz/leQw8mmdUbSk1pTW2YH2S1wABpzzyLUSRQUzOkkmx4N7aG4INYQ==", null, false, "7b50a1b3-b754-47f4-a2e9-b35ffec14780", false, "sartoisi@about.me" },
-                    { "e6c52d57-24b6-4524-be10-eb7bce4d3217", 0, "9f8e6481-42e0-4da8-9758-6521ec88f907", "admin@localhost.com", true, false, null, "ADMIN@LOCALHOST.COM", "ADMIN@LOCALHOST.COM", "AQAAAAIAAYagAAAAEKCdG1FyaDH4PM/YBlGlgLYf/ZaWKiPhU1RCJcJcgdmikz1RWGWVDCk+WXomFEM8+Q==", null, false, "76d9d97c-a545-4389-bd95-f1356dc8e2a9", false, "admin@localhost.com" },
-                    { "e8d25102-d07d-4f11-9f86-b2b79d69db7c", 0, "19e5543e-fdf2-4631-a685-5ac9991c2fc8", "ksheekeyh@dot.gov", true, false, null, null, null, "AQAAAAIAAYagAAAAEJ75xImOhH/cQ3e1gJ/rfBCVjZ1DHn0z6oPHwA/XT7LxxIgRAMpIjSzpQZEHbhUbHg==", null, false, "ae39f45a-9d9b-4ce1-a180-25437ee0de08", false, "ksheekeyh@dot.gov" },
-                    { "ebc07865-a3c0-41c5-aee6-d6159538212c", 0, "92296a1d-2418-4e00-881a-3f52b3bba790", "mcreek15@cpanel.net", true, false, null, null, null, "AQAAAAIAAYagAAAAECibR0zC19dH9p+lOgDyfrNDU3ThWEtxKmCR0JKkYie/cyaq5MxrOi3OsnGp5hgAXA==", null, false, "001e7107-a0b1-44b3-b0d1-4aab5db21c9d", false, "mcreek15@cpanel.net" },
-                    { "f0add835-acd5-4e6b-b50b-7956945a44ca", 0, "1c077c57-7f39-4203-b2f8-bef12b6bb996", "kdablinq@wikia.com", true, false, null, null, null, "AQAAAAIAAYagAAAAEAcIgNxVfnYHgmQwDerfdpMDarbIW+pwIP8YawUNd6V5s8kddZ0Y//gENMG3jbC8Xw==", null, false, "9ed104dd-1981-446b-b4a6-d01d51d72072", false, "kdablinq@wikia.com" },
-                    { "f3ed2dcd-fbb3-4545-85ca-4709c0624818", 0, "10def52d-5952-4e7d-90c2-8187850408dd", "jmyrick0@edublogs.org", true, false, null, null, null, "AQAAAAIAAYagAAAAEGJ/5A46Ydn/uSEJSd5dPqMlOY5YtpEbGOjHwR5XC3w+YkWs5HUBz4H9DC/rGIUZVw==", null, false, "590edafc-8703-4b58-ba19-27478b21e92b", false, "jmyrick0@edublogs.org" },
-                    { "f7355c55-1d35-4a22-8b9d-f1eae76a6d64", 0, "57ad14ee-c0a8-462c-88de-ca5ea16962a9", "emolinesv@stanford.edu", true, false, null, null, null, "AQAAAAIAAYagAAAAEIyPJmlwD1FAvEQ9sbBtasEzlp7vSgusVWKap9reQiKd6/W4BconP1eV7Rr48N2WoA==", null, false, "93678bf6-8bb5-4195-828a-ba6846102f9d", false, "emolinesv@stanford.edu" },
-                    { "fc3d628c-963e-4038-9ce4-60df84e978a4", 0, "82f2068a-a196-4c7b-a2fa-00aa9918fa3a", "pmanuelli9@samsung.com", true, false, null, null, null, "AQAAAAIAAYagAAAAEMUjIshBJNA2lf8OUPOOrA+Sj61lIrttjQC3ViRcEL0SB4cn6+nQG71iqul1WNAbGQ==", null, false, "28e0e0aa-f8b5-465c-93af-fd6f7e49a398", false, "pmanuelli9@samsung.com" }
+                    { "081a6808-340a-4e59-b8b5-4ef0f7aa7329", 0, "95e85ba9-8148-47b7-a379-73ec620fdf1f", "fizzat1b@jimdo.com", true, false, null, null, null, "AQAAAAIAAYagAAAAEMALPnM33h5c4xBtHmpjeTio1o/W+ctUtJT/xxE9aLoLhc/29owsvIPhxidAxgq3oA==", null, false, "ea0a3d80-c3bc-4e82-aa7e-8323cac2bcb2", false, "fizzat1b@jimdo.com" },
+                    { "1b614202-8c1a-4514-af7b-697f7d28ec45", 0, "f44fc2c0-7f9c-44dd-bcf9-c59743f69a1e", "eneedhamg@meetup.com", true, false, null, null, null, "AQAAAAIAAYagAAAAEP/VDrSomzKDrKVhOg3ZjZQLqREz5Ong01OD6M7zdkh718MdbHqkxnkI+V7e8mxMUg==", null, false, "545c7d19-dff2-4e5d-beb8-28d1c238bb9e", false, "eneedhamg@meetup.com" },
+                    { "24169c34-a24a-46f8-a725-932e6f2978bc", 0, "7e6463ed-081d-44ec-abea-41a75264d898", "ischmuhly@ibm.com", true, false, null, null, null, "AQAAAAIAAYagAAAAEM26S1VLlkH1tWTDfSUJd2BGk51qcRTj7U3UMzQA45AIOUPy4fJ0x1pSi9q15FOizw==", null, false, "246b2489-4782-45c9-8d52-03e2c40dc961", false, "ischmuhly@ibm.com" },
+                    { "28278874-1884-481e-9793-81b9e94c215c", 0, "bd0e6e5b-9b6b-46c9-b2e4-28bd886dd26b", "fstanes1c@hubpages.com", true, false, null, null, null, "AQAAAAIAAYagAAAAEOz6XynwqSYrPYgjuvwabbUgGLA2XWgFea1l80lKfxgxVyVvzYG8V2IcT87mvBDBIQ==", null, false, "be367afc-f7fb-4161-9232-16d5afe3a02e", false, "fstanes1c@hubpages.com" },
+                    { "2ad6c356-cec4-4a53-b3d7-dd8bae7c22b8", 0, "1f9840fc-680a-4195-a9a8-55dd14ea6560", "kwenban14@earthlink.net", true, false, null, null, null, "AQAAAAIAAYagAAAAEC07s6YuXatQ4I+8yktdSaV8gXHU44b2gPyaLDe6m0SiQCeetcnc7rX0wd1uCRWMuA==", null, false, "2e0e4d4d-698c-4e32-a93d-e8168a9677ea", false, "kwenban14@earthlink.net" },
+                    { "2c41ec58-5a5b-4724-a111-ac8660eff8d6", 0, "9c9c321a-d298-4197-90f6-58f4a951ac73", "llimmingp@imgur.com", true, false, null, null, null, "AQAAAAIAAYagAAAAEDjxJxu2FDMiMx1U1lkbyOdxFyiINrfAqFRvDfeN8p9suXbTgT0rncJ8HeUDciTS/w==", null, false, "32c440c3-4d9d-44a2-8e7b-4b549e48d38b", false, "llimmingp@imgur.com" },
+                    { "31c1d68b-c465-4883-8387-9d9cacac22f0", 0, "84d1270c-11e2-42c9-b210-90e6dd2ecf2e", "jringham1@skyrock.com", true, false, null, null, null, "AQAAAAIAAYagAAAAEK533eMocF0ernqlfYdZFFK5InZFDHLPjNOMDhHzuABYCiKzGkwG2JzZBzZWTWMw4A==", null, false, "b718104d-8ab7-4c28-82d8-2742f3a2c459", false, "jringham1@skyrock.com" },
+                    { "3434e104-0710-4df9-b827-10cfddbecb27", 0, "d64e4718-9d9a-4022-b60f-7b7abb3bbaff", "rguillon16@indiatimes.com", true, false, null, null, null, "AQAAAAIAAYagAAAAEJ/wT9hV23fyACfdFapU4pwMWrlKy7avyxceVoAv+vSf88xeYZHaDacCj5oOQGViMQ==", null, false, "4f7524bb-b304-42ac-af67-13067eb7b400", false, "rguillon16@indiatimes.com" },
+                    { "3a94b9e9-dbae-4bbb-a704-22db0e7e416d", 0, "b5c39319-7e7c-4b94-8444-dd1c5aff17c4", "cdeakins7@slashdot.org", true, false, null, null, null, "AQAAAAIAAYagAAAAEDz+y+DzNloaIIL6zxyT22pxNplbqHI5RQDk2KQtjbKSGe9G08+kHgNRutOTeA63iQ==", null, false, "c3f6736b-f86d-453d-b6b5-c5c26d709c7d", false, "cdeakins7@slashdot.org" },
+                    { "3d610054-1ffb-48ae-9198-94d62c1e428e", 0, "03f744d8-dd99-4c6e-ba58-1986c4ee9e5a", "vsimpkin4@elpais.com", true, false, null, null, null, "AQAAAAIAAYagAAAAEKxvLgQC6Rhm5Cy1nQdRYTNPIsSrPFdn6WiqHJqBwBm4q3bJepJ5XCpCAOtujXc1Jw==", null, false, "7e6324b9-c1f8-442d-a401-70845786121a", false, "vsimpkin4@elpais.com" },
+                    { "45fbd00f-0876-44aa-a600-c3bed051f081", 0, "b32d1f33-0d42-4eb4-8c90-9665589828eb", "dmanske10@prnewswire.com", true, false, null, null, null, "AQAAAAIAAYagAAAAEB1s4huykdiuPPXFTzYzSvipRRREpFFinwfFXsfNBYBj7x50Fo8h1gS2BNixSU2eTQ==", null, false, "70678245-f293-4ec9-83e7-54330d66c5c0", false, "dmanske10@prnewswire.com" },
+                    { "490d3988-e765-4cd2-ac85-93f349ac7451", 0, "d3f818fd-52b7-4fd5-b311-6f4d2822ad59", "ctozers@engadget.com", true, false, null, null, null, "AQAAAAIAAYagAAAAEPGKYKEBwb+XVlPryuB6gKkczLN3z8RQ6j9gtGbx7vbTowK+glpEyU6Ir4kn71m9jw==", null, false, "787167b4-cee1-433c-8228-2be327a097c8", false, "ctozers@engadget.com" },
+                    { "51004c20-8451-40af-92a7-86d6ce8bc432", 0, "940c02fc-faa8-44c9-8091-ee8dfd4bffb9", "kcarrington5@163.com", true, false, null, null, null, "AQAAAAIAAYagAAAAEB3W3/VLLLNNrxPG4lLO1H89JaI2MuwBFFjexXREHriuusGtLvrlVSXkfdgzMIRebw==", null, false, "06f3a1b4-0782-46f9-a32a-9bcb1c8cd061", false, "kcarrington5@163.com" },
+                    { "541fd999-f49c-4bd9-a779-78001287765f", 0, "eef861e6-5dee-4e3b-934f-da1247dced4e", "jsmales2@webeden.co.uk", true, false, null, null, null, "AQAAAAIAAYagAAAAEGQnIqJCLvlmSPAXXCjnuwdS14nCQI5jvY3dBO58vflZg7fZFmsaqYQZonyxBbazAQ==", null, false, "12767c3a-c11e-4298-bb1c-d27298240432", false, "jsmales2@webeden.co.uk" },
+                    { "56c6f41b-3305-4444-8642-0cbf75e16fa9", 0, "d0d7d0d5-92b8-4054-8e8f-8001a14b3ccc", "kdogetu@bbc.co.uk", true, false, null, null, null, "AQAAAAIAAYagAAAAEIYw4m8iOgZynkmp97SONyok0t2X3bQIN/fM8/O6KPzquaKclWDBWoSyRhPQyt5KqQ==", null, false, "35512c2b-bf53-4500-9ea5-315e7ce6b724", false, "kdogetu@bbc.co.uk" },
+                    { "662c4660-0e4d-44ca-900c-0baef565c6e6", 0, "02cd59c1-6c59-4d6b-b564-5558797abfe4", "rdarvillel@theatlantic.com", true, false, null, null, null, "AQAAAAIAAYagAAAAEB3gsTt+RCXeeeGpVdks1vv8lknrRUDJS8RsjM3e7fFrEnEBVk5QZNmZX2QgaRsBAg==", null, false, "7ebffa5b-ece5-4c56-9b55-599895dc321a", false, "rdarvillel@theatlantic.com" },
+                    { "66fc10fd-e393-4f0a-84b0-98f3b5a3d143", 0, "7b4baf24-e93d-415b-9f93-17960e0ffdfa", "wbearwardr@comsenz.com", true, false, null, null, null, "AQAAAAIAAYagAAAAEBXmUYYuJ8K1umcqPt18WzIbAykTWdeeIvNTXacj/GvxSfG4fbRuZ0d9xWXfR43MFQ==", null, false, "30652abb-1427-416b-8c44-77e6acb10589", false, "wbearwardr@comsenz.com" },
+                    { "67174e9f-431a-466e-a57c-6427067bfc69", 0, "6e7552f4-43fb-4561-a5b7-7b8a1792cdb8", "hcosgreavek@over-blog.com", true, false, null, null, null, "AQAAAAIAAYagAAAAEBEdI2hlb8NvJFx50OzexLvjxMx19hhK6HAQf7xzeq3mxv8tCywly4Ai+ZHtIRyn5g==", null, false, "77d7259f-d0e3-4ab6-bbb6-41d5efc0f367", false, "hcosgreavek@over-blog.com" },
+                    { "67eca40d-b9b1-4fc8-9cc6-49b2fa770bd2", 0, "e831c474-bc33-4b28-9b16-07a9df118ae6", "gfyfielde@cafepress.com", true, false, null, null, null, "AQAAAAIAAYagAAAAEBbyTAdOmbYRlgLzKyRXtAKeAnZVZ+BEqG5+c3UjStnav+awYTrZBuAZVmtRA7cFJw==", null, false, "2fa34a16-fc3a-4e84-9066-cc4c2dfa600a", false, "gfyfielde@cafepress.com" },
+                    { "6a0d3ebc-ca9b-4582-bbba-8734d0223b41", 0, "7b20a5f2-71e1-413c-b7f6-8047d62ea457", "gklugeb@microsoft.com", true, false, null, null, null, "AQAAAAIAAYagAAAAEEPDFtdpJXxJD6N/D48lTWMl2ksLzVM6N4OH+4Tx1hldcDIecrxa/BK0fyYCiPIapQ==", null, false, "6fdc9486-9874-47da-bf5f-cb3e8f5f0430", false, "gklugeb@microsoft.com" },
+                    { "6cda3a2f-7220-4937-9b87-785f49f07e5d", 0, "7393996c-0e4a-4295-919a-cffb19f3d24c", "gnewton11@samsung.com", true, false, null, null, null, "AQAAAAIAAYagAAAAEHNLe3N7sfpPbFhI8rkWDjwIwecBuDiR90btj2LBNbFNEUgfuFCWuncktPG92Z40OQ==", null, false, "481d5eb8-f4e2-4e08-beb5-e04b6a4698fa", false, "gnewton11@samsung.com" },
+                    { "6decce51-2744-42db-94e8-7294b113f9c7", 0, "359c4337-cb33-4baf-a761-3235a8b71078", "mtennisonm@ezinearticles.com", true, false, null, null, null, "AQAAAAIAAYagAAAAEKtcmagI1NN5oaYGOma3yyjcGseriMVhbClGBlr3iQP4+0ioVDSGO48YhdCL6I4HDA==", null, false, "b80ae7df-d349-44fb-9ec3-98cef5255d8f", false, "mtennisonm@ezinearticles.com" },
+                    { "6e122525-7fa5-4325-b688-af91c12283b6", 0, "ccb95975-aebe-4aad-9d0f-9c5e3f1c9ffd", "fhellyer19@quantcast.com", true, false, null, null, null, "AQAAAAIAAYagAAAAEEE2foFNYZYRRbu/OKMn6Xi6LJ7v+XXkNy0Veb+usnWy4Ry5M1Bgt8Sd36ORDQbmSw==", null, false, "83737e61-ed93-4777-b732-ef17d6e5a5cc", false, "fhellyer19@quantcast.com" },
+                    { "708c6e2e-d98a-4ecd-a2b1-7790bac1ff62", 0, "67b697f5-b38e-4323-bd11-a9aaedfe784a", "dnovaceko@bizjournals.com", true, false, null, null, null, "AQAAAAIAAYagAAAAEOqCSOzEtlJmWXFNUraewQKfehb2pDOUYI8Rni4ErL4JyPCBJ7h5V6wwbPABn1J5QA==", null, false, "174f7dd5-0c17-49c5-9075-bf9b6f6e4d4e", false, "dnovaceko@bizjournals.com" },
+                    { "7f8e50b6-02dd-4a82-bdc2-87432466460c", 0, "8a04dc6b-420e-4568-a586-d89412df0cad", "emcavina@google.nl", true, false, null, null, null, "AQAAAAIAAYagAAAAEBVXu2aaDEVGHW9hYBTHXCQAadmpE2M07qFOYaMa1JqxKkJJaq1TRDgDETVVGNEEKw==", null, false, "b4ff2164-0953-436b-82f2-3ac879ee7a3f", false, "emcavina@google.nl" },
+                    { "800f6b1c-3b08-4711-b604-6e943ac4fa70", 0, "2c5df00e-2d49-4703-acd3-7bd4d967c402", "npett17@kickstarter.com", true, false, null, null, null, "AQAAAAIAAYagAAAAEMhYZ/HqsV9ulnFvXTWgBg71FYBoQZVWutDArJsO9kdnN1x/mOGMJMqrlRQotlSa2Q==", null, false, "0a4e097c-889e-49e1-9f63-f839a1035a04", false, "npett17@kickstarter.com" },
+                    { "820477e9-5fb2-4706-85e2-bf83dfb4a343", 0, "3c18c76a-e92a-49b3-bf50-78bfb45b0801", "myurinovz@lulu.com", true, false, null, null, null, "AQAAAAIAAYagAAAAEDz5gVJ0kNAcghj4yYaDAl2m9w3ilmcTt4ubLMTfZI3i0dcotk7lmUfaCxRcPYrUcA==", null, false, "159521c2-23de-4dbf-aba9-297794546b2f", false, "myurinovz@lulu.com" },
+                    { "8a8a6fcd-d73d-4e1f-8e60-669e1bbc2e0d", 0, "b40baee1-051d-46c4-ab12-0c966c1385a8", "bhanning12@washington.edu", true, false, null, null, null, "AQAAAAIAAYagAAAAEBm17CTa8l4n4J1Wu/j7sIKxiksJREIzG/PZsSz8nD0DPaHefOCdNR0Wc2M0dfQdow==", null, false, "a58d1c68-5b92-4f01-a474-0b12ef0c3dfa", false, "bhanning12@washington.edu" },
+                    { "8bfc7072-d0c6-432d-85ca-97074d55b4ab", 0, "2708b72d-e148-4dca-9535-a15c23ecf7b3", "bstanier1a@archive.org", true, false, null, null, null, "AQAAAAIAAYagAAAAECImhfrTwf22lEqXaOH1REbprEshXHCIJvQmAGkDt10/6AMyvSsZZ+YkH2DueAISnw==", null, false, "4e561f28-72b6-49e9-ab73-298bd8ff1cce", false, "bstanier1a@archive.org" },
+                    { "90a95bfb-284f-45a8-a7dd-3fcbf897adf0", 0, "1022f695-fb45-4fab-9660-c5ef42807b87", "tplewman1d@cpanel.net", true, false, null, null, null, "AQAAAAIAAYagAAAAELOh3z8YuvwcYHSZM/JaaXwnql2qPdQkqXREwI+fOkJsOf75AdN7MFpR3+Nv1NkapA==", null, false, "6793cdb7-e55c-412a-b57a-e4c46d44d239", false, "tplewman1d@cpanel.net" },
+                    { "9ab0426b-6314-44fc-8fdc-1b953ab97ce9", 0, "502f6c5b-1a01-45ca-b115-a90afd81970b", "kkollasc@ucsd.edu", true, false, null, null, null, "AQAAAAIAAYagAAAAEPIDJOVQQ6gEN7U3XHUwbd/XEjFqwDtWlQBrHDDfsHm3bgVE3DQppG638SL3kY4opQ==", null, false, "6a238497-7af1-4579-8b4d-72ba4690d704", false, "kkollasc@ucsd.edu" },
+                    { "9c46ab79-52e6-4c40-ada0-09653f370f3b", 0, "608d4375-ba56-4b71-a37b-a4361e5f5b10", "dspere6@artisteer.com", true, false, null, null, null, "AQAAAAIAAYagAAAAEBS7LX7WDPv+7hcWkr+qzOntCdDyu7Q2tGzr4AC8ld6utoo5DXr4uJEKNxjs3W9UvA==", null, false, "e12e1249-2398-4963-8721-dd54de923e06", false, "dspere6@artisteer.com" },
+                    { "9eedbdcb-8be5-409a-97e5-877123342df9", 0, "e696713d-74c7-4996-a924-46582fa42ead", "lloney8@istockphoto.com", true, false, null, null, null, "AQAAAAIAAYagAAAAEG9kWbCQOp7FcZ1+zPwIwuf2RTBVtLLHEWvlLE2IqzJY+dPmwh0KGOl+/b1bWfcSsg==", null, false, "9a26f5c1-c6ce-47fd-89c3-1d00f37022f0", false, "lloney8@istockphoto.com" },
+                    { "a2f81a56-16d2-45cf-a804-8b2c7190ebcc", 0, "659b1167-0582-4f9c-a96e-48fc51311513", "ccalderheadj@wikia.com", true, false, null, null, null, "AQAAAAIAAYagAAAAEGXmZK0yFUGo/FlRzi1TnqSN2VluwHWgtoFaEyLGlC8xqhqzLvqCQMVRCRHjtCcwWQ==", null, false, "04462981-4d3c-4d98-955f-8e079ccb3d1b", false, "ccalderheadj@wikia.com" },
+                    { "a3a770a5-cfe8-47b2-9842-0620438be419", 0, "ab2df0a1-8616-4689-a399-2945fdd357fd", "kgarretd@gnu.org", true, false, null, null, null, "AQAAAAIAAYagAAAAELq4pL6Oa5Mb/t77GyAK7iPjno/BnY+rXoTCQb/fcbM/vVeucVQYL2DWirkdPY9fMA==", null, false, "fa72e8c2-79b2-425b-a2d0-d04fe7fdfa4c", false, "kgarretd@gnu.org" },
+                    { "a4ef47c3-6294-4fd1-a655-f176f857413d", 0, "74d899ac-ea94-4d09-95f0-6e5552629de8", "bmabbottn@sfgate.com", true, false, null, null, null, "AQAAAAIAAYagAAAAEJKY6n4VfNXvOVaVNCJ4asgc0La+YdCx2I0vQVhDFtbqX+VRT/HecaAHbKItwjQvmQ==", null, false, "a362799e-90c3-4af3-a6ea-6d6b380acd63", false, "bmabbottn@sfgate.com" },
+                    { "a56db660-2f77-4362-95ed-87db84c1d324", 0, "5712aabe-5076-4965-bd1f-85d4289f33aa", "jpashler13@mozilla.org", true, false, null, null, null, "AQAAAAIAAYagAAAAEOGWc7iMarDdEobyKinS/Dhlr6Gqw4SKQAsrEjJFmiIR1gQAVM1Xe8dW+V9Y4xD6IA==", null, false, "3a175ae7-b273-45a2-8c0c-678fc64baeca", false, "jpashler13@mozilla.org" },
+                    { "a8fd9551-d644-42ae-a2b9-a158c410295f", 0, "283169ca-6de9-4488-80d0-0a8123231226", "tcamilletti18@addtoany.com", true, false, null, null, null, "AQAAAAIAAYagAAAAEOc6R1T7p/4KzXihUp9M9DTE5ZhyWtXGoinGuBrs9RBwFbGwSfGSukFhk3qeBaA+rg==", null, false, "20844782-c86b-49c9-a183-0d755c6e3b44", false, "tcamilletti18@addtoany.com" },
+                    { "b539e698-e163-4256-9d8a-8b0914f4b562", 0, "2324be3d-244e-40b0-8549-e168e6f9d790", "fguilliattx@businessweek.com", true, false, null, null, null, "AQAAAAIAAYagAAAAED+BJVMhzAiPWSS0NiMu0huC+eS5FHjIE1T8Qe3usiR6Te+qmzUamoSuALkY2Lk7cQ==", null, false, "985ddc19-3994-44d1-b81e-2ce2a5125782", false, "fguilliattx@businessweek.com" },
+                    { "bba3514d-0def-46d0-b040-a0ea166de427", 0, "054144a9-66dc-4d21-b88b-61bbdb1626cc", "dtomaellow@statcounter.com", true, false, null, null, null, "AQAAAAIAAYagAAAAEKO8/DrcSNLhasjY0EkwVtQKumlmCHVuWq6+wRreSA6FvBXsW22cE1bJodEaWWgDEw==", null, false, "a15c85d7-b260-4f82-8948-d60a4d29abae", false, "dtomaellow@statcounter.com" },
+                    { "c3b94c40-d5c3-45d9-b6fb-6035a05b1daf", 0, "b40cdc1f-033c-414f-ad49-718c87d9d450", "hwitt3@creativecommons.org", true, false, null, null, null, "AQAAAAIAAYagAAAAEFRun75hGIzpjqBWE0QA5nXw3jWpExZkB56hHSs72rV7Ujz0OlTV/4g7iQgc8eWVrg==", null, false, "6d251543-3cc3-4386-b5f1-1a933b01f350", false, "hwitt3@creativecommons.org" },
+                    { "c5df019c-86fc-421c-a21a-7b6b616c1170", 0, "df4cc743-cec3-4c85-b8fd-cff7d6a6cb91", "jarstingallf@mediafire.com", true, false, null, null, null, "AQAAAAIAAYagAAAAECxQZ7FSappeWCKg4OceXO7SIgNGW40ZDmJG2O6BXjcP0ANXBdp173Rtw0+kIiwutA==", null, false, "ee245067-bf13-4325-9503-6fadc1e6cb71", false, "jarstingallf@mediafire.com" },
+                    { "cf5b10cf-683a-4050-8ef3-7dd90dee43cc", 0, "52cc7330-d5c3-4b77-b0bc-78cf73c8b7ae", "asedwortht@phoca.cz", true, false, null, null, null, "AQAAAAIAAYagAAAAEM2UyzAOB+HVBFzsEgh/8D20tuLmpoepML9P5yp0roszOYP+/YFZzIwwaFUWmqRfiw==", null, false, "c531551c-cc29-4066-a7b8-765f17d71665", false, "asedwortht@phoca.cz" },
+                    { "d31378ea-d07e-4fe6-b16d-57b9f8d7ea5c", 0, "39dd02aa-7b14-4fca-b0ff-1e7a506f99ee", "sartoisi@about.me", true, false, null, null, null, "AQAAAAIAAYagAAAAEFVoXlU3P/vzBwsbtLfYxpfz7QUHPcOrmnon6/MTnlpof2kfFzVpqvUIBGyAL3dlGg==", null, false, "42ef21bd-0c73-4793-8342-eab6c393ac68", false, "sartoisi@about.me" },
+                    { "e6c52d57-24b6-4524-be10-eb7bce4d3217", 0, "47ebb9df-94f4-4e54-bd6c-ea55033700da", "admin@localhost.com", true, false, null, "ADMIN@LOCALHOST.COM", "ADMIN@LOCALHOST.COM", "AQAAAAIAAYagAAAAEAXkCNyvUyVm/ihE57jfo4MC50hVWKSFrCa/JjiibYyMrZ24IvRfnqffEwAFawUIGg==", null, false, "4711001f-3523-4606-afeb-714714ff7bc9", false, "admin@localhost.com" },
+                    { "e8d25102-d07d-4f11-9f86-b2b79d69db7c", 0, "44acad11-172a-4280-89c2-925d85761f79", "ksheekeyh@dot.gov", true, false, null, null, null, "AQAAAAIAAYagAAAAEPWoiRcq54sOTsj7KPouAsDm5pb6LgbCw7N7Zlx63v9iOxVxLD0cqXKzzXYivBa7GQ==", null, false, "a13410c7-3383-4e5e-b429-9bf6c5f6803d", false, "ksheekeyh@dot.gov" },
+                    { "ebc07865-a3c0-41c5-aee6-d6159538212c", 0, "56711ac5-a510-4cc5-949f-547d36fa334f", "mcreek15@cpanel.net", true, false, null, null, null, "AQAAAAIAAYagAAAAEB8xVI8dIr7qnkehLC4isaXEesg8jL/7Ol4UhDc+oAzoaGRyl9vJYyJsphFu575wFw==", null, false, "81d65df9-dfe5-47e2-a6fa-4dae2875bcb5", false, "mcreek15@cpanel.net" },
+                    { "f0add835-acd5-4e6b-b50b-7956945a44ca", 0, "e573e923-d136-463e-863d-9ca5252edcde", "kdablinq@wikia.com", true, false, null, null, null, "AQAAAAIAAYagAAAAEN1bdDkC7uQnkg9JHaK0bzWy/VkqKnjSTQH9CEq6pzytmqqoqCOr5MNibLqZL7mycA==", null, false, "042135bb-91b0-4ced-9707-422208bdcf5a", false, "kdablinq@wikia.com" },
+                    { "f3ed2dcd-fbb3-4545-85ca-4709c0624818", 0, "f8114286-3532-4ba0-9d88-54bf497611cd", "jmyrick0@edublogs.org", true, false, null, null, null, "AQAAAAIAAYagAAAAEEDqQdOk+WmtoKUtECMbQmzkTkyAIqMNeQ8lGyyitPfJLarALHVgkn6ZOJLU6E+Ocg==", null, false, "5f5be510-11c5-4a7a-b88a-46100b5a0634", false, "jmyrick0@edublogs.org" },
+                    { "f7355c55-1d35-4a22-8b9d-f1eae76a6d64", 0, "36022b60-1d6a-4794-bdda-7295133d1a57", "emolinesv@stanford.edu", true, false, null, null, null, "AQAAAAIAAYagAAAAEGUW8v3ZH9nh9bMN4V2kU0rNE/GDoDM02PLJh4aJ/mc1U/0vtLe77cSLz95OeW7b9g==", null, false, "44a50b24-069d-4e2d-af14-9be200598ebd", false, "emolinesv@stanford.edu" },
+                    { "fc3d628c-963e-4038-9ce4-60df84e978a4", 0, "886aab67-4ac0-49c5-aa68-c1840200c0d0", "pmanuelli9@samsung.com", true, false, null, null, null, "AQAAAAIAAYagAAAAEMTAOlSMoCmhbGzoYzcuBVvg53Pl6QxsbFCVV/t29re6dIEjInimp0t/PzwKkyVuag==", null, false, "6807b51b-eb45-4024-9772-20ea4658f7ae", false, "pmanuelli9@samsung.com" }
+                });
+
+            migrationBuilder.InsertData(
+                table: "Divisions",
+                columns: new[] { "Id", "DateCreated", "LastModifiedDate", "Level" },
+                values: new object[,]
+                {
+                    { 1L, new DateTime(1, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified), new DateTime(1, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified), 1 },
+                    { 2L, new DateTime(1, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified), new DateTime(1, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified), 2 },
+                    { 3L, new DateTime(1, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified), new DateTime(1, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified), 3 }
                 });
 
             migrationBuilder.InsertData(
@@ -593,6 +624,16 @@ namespace Persistence.Migrations
                     { "6123c2b5bf21e81f7ccf9385", "f3ed2dcd-fbb3-4545-85ca-4709c0624818" },
                     { "6123c2b5bf21e81f7ccf9385", "f7355c55-1d35-4a22-8b9d-f1eae76a6d64" },
                     { "6123c2b5bf21e81f7ccf9385", "fc3d628c-963e-4038-9ce4-60df84e978a4" }
+                });
+
+            migrationBuilder.InsertData(
+                table: "Notifications",
+                columns: new[] { "Id", "Content", "DateCreated", "IsRead", "LastModifiedDate", "Title", "Type", "UserId" },
+                values: new object[,]
+                {
+                    { 1L, "Notification Content 1", new DateTime(1, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified), false, new DateTime(1, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified), "Notification Title 1", 0, "f3ed2dcd-fbb3-4545-85ca-4709c0624818" },
+                    { 2L, "Notification Content 2", new DateTime(1, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified), false, new DateTime(1, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified), "Notification Title 2", 0, "f3ed2dcd-fbb3-4545-85ca-4709c0624818" },
+                    { 3L, "Notification Content 3", new DateTime(1, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified), false, new DateTime(1, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified), "Notification Title 3", 0, "f3ed2dcd-fbb3-4545-85ca-4709c0624818" }
                 });
 
             migrationBuilder.InsertData(
@@ -745,6 +786,11 @@ namespace Persistence.Migrations
                 unique: true);
 
             migrationBuilder.CreateIndex(
+                name: "IX_Submissions_AppUserId",
+                table: "Submissions",
+                column: "AppUserId");
+
+            migrationBuilder.CreateIndex(
                 name: "IX_Submissions_ContestId",
                 table: "Submissions",
                 column: "ContestId");
@@ -809,6 +855,9 @@ namespace Persistence.Migrations
 
             migrationBuilder.DropTable(
                 name: "AspNetUserTokens");
+
+            migrationBuilder.DropTable(
+                name: "Blogs");
 
             migrationBuilder.DropTable(
                 name: "Notifications");

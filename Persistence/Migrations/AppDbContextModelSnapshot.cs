@@ -88,17 +88,717 @@ namespace Persistence.Migrations
                     b.HasData(
                         new
                         {
+                            Id = "f3ed2dcd-fbb3-4545-85ca-4709c0624818",
+                            AccessFailedCount = 0,
+                            ConcurrencyStamp = "f8114286-3532-4ba0-9d88-54bf497611cd",
+                            Email = "jmyrick0@edublogs.org",
+                            EmailConfirmed = true,
+                            LockoutEnabled = false,
+                            PasswordHash = "AQAAAAIAAYagAAAAEEDqQdOk+WmtoKUtECMbQmzkTkyAIqMNeQ8lGyyitPfJLarALHVgkn6ZOJLU6E+Ocg==",
+                            PhoneNumberConfirmed = false,
+                            SecurityStamp = "5f5be510-11c5-4a7a-b88a-46100b5a0634",
+                            TwoFactorEnabled = false,
+                            UserName = "jmyrick0@edublogs.org"
+                        },
+                        new
+                        {
+                            Id = "31c1d68b-c465-4883-8387-9d9cacac22f0",
+                            AccessFailedCount = 0,
+                            ConcurrencyStamp = "84d1270c-11e2-42c9-b210-90e6dd2ecf2e",
+                            Email = "jringham1@skyrock.com",
+                            EmailConfirmed = true,
+                            LockoutEnabled = false,
+                            PasswordHash = "AQAAAAIAAYagAAAAEK533eMocF0ernqlfYdZFFK5InZFDHLPjNOMDhHzuABYCiKzGkwG2JzZBzZWTWMw4A==",
+                            PhoneNumberConfirmed = false,
+                            SecurityStamp = "b718104d-8ab7-4c28-82d8-2742f3a2c459",
+                            TwoFactorEnabled = false,
+                            UserName = "jringham1@skyrock.com"
+                        },
+                        new
+                        {
+                            Id = "541fd999-f49c-4bd9-a779-78001287765f",
+                            AccessFailedCount = 0,
+                            ConcurrencyStamp = "eef861e6-5dee-4e3b-934f-da1247dced4e",
+                            Email = "jsmales2@webeden.co.uk",
+                            EmailConfirmed = true,
+                            LockoutEnabled = false,
+                            PasswordHash = "AQAAAAIAAYagAAAAEGQnIqJCLvlmSPAXXCjnuwdS14nCQI5jvY3dBO58vflZg7fZFmsaqYQZonyxBbazAQ==",
+                            PhoneNumberConfirmed = false,
+                            SecurityStamp = "12767c3a-c11e-4298-bb1c-d27298240432",
+                            TwoFactorEnabled = false,
+                            UserName = "jsmales2@webeden.co.uk"
+                        },
+                        new
+                        {
+                            Id = "c3b94c40-d5c3-45d9-b6fb-6035a05b1daf",
+                            AccessFailedCount = 0,
+                            ConcurrencyStamp = "b40cdc1f-033c-414f-ad49-718c87d9d450",
+                            Email = "hwitt3@creativecommons.org",
+                            EmailConfirmed = true,
+                            LockoutEnabled = false,
+                            PasswordHash = "AQAAAAIAAYagAAAAEFRun75hGIzpjqBWE0QA5nXw3jWpExZkB56hHSs72rV7Ujz0OlTV/4g7iQgc8eWVrg==",
+                            PhoneNumberConfirmed = false,
+                            SecurityStamp = "6d251543-3cc3-4386-b5f1-1a933b01f350",
+                            TwoFactorEnabled = false,
+                            UserName = "hwitt3@creativecommons.org"
+                        },
+                        new
+                        {
+                            Id = "3d610054-1ffb-48ae-9198-94d62c1e428e",
+                            AccessFailedCount = 0,
+                            ConcurrencyStamp = "03f744d8-dd99-4c6e-ba58-1986c4ee9e5a",
+                            Email = "vsimpkin4@elpais.com",
+                            EmailConfirmed = true,
+                            LockoutEnabled = false,
+                            PasswordHash = "AQAAAAIAAYagAAAAEKxvLgQC6Rhm5Cy1nQdRYTNPIsSrPFdn6WiqHJqBwBm4q3bJepJ5XCpCAOtujXc1Jw==",
+                            PhoneNumberConfirmed = false,
+                            SecurityStamp = "7e6324b9-c1f8-442d-a401-70845786121a",
+                            TwoFactorEnabled = false,
+                            UserName = "vsimpkin4@elpais.com"
+                        },
+                        new
+                        {
+                            Id = "51004c20-8451-40af-92a7-86d6ce8bc432",
+                            AccessFailedCount = 0,
+                            ConcurrencyStamp = "940c02fc-faa8-44c9-8091-ee8dfd4bffb9",
+                            Email = "kcarrington5@163.com",
+                            EmailConfirmed = true,
+                            LockoutEnabled = false,
+                            PasswordHash = "AQAAAAIAAYagAAAAEB3W3/VLLLNNrxPG4lLO1H89JaI2MuwBFFjexXREHriuusGtLvrlVSXkfdgzMIRebw==",
+                            PhoneNumberConfirmed = false,
+                            SecurityStamp = "06f3a1b4-0782-46f9-a32a-9bcb1c8cd061",
+                            TwoFactorEnabled = false,
+                            UserName = "kcarrington5@163.com"
+                        },
+                        new
+                        {
+                            Id = "9c46ab79-52e6-4c40-ada0-09653f370f3b",
+                            AccessFailedCount = 0,
+                            ConcurrencyStamp = "608d4375-ba56-4b71-a37b-a4361e5f5b10",
+                            Email = "dspere6@artisteer.com",
+                            EmailConfirmed = true,
+                            LockoutEnabled = false,
+                            PasswordHash = "AQAAAAIAAYagAAAAEBS7LX7WDPv+7hcWkr+qzOntCdDyu7Q2tGzr4AC8ld6utoo5DXr4uJEKNxjs3W9UvA==",
+                            PhoneNumberConfirmed = false,
+                            SecurityStamp = "e12e1249-2398-4963-8721-dd54de923e06",
+                            TwoFactorEnabled = false,
+                            UserName = "dspere6@artisteer.com"
+                        },
+                        new
+                        {
+                            Id = "3a94b9e9-dbae-4bbb-a704-22db0e7e416d",
+                            AccessFailedCount = 0,
+                            ConcurrencyStamp = "b5c39319-7e7c-4b94-8444-dd1c5aff17c4",
+                            Email = "cdeakins7@slashdot.org",
+                            EmailConfirmed = true,
+                            LockoutEnabled = false,
+                            PasswordHash = "AQAAAAIAAYagAAAAEDz+y+DzNloaIIL6zxyT22pxNplbqHI5RQDk2KQtjbKSGe9G08+kHgNRutOTeA63iQ==",
+                            PhoneNumberConfirmed = false,
+                            SecurityStamp = "c3f6736b-f86d-453d-b6b5-c5c26d709c7d",
+                            TwoFactorEnabled = false,
+                            UserName = "cdeakins7@slashdot.org"
+                        },
+                        new
+                        {
+                            Id = "9eedbdcb-8be5-409a-97e5-877123342df9",
+                            AccessFailedCount = 0,
+                            ConcurrencyStamp = "e696713d-74c7-4996-a924-46582fa42ead",
+                            Email = "lloney8@istockphoto.com",
+                            EmailConfirmed = true,
+                            LockoutEnabled = false,
+                            PasswordHash = "AQAAAAIAAYagAAAAEG9kWbCQOp7FcZ1+zPwIwuf2RTBVtLLHEWvlLE2IqzJY+dPmwh0KGOl+/b1bWfcSsg==",
+                            PhoneNumberConfirmed = false,
+                            SecurityStamp = "9a26f5c1-c6ce-47fd-89c3-1d00f37022f0",
+                            TwoFactorEnabled = false,
+                            UserName = "lloney8@istockphoto.com"
+                        },
+                        new
+                        {
+                            Id = "fc3d628c-963e-4038-9ce4-60df84e978a4",
+                            AccessFailedCount = 0,
+                            ConcurrencyStamp = "886aab67-4ac0-49c5-aa68-c1840200c0d0",
+                            Email = "pmanuelli9@samsung.com",
+                            EmailConfirmed = true,
+                            LockoutEnabled = false,
+                            PasswordHash = "AQAAAAIAAYagAAAAEMTAOlSMoCmhbGzoYzcuBVvg53Pl6QxsbFCVV/t29re6dIEjInimp0t/PzwKkyVuag==",
+                            PhoneNumberConfirmed = false,
+                            SecurityStamp = "6807b51b-eb45-4024-9772-20ea4658f7ae",
+                            TwoFactorEnabled = false,
+                            UserName = "pmanuelli9@samsung.com"
+                        },
+                        new
+                        {
+                            Id = "7f8e50b6-02dd-4a82-bdc2-87432466460c",
+                            AccessFailedCount = 0,
+                            ConcurrencyStamp = "8a04dc6b-420e-4568-a586-d89412df0cad",
+                            Email = "emcavina@google.nl",
+                            EmailConfirmed = true,
+                            LockoutEnabled = false,
+                            PasswordHash = "AQAAAAIAAYagAAAAEBVXu2aaDEVGHW9hYBTHXCQAadmpE2M07qFOYaMa1JqxKkJJaq1TRDgDETVVGNEEKw==",
+                            PhoneNumberConfirmed = false,
+                            SecurityStamp = "b4ff2164-0953-436b-82f2-3ac879ee7a3f",
+                            TwoFactorEnabled = false,
+                            UserName = "emcavina@google.nl"
+                        },
+                        new
+                        {
+                            Id = "6a0d3ebc-ca9b-4582-bbba-8734d0223b41",
+                            AccessFailedCount = 0,
+                            ConcurrencyStamp = "7b20a5f2-71e1-413c-b7f6-8047d62ea457",
+                            Email = "gklugeb@microsoft.com",
+                            EmailConfirmed = true,
+                            LockoutEnabled = false,
+                            PasswordHash = "AQAAAAIAAYagAAAAEEPDFtdpJXxJD6N/D48lTWMl2ksLzVM6N4OH+4Tx1hldcDIecrxa/BK0fyYCiPIapQ==",
+                            PhoneNumberConfirmed = false,
+                            SecurityStamp = "6fdc9486-9874-47da-bf5f-cb3e8f5f0430",
+                            TwoFactorEnabled = false,
+                            UserName = "gklugeb@microsoft.com"
+                        },
+                        new
+                        {
+                            Id = "9ab0426b-6314-44fc-8fdc-1b953ab97ce9",
+                            AccessFailedCount = 0,
+                            ConcurrencyStamp = "502f6c5b-1a01-45ca-b115-a90afd81970b",
+                            Email = "kkollasc@ucsd.edu",
+                            EmailConfirmed = true,
+                            LockoutEnabled = false,
+                            PasswordHash = "AQAAAAIAAYagAAAAEPIDJOVQQ6gEN7U3XHUwbd/XEjFqwDtWlQBrHDDfsHm3bgVE3DQppG638SL3kY4opQ==",
+                            PhoneNumberConfirmed = false,
+                            SecurityStamp = "6a238497-7af1-4579-8b4d-72ba4690d704",
+                            TwoFactorEnabled = false,
+                            UserName = "kkollasc@ucsd.edu"
+                        },
+                        new
+                        {
+                            Id = "a3a770a5-cfe8-47b2-9842-0620438be419",
+                            AccessFailedCount = 0,
+                            ConcurrencyStamp = "ab2df0a1-8616-4689-a399-2945fdd357fd",
+                            Email = "kgarretd@gnu.org",
+                            EmailConfirmed = true,
+                            LockoutEnabled = false,
+                            PasswordHash = "AQAAAAIAAYagAAAAELq4pL6Oa5Mb/t77GyAK7iPjno/BnY+rXoTCQb/fcbM/vVeucVQYL2DWirkdPY9fMA==",
+                            PhoneNumberConfirmed = false,
+                            SecurityStamp = "fa72e8c2-79b2-425b-a2d0-d04fe7fdfa4c",
+                            TwoFactorEnabled = false,
+                            UserName = "kgarretd@gnu.org"
+                        },
+                        new
+                        {
+                            Id = "67eca40d-b9b1-4fc8-9cc6-49b2fa770bd2",
+                            AccessFailedCount = 0,
+                            ConcurrencyStamp = "e831c474-bc33-4b28-9b16-07a9df118ae6",
+                            Email = "gfyfielde@cafepress.com",
+                            EmailConfirmed = true,
+                            LockoutEnabled = false,
+                            PasswordHash = "AQAAAAIAAYagAAAAEBbyTAdOmbYRlgLzKyRXtAKeAnZVZ+BEqG5+c3UjStnav+awYTrZBuAZVmtRA7cFJw==",
+                            PhoneNumberConfirmed = false,
+                            SecurityStamp = "2fa34a16-fc3a-4e84-9066-cc4c2dfa600a",
+                            TwoFactorEnabled = false,
+                            UserName = "gfyfielde@cafepress.com"
+                        },
+                        new
+                        {
+                            Id = "c5df019c-86fc-421c-a21a-7b6b616c1170",
+                            AccessFailedCount = 0,
+                            ConcurrencyStamp = "df4cc743-cec3-4c85-b8fd-cff7d6a6cb91",
+                            Email = "jarstingallf@mediafire.com",
+                            EmailConfirmed = true,
+                            LockoutEnabled = false,
+                            PasswordHash = "AQAAAAIAAYagAAAAECxQZ7FSappeWCKg4OceXO7SIgNGW40ZDmJG2O6BXjcP0ANXBdp173Rtw0+kIiwutA==",
+                            PhoneNumberConfirmed = false,
+                            SecurityStamp = "ee245067-bf13-4325-9503-6fadc1e6cb71",
+                            TwoFactorEnabled = false,
+                            UserName = "jarstingallf@mediafire.com"
+                        },
+                        new
+                        {
+                            Id = "1b614202-8c1a-4514-af7b-697f7d28ec45",
+                            AccessFailedCount = 0,
+                            ConcurrencyStamp = "f44fc2c0-7f9c-44dd-bcf9-c59743f69a1e",
+                            Email = "eneedhamg@meetup.com",
+                            EmailConfirmed = true,
+                            LockoutEnabled = false,
+                            PasswordHash = "AQAAAAIAAYagAAAAEP/VDrSomzKDrKVhOg3ZjZQLqREz5Ong01OD6M7zdkh718MdbHqkxnkI+V7e8mxMUg==",
+                            PhoneNumberConfirmed = false,
+                            SecurityStamp = "545c7d19-dff2-4e5d-beb8-28d1c238bb9e",
+                            TwoFactorEnabled = false,
+                            UserName = "eneedhamg@meetup.com"
+                        },
+                        new
+                        {
+                            Id = "e8d25102-d07d-4f11-9f86-b2b79d69db7c",
+                            AccessFailedCount = 0,
+                            ConcurrencyStamp = "44acad11-172a-4280-89c2-925d85761f79",
+                            Email = "ksheekeyh@dot.gov",
+                            EmailConfirmed = true,
+                            LockoutEnabled = false,
+                            PasswordHash = "AQAAAAIAAYagAAAAEPWoiRcq54sOTsj7KPouAsDm5pb6LgbCw7N7Zlx63v9iOxVxLD0cqXKzzXYivBa7GQ==",
+                            PhoneNumberConfirmed = false,
+                            SecurityStamp = "a13410c7-3383-4e5e-b429-9bf6c5f6803d",
+                            TwoFactorEnabled = false,
+                            UserName = "ksheekeyh@dot.gov"
+                        },
+                        new
+                        {
+                            Id = "d31378ea-d07e-4fe6-b16d-57b9f8d7ea5c",
+                            AccessFailedCount = 0,
+                            ConcurrencyStamp = "39dd02aa-7b14-4fca-b0ff-1e7a506f99ee",
+                            Email = "sartoisi@about.me",
+                            EmailConfirmed = true,
+                            LockoutEnabled = false,
+                            PasswordHash = "AQAAAAIAAYagAAAAEFVoXlU3P/vzBwsbtLfYxpfz7QUHPcOrmnon6/MTnlpof2kfFzVpqvUIBGyAL3dlGg==",
+                            PhoneNumberConfirmed = false,
+                            SecurityStamp = "42ef21bd-0c73-4793-8342-eab6c393ac68",
+                            TwoFactorEnabled = false,
+                            UserName = "sartoisi@about.me"
+                        },
+                        new
+                        {
+                            Id = "a2f81a56-16d2-45cf-a804-8b2c7190ebcc",
+                            AccessFailedCount = 0,
+                            ConcurrencyStamp = "659b1167-0582-4f9c-a96e-48fc51311513",
+                            Email = "ccalderheadj@wikia.com",
+                            EmailConfirmed = true,
+                            LockoutEnabled = false,
+                            PasswordHash = "AQAAAAIAAYagAAAAEGXmZK0yFUGo/FlRzi1TnqSN2VluwHWgtoFaEyLGlC8xqhqzLvqCQMVRCRHjtCcwWQ==",
+                            PhoneNumberConfirmed = false,
+                            SecurityStamp = "04462981-4d3c-4d98-955f-8e079ccb3d1b",
+                            TwoFactorEnabled = false,
+                            UserName = "ccalderheadj@wikia.com"
+                        },
+                        new
+                        {
+                            Id = "67174e9f-431a-466e-a57c-6427067bfc69",
+                            AccessFailedCount = 0,
+                            ConcurrencyStamp = "6e7552f4-43fb-4561-a5b7-7b8a1792cdb8",
+                            Email = "hcosgreavek@over-blog.com",
+                            EmailConfirmed = true,
+                            LockoutEnabled = false,
+                            PasswordHash = "AQAAAAIAAYagAAAAEBEdI2hlb8NvJFx50OzexLvjxMx19hhK6HAQf7xzeq3mxv8tCywly4Ai+ZHtIRyn5g==",
+                            PhoneNumberConfirmed = false,
+                            SecurityStamp = "77d7259f-d0e3-4ab6-bbb6-41d5efc0f367",
+                            TwoFactorEnabled = false,
+                            UserName = "hcosgreavek@over-blog.com"
+                        },
+                        new
+                        {
+                            Id = "662c4660-0e4d-44ca-900c-0baef565c6e6",
+                            AccessFailedCount = 0,
+                            ConcurrencyStamp = "02cd59c1-6c59-4d6b-b564-5558797abfe4",
+                            Email = "rdarvillel@theatlantic.com",
+                            EmailConfirmed = true,
+                            LockoutEnabled = false,
+                            PasswordHash = "AQAAAAIAAYagAAAAEB3gsTt+RCXeeeGpVdks1vv8lknrRUDJS8RsjM3e7fFrEnEBVk5QZNmZX2QgaRsBAg==",
+                            PhoneNumberConfirmed = false,
+                            SecurityStamp = "7ebffa5b-ece5-4c56-9b55-599895dc321a",
+                            TwoFactorEnabled = false,
+                            UserName = "rdarvillel@theatlantic.com"
+                        },
+                        new
+                        {
+                            Id = "6decce51-2744-42db-94e8-7294b113f9c7",
+                            AccessFailedCount = 0,
+                            ConcurrencyStamp = "359c4337-cb33-4baf-a761-3235a8b71078",
+                            Email = "mtennisonm@ezinearticles.com",
+                            EmailConfirmed = true,
+                            LockoutEnabled = false,
+                            PasswordHash = "AQAAAAIAAYagAAAAEKtcmagI1NN5oaYGOma3yyjcGseriMVhbClGBlr3iQP4+0ioVDSGO48YhdCL6I4HDA==",
+                            PhoneNumberConfirmed = false,
+                            SecurityStamp = "b80ae7df-d349-44fb-9ec3-98cef5255d8f",
+                            TwoFactorEnabled = false,
+                            UserName = "mtennisonm@ezinearticles.com"
+                        },
+                        new
+                        {
+                            Id = "a4ef47c3-6294-4fd1-a655-f176f857413d",
+                            AccessFailedCount = 0,
+                            ConcurrencyStamp = "74d899ac-ea94-4d09-95f0-6e5552629de8",
+                            Email = "bmabbottn@sfgate.com",
+                            EmailConfirmed = true,
+                            LockoutEnabled = false,
+                            PasswordHash = "AQAAAAIAAYagAAAAEJKY6n4VfNXvOVaVNCJ4asgc0La+YdCx2I0vQVhDFtbqX+VRT/HecaAHbKItwjQvmQ==",
+                            PhoneNumberConfirmed = false,
+                            SecurityStamp = "a362799e-90c3-4af3-a6ea-6d6b380acd63",
+                            TwoFactorEnabled = false,
+                            UserName = "bmabbottn@sfgate.com"
+                        },
+                        new
+                        {
+                            Id = "708c6e2e-d98a-4ecd-a2b1-7790bac1ff62",
+                            AccessFailedCount = 0,
+                            ConcurrencyStamp = "67b697f5-b38e-4323-bd11-a9aaedfe784a",
+                            Email = "dnovaceko@bizjournals.com",
+                            EmailConfirmed = true,
+                            LockoutEnabled = false,
+                            PasswordHash = "AQAAAAIAAYagAAAAEOqCSOzEtlJmWXFNUraewQKfehb2pDOUYI8Rni4ErL4JyPCBJ7h5V6wwbPABn1J5QA==",
+                            PhoneNumberConfirmed = false,
+                            SecurityStamp = "174f7dd5-0c17-49c5-9075-bf9b6f6e4d4e",
+                            TwoFactorEnabled = false,
+                            UserName = "dnovaceko@bizjournals.com"
+                        },
+                        new
+                        {
+                            Id = "2c41ec58-5a5b-4724-a111-ac8660eff8d6",
+                            AccessFailedCount = 0,
+                            ConcurrencyStamp = "9c9c321a-d298-4197-90f6-58f4a951ac73",
+                            Email = "llimmingp@imgur.com",
+                            EmailConfirmed = true,
+                            LockoutEnabled = false,
+                            PasswordHash = "AQAAAAIAAYagAAAAEDjxJxu2FDMiMx1U1lkbyOdxFyiINrfAqFRvDfeN8p9suXbTgT0rncJ8HeUDciTS/w==",
+                            PhoneNumberConfirmed = false,
+                            SecurityStamp = "32c440c3-4d9d-44a2-8e7b-4b549e48d38b",
+                            TwoFactorEnabled = false,
+                            UserName = "llimmingp@imgur.com"
+                        },
+                        new
+                        {
+                            Id = "f0add835-acd5-4e6b-b50b-7956945a44ca",
+                            AccessFailedCount = 0,
+                            ConcurrencyStamp = "e573e923-d136-463e-863d-9ca5252edcde",
+                            Email = "kdablinq@wikia.com",
+                            EmailConfirmed = true,
+                            LockoutEnabled = false,
+                            PasswordHash = "AQAAAAIAAYagAAAAEN1bdDkC7uQnkg9JHaK0bzWy/VkqKnjSTQH9CEq6pzytmqqoqCOr5MNibLqZL7mycA==",
+                            PhoneNumberConfirmed = false,
+                            SecurityStamp = "042135bb-91b0-4ced-9707-422208bdcf5a",
+                            TwoFactorEnabled = false,
+                            UserName = "kdablinq@wikia.com"
+                        },
+                        new
+                        {
+                            Id = "66fc10fd-e393-4f0a-84b0-98f3b5a3d143",
+                            AccessFailedCount = 0,
+                            ConcurrencyStamp = "7b4baf24-e93d-415b-9f93-17960e0ffdfa",
+                            Email = "wbearwardr@comsenz.com",
+                            EmailConfirmed = true,
+                            LockoutEnabled = false,
+                            PasswordHash = "AQAAAAIAAYagAAAAEBXmUYYuJ8K1umcqPt18WzIbAykTWdeeIvNTXacj/GvxSfG4fbRuZ0d9xWXfR43MFQ==",
+                            PhoneNumberConfirmed = false,
+                            SecurityStamp = "30652abb-1427-416b-8c44-77e6acb10589",
+                            TwoFactorEnabled = false,
+                            UserName = "wbearwardr@comsenz.com"
+                        },
+                        new
+                        {
+                            Id = "490d3988-e765-4cd2-ac85-93f349ac7451",
+                            AccessFailedCount = 0,
+                            ConcurrencyStamp = "d3f818fd-52b7-4fd5-b311-6f4d2822ad59",
+                            Email = "ctozers@engadget.com",
+                            EmailConfirmed = true,
+                            LockoutEnabled = false,
+                            PasswordHash = "AQAAAAIAAYagAAAAEPGKYKEBwb+XVlPryuB6gKkczLN3z8RQ6j9gtGbx7vbTowK+glpEyU6Ir4kn71m9jw==",
+                            PhoneNumberConfirmed = false,
+                            SecurityStamp = "787167b4-cee1-433c-8228-2be327a097c8",
+                            TwoFactorEnabled = false,
+                            UserName = "ctozers@engadget.com"
+                        },
+                        new
+                        {
+                            Id = "cf5b10cf-683a-4050-8ef3-7dd90dee43cc",
+                            AccessFailedCount = 0,
+                            ConcurrencyStamp = "52cc7330-d5c3-4b77-b0bc-78cf73c8b7ae",
+                            Email = "asedwortht@phoca.cz",
+                            EmailConfirmed = true,
+                            LockoutEnabled = false,
+                            PasswordHash = "AQAAAAIAAYagAAAAEM2UyzAOB+HVBFzsEgh/8D20tuLmpoepML9P5yp0roszOYP+/YFZzIwwaFUWmqRfiw==",
+                            PhoneNumberConfirmed = false,
+                            SecurityStamp = "c531551c-cc29-4066-a7b8-765f17d71665",
+                            TwoFactorEnabled = false,
+                            UserName = "asedwortht@phoca.cz"
+                        },
+                        new
+                        {
+                            Id = "56c6f41b-3305-4444-8642-0cbf75e16fa9",
+                            AccessFailedCount = 0,
+                            ConcurrencyStamp = "d0d7d0d5-92b8-4054-8e8f-8001a14b3ccc",
+                            Email = "kdogetu@bbc.co.uk",
+                            EmailConfirmed = true,
+                            LockoutEnabled = false,
+                            PasswordHash = "AQAAAAIAAYagAAAAEIYw4m8iOgZynkmp97SONyok0t2X3bQIN/fM8/O6KPzquaKclWDBWoSyRhPQyt5KqQ==",
+                            PhoneNumberConfirmed = false,
+                            SecurityStamp = "35512c2b-bf53-4500-9ea5-315e7ce6b724",
+                            TwoFactorEnabled = false,
+                            UserName = "kdogetu@bbc.co.uk"
+                        },
+                        new
+                        {
+                            Id = "f7355c55-1d35-4a22-8b9d-f1eae76a6d64",
+                            AccessFailedCount = 0,
+                            ConcurrencyStamp = "36022b60-1d6a-4794-bdda-7295133d1a57",
+                            Email = "emolinesv@stanford.edu",
+                            EmailConfirmed = true,
+                            LockoutEnabled = false,
+                            PasswordHash = "AQAAAAIAAYagAAAAEGUW8v3ZH9nh9bMN4V2kU0rNE/GDoDM02PLJh4aJ/mc1U/0vtLe77cSLz95OeW7b9g==",
+                            PhoneNumberConfirmed = false,
+                            SecurityStamp = "44a50b24-069d-4e2d-af14-9be200598ebd",
+                            TwoFactorEnabled = false,
+                            UserName = "emolinesv@stanford.edu"
+                        },
+                        new
+                        {
+                            Id = "bba3514d-0def-46d0-b040-a0ea166de427",
+                            AccessFailedCount = 0,
+                            ConcurrencyStamp = "054144a9-66dc-4d21-b88b-61bbdb1626cc",
+                            Email = "dtomaellow@statcounter.com",
+                            EmailConfirmed = true,
+                            LockoutEnabled = false,
+                            PasswordHash = "AQAAAAIAAYagAAAAEKO8/DrcSNLhasjY0EkwVtQKumlmCHVuWq6+wRreSA6FvBXsW22cE1bJodEaWWgDEw==",
+                            PhoneNumberConfirmed = false,
+                            SecurityStamp = "a15c85d7-b260-4f82-8948-d60a4d29abae",
+                            TwoFactorEnabled = false,
+                            UserName = "dtomaellow@statcounter.com"
+                        },
+                        new
+                        {
+                            Id = "b539e698-e163-4256-9d8a-8b0914f4b562",
+                            AccessFailedCount = 0,
+                            ConcurrencyStamp = "2324be3d-244e-40b0-8549-e168e6f9d790",
+                            Email = "fguilliattx@businessweek.com",
+                            EmailConfirmed = true,
+                            LockoutEnabled = false,
+                            PasswordHash = "AQAAAAIAAYagAAAAED+BJVMhzAiPWSS0NiMu0huC+eS5FHjIE1T8Qe3usiR6Te+qmzUamoSuALkY2Lk7cQ==",
+                            PhoneNumberConfirmed = false,
+                            SecurityStamp = "985ddc19-3994-44d1-b81e-2ce2a5125782",
+                            TwoFactorEnabled = false,
+                            UserName = "fguilliattx@businessweek.com"
+                        },
+                        new
+                        {
+                            Id = "24169c34-a24a-46f8-a725-932e6f2978bc",
+                            AccessFailedCount = 0,
+                            ConcurrencyStamp = "7e6463ed-081d-44ec-abea-41a75264d898",
+                            Email = "ischmuhly@ibm.com",
+                            EmailConfirmed = true,
+                            LockoutEnabled = false,
+                            PasswordHash = "AQAAAAIAAYagAAAAEM26S1VLlkH1tWTDfSUJd2BGk51qcRTj7U3UMzQA45AIOUPy4fJ0x1pSi9q15FOizw==",
+                            PhoneNumberConfirmed = false,
+                            SecurityStamp = "246b2489-4782-45c9-8d52-03e2c40dc961",
+                            TwoFactorEnabled = false,
+                            UserName = "ischmuhly@ibm.com"
+                        },
+                        new
+                        {
+                            Id = "820477e9-5fb2-4706-85e2-bf83dfb4a343",
+                            AccessFailedCount = 0,
+                            ConcurrencyStamp = "3c18c76a-e92a-49b3-bf50-78bfb45b0801",
+                            Email = "myurinovz@lulu.com",
+                            EmailConfirmed = true,
+                            LockoutEnabled = false,
+                            PasswordHash = "AQAAAAIAAYagAAAAEDz5gVJ0kNAcghj4yYaDAl2m9w3ilmcTt4ubLMTfZI3i0dcotk7lmUfaCxRcPYrUcA==",
+                            PhoneNumberConfirmed = false,
+                            SecurityStamp = "159521c2-23de-4dbf-aba9-297794546b2f",
+                            TwoFactorEnabled = false,
+                            UserName = "myurinovz@lulu.com"
+                        },
+                        new
+                        {
+                            Id = "45fbd00f-0876-44aa-a600-c3bed051f081",
+                            AccessFailedCount = 0,
+                            ConcurrencyStamp = "b32d1f33-0d42-4eb4-8c90-9665589828eb",
+                            Email = "dmanske10@prnewswire.com",
+                            EmailConfirmed = true,
+                            LockoutEnabled = false,
+                            PasswordHash = "AQAAAAIAAYagAAAAEB1s4huykdiuPPXFTzYzSvipRRREpFFinwfFXsfNBYBj7x50Fo8h1gS2BNixSU2eTQ==",
+                            PhoneNumberConfirmed = false,
+                            SecurityStamp = "70678245-f293-4ec9-83e7-54330d66c5c0",
+                            TwoFactorEnabled = false,
+                            UserName = "dmanske10@prnewswire.com"
+                        },
+                        new
+                        {
+                            Id = "6cda3a2f-7220-4937-9b87-785f49f07e5d",
+                            AccessFailedCount = 0,
+                            ConcurrencyStamp = "7393996c-0e4a-4295-919a-cffb19f3d24c",
+                            Email = "gnewton11@samsung.com",
+                            EmailConfirmed = true,
+                            LockoutEnabled = false,
+                            PasswordHash = "AQAAAAIAAYagAAAAEHNLe3N7sfpPbFhI8rkWDjwIwecBuDiR90btj2LBNbFNEUgfuFCWuncktPG92Z40OQ==",
+                            PhoneNumberConfirmed = false,
+                            SecurityStamp = "481d5eb8-f4e2-4e08-beb5-e04b6a4698fa",
+                            TwoFactorEnabled = false,
+                            UserName = "gnewton11@samsung.com"
+                        },
+                        new
+                        {
+                            Id = "8a8a6fcd-d73d-4e1f-8e60-669e1bbc2e0d",
+                            AccessFailedCount = 0,
+                            ConcurrencyStamp = "b40baee1-051d-46c4-ab12-0c966c1385a8",
+                            Email = "bhanning12@washington.edu",
+                            EmailConfirmed = true,
+                            LockoutEnabled = false,
+                            PasswordHash = "AQAAAAIAAYagAAAAEBm17CTa8l4n4J1Wu/j7sIKxiksJREIzG/PZsSz8nD0DPaHefOCdNR0Wc2M0dfQdow==",
+                            PhoneNumberConfirmed = false,
+                            SecurityStamp = "a58d1c68-5b92-4f01-a474-0b12ef0c3dfa",
+                            TwoFactorEnabled = false,
+                            UserName = "bhanning12@washington.edu"
+                        },
+                        new
+                        {
+                            Id = "a56db660-2f77-4362-95ed-87db84c1d324",
+                            AccessFailedCount = 0,
+                            ConcurrencyStamp = "5712aabe-5076-4965-bd1f-85d4289f33aa",
+                            Email = "jpashler13@mozilla.org",
+                            EmailConfirmed = true,
+                            LockoutEnabled = false,
+                            PasswordHash = "AQAAAAIAAYagAAAAEOGWc7iMarDdEobyKinS/Dhlr6Gqw4SKQAsrEjJFmiIR1gQAVM1Xe8dW+V9Y4xD6IA==",
+                            PhoneNumberConfirmed = false,
+                            SecurityStamp = "3a175ae7-b273-45a2-8c0c-678fc64baeca",
+                            TwoFactorEnabled = false,
+                            UserName = "jpashler13@mozilla.org"
+                        },
+                        new
+                        {
+                            Id = "2ad6c356-cec4-4a53-b3d7-dd8bae7c22b8",
+                            AccessFailedCount = 0,
+                            ConcurrencyStamp = "1f9840fc-680a-4195-a9a8-55dd14ea6560",
+                            Email = "kwenban14@earthlink.net",
+                            EmailConfirmed = true,
+                            LockoutEnabled = false,
+                            PasswordHash = "AQAAAAIAAYagAAAAEC07s6YuXatQ4I+8yktdSaV8gXHU44b2gPyaLDe6m0SiQCeetcnc7rX0wd1uCRWMuA==",
+                            PhoneNumberConfirmed = false,
+                            SecurityStamp = "2e0e4d4d-698c-4e32-a93d-e8168a9677ea",
+                            TwoFactorEnabled = false,
+                            UserName = "kwenban14@earthlink.net"
+                        },
+                        new
+                        {
+                            Id = "ebc07865-a3c0-41c5-aee6-d6159538212c",
+                            AccessFailedCount = 0,
+                            ConcurrencyStamp = "56711ac5-a510-4cc5-949f-547d36fa334f",
+                            Email = "mcreek15@cpanel.net",
+                            EmailConfirmed = true,
+                            LockoutEnabled = false,
+                            PasswordHash = "AQAAAAIAAYagAAAAEB8xVI8dIr7qnkehLC4isaXEesg8jL/7Ol4UhDc+oAzoaGRyl9vJYyJsphFu575wFw==",
+                            PhoneNumberConfirmed = false,
+                            SecurityStamp = "81d65df9-dfe5-47e2-a6fa-4dae2875bcb5",
+                            TwoFactorEnabled = false,
+                            UserName = "mcreek15@cpanel.net"
+                        },
+                        new
+                        {
+                            Id = "3434e104-0710-4df9-b827-10cfddbecb27",
+                            AccessFailedCount = 0,
+                            ConcurrencyStamp = "d64e4718-9d9a-4022-b60f-7b7abb3bbaff",
+                            Email = "rguillon16@indiatimes.com",
+                            EmailConfirmed = true,
+                            LockoutEnabled = false,
+                            PasswordHash = "AQAAAAIAAYagAAAAEJ/wT9hV23fyACfdFapU4pwMWrlKy7avyxceVoAv+vSf88xeYZHaDacCj5oOQGViMQ==",
+                            PhoneNumberConfirmed = false,
+                            SecurityStamp = "4f7524bb-b304-42ac-af67-13067eb7b400",
+                            TwoFactorEnabled = false,
+                            UserName = "rguillon16@indiatimes.com"
+                        },
+                        new
+                        {
+                            Id = "800f6b1c-3b08-4711-b604-6e943ac4fa70",
+                            AccessFailedCount = 0,
+                            ConcurrencyStamp = "2c5df00e-2d49-4703-acd3-7bd4d967c402",
+                            Email = "npett17@kickstarter.com",
+                            EmailConfirmed = true,
+                            LockoutEnabled = false,
+                            PasswordHash = "AQAAAAIAAYagAAAAEMhYZ/HqsV9ulnFvXTWgBg71FYBoQZVWutDArJsO9kdnN1x/mOGMJMqrlRQotlSa2Q==",
+                            PhoneNumberConfirmed = false,
+                            SecurityStamp = "0a4e097c-889e-49e1-9f63-f839a1035a04",
+                            TwoFactorEnabled = false,
+                            UserName = "npett17@kickstarter.com"
+                        },
+                        new
+                        {
+                            Id = "a8fd9551-d644-42ae-a2b9-a158c410295f",
+                            AccessFailedCount = 0,
+                            ConcurrencyStamp = "283169ca-6de9-4488-80d0-0a8123231226",
+                            Email = "tcamilletti18@addtoany.com",
+                            EmailConfirmed = true,
+                            LockoutEnabled = false,
+                            PasswordHash = "AQAAAAIAAYagAAAAEOc6R1T7p/4KzXihUp9M9DTE5ZhyWtXGoinGuBrs9RBwFbGwSfGSukFhk3qeBaA+rg==",
+                            PhoneNumberConfirmed = false,
+                            SecurityStamp = "20844782-c86b-49c9-a183-0d755c6e3b44",
+                            TwoFactorEnabled = false,
+                            UserName = "tcamilletti18@addtoany.com"
+                        },
+                        new
+                        {
+                            Id = "6e122525-7fa5-4325-b688-af91c12283b6",
+                            AccessFailedCount = 0,
+                            ConcurrencyStamp = "ccb95975-aebe-4aad-9d0f-9c5e3f1c9ffd",
+                            Email = "fhellyer19@quantcast.com",
+                            EmailConfirmed = true,
+                            LockoutEnabled = false,
+                            PasswordHash = "AQAAAAIAAYagAAAAEEE2foFNYZYRRbu/OKMn6Xi6LJ7v+XXkNy0Veb+usnWy4Ry5M1Bgt8Sd36ORDQbmSw==",
+                            PhoneNumberConfirmed = false,
+                            SecurityStamp = "83737e61-ed93-4777-b732-ef17d6e5a5cc",
+                            TwoFactorEnabled = false,
+                            UserName = "fhellyer19@quantcast.com"
+                        },
+                        new
+                        {
+                            Id = "8bfc7072-d0c6-432d-85ca-97074d55b4ab",
+                            AccessFailedCount = 0,
+                            ConcurrencyStamp = "2708b72d-e148-4dca-9535-a15c23ecf7b3",
+                            Email = "bstanier1a@archive.org",
+                            EmailConfirmed = true,
+                            LockoutEnabled = false,
+                            PasswordHash = "AQAAAAIAAYagAAAAECImhfrTwf22lEqXaOH1REbprEshXHCIJvQmAGkDt10/6AMyvSsZZ+YkH2DueAISnw==",
+                            PhoneNumberConfirmed = false,
+                            SecurityStamp = "4e561f28-72b6-49e9-ab73-298bd8ff1cce",
+                            TwoFactorEnabled = false,
+                            UserName = "bstanier1a@archive.org"
+                        },
+                        new
+                        {
+                            Id = "081a6808-340a-4e59-b8b5-4ef0f7aa7329",
+                            AccessFailedCount = 0,
+                            ConcurrencyStamp = "95e85ba9-8148-47b7-a379-73ec620fdf1f",
+                            Email = "fizzat1b@jimdo.com",
+                            EmailConfirmed = true,
+                            LockoutEnabled = false,
+                            PasswordHash = "AQAAAAIAAYagAAAAEMALPnM33h5c4xBtHmpjeTio1o/W+ctUtJT/xxE9aLoLhc/29owsvIPhxidAxgq3oA==",
+                            PhoneNumberConfirmed = false,
+                            SecurityStamp = "ea0a3d80-c3bc-4e82-aa7e-8323cac2bcb2",
+                            TwoFactorEnabled = false,
+                            UserName = "fizzat1b@jimdo.com"
+                        },
+                        new
+                        {
+                            Id = "28278874-1884-481e-9793-81b9e94c215c",
+                            AccessFailedCount = 0,
+                            ConcurrencyStamp = "bd0e6e5b-9b6b-46c9-b2e4-28bd886dd26b",
+                            Email = "fstanes1c@hubpages.com",
+                            EmailConfirmed = true,
+                            LockoutEnabled = false,
+                            PasswordHash = "AQAAAAIAAYagAAAAEOz6XynwqSYrPYgjuvwabbUgGLA2XWgFea1l80lKfxgxVyVvzYG8V2IcT87mvBDBIQ==",
+                            PhoneNumberConfirmed = false,
+                            SecurityStamp = "be367afc-f7fb-4161-9232-16d5afe3a02e",
+                            TwoFactorEnabled = false,
+                            UserName = "fstanes1c@hubpages.com"
+                        },
+                        new
+                        {
+                            Id = "90a95bfb-284f-45a8-a7dd-3fcbf897adf0",
+                            AccessFailedCount = 0,
+                            ConcurrencyStamp = "1022f695-fb45-4fab-9660-c5ef42807b87",
+                            Email = "tplewman1d@cpanel.net",
+                            EmailConfirmed = true,
+                            LockoutEnabled = false,
+                            PasswordHash = "AQAAAAIAAYagAAAAELOh3z8YuvwcYHSZM/JaaXwnql2qPdQkqXREwI+fOkJsOf75AdN7MFpR3+Nv1NkapA==",
+                            PhoneNumberConfirmed = false,
+                            SecurityStamp = "6793cdb7-e55c-412a-b57a-e4c46d44d239",
+                            TwoFactorEnabled = false,
+                            UserName = "tplewman1d@cpanel.net"
+                        },
+                        new
+                        {
                             Id = "e6c52d57-24b6-4524-be10-eb7bce4d3217",
                             AccessFailedCount = 0,
-                            ConcurrencyStamp = "119e2f2f-6187-4838-bc70-bb545323c821",
+                            ConcurrencyStamp = "47ebb9df-94f4-4e54-bd6c-ea55033700da",
                             Email = "admin@localhost.com",
                             EmailConfirmed = true,
                             LockoutEnabled = false,
                             NormalizedEmail = "ADMIN@LOCALHOST.COM",
                             NormalizedUserName = "ADMIN@LOCALHOST.COM",
-                            PasswordHash = "AQAAAAIAAYagAAAAEO8J1vhsyKl/0mhZYx0vargaZb8E2fNBj08NsJzIWY98eLzMiMXEbYOrG5o21RQ/vA==",
+                            PasswordHash = "AQAAAAIAAYagAAAAEAXkCNyvUyVm/ihE57jfo4MC50hVWKSFrCa/JjiibYyMrZ24IvRfnqffEwAFawUIGg==",
                             PhoneNumberConfirmed = false,
-                            SecurityStamp = "e692ec10-9899-40ff-87d5-38b93a582eac",
+                            SecurityStamp = "4711001f-3523-4606-afeb-714714ff7bc9",
                             TwoFactorEnabled = false,
                             UserName = "admin@localhost.com"
                         });
@@ -297,6 +997,41 @@ namespace Persistence.Migrations
                     b.HasIndex("UserId");
 
                     b.ToTable("Notifications");
+
+                    b.HasData(
+                        new
+                        {
+                            Id = 1L,
+                            Content = "Notification Content 1",
+                            DateCreated = new DateTime(1, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            IsRead = false,
+                            LastModifiedDate = new DateTime(1, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            Title = "Notification Title 1",
+                            Type = 0,
+                            UserId = "f3ed2dcd-fbb3-4545-85ca-4709c0624818"
+                        },
+                        new
+                        {
+                            Id = 2L,
+                            Content = "Notification Content 2",
+                            DateCreated = new DateTime(1, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            IsRead = false,
+                            LastModifiedDate = new DateTime(1, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            Title = "Notification Title 2",
+                            Type = 0,
+                            UserId = "f3ed2dcd-fbb3-4545-85ca-4709c0624818"
+                        },
+                        new
+                        {
+                            Id = 3L,
+                            Content = "Notification Content 3",
+                            DateCreated = new DateTime(1, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            IsRead = false,
+                            LastModifiedDate = new DateTime(1, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            Title = "Notification Title 3",
+                            Type = 0,
+                            UserId = "f3ed2dcd-fbb3-4545-85ca-4709c0624818"
+                        });
                 });
 
             modelBuilder.Entity("Domain.Question", b =>
@@ -442,6 +1177,10 @@ namespace Persistence.Migrations
 
                     NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<long>("Id"));
 
+                    b.Property<string>("AppUserId")
+                        .IsRequired()
+                        .HasColumnType("text");
+
                     b.Property<long>("ContestId")
                         .HasColumnType("bigint");
 
@@ -457,9 +1196,6 @@ namespace Persistence.Migrations
                     b.Property<long>("QuestionId")
                         .HasColumnType("bigint");
 
-                    b.Property<long>("UserId")
-                        .HasColumnType("bigint");
-
                     b.Property<string>("Verdict")
                         .HasColumnType("text");
 
@@ -467,6 +1203,8 @@ namespace Persistence.Migrations
                         .HasColumnType("timestamp without time zone");
 
                     b.HasKey("Id");
+
+                    b.HasIndex("AppUserId");
 
                     b.HasIndex("ContestId");
 
@@ -594,6 +1332,456 @@ namespace Persistence.Migrations
                             FullName = "Admin",
                             PhoneNumber = "+251937363056",
                             TelegramUsername = "a2sv_community_official"
+                        },
+                        new
+                        {
+                            Id = 2L,
+                            AppUserId = "f3ed2dcd-fbb3-4545-85ca-4709c0624818",
+                            CodeforcesHandle = "jmyrick0",
+                            FullName = "Joela Myrick",
+                            PhoneNumber = "+629231795610",
+                            TelegramUsername = "jmyrick0"
+                        },
+                        new
+                        {
+                            Id = 3L,
+                            AppUserId = "31c1d68b-c465-4883-8387-9d9cacac22f0",
+                            CodeforcesHandle = "jringham1",
+                            FullName = "Jabez Ringham",
+                            PhoneNumber = "+862506871958",
+                            TelegramUsername = "jringham1"
+                        },
+                        new
+                        {
+                            Id = 4L,
+                            AppUserId = "541fd999-f49c-4bd9-a779-78001287765f",
+                            CodeforcesHandle = "jsmales2",
+                            FullName = "Julieta Smales",
+                            PhoneNumber = "+849804317020",
+                            TelegramUsername = "jsmales2"
+                        },
+                        new
+                        {
+                            Id = 5L,
+                            AppUserId = "c3b94c40-d5c3-45d9-b6fb-6035a05b1daf",
+                            CodeforcesHandle = "hwitt3",
+                            FullName = "Hastie Witt",
+                            PhoneNumber = "+625975424155",
+                            TelegramUsername = "hwitt3"
+                        },
+                        new
+                        {
+                            Id = 6L,
+                            AppUserId = "3d610054-1ffb-48ae-9198-94d62c1e428e",
+                            CodeforcesHandle = "vsimpkin4",
+                            FullName = "Verla Simpkin",
+                            PhoneNumber = "+528361086883",
+                            TelegramUsername = "vsimpkin4"
+                        },
+                        new
+                        {
+                            Id = 7L,
+                            AppUserId = "51004c20-8451-40af-92a7-86d6ce8bc432",
+                            CodeforcesHandle = "kcarrington5",
+                            FullName = "Karlen Carrington",
+                            PhoneNumber = "+557548482689",
+                            TelegramUsername = "kcarrington5"
+                        },
+                        new
+                        {
+                            Id = 8L,
+                            AppUserId = "9c46ab79-52e6-4c40-ada0-09653f370f3b",
+                            CodeforcesHandle = "dspere6",
+                            FullName = "Dacy Spere",
+                            PhoneNumber = "+71016696481",
+                            TelegramUsername = "dspere6"
+                        },
+                        new
+                        {
+                            Id = 9L,
+                            AppUserId = "3a94b9e9-dbae-4bbb-a704-22db0e7e416d",
+                            CodeforcesHandle = "cdeakins7",
+                            FullName = "Cindi Deakins",
+                            PhoneNumber = "+3586291248608",
+                            TelegramUsername = "cdeakins7"
+                        },
+                        new
+                        {
+                            Id = 10L,
+                            AppUserId = "9eedbdcb-8be5-409a-97e5-877123342df9",
+                            CodeforcesHandle = "lloney8",
+                            FullName = "Lou Loney",
+                            PhoneNumber = "+9763805721494",
+                            TelegramUsername = "lloney8"
+                        },
+                        new
+                        {
+                            Id = 11L,
+                            AppUserId = "fc3d628c-963e-4038-9ce4-60df84e978a4",
+                            CodeforcesHandle = "pmanuelli9",
+                            FullName = "Peadar Manuelli",
+                            PhoneNumber = "+868618896541",
+                            TelegramUsername = "pmanuelli9"
+                        },
+                        new
+                        {
+                            Id = 12L,
+                            AppUserId = "7f8e50b6-02dd-4a82-bdc2-87432466460c",
+                            CodeforcesHandle = "emcavina",
+                            FullName = "Erhard McAvin",
+                            PhoneNumber = "+624757583071",
+                            TelegramUsername = "emcavina"
+                        },
+                        new
+                        {
+                            Id = 13L,
+                            AppUserId = "6a0d3ebc-ca9b-4582-bbba-8734d0223b41",
+                            CodeforcesHandle = "gklugeb",
+                            FullName = "Golda Kluge",
+                            PhoneNumber = "+6853198779274",
+                            TelegramUsername = "gklugeb"
+                        },
+                        new
+                        {
+                            Id = 14L,
+                            AppUserId = "9ab0426b-6314-44fc-8fdc-1b953ab97ce9",
+                            CodeforcesHandle = "kkollasc",
+                            FullName = "Kathie Kollas",
+                            PhoneNumber = "+461446654495",
+                            TelegramUsername = "kkollasc"
+                        },
+                        new
+                        {
+                            Id = 15L,
+                            AppUserId = "a3a770a5-cfe8-47b2-9842-0620438be419",
+                            CodeforcesHandle = "kgarretd",
+                            FullName = "Krispin Garret",
+                            PhoneNumber = "+865153042620",
+                            TelegramUsername = "kgarretd"
+                        },
+                        new
+                        {
+                            Id = 16L,
+                            AppUserId = "67eca40d-b9b1-4fc8-9cc6-49b2fa770bd2",
+                            CodeforcesHandle = "gfyfielde",
+                            FullName = "Gavrielle Fyfield",
+                            PhoneNumber = "+75198286727",
+                            TelegramUsername = "gfyfielde"
+                        },
+                        new
+                        {
+                            Id = 17L,
+                            AppUserId = "c5df019c-86fc-421c-a21a-7b6b616c1170",
+                            CodeforcesHandle = "jarstingallf",
+                            FullName = "Jeth Arstingall",
+                            PhoneNumber = "+621458527921",
+                            TelegramUsername = "jarstingallf"
+                        },
+                        new
+                        {
+                            Id = 18L,
+                            AppUserId = "1b614202-8c1a-4514-af7b-697f7d28ec45",
+                            CodeforcesHandle = "eneedhamg",
+                            FullName = "Eydie Needham",
+                            PhoneNumber = "+621779856755",
+                            TelegramUsername = "eneedhamg"
+                        },
+                        new
+                        {
+                            Id = 19L,
+                            AppUserId = "e8d25102-d07d-4f11-9f86-b2b79d69db7c",
+                            CodeforcesHandle = "ksheekeyh",
+                            FullName = "Kristan Sheekey",
+                            PhoneNumber = "+9653471775504",
+                            TelegramUsername = "ksheekeyh"
+                        },
+                        new
+                        {
+                            Id = 20L,
+                            AppUserId = "d31378ea-d07e-4fe6-b16d-57b9f8d7ea5c",
+                            CodeforcesHandle = "sartoisi",
+                            FullName = "Sherill Artois",
+                            PhoneNumber = "+3583011442744",
+                            TelegramUsername = "sartoisi"
+                        },
+                        new
+                        {
+                            Id = 21L,
+                            AppUserId = "a2f81a56-16d2-45cf-a804-8b2c7190ebcc",
+                            CodeforcesHandle = "ccalderheadj",
+                            FullName = "Claiborne Calderhead",
+                            PhoneNumber = "+869192995247",
+                            TelegramUsername = "ccalderheadj"
+                        },
+                        new
+                        {
+                            Id = 22L,
+                            AppUserId = "67174e9f-431a-466e-a57c-6427067bfc69",
+                            CodeforcesHandle = "hcosgreavek",
+                            FullName = "Hildegaard Cosgreave",
+                            PhoneNumber = "+4203775600380",
+                            TelegramUsername = "hcosgreavek"
+                        },
+                        new
+                        {
+                            Id = 23L,
+                            AppUserId = "662c4660-0e4d-44ca-900c-0baef565c6e6",
+                            CodeforcesHandle = "rdarvillel",
+                            FullName = "Ricky Darville",
+                            PhoneNumber = "+338495201066",
+                            TelegramUsername = "rdarvillel"
+                        },
+                        new
+                        {
+                            Id = 24L,
+                            AppUserId = "6decce51-2744-42db-94e8-7294b113f9c7",
+                            CodeforcesHandle = "mtennisonm",
+                            FullName = "Monika Tennison",
+                            PhoneNumber = "+332641451872",
+                            TelegramUsername = "mtennisonm"
+                        },
+                        new
+                        {
+                            Id = 25L,
+                            AppUserId = "a4ef47c3-6294-4fd1-a655-f176f857413d",
+                            CodeforcesHandle = "bmabbottn",
+                            FullName = "Bill Mabbott",
+                            PhoneNumber = "+12255445110",
+                            TelegramUsername = "bmabbottn"
+                        },
+                        new
+                        {
+                            Id = 26L,
+                            AppUserId = "708c6e2e-d98a-4ecd-a2b1-7790bac1ff62",
+                            CodeforcesHandle = "dnovaceko",
+                            FullName = "Delly Novacek",
+                            PhoneNumber = "+74079528628",
+                            TelegramUsername = "dnovaceko"
+                        },
+                        new
+                        {
+                            Id = 27L,
+                            AppUserId = "2c41ec58-5a5b-4724-a111-ac8660eff8d6",
+                            CodeforcesHandle = "llimmingp",
+                            FullName = "Lorri Limming",
+                            PhoneNumber = "+74826471966",
+                            TelegramUsername = "llimmingp"
+                        },
+                        new
+                        {
+                            Id = 28L,
+                            AppUserId = "f0add835-acd5-4e6b-b50b-7956945a44ca",
+                            CodeforcesHandle = "kdablinq",
+                            FullName = "Kennett Dablin",
+                            PhoneNumber = "+817593503099",
+                            TelegramUsername = "kdablinq"
+                        },
+                        new
+                        {
+                            Id = 29L,
+                            AppUserId = "66fc10fd-e393-4f0a-84b0-98f3b5a3d143",
+                            CodeforcesHandle = "wbearwardr",
+                            FullName = "Wyn Bearward",
+                            PhoneNumber = "+862253395964",
+                            TelegramUsername = "wbearwardr"
+                        },
+                        new
+                        {
+                            Id = 30L,
+                            AppUserId = "490d3988-e765-4cd2-ac85-93f349ac7451",
+                            CodeforcesHandle = "ctozers",
+                            FullName = "Corrina Tozer",
+                            PhoneNumber = "+866096885340",
+                            TelegramUsername = "ctozers"
+                        },
+                        new
+                        {
+                            Id = 31L,
+                            AppUserId = "cf5b10cf-683a-4050-8ef3-7dd90dee43cc",
+                            CodeforcesHandle = "asedwortht",
+                            FullName = "Ailee Sedworth",
+                            PhoneNumber = "+624148528784",
+                            TelegramUsername = "asedwortht"
+                        },
+                        new
+                        {
+                            Id = 32L,
+                            AppUserId = "56c6f41b-3305-4444-8642-0cbf75e16fa9",
+                            CodeforcesHandle = "kdogetu",
+                            FullName = "Kile Doget",
+                            PhoneNumber = "+209302021246",
+                            TelegramUsername = "kdogetu"
+                        },
+                        new
+                        {
+                            Id = 33L,
+                            AppUserId = "f7355c55-1d35-4a22-8b9d-f1eae76a6d64",
+                            CodeforcesHandle = "emolinesv",
+                            FullName = "Ely Molines",
+                            PhoneNumber = "+572919176414",
+                            TelegramUsername = "emolinesv"
+                        },
+                        new
+                        {
+                            Id = 34L,
+                            AppUserId = "bba3514d-0def-46d0-b040-a0ea166de427",
+                            CodeforcesHandle = "dtomaellow",
+                            FullName = "Dav Tomaello",
+                            PhoneNumber = "+583514583817",
+                            TelegramUsername = "dtomaellow"
+                        },
+                        new
+                        {
+                            Id = 35L,
+                            AppUserId = "b539e698-e163-4256-9d8a-8b0914f4b562",
+                            CodeforcesHandle = "fguilliattx",
+                            FullName = "Francine Guilliatt",
+                            PhoneNumber = "+3879551917752",
+                            TelegramUsername = "fguilliattx"
+                        },
+                        new
+                        {
+                            Id = 36L,
+                            AppUserId = "24169c34-a24a-46f8-a725-932e6f2978bc",
+                            CodeforcesHandle = "ischmuhly",
+                            FullName = "Iormina Schmuhl",
+                            PhoneNumber = "+73856506944",
+                            TelegramUsername = "ischmuhly"
+                        },
+                        new
+                        {
+                            Id = 37L,
+                            AppUserId = "820477e9-5fb2-4706-85e2-bf83dfb4a343",
+                            CodeforcesHandle = "myurinovz",
+                            FullName = "Mattie Yurinov",
+                            PhoneNumber = "+558206025831",
+                            TelegramUsername = "myurinovz"
+                        },
+                        new
+                        {
+                            Id = 38L,
+                            AppUserId = "45fbd00f-0876-44aa-a600-c3bed051f081",
+                            CodeforcesHandle = "dmanske10",
+                            FullName = "Dietrich Manske",
+                            PhoneNumber = "+665614070148",
+                            TelegramUsername = "dmanske10"
+                        },
+                        new
+                        {
+                            Id = 39L,
+                            AppUserId = "6cda3a2f-7220-4937-9b87-785f49f07e5d",
+                            CodeforcesHandle = "gnewton11",
+                            FullName = "Gisella Newton",
+                            PhoneNumber = "+2517137960292",
+                            TelegramUsername = "gnewton11"
+                        },
+                        new
+                        {
+                            Id = 40L,
+                            AppUserId = "8a8a6fcd-d73d-4e1f-8e60-669e1bbc2e0d",
+                            CodeforcesHandle = "bhanning12",
+                            FullName = "Blaire Hanning",
+                            PhoneNumber = "+2341597846468",
+                            TelegramUsername = "bhanning12"
+                        },
+                        new
+                        {
+                            Id = 41L,
+                            AppUserId = "a56db660-2f77-4362-95ed-87db84c1d324",
+                            CodeforcesHandle = "jpashler13",
+                            FullName = "Jobey Pashler",
+                            PhoneNumber = "+624955697014",
+                            TelegramUsername = "jpashler13"
+                        },
+                        new
+                        {
+                            Id = 42L,
+                            AppUserId = "2ad6c356-cec4-4a53-b3d7-dd8bae7c22b8",
+                            CodeforcesHandle = "kwenban14",
+                            FullName = "Karalynn Wenban",
+                            PhoneNumber = "+396596795255",
+                            TelegramUsername = "kwenban14"
+                        },
+                        new
+                        {
+                            Id = 43L,
+                            AppUserId = "ebc07865-a3c0-41c5-aee6-d6159538212c",
+                            CodeforcesHandle = "mcreek15",
+                            FullName = "Mag Creek",
+                            PhoneNumber = "+864408259744",
+                            TelegramUsername = "mcreek15"
+                        },
+                        new
+                        {
+                            Id = 44L,
+                            AppUserId = "3434e104-0710-4df9-b827-10cfddbecb27",
+                            CodeforcesHandle = "rguillon16",
+                            FullName = "Raine Guillon",
+                            PhoneNumber = "+844512768207",
+                            TelegramUsername = "rguillon16"
+                        },
+                        new
+                        {
+                            Id = 45L,
+                            AppUserId = "800f6b1c-3b08-4711-b604-6e943ac4fa70",
+                            CodeforcesHandle = "npett17",
+                            FullName = "Neville Pett",
+                            PhoneNumber = "+866056653588",
+                            TelegramUsername = "npett17"
+                        },
+                        new
+                        {
+                            Id = 46L,
+                            AppUserId = "a8fd9551-d644-42ae-a2b9-a158c410295f",
+                            CodeforcesHandle = "tcamilletti18",
+                            FullName = "Trista Camilletti",
+                            PhoneNumber = "+3723479563194",
+                            TelegramUsername = "tcamilletti18"
+                        },
+                        new
+                        {
+                            Id = 47L,
+                            AppUserId = "6e122525-7fa5-4325-b688-af91c12283b6",
+                            CodeforcesHandle = "fhellyer19",
+                            FullName = "Florenza Hellyer",
+                            PhoneNumber = "+636301281210",
+                            TelegramUsername = "fhellyer19"
+                        },
+                        new
+                        {
+                            Id = 48L,
+                            AppUserId = "8bfc7072-d0c6-432d-85ca-97074d55b4ab",
+                            CodeforcesHandle = "bstanier1a",
+                            FullName = "Brynna Stanier",
+                            PhoneNumber = "+314662415301",
+                            TelegramUsername = "bstanier1a"
+                        },
+                        new
+                        {
+                            Id = 49L,
+                            AppUserId = "081a6808-340a-4e59-b8b5-4ef0f7aa7329",
+                            CodeforcesHandle = "fizzat1b",
+                            FullName = "Freida Izzat",
+                            PhoneNumber = "+4205768418539",
+                            TelegramUsername = "fizzat1b"
+                        },
+                        new
+                        {
+                            Id = 50L,
+                            AppUserId = "28278874-1884-481e-9793-81b9e94c215c",
+                            CodeforcesHandle = "fstanes1c",
+                            FullName = "Freddie Stanes",
+                            PhoneNumber = "+461437059452",
+                            TelegramUsername = "fstanes1c"
+                        },
+                        new
+                        {
+                            Id = 51L,
+                            AppUserId = "90a95bfb-284f-45a8-a7dd-3fcbf897adf0",
+                            CodeforcesHandle = "tplewman1d",
+                            FullName = "Trumann Plewman",
+                            PhoneNumber = "+861489084200",
+                            TelegramUsername = "tplewman1d"
                         });
                 });
 
@@ -623,6 +1811,88 @@ namespace Persistence.Migrations
                         .IsUnique();
 
                     b.ToTable("Waitlists");
+
+                    b.HasData(
+                        new
+                        {
+                            Id = 1L,
+                            AppUserId = "f3ed2dcd-fbb3-4545-85ca-4709c0624818",
+                            DateCreated = new DateTime(1, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            LastModifiedDate = new DateTime(1, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            Status = 0
+                        },
+                        new
+                        {
+                            Id = 2L,
+                            AppUserId = "31c1d68b-c465-4883-8387-9d9cacac22f0",
+                            DateCreated = new DateTime(1, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            LastModifiedDate = new DateTime(1, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            Status = 0
+                        },
+                        new
+                        {
+                            Id = 3L,
+                            AppUserId = "541fd999-f49c-4bd9-a779-78001287765f",
+                            DateCreated = new DateTime(1, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            LastModifiedDate = new DateTime(1, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            Status = 0
+                        },
+                        new
+                        {
+                            Id = 4L,
+                            AppUserId = "c3b94c40-d5c3-45d9-b6fb-6035a05b1daf",
+                            DateCreated = new DateTime(1, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            LastModifiedDate = new DateTime(1, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            Status = 0
+                        },
+                        new
+                        {
+                            Id = 5L,
+                            AppUserId = "3d610054-1ffb-48ae-9198-94d62c1e428e",
+                            DateCreated = new DateTime(1, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            LastModifiedDate = new DateTime(1, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            Status = 0
+                        },
+                        new
+                        {
+                            Id = 6L,
+                            AppUserId = "51004c20-8451-40af-92a7-86d6ce8bc432",
+                            DateCreated = new DateTime(1, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            LastModifiedDate = new DateTime(1, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            Status = 0
+                        },
+                        new
+                        {
+                            Id = 7L,
+                            AppUserId = "9c46ab79-52e6-4c40-ada0-09653f370f3b",
+                            DateCreated = new DateTime(1, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            LastModifiedDate = new DateTime(1, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            Status = 0
+                        },
+                        new
+                        {
+                            Id = 8L,
+                            AppUserId = "3a94b9e9-dbae-4bbb-a704-22db0e7e416d",
+                            DateCreated = new DateTime(1, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            LastModifiedDate = new DateTime(1, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            Status = 0
+                        },
+                        new
+                        {
+                            Id = 9L,
+                            AppUserId = "9eedbdcb-8be5-409a-97e5-877123342df9",
+                            DateCreated = new DateTime(1, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            LastModifiedDate = new DateTime(1, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            Status = 0
+                        },
+                        new
+                        {
+                            Id = 10L,
+                            AppUserId = "fc3d628c-963e-4038-9ce4-60df84e978a4",
+                            DateCreated = new DateTime(1, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            LastModifiedDate = new DateTime(1, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            Status = 0
+                        });
                 });
 
             modelBuilder.Entity("Microsoft.AspNetCore.Identity.IdentityRole", b =>
@@ -756,6 +2026,256 @@ namespace Persistence.Migrations
                         {
                             UserId = "e6c52d57-24b6-4524-be10-eb7bce4d3217",
                             RoleId = "6123c2c9bf21e81f7ccf9386"
+                        },
+                        new
+                        {
+                            UserId = "f3ed2dcd-fbb3-4545-85ca-4709c0624818",
+                            RoleId = "6123c2b5bf21e81f7ccf9385"
+                        },
+                        new
+                        {
+                            UserId = "31c1d68b-c465-4883-8387-9d9cacac22f0",
+                            RoleId = "6123c2b5bf21e81f7ccf9385"
+                        },
+                        new
+                        {
+                            UserId = "541fd999-f49c-4bd9-a779-78001287765f",
+                            RoleId = "6123c2b5bf21e81f7ccf9385"
+                        },
+                        new
+                        {
+                            UserId = "c3b94c40-d5c3-45d9-b6fb-6035a05b1daf",
+                            RoleId = "6123c2b5bf21e81f7ccf9385"
+                        },
+                        new
+                        {
+                            UserId = "3d610054-1ffb-48ae-9198-94d62c1e428e",
+                            RoleId = "6123c2b5bf21e81f7ccf9385"
+                        },
+                        new
+                        {
+                            UserId = "51004c20-8451-40af-92a7-86d6ce8bc432",
+                            RoleId = "6123c2b5bf21e81f7ccf9385"
+                        },
+                        new
+                        {
+                            UserId = "9c46ab79-52e6-4c40-ada0-09653f370f3b",
+                            RoleId = "6123c2b5bf21e81f7ccf9385"
+                        },
+                        new
+                        {
+                            UserId = "3a94b9e9-dbae-4bbb-a704-22db0e7e416d",
+                            RoleId = "6123c2b5bf21e81f7ccf9385"
+                        },
+                        new
+                        {
+                            UserId = "9eedbdcb-8be5-409a-97e5-877123342df9",
+                            RoleId = "6123c2b5bf21e81f7ccf9385"
+                        },
+                        new
+                        {
+                            UserId = "fc3d628c-963e-4038-9ce4-60df84e978a4",
+                            RoleId = "6123c2b5bf21e81f7ccf9385"
+                        },
+                        new
+                        {
+                            UserId = "7f8e50b6-02dd-4a82-bdc2-87432466460c",
+                            RoleId = "6123c2b5bf21e81f7ccf9385"
+                        },
+                        new
+                        {
+                            UserId = "6a0d3ebc-ca9b-4582-bbba-8734d0223b41",
+                            RoleId = "6123c2b5bf21e81f7ccf9385"
+                        },
+                        new
+                        {
+                            UserId = "9ab0426b-6314-44fc-8fdc-1b953ab97ce9",
+                            RoleId = "6123c2b5bf21e81f7ccf9385"
+                        },
+                        new
+                        {
+                            UserId = "a3a770a5-cfe8-47b2-9842-0620438be419",
+                            RoleId = "6123c2b5bf21e81f7ccf9385"
+                        },
+                        new
+                        {
+                            UserId = "67eca40d-b9b1-4fc8-9cc6-49b2fa770bd2",
+                            RoleId = "6123c2b5bf21e81f7ccf9385"
+                        },
+                        new
+                        {
+                            UserId = "c5df019c-86fc-421c-a21a-7b6b616c1170",
+                            RoleId = "6123c2b5bf21e81f7ccf9385"
+                        },
+                        new
+                        {
+                            UserId = "1b614202-8c1a-4514-af7b-697f7d28ec45",
+                            RoleId = "6123c2b5bf21e81f7ccf9385"
+                        },
+                        new
+                        {
+                            UserId = "e8d25102-d07d-4f11-9f86-b2b79d69db7c",
+                            RoleId = "6123c2b5bf21e81f7ccf9385"
+                        },
+                        new
+                        {
+                            UserId = "d31378ea-d07e-4fe6-b16d-57b9f8d7ea5c",
+                            RoleId = "6123c2b5bf21e81f7ccf9385"
+                        },
+                        new
+                        {
+                            UserId = "a2f81a56-16d2-45cf-a804-8b2c7190ebcc",
+                            RoleId = "6123c2b5bf21e81f7ccf9385"
+                        },
+                        new
+                        {
+                            UserId = "67174e9f-431a-466e-a57c-6427067bfc69",
+                            RoleId = "6123c2b5bf21e81f7ccf9385"
+                        },
+                        new
+                        {
+                            UserId = "662c4660-0e4d-44ca-900c-0baef565c6e6",
+                            RoleId = "6123c2b5bf21e81f7ccf9385"
+                        },
+                        new
+                        {
+                            UserId = "6decce51-2744-42db-94e8-7294b113f9c7",
+                            RoleId = "6123c2b5bf21e81f7ccf9385"
+                        },
+                        new
+                        {
+                            UserId = "a4ef47c3-6294-4fd1-a655-f176f857413d",
+                            RoleId = "6123c2b5bf21e81f7ccf9385"
+                        },
+                        new
+                        {
+                            UserId = "708c6e2e-d98a-4ecd-a2b1-7790bac1ff62",
+                            RoleId = "6123c2b5bf21e81f7ccf9385"
+                        },
+                        new
+                        {
+                            UserId = "2c41ec58-5a5b-4724-a111-ac8660eff8d6",
+                            RoleId = "6123c2b5bf21e81f7ccf9385"
+                        },
+                        new
+                        {
+                            UserId = "f0add835-acd5-4e6b-b50b-7956945a44ca",
+                            RoleId = "6123c2b5bf21e81f7ccf9385"
+                        },
+                        new
+                        {
+                            UserId = "66fc10fd-e393-4f0a-84b0-98f3b5a3d143",
+                            RoleId = "6123c2b5bf21e81f7ccf9385"
+                        },
+                        new
+                        {
+                            UserId = "490d3988-e765-4cd2-ac85-93f349ac7451",
+                            RoleId = "6123c2b5bf21e81f7ccf9385"
+                        },
+                        new
+                        {
+                            UserId = "cf5b10cf-683a-4050-8ef3-7dd90dee43cc",
+                            RoleId = "6123c2b5bf21e81f7ccf9385"
+                        },
+                        new
+                        {
+                            UserId = "56c6f41b-3305-4444-8642-0cbf75e16fa9",
+                            RoleId = "6123c2b5bf21e81f7ccf9385"
+                        },
+                        new
+                        {
+                            UserId = "f7355c55-1d35-4a22-8b9d-f1eae76a6d64",
+                            RoleId = "6123c2b5bf21e81f7ccf9385"
+                        },
+                        new
+                        {
+                            UserId = "bba3514d-0def-46d0-b040-a0ea166de427",
+                            RoleId = "6123c2b5bf21e81f7ccf9385"
+                        },
+                        new
+                        {
+                            UserId = "b539e698-e163-4256-9d8a-8b0914f4b562",
+                            RoleId = "6123c2b5bf21e81f7ccf9385"
+                        },
+                        new
+                        {
+                            UserId = "24169c34-a24a-46f8-a725-932e6f2978bc",
+                            RoleId = "6123c2b5bf21e81f7ccf9385"
+                        },
+                        new
+                        {
+                            UserId = "820477e9-5fb2-4706-85e2-bf83dfb4a343",
+                            RoleId = "6123c2b5bf21e81f7ccf9385"
+                        },
+                        new
+                        {
+                            UserId = "45fbd00f-0876-44aa-a600-c3bed051f081",
+                            RoleId = "6123c2b5bf21e81f7ccf9385"
+                        },
+                        new
+                        {
+                            UserId = "6cda3a2f-7220-4937-9b87-785f49f07e5d",
+                            RoleId = "6123c2b5bf21e81f7ccf9385"
+                        },
+                        new
+                        {
+                            UserId = "8a8a6fcd-d73d-4e1f-8e60-669e1bbc2e0d",
+                            RoleId = "6123c2b5bf21e81f7ccf9385"
+                        },
+                        new
+                        {
+                            UserId = "a56db660-2f77-4362-95ed-87db84c1d324",
+                            RoleId = "6123c2b5bf21e81f7ccf9385"
+                        },
+                        new
+                        {
+                            UserId = "2ad6c356-cec4-4a53-b3d7-dd8bae7c22b8",
+                            RoleId = "6123c2b5bf21e81f7ccf9385"
+                        },
+                        new
+                        {
+                            UserId = "ebc07865-a3c0-41c5-aee6-d6159538212c",
+                            RoleId = "6123c2b5bf21e81f7ccf9385"
+                        },
+                        new
+                        {
+                            UserId = "3434e104-0710-4df9-b827-10cfddbecb27",
+                            RoleId = "6123c2b5bf21e81f7ccf9385"
+                        },
+                        new
+                        {
+                            UserId = "800f6b1c-3b08-4711-b604-6e943ac4fa70",
+                            RoleId = "6123c2b5bf21e81f7ccf9385"
+                        },
+                        new
+                        {
+                            UserId = "a8fd9551-d644-42ae-a2b9-a158c410295f",
+                            RoleId = "6123c2b5bf21e81f7ccf9385"
+                        },
+                        new
+                        {
+                            UserId = "6e122525-7fa5-4325-b688-af91c12283b6",
+                            RoleId = "6123c2b5bf21e81f7ccf9385"
+                        },
+                        new
+                        {
+                            UserId = "8bfc7072-d0c6-432d-85ca-97074d55b4ab",
+                            RoleId = "6123c2b5bf21e81f7ccf9385"
+                        },
+                        new
+                        {
+                            UserId = "081a6808-340a-4e59-b8b5-4ef0f7aa7329",
+                            RoleId = "6123c2b5bf21e81f7ccf9385"
+                        },
+                        new
+                        {
+                            UserId = "28278874-1884-481e-9793-81b9e94c215c",
+                            RoleId = "6123c2b5bf21e81f7ccf9385"
+                        },
+                        new
+                        {
+                            UserId = "90a95bfb-284f-45a8-a7dd-3fcbf897adf0",
+                            RoleId = "6123c2b5bf21e81f7ccf9385"
                         });
                 });
 
@@ -839,6 +2359,12 @@ namespace Persistence.Migrations
 
             modelBuilder.Entity("Domain.Submission", b =>
                 {
+                    b.HasOne("Domain.AppUser", "AppUser")
+                        .WithMany()
+                        .HasForeignKey("AppUserId")
+                        .OnDelete(DeleteBehavior.NoAction)
+                        .IsRequired();
+
                     b.HasOne("Domain.Contest", "Contest")
                         .WithMany()
                         .HasForeignKey("ContestId")
@@ -850,6 +2376,8 @@ namespace Persistence.Migrations
                         .HasForeignKey("QuestionId")
                         .OnDelete(DeleteBehavior.NoAction)
                         .IsRequired();
+
+                    b.Navigation("AppUser");
 
                     b.Navigation("Contest");
 
