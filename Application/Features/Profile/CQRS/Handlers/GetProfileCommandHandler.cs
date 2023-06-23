@@ -35,7 +35,7 @@ public class
         var profileDto = _mapper.Map<UserProfileDto>(profile);
         profileDto.Email = user.Email;
 
-        if (profileDto.ProfilePicture != null)
+      /*  /if (profileDto.ProfilePicture != null)
         {
             profileDto.ProfilePictureUrl = profileDto.ProfilePicture.Url;
         }
@@ -43,7 +43,7 @@ public class
         if (profileDto.Cv != null)
         {
             profileDto.CvUrl = profileDto.Cv.Url;
-        }
+        }*/
 
         return CommonResponse<UserProfileDto>.Success(profileDto);
     }
