@@ -44,16 +44,30 @@ public class AddMembersCommandHandler : IRequestHandler<AddMembersCommand, Commo
         if (flag)
         {
             foreach (var member in request.AddMembersDto.Members)
+            {
                 await _unitOfWork.GroupRepo.AssignGroup(request.AddMembersDto.GroupId, member);
+
+
+                // Create and save a notification for each member
+                var notification = new Domain.Notification
+                {
+                    Title = "New Group Membership",
+                    Content = "You have been added to a group.",
+                    UserId = member
+                };
+
+                await _unitOfWork.NotificationRepo.AddAsync(notification);
+
+            }
 
             if (await _unitOfWork.SaveAsync() == 0)
                 return CommonResponse<Unit>.Failure("Error while saving changes");
 
             return CommonResponse<Unit>.Success(new Unit());
         }
-        else   
+        else
         {
-            return CommonResponse<Unit>.Failure("Request is not satisifed"); 
-        }       
+            return CommonResponse<Unit>.Failure("Request is not satisifed");
+        }
     }
 }
