@@ -20,19 +20,5 @@ public class UserProfileConfiguration : IEntityTypeConfiguration<UserProfile>
                 CodeforcesHandle = "a2sv",
             }
         );
-
-        builder.HasData(
-            SeedUtil.GetUsers().Select((user, index) =>
-                new UserProfile
-                {
-                    Id = index + 2,
-                    AppUserId = user["id"]!,
-                    FullName = user["fullname"]!,
-                    TelegramUsername = user["telegram"]!,
-                    PhoneNumber = user["phone"]!.Replace(" ", ""),
-                    CodeforcesHandle = user["codeforces"]!,
-                }
-            )
-        );
     }
 }
