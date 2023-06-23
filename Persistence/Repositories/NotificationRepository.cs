@@ -27,7 +27,7 @@ namespace Persistence.Repositories
         
         public async Task<PaginatedList<Notification>> GetAllNotifications(string userId, int pageNumber, int pageSize)
         {
-            var notifications = _dbContext.Notifications
+            var notifications =  _dbContext.Notifications
                 .Where(waitlist => waitlist.UserId == userId)
                 .OrderBy(waitlist => waitlist.IsRead ? 1: 0)
                 .ThenBy(waitlist => waitlist.DateCreated);

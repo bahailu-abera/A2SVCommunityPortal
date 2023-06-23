@@ -44,16 +44,35 @@ public class AddMembersCommandHandler : IRequestHandler<AddMembersCommand, Commo
         if (flag)
         {
             foreach (var member in request.AddMembersDto.Members)
+            {
                 await _unitOfWork.GroupRepo.AssignGroup(request.AddMembersDto.GroupId, member);
+
+                // update waitlist status to accepted 
+                var waitlistMember = await _unitOfWork.WaitlistRepo.GetWaitlistByUserIdAsync(member);
+                waitlistMember.Status = WaitlistStatus.Accepted;
+                _unitOfWork.WaitlistRepo.UpdateAsync(waitlistMember);
+
+                // Create and save a notification for each member
+                var notification = new Domain.Notification
+                {
+                    Title = "New Group Membership",
+                    Content = "You have been assigned to a group.",
+
+                    UserId = member
+                };
+
+                await _unitOfWork.NotificationRepo.AddAsync(notification);
+
+            }
 
             if (await _unitOfWork.SaveAsync() == 0)
                 return CommonResponse<Unit>.Failure("Error while saving changes");
 
             return CommonResponse<Unit>.Success(new Unit());
         }
-        else   
+        else
         {
-            return CommonResponse<Unit>.Failure("Request is not satisifed"); 
-        }       
+            return CommonResponse<Unit>.Failure("This user has been added to a group or not in a waitlist");
+        }
     }
 }
