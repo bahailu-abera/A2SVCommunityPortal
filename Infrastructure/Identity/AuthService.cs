@@ -81,9 +81,9 @@ public class AuthService : IAuthService
             AppUser = user,
             AppUserId = user.Id,
             FullName = registrationRequest.FullName,
-            TelegramUsername = registrationRequest.Telegram,
+            TelegramUsername = registrationRequest.TelegramUsername,
             PhoneNumber = registrationRequest.PhoneNumber,
-            CodeforcesHandle = registrationRequest.Codeforces
+            CodeforcesHandle = registrationRequest.CodeforcesHandle
         };
 
         var result = await _userManager.CreateAsync(user, registrationRequest.Password);
