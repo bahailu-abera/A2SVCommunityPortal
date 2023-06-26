@@ -28,5 +28,11 @@ namespace Persistence.Repositories
                 .AsNoTracking()
                 .ToListAsync();
         }
+
+        public async Task<Question> GetQuestionByNameAndContestId(long contestId, string name)
+        {
+            return await _dbContext.Questions
+                .FirstOrDefaultAsync(q => q.Name.ToLower() == name.ToLower() && q.ContestId == contestId);
+        }
     }
 }

@@ -26,6 +26,7 @@ namespace Application.Profiles
             CreateMap<Contest, ContestDto>().ReverseMap();
             CreateMap<Contest, UpdateContestDto>().ReverseMap();
             CreateMap<Contest, CreateContestDto>().ReverseMap();
+            CreateMap<Contest, ContestDetailDto>();
             #endregion
 
             #region UserProfile Mappings
