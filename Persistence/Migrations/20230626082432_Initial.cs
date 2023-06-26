@@ -94,6 +94,7 @@ namespace Persistence.Migrations
                     Description = table.Column<string>(type: "text", nullable: true),
                     Date = table.Column<DateTime>(type: "timestamp without time zone", nullable: false),
                     Link = table.Column<string>(type: "text", nullable: true),
+                    GymId = table.Column<long>(type: "bigint", nullable: false),
                     DateCreated = table.Column<DateTime>(type: "timestamp without time zone", nullable: false),
                     LastModifiedDate = table.Column<DateTime>(type: "timestamp without time zone", nullable: false)
                 },
@@ -143,7 +144,6 @@ namespace Persistence.Migrations
                     StepName = table.Column<string>(type: "text", nullable: true),
                     Description = table.Column<string>(type: "text", nullable: true),
                     Order = table.Column<int>(type: "integer", nullable: false),
-                    IsCompleted = table.Column<bool>(type: "boolean", nullable: false),
                     DateCreated = table.Column<DateTime>(type: "timestamp without time zone", nullable: false),
                     LastModifiedDate = table.Column<DateTime>(type: "timestamp without time zone", nullable: false)
                 },
@@ -321,7 +321,8 @@ namespace Persistence.Migrations
                         name: "FK_Questions_Contests_ContestId",
                         column: x => x.ContestId,
                         principalTable: "Contests",
-                        principalColumn: "Id");
+                        principalColumn: "Id",
+                        onDelete: ReferentialAction.Cascade);
                 });
 
             migrationBuilder.CreateTable(
@@ -384,11 +385,11 @@ namespace Persistence.Migrations
                 {
                     Id = table.Column<long>(type: "bigint", nullable: false)
                         .Annotation("Npgsql:ValueGenerationStrategy", NpgsqlValueGenerationStrategy.IdentityByDefaultColumn),
-                    SubStepName = table.Column<string>(type: "text", nullable: true),
                     MainStepId = table.Column<long>(type: "bigint", nullable: false),
-                    Order = table.Column<int>(type: "integer", nullable: false),
+                    SubStepName = table.Column<string>(type: "text", nullable: true),
                     Description = table.Column<string>(type: "text", nullable: true),
-                    IsCompleted = table.Column<bool>(type: "boolean", nullable: false),
+                    Order = table.Column<int>(type: "integer", nullable: false),
+                    ConstraintSpecification = table.Column<string>(type: "text", nullable: true),
                     DateCreated = table.Column<DateTime>(type: "timestamp without time zone", nullable: false),
                     LastModifiedDate = table.Column<DateTime>(type: "timestamp without time zone", nullable: false)
                 },
@@ -409,10 +410,10 @@ namespace Persistence.Migrations
                 {
                     Id = table.Column<long>(type: "bigint", nullable: false)
                         .Annotation("Npgsql:ValueGenerationStrategy", NpgsqlValueGenerationStrategy.IdentityByDefaultColumn),
-                    ContestId = table.Column<long>(type: "bigint", nullable: false),
-                    AppUserId = table.Column<string>(type: "text", nullable: false),
+                    UserId = table.Column<string>(type: "text", nullable: true),
                     QuestionId = table.Column<long>(type: "bigint", nullable: false),
                     Link = table.Column<string>(type: "text", nullable: true),
+                    ContestId = table.Column<long>(type: "bigint", nullable: false),
                     When = table.Column<DateTime>(type: "timestamp without time zone", nullable: false),
                     Verdict = table.Column<string>(type: "text", nullable: true),
                     DateCreated = table.Column<DateTime>(type: "timestamp without time zone", nullable: false),
@@ -422,20 +423,22 @@ namespace Persistence.Migrations
                 {
                     table.PrimaryKey("PK_Submissions", x => x.Id);
                     table.ForeignKey(
-                        name: "FK_Submissions_AspNetUsers_AppUserId",
-                        column: x => x.AppUserId,
+                        name: "FK_Submissions_AspNetUsers_UserId",
+                        column: x => x.UserId,
                         principalTable: "AspNetUsers",
                         principalColumn: "Id");
                     table.ForeignKey(
                         name: "FK_Submissions_Contests_ContestId",
                         column: x => x.ContestId,
                         principalTable: "Contests",
-                        principalColumn: "Id");
+                        principalColumn: "Id",
+                        onDelete: ReferentialAction.Cascade);
                     table.ForeignKey(
                         name: "FK_Submissions_Questions_QuestionId",
                         column: x => x.QuestionId,
                         principalTable: "Questions",
-                        principalColumn: "Id");
+                        principalColumn: "Id",
+                        onDelete: ReferentialAction.Cascade);
                 });
 
             migrationBuilder.CreateTable(
@@ -488,7 +491,8 @@ namespace Persistence.Migrations
                         name: "FK_UserProfiles_Groups_GroupId",
                         column: x => x.GroupId,
                         principalTable: "Groups",
-                        principalColumn: "Id");
+                        principalColumn: "Id",
+                        onDelete: ReferentialAction.SetNull);
                 });
 
             migrationBuilder.InsertData(
@@ -503,7 +507,7 @@ namespace Persistence.Migrations
             migrationBuilder.InsertData(
                 table: "AspNetUsers",
                 columns: new[] { "Id", "AccessFailedCount", "ConcurrencyStamp", "Email", "EmailConfirmed", "LockoutEnabled", "LockoutEnd", "NormalizedEmail", "NormalizedUserName", "PasswordHash", "PhoneNumber", "PhoneNumberConfirmed", "SecurityStamp", "TwoFactorEnabled", "UserName" },
-                values: new object[] { "e6c52d57-24b6-4524-be10-eb7bce4d3217", 0, "9a649bb1-823b-468f-a1bb-a95af389b5e2", "admin@localhost.com", true, false, null, "ADMIN@LOCALHOST.COM", "ADMIN@LOCALHOST.COM", "AQAAAAIAAYagAAAAEPbzRCcqlRMc2P3IpIqRTYUNY+guX8AMxLVdONeCxZhE6HJjJ0DyrBCEyEKZqg49AA==", null, false, "4dc3cd62-c4a0-4e40-8e8a-c09dc84cc138", false, "admin@localhost.com" });
+                values: new object[] { "e6c52d57-24b6-4524-be10-eb7bce4d3217", 0, "4e77b6af-64f7-457d-bca5-a40f6799bd96", "admin@localhost.com", true, false, null, "ADMIN@LOCALHOST.COM", "ADMIN@LOCALHOST.COM", "AQAAAAIAAYagAAAAEEv4kPgIJU7spVHGRRMTxIy1qp389dsg64o7U2g83rUa+jYNNLedrnQ0EFcPLtIM1Q==", null, false, "dbc8c82a-7760-4f44-abd9-b91ed2452903", false, "admin@localhost.com" });
 
             migrationBuilder.InsertData(
                 table: "Divisions",
@@ -513,6 +517,17 @@ namespace Persistence.Migrations
                     { 1L, new DateTime(1, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified), new DateTime(1, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified), 1 },
                     { 2L, new DateTime(1, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified), new DateTime(1, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified), 2 },
                     { 3L, new DateTime(1, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified), new DateTime(1, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified), 3 }
+                });
+
+            migrationBuilder.InsertData(
+                table: "Steps",
+                columns: new[] { "Id", "DateCreated", "Description", "LastModifiedDate", "Order", "StepName" },
+                values: new object[,]
+                {
+                    { 1L, new DateTime(1, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified), "Register to the system", new DateTime(1, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified), 1, "Register" },
+                    { 2L, new DateTime(1, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified), "Complete the prerequisites", new DateTime(1, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified), 2, "Prerequisites" },
+                    { 3L, new DateTime(1, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified), "Apply to the program", new DateTime(1, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified), 3, "Application" },
+                    { 4L, new DateTime(1, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified), "Wait for the results", new DateTime(1, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified), 4, "Waitlist" }
                 });
 
             migrationBuilder.InsertData(
@@ -528,6 +543,19 @@ namespace Persistence.Migrations
                     { 1L, "Notification Content 1", new DateTime(1, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified), false, new DateTime(1, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified), "Notification Title 1", 0, "e6c52d57-24b6-4524-be10-eb7bce4d3217" },
                     { 2L, "Notification Content 2", new DateTime(1, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified), false, new DateTime(1, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified), "Notification Title 2", 0, "e6c52d57-24b6-4524-be10-eb7bce4d3217" },
                     { 3L, "Notification Content 3", new DateTime(1, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified), false, new DateTime(1, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified), "Notification Title 3", 0, "e6c52d57-24b6-4524-be10-eb7bce4d3217" }
+                });
+
+            migrationBuilder.InsertData(
+                table: "SubSteps",
+                columns: new[] { "Id", "ConstraintSpecification", "DateCreated", "Description", "LastModifiedDate", "MainStepId", "Order", "SubStepName" },
+                values: new object[,]
+                {
+                    { 1L, "true", new DateTime(1, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified), "Register to the system", new DateTime(1, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified), 1L, 1, "Register" },
+                    { 2L, "true", new DateTime(1, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified), "Solve 3 problems on our platform. You can solve any problem you want.", new DateTime(1, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified), 2L, 1, "Solve 3 problems" },
+                    { 3L, "NumberOfContestsParticipatedIn >= 2", new DateTime(1, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified), "Participate in two of our upcoming contests. Contests usually run on Saturday afternoons GMT+3.", new DateTime(1, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified), 2L, 2, "Participate in the 2 contests" },
+                    { 4L, "IsProfileComplete", new DateTime(1, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified), "Complete your profile with your personal information.", new DateTime(1, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified), 3L, 1, "Complete your profile" },
+                    { 5L, "IsInWaitList", new DateTime(1, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified), "Apply to the program by clicking the apply button.", new DateTime(1, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified), 3L, 2, "Apply to the program" },
+                    { 6L, "IsAcceptedInWaitList", new DateTime(1, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified), "Wait for the results to be announced.", new DateTime(1, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified), 4L, 1, "Wait for the results" }
                 });
 
             migrationBuilder.InsertData(
@@ -610,11 +638,6 @@ namespace Persistence.Migrations
                 unique: true);
 
             migrationBuilder.CreateIndex(
-                name: "IX_Submissions_AppUserId",
-                table: "Submissions",
-                column: "AppUserId");
-
-            migrationBuilder.CreateIndex(
                 name: "IX_Submissions_ContestId",
                 table: "Submissions",
                 column: "ContestId");
@@ -623,6 +646,11 @@ namespace Persistence.Migrations
                 name: "IX_Submissions_QuestionId",
                 table: "Submissions",
                 column: "QuestionId");
+
+            migrationBuilder.CreateIndex(
+                name: "IX_Submissions_UserId",
+                table: "Submissions",
+                column: "UserId");
 
             migrationBuilder.CreateIndex(
                 name: "IX_SubSteps_MainStepId",
