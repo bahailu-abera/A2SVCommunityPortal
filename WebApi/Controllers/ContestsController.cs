@@ -65,5 +65,11 @@ namespace WebApi.Controllers
         {
             return HandleResult(await Mediator.Send(new DeleteContestCommand { Id = id }));
         }
+        [HttpGet("contest-stat")]
+        [Authorize("AdminOnly")]
+        public async Task<IActionResult> GetGroupStats()
+        {
+            return HandleResult(await Mediator.Send(new GetContestStatsQuery { }));
+        }
     }
 }
