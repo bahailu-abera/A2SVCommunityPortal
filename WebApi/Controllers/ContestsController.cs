@@ -14,7 +14,7 @@ namespace WebApi.Controllers
         {
             return HandleResult(await Mediator.Send(new GetAllContestQuery()));
         }
-        
+
         [HttpGet("ContestsWithStandings")] //api/ContestsWithStandings
         [Authorize]
         public async Task<IActionResult> GetContestsWithStandings()
@@ -37,7 +37,7 @@ namespace WebApi.Controllers
         {
             return HandleResult(await Mediator.Send(new GetAllUpcomingContestQuery()));
         }
-    
+
         [HttpGet("{id}")]
         [Authorize]
         public async Task<IActionResult> GetContest(int id)
@@ -66,7 +66,12 @@ namespace WebApi.Controllers
         {
             return HandleResult(await Mediator.Send(new DeleteContestCommand { Id = id }));
         }
-        
+        [HttpGet("contest-stat")]
+        [Authorize("AdminOnly")]
+        public async Task<IActionResult> GetGroupStats()
+        {
+            return HandleResult(await Mediator.Send(new GetContestStatsQuery { }));
+        }
         [Authorize("AdminOnly")]
         [HttpPost("fill/{id}")]
         public async Task<IActionResult> FillContestData(int id)

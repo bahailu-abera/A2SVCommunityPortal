@@ -36,7 +36,6 @@ namespace Application.Features.SubSteps.Command
 
             if (await _unitOfWork.SaveAsync() == 0)
                 return CommonResponse<long>.Failure("Error while saving changes");
-
             return CommonResponse<long>.Success(subStep.Id);
         }
     }

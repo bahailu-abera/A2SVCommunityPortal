@@ -29,6 +29,12 @@ namespace WebApi.Controllers
             return HandleResult(await Mediator.Send(new GetTotalNumberOfStudentInGroupQuery { }));
         }
 
+        [HttpGet("group-stat")]
+        [Authorize("AdminOnly")]
+        public async Task<IActionResult> GetGroupStats()
+        {
+            return HandleResult(await Mediator.Send(new GetGroupStatsQuery { }));
+        }
         [HttpGet("total-group")]
         [Authorize("AdminOnly")]
         public async Task<IActionResult> GetTotalGroups()
