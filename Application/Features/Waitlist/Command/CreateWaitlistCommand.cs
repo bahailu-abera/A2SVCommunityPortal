@@ -33,6 +33,10 @@ namespace Application.Features.Waitlist.Command
             {
                 return CommonResponse<long>.Failure("User not found");
             }
+            // Check if the user is already in the waitlist
+            var existingWaitlist = await _unitOfWork.WaitlistRepo.GetWaitlistByUserIdAsync(userProfile.AppUserId);
+            if (existingWaitlist != null)
+                return CommonResponse<long>.Failure("User is already in the waitlist");
 
             var waitlist = _mapper.Map<Domain.Waitlist>(request.Waitlist);
             waitlist.AppUserId = userProfile.AppUserId;
