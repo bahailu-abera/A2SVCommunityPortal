@@ -14,7 +14,7 @@ public class ContestParser : IContestParser
         _contestLoader = contestLoader;
     }
 
-    public async Task<ContestParsed> GetContest(int gymId)
+    public async Task<ContestParsed> GetContest(long gymId)
     {
         var numberOfStandingsPages = GetNumberOfPages(await _contestLoader.GetStandingsPage(gymId));
         var numberOfStatusPages = GetNumberOfPages(await _contestLoader.GetStatusPage(gymId));

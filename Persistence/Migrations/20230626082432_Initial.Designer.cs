@@ -12,7 +12,7 @@ using Persistence;
 namespace Persistence.Migrations
 {
     [DbContext(typeof(AppDbContext))]
-    [Migration("20230623114631_Initial")]
+    [Migration("20230626082432_Initial")]
     partial class Initial
     {
         /// <inheritdoc />
@@ -93,15 +93,15 @@ namespace Persistence.Migrations
                         {
                             Id = "e6c52d57-24b6-4524-be10-eb7bce4d3217",
                             AccessFailedCount = 0,
-                            ConcurrencyStamp = "9a649bb1-823b-468f-a1bb-a95af389b5e2",
+                            ConcurrencyStamp = "4e77b6af-64f7-457d-bca5-a40f6799bd96",
                             Email = "admin@localhost.com",
                             EmailConfirmed = true,
                             LockoutEnabled = false,
                             NormalizedEmail = "ADMIN@LOCALHOST.COM",
                             NormalizedUserName = "ADMIN@LOCALHOST.COM",
-                            PasswordHash = "AQAAAAIAAYagAAAAEPbzRCcqlRMc2P3IpIqRTYUNY+guX8AMxLVdONeCxZhE6HJjJ0DyrBCEyEKZqg49AA==",
+                            PasswordHash = "AQAAAAIAAYagAAAAEEv4kPgIJU7spVHGRRMTxIy1qp389dsg64o7U2g83rUa+jYNNLedrnQ0EFcPLtIM1Q==",
                             PhoneNumberConfirmed = false,
-                            SecurityStamp = "4dc3cd62-c4a0-4e40-8e8a-c09dc84cc138",
+                            SecurityStamp = "dbc8c82a-7760-4f44-abd9-b91ed2452903",
                             TwoFactorEnabled = false,
                             UserName = "admin@localhost.com"
                         });
@@ -170,6 +170,9 @@ namespace Persistence.Migrations
 
                     b.Property<string>("Description")
                         .HasColumnType("text");
+
+                    b.Property<long>("GymId")
+                        .HasColumnType("bigint");
 
                     b.Property<DateTime>("LastModifiedDate")
                         .HasColumnType("timestamp without time zone");
@@ -413,9 +416,6 @@ namespace Persistence.Migrations
                     b.Property<string>("Description")
                         .HasColumnType("text");
 
-                    b.Property<bool>("IsCompleted")
-                        .HasColumnType("boolean");
-
                     b.Property<DateTime>("LastModifiedDate")
                         .HasColumnType("timestamp without time zone");
 
@@ -434,6 +434,44 @@ namespace Persistence.Migrations
                         .IsUnique();
 
                     b.ToTable("Steps");
+
+                    b.HasData(
+                        new
+                        {
+                            Id = 1L,
+                            DateCreated = new DateTime(1, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            Description = "Register to the system",
+                            LastModifiedDate = new DateTime(1, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            Order = 1,
+                            StepName = "Register"
+                        },
+                        new
+                        {
+                            Id = 2L,
+                            DateCreated = new DateTime(1, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            Description = "Complete the prerequisites",
+                            LastModifiedDate = new DateTime(1, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            Order = 2,
+                            StepName = "Prerequisites"
+                        },
+                        new
+                        {
+                            Id = 3L,
+                            DateCreated = new DateTime(1, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            Description = "Apply to the program",
+                            LastModifiedDate = new DateTime(1, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            Order = 3,
+                            StepName = "Application"
+                        },
+                        new
+                        {
+                            Id = 4L,
+                            DateCreated = new DateTime(1, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            Description = "Wait for the results",
+                            LastModifiedDate = new DateTime(1, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            Order = 4,
+                            StepName = "Waitlist"
+                        });
                 });
 
             modelBuilder.Entity("Domain.SubStep", b =>
@@ -444,14 +482,14 @@ namespace Persistence.Migrations
 
                     NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<long>("Id"));
 
+                    b.Property<string>("ConstraintSpecification")
+                        .HasColumnType("text");
+
                     b.Property<DateTime>("DateCreated")
                         .HasColumnType("timestamp without time zone");
 
                     b.Property<string>("Description")
                         .HasColumnType("text");
-
-                    b.Property<bool>("IsCompleted")
-                        .HasColumnType("boolean");
 
                     b.Property<DateTime>("LastModifiedDate")
                         .HasColumnType("timestamp without time zone");
@@ -470,6 +508,74 @@ namespace Persistence.Migrations
                     b.HasIndex("MainStepId");
 
                     b.ToTable("SubSteps");
+
+                    b.HasData(
+                        new
+                        {
+                            Id = 1L,
+                            ConstraintSpecification = "true",
+                            DateCreated = new DateTime(1, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            Description = "Register to the system",
+                            LastModifiedDate = new DateTime(1, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            MainStepId = 1L,
+                            Order = 1,
+                            SubStepName = "Register"
+                        },
+                        new
+                        {
+                            Id = 2L,
+                            ConstraintSpecification = "true",
+                            DateCreated = new DateTime(1, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            Description = "Solve 3 problems on our platform. You can solve any problem you want.",
+                            LastModifiedDate = new DateTime(1, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            MainStepId = 2L,
+                            Order = 1,
+                            SubStepName = "Solve 3 problems"
+                        },
+                        new
+                        {
+                            Id = 3L,
+                            ConstraintSpecification = "NumberOfContestsParticipatedIn >= 2",
+                            DateCreated = new DateTime(1, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            Description = "Participate in two of our upcoming contests. Contests usually run on Saturday afternoons GMT+3.",
+                            LastModifiedDate = new DateTime(1, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            MainStepId = 2L,
+                            Order = 2,
+                            SubStepName = "Participate in the 2 contests"
+                        },
+                        new
+                        {
+                            Id = 4L,
+                            ConstraintSpecification = "IsProfileComplete",
+                            DateCreated = new DateTime(1, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            Description = "Complete your profile with your personal information.",
+                            LastModifiedDate = new DateTime(1, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            MainStepId = 3L,
+                            Order = 1,
+                            SubStepName = "Complete your profile"
+                        },
+                        new
+                        {
+                            Id = 5L,
+                            ConstraintSpecification = "IsInWaitList",
+                            DateCreated = new DateTime(1, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            Description = "Apply to the program by clicking the apply button.",
+                            LastModifiedDate = new DateTime(1, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            MainStepId = 3L,
+                            Order = 2,
+                            SubStepName = "Apply to the program"
+                        },
+                        new
+                        {
+                            Id = 6L,
+                            ConstraintSpecification = "IsAcceptedInWaitList",
+                            DateCreated = new DateTime(1, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            Description = "Wait for the results to be announced.",
+                            LastModifiedDate = new DateTime(1, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            MainStepId = 4L,
+                            Order = 1,
+                            SubStepName = "Wait for the results"
+                        });
                 });
 
             modelBuilder.Entity("Domain.Submission", b =>
@@ -479,10 +585,6 @@ namespace Persistence.Migrations
                         .HasColumnType("bigint");
 
                     NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<long>("Id"));
-
-                    b.Property<string>("AppUserId")
-                        .IsRequired()
-                        .HasColumnType("text");
 
                     b.Property<long>("ContestId")
                         .HasColumnType("bigint");
@@ -499,6 +601,9 @@ namespace Persistence.Migrations
                     b.Property<long>("QuestionId")
                         .HasColumnType("bigint");
 
+                    b.Property<string>("UserId")
+                        .HasColumnType("text");
+
                     b.Property<string>("Verdict")
                         .HasColumnType("text");
 
@@ -507,11 +612,11 @@ namespace Persistence.Migrations
 
                     b.HasKey("Id");
 
-                    b.HasIndex("AppUserId");
-
                     b.HasIndex("ContestId");
 
                     b.HasIndex("QuestionId");
+
+                    b.HasIndex("UserId");
 
                     b.ToTable("Submissions");
                 });
@@ -842,9 +947,9 @@ namespace Persistence.Migrations
             modelBuilder.Entity("Domain.Question", b =>
                 {
                     b.HasOne("Domain.Contest", "Contest")
-                        .WithMany()
+                        .WithMany("Questions")
                         .HasForeignKey("ContestId")
-                        .OnDelete(DeleteBehavior.NoAction)
+                        .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
 
                     b.Navigation("Contest");
@@ -880,29 +985,27 @@ namespace Persistence.Migrations
 
             modelBuilder.Entity("Domain.Submission", b =>
                 {
-                    b.HasOne("Domain.AppUser", "AppUser")
-                        .WithMany()
-                        .HasForeignKey("AppUserId")
-                        .OnDelete(DeleteBehavior.NoAction)
-                        .IsRequired();
-
                     b.HasOne("Domain.Contest", "Contest")
-                        .WithMany()
+                        .WithMany("Submissions")
                         .HasForeignKey("ContestId")
-                        .OnDelete(DeleteBehavior.NoAction)
+                        .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
 
                     b.HasOne("Domain.Question", "Question")
-                        .WithMany()
+                        .WithMany("Submissions")
                         .HasForeignKey("QuestionId")
-                        .OnDelete(DeleteBehavior.NoAction)
+                        .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
 
-                    b.Navigation("AppUser");
+                    b.HasOne("Domain.AppUser", "User")
+                        .WithMany()
+                        .HasForeignKey("UserId");
 
                     b.Navigation("Contest");
 
                     b.Navigation("Question");
+
+                    b.Navigation("User");
                 });
 
             modelBuilder.Entity("Domain.UserProfile", b =>
@@ -925,7 +1028,8 @@ namespace Persistence.Migrations
 
                     b.HasOne("Domain.Group", "Group")
                         .WithMany("Members")
-                        .HasForeignKey("GroupId");
+                        .HasForeignKey("GroupId")
+                        .OnDelete(DeleteBehavior.SetNull);
 
                     b.Navigation("AppUser");
 
@@ -1007,7 +1111,11 @@ namespace Persistence.Migrations
 
             modelBuilder.Entity("Domain.Contest", b =>
                 {
+                    b.Navigation("Questions");
+
                     b.Navigation("Standings");
+
+                    b.Navigation("Submissions");
                 });
 
             modelBuilder.Entity("Domain.Division", b =>
@@ -1018,6 +1126,11 @@ namespace Persistence.Migrations
             modelBuilder.Entity("Domain.Group", b =>
                 {
                     b.Navigation("Members");
+                });
+
+            modelBuilder.Entity("Domain.Question", b =>
+                {
+                    b.Navigation("Submissions");
                 });
 
             modelBuilder.Entity("Domain.Step", b =>

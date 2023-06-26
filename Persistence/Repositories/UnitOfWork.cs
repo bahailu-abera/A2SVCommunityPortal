@@ -17,7 +17,7 @@ namespace Persistence.Repositories
         private ISubmissionRepository _submissionRepository;
         private IStepRepository _stepRepository;
         private ISubStepRepository _subStepRepository;
-
+        
         private IApplicationRepository _applicationRepository;
         private IQuestionRepository _questionRepository;
         private IStandingRepository _standingRepository;

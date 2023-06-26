@@ -21,7 +21,7 @@ namespace Persistence.Repositories
             return await _dbContext.Submissions
                 .Include(p => p.Contest)
                 .Include(p => p.Question)
-                .Include(p => p.AppUser)
+                .Include(p => p.User)
                 .AsNoTracking()
                 .ToListAsync();
         }
@@ -31,7 +31,7 @@ namespace Persistence.Repositories
             return await _dbContext.Submissions
                 .Include(p => p.Contest)
                 .Include(p => p.Question)
-                .Include(p => p.AppUser)
+                .Include(p => p.User)
                 .AsNoTracking()
                 .FirstOrDefaultAsync(p => p.Id == id);
         }

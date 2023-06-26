@@ -8,12 +8,10 @@ public class QuestionConfig : IEntityTypeConfiguration<Question>
 {
     public void Configure(EntityTypeBuilder<Question> builder)
     {
-        builder.Property(p => p.Name);
-
-        builder.HasOne(p => p.Contest)
-            .WithMany()
-            .HasForeignKey(p => p.ContestId)
-            .IsRequired()
-            .OnDelete(DeleteBehavior.NoAction);
+        builder
+            .HasMany(g => g.Submissions)
+            .WithOne(u => u.Question)
+            .HasForeignKey(u => u.QuestionId)
+            .OnDelete(DeleteBehavior.Cascade);
     }
 }

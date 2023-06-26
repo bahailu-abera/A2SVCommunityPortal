@@ -36,8 +36,8 @@ namespace Application.Features.Submissions.Command
             var user = await _unitOfWork.UserManager.FindByIdAsync(request.Submission.AppUserId);
 
             var submission = _mapper.Map<Submission>(request.Submission);
-            submission.AppUserId = request.Submission.AppUserId;
-            submission.AppUser = user;
+            submission.UserId = request.Submission.AppUserId;
+            submission.User = user;
             await _unitOfWork.SubmissionRepo.AddAsync(submission);
 
             if (await _unitOfWork.SaveAsync() == 0)
