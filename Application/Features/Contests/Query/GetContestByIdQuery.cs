@@ -4,15 +4,16 @@ using Application.Features.Contests.Dto;
 using AutoMapper;
 using Domain;
 using MediatR;
+using Microsoft.AspNetCore.Mvc.Rendering;
 
 namespace Application.Features.Contests.Query
 {
-    public class GetContestByIdQuery : IRequest<CommonResponse<ContestDto>>
+    public class GetContestByIdQuery : IRequest<CommonResponse<ContestDetailDto>>
     {
         public long Id { get; set; }
     }
 
-    public class GetContestByIdQueryHandler : IRequestHandler<GetContestByIdQuery, CommonResponse<ContestDto>>
+    public class GetContestByIdQueryHandler : IRequestHandler<GetContestByIdQuery, CommonResponse<ContestDetailDto>>
     {
         private readonly IUnitOfWork _unitOfWork;
         private readonly IMapper _mapper;
@@ -22,15 +23,43 @@ namespace Application.Features.Contests.Query
             _unitOfWork = unitOfWork;
             _mapper = mapper;
         }
-        public async Task<CommonResponse<ContestDto>> Handle(GetContestByIdQuery request, CancellationToken cancellationToken)
+        public async Task<CommonResponse<ContestDetailDto>> Handle(GetContestByIdQuery request, CancellationToken cancellationToken)
         {
             var contest = await _unitOfWork.ContestsRepo.GetContestWithStandings(request.Id);
-            if (contest == null)
+            
+            if (contest == null) return null;
+            
+
+            var submissions = await _unitOfWork.SubmissionRepo.GetByContestId(contest.Id);
+            var groupByQuestion = new Dictionary<string, int>();
+            var groupByUser = new Dictionary<string, int>();
+            
+            foreach (var submission in submissions.Where(submission => submission.Verdict == "Accepted"))
             {
-                return null;
+                if (groupByQuestion.ContainsKey(submission.Question.Name))
+                    groupByQuestion[submission.Question.Name] += 1;
+                else
+                    groupByQuestion.Add(submission.Question.Name, 1);
+
+                if (groupByUser.ContainsKey(submission.User.Id))
+                    groupByUser[submission.User.Id] += 1;
+                else
+                    groupByUser.Add(submission.User.Id, 1);
             }
-            var result = _mapper.Map<ContestDto>(contest);
-            return CommonResponse<ContestDto>.Success(result);
+
+            var questionSolved = new Dictionary<int, int>();
+            foreach (var count in groupByUser.Values)
+            {
+                if(!questionSolved.ContainsKey(count))
+                    questionSolved.Add(count,0);
+                questionSolved[count] += 1;
+            }
+            
+            var result = _mapper.Map<ContestDetailDto>(contest);
+
+            result.SolversCountForQuestion = groupByQuestion;
+            result.UsersCountForNoQuestionSolved = questionSolved;
+            return CommonResponse<ContestDetailDto>.Success(result);
         }
     }
 }
