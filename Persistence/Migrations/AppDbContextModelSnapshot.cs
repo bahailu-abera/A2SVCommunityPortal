@@ -90,15 +90,15 @@ namespace Persistence.Migrations
                         {
                             Id = "e6c52d57-24b6-4524-be10-eb7bce4d3217",
                             AccessFailedCount = 0,
-                            ConcurrencyStamp = "4e77b6af-64f7-457d-bca5-a40f6799bd96",
+                            ConcurrencyStamp = "7a636042-e92b-4a35-a322-809683aacd18",
                             Email = "admin@localhost.com",
                             EmailConfirmed = true,
                             LockoutEnabled = false,
                             NormalizedEmail = "ADMIN@LOCALHOST.COM",
                             NormalizedUserName = "ADMIN@LOCALHOST.COM",
-                            PasswordHash = "AQAAAAIAAYagAAAAEEv4kPgIJU7spVHGRRMTxIy1qp389dsg64o7U2g83rUa+jYNNLedrnQ0EFcPLtIM1Q==",
+                            PasswordHash = "AQAAAAIAAYagAAAAEBNAspaNKAr8+abPhbI86cKw/fWJ+WidAMkDcxHdgVL9RUAxmfaFaT01LM8rSCyysw==",
                             PhoneNumberConfirmed = false,
-                            SecurityStamp = "dbc8c82a-7760-4f44-abd9-b91ed2452903",
+                            SecurityStamp = "7bb20552-8caf-4bad-ae7d-f2cb3c04b6b7",
                             TwoFactorEnabled = false,
                             UserName = "admin@localhost.com"
                         });
@@ -183,6 +183,19 @@ namespace Persistence.Migrations
                     b.HasKey("Id");
 
                     b.ToTable("Contests");
+
+                    b.HasData(
+                        new
+                        {
+                            Id = 1L,
+                            Date = new DateTime(2021, 10, 10, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            DateCreated = new DateTime(1, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            Description = "A2SV (Remote) Contest 25 Description",
+                            GymId = 447850L,
+                            LastModifiedDate = new DateTime(1, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            Link = "https://codeforces.com/gym/447850",
+                            Title = "A2SV (Remote) Contest 25"
+                        });
                 });
 
             modelBuilder.Entity("Domain.Division", b =>
@@ -306,7 +319,7 @@ namespace Persistence.Migrations
                         {
                             Id = 1L,
                             Content = "Notification Content 1",
-                            DateCreated = new DateTime(1, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            DateCreated = new DateTime(2021, 10, 10, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             IsRead = false,
                             LastModifiedDate = new DateTime(1, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             Title = "Notification Title 1",
@@ -317,7 +330,7 @@ namespace Persistence.Migrations
                         {
                             Id = 2L,
                             Content = "Notification Content 2",
-                            DateCreated = new DateTime(1, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            DateCreated = new DateTime(2021, 12, 10, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             IsRead = false,
                             LastModifiedDate = new DateTime(1, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             Title = "Notification Title 2",
@@ -328,7 +341,7 @@ namespace Persistence.Migrations
                         {
                             Id = 3L,
                             Content = "Notification Content 3",
-                            DateCreated = new DateTime(1, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            DateCreated = new DateTime(2021, 11, 10, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             IsRead = false,
                             LastModifiedDate = new DateTime(1, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             Title = "Notification Title 3",
