@@ -26,6 +26,16 @@ namespace Persistence.Repositories
                 .ToListAsync();
         }
 
+        public Task<List<Submission>> GetByContestId(long contestId)
+        {
+            return _dbContext.Submissions
+                .Include(p => p.Question)
+                .Include(p => p.AppUser)
+                .AsNoTracking()
+                .Where(p => p.ContestId == contestId)
+                .ToListAsync();
+        }
+
         public async Task<Submission> GetByIdPopulatedAsync(long id)
         {
             return await _dbContext.Submissions
