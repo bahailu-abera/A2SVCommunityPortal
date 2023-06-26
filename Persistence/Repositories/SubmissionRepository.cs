@@ -30,7 +30,7 @@ namespace Persistence.Repositories
         {
             return _dbContext.Submissions
                 .Include(p => p.Question)
-                .Include(p => p.AppUser)
+                .Include(p => p.User)
                 .AsNoTracking()
                 .Where(p => p.ContestId == contestId)
                 .ToListAsync();

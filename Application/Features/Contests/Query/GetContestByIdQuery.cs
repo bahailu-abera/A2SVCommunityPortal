@@ -41,10 +41,10 @@ namespace Application.Features.Contests.Query
                 else
                     groupByQuestion.Add(submission.Question.Name, 1);
 
-                if (groupByUser.ContainsKey(submission.AppUser.Id))
-                    groupByUser[submission.AppUser.Id] += 1;
+                if (groupByUser.ContainsKey(submission.User.Id))
+                    groupByUser[submission.User.Id] += 1;
                 else
-                    groupByUser.Add(submission.AppUser.Id, 1);
+                    groupByUser.Add(submission.User.Id, 1);
             }
 
             var questionSolved = new Dictionary<int, int>();
