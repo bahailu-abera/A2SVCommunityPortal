@@ -28,11 +28,11 @@ namespace Persistence.Repositories
 
         public async Task<IEnumerable<Contest>> GetAllUpcomingContestAsync()
         {
-            DateTime currentDate = DateTime.Now;
+            DateTime currentDate = DateTime.UtcNow;
 
             return await _dbContext.Contests
-                        .Where(c => c.Date > currentDate)
-                        .ToListAsync();
+                .Where(c => DateTime.SpecifyKind(c.Date, DateTimeKind.Utc) > currentDate)
+                .ToListAsync();
         }
         public async Task<Contest> GetContestWithStandings(long id)
         {
