@@ -17,13 +17,15 @@ namespace Application.Features.Contests.Dto.Validators
             RuleFor(p => p.Description)
                 .NotEmpty().WithMessage("{PropertyName} is required.")
                 .NotNull()
-                .MaximumLength(100000).WithMessage("{PropertyName}  must be less than {ComparisonValue} characters.");
-
-
+                .MaximumLength(1000).WithMessage("{PropertyName}  must be less than {ComparisonValue} characters.");
+            
             RuleFor(p => p.Link)
                 .NotEmpty().WithMessage("{PropertyName} is required.")
                 .NotNull()
                 .MaximumLength(400).WithMessage("{PropertyName}  must be less than {ComparisonValue} characters.");
+
+            RuleFor(p => p.GymId)
+                .NotEmpty().WithMessage("{PropertyName} is required.");
         }
     }
 }
