@@ -10,10 +10,11 @@ namespace WebApi.Controllers
     {
         [HttpGet] //api/Contests
         [Authorize]
-        public async Task<IActionResult> GetRates()
+        public async Task<IActionResult> GetContests()
         {
             return HandleResult(await Mediator.Send(new GetAllContestQuery()));
         }
+        
         [HttpGet("ContestsWithStandings")] //api/ContestsWithStandings
         [Authorize]
         public async Task<IActionResult> GetContestsWithStandings()
@@ -36,7 +37,7 @@ namespace WebApi.Controllers
         {
             return HandleResult(await Mediator.Send(new GetAllUpcomingContestQuery()));
         }
-
+    
         [HttpGet("{id}")]
         [Authorize]
         public async Task<IActionResult> GetContest(int id)
@@ -46,24 +47,31 @@ namespace WebApi.Controllers
 
         [HttpPost]
         [Authorize("AdminOnly")]
-        public async Task<IActionResult> CreateContest(CreateContestDto Contest)
+        public async Task<IActionResult> CreateContest(CreateContestDto contest)
         {
-            return HandleResult(await Mediator.Send(new CreateContestCommand { Contest = Contest }));
+            return HandleResult(await Mediator.Send(new CreateContestCommand { Contest = contest }));
         }
 
 
         [HttpPut]
         [Authorize("AdminOnly")]
-        public async Task<IActionResult> UpdateContest(UpdateContestDto Contest)
+        public async Task<IActionResult> UpdateContest(UpdateContestDto contest)
         {
-            return HandleResult(await Mediator.Send(new UpdateContestCommand { Contest = Contest }));
+            return HandleResult(await Mediator.Send(new UpdateContestCommand { Contest = contest }));
         }
 
         [HttpDelete("{id}")]
         [Authorize("AdminOnly")]
-        public async Task<IActionResult> DeleteContest(int id)
+        public async Task<IActionResult> DeleteContest(long id)
         {
             return HandleResult(await Mediator.Send(new DeleteContestCommand { Id = id }));
+        }
+        
+        [Authorize("AdminOnly")]
+        [HttpPost("fill/{id}")]
+        public async Task<IActionResult> FillContestData(int id)
+        {
+            return HandleResult(await Mediator.Send(new FillContestDataCommand() { Id = id }));
         }
     }
 }
