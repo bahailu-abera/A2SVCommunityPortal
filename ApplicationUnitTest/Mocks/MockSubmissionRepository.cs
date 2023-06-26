@@ -12,27 +12,27 @@ namespace Application.UnitTest.Mocks
         {
             var Submissions = new List<Submission>
             {
-                 new Submission
-                {
-                    Id = 1,
-                    ContestId = 1,
-                    AppUserId = "1",
-                    QuestionId = 1,
-                    Verdict = "This is verdiction",
-                    When = DateTime.ParseExact("20/02/2023 00:00", "dd/MM/yyyy hh:mm", CultureInfo.InvariantCulture),
-                    Link = "Submission link",
-                },
-
-                new Submission
-                {
-                    Id = 2,
-                    ContestId = 2,
-                    AppUserId = "2",
-                    QuestionId = 2,
-                    Verdict = "This is verdiction",
-                    When = DateTime.ParseExact("20/02/2023 00:00", "dd/MM/yyyy hh:mm", CultureInfo.InvariantCulture),
-                    Link = "Submission link",
-                 }
+                //  new Submission
+                // {
+                //     Id = 1,
+                //     ContestId = 1,
+                //     UserId = 1,
+                //     QuestionId = 1,
+                //     Verdict = "This is verdiction",
+                //     When = DateTime.ParseExact("20/02/2023 00:00", "dd/MM/yyyy hh:mm", CultureInfo.InvariantCulture),
+                //     Link = "Submission link",
+                // },
+                //
+                // new Submission
+                // {
+                //     Id = 2,
+                //     ContestId = 2,
+                //     UserId = 2,
+                //     QuestionId = 2,
+                //     Verdict = "This is verdiction",
+                //     When = DateTime.ParseExact("20/02/2023 00:00", "dd/MM/yyyy hh:mm", CultureInfo.InvariantCulture),
+                //     Link = "Submission link",
+                //  }
             };
 
             var mockRepo = new Mock<ISubmissionRepository>();
