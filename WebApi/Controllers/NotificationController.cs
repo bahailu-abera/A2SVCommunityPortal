@@ -20,7 +20,7 @@ namespace WebApi.Controllers
         public async Task<IActionResult> GetNotifications([FromQuery] int pageNumber = 1, int pageSize = 10)
         {
             var userId = HttpContext.User.FindFirst(ClaimTypes.NameIdentifier)?.Value;
-            return HandleResult(await Mediator.Send(new GetAllNotificationQuery() { UserId = userId,  }));
+            return HandleResult(await Mediator.Send(new GetAllNotificationQuery() { UserId = userId, PageNumber  = pageNumber, PageSize = pageSize}));
         }
 
         [HttpPost]
