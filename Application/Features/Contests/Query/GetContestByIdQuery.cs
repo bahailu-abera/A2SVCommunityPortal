@@ -45,8 +45,7 @@ namespace Application.Features.Contests.Query
                     groupByQuestion.Add(submission.Question.Name, 1);
                 set.Add((submission.UserId, submission.QuestionId));
             }
-
-            
+           
             var questionSolved = new Dictionary<int, int>();
             foreach (var standing in contest.Standings)
             {
@@ -59,6 +58,10 @@ namespace Application.Features.Contests.Query
 
             result.SolversCountForQuestion = groupByQuestion;
             result.UsersCountForNoQuestionSolved = questionSolved;
+        
+            result.TotalContestants = contest.Standings.Count();
+            result.MeanQuestionSolved = contest.Standings.Sum(standing => standing.QuestionsSolved) / result.TotalContestants;
+
             return CommonResponse<ContestDetailDto>.Success(result);
         }
     }

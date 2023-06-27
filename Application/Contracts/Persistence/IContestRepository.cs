@@ -6,6 +6,7 @@ namespace Application.Contracts.Persistence
     {
         Task<Contest> GetContestWithStandings(long Id);
         Task<List<Contest>> GetAllContestWithStandings();
+        Task<List<Contest>> GetAllSortedByTime();
 
         Task<IEnumerable<Contest>> GetAllUpcomingContestAsync();
         Task<IEnumerable<Contest>> GetAllRecentContestAsync();
