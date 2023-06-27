@@ -2,7 +2,6 @@
 using Application.Contracts.Persistence;
 using Application.Features.Blogs.Dto;
 using Application.Features.Blogs.Dto.Validators;
-using Application.Features.Notifications.Dto;
 using AutoMapper;
 using Domain;
 using MediatR;

@@ -13,96 +13,40 @@ namespace Application.UnitTest.Mocks
 
             var steps = new List<Step>
             {
-                new Step
+                new Step()
                 {
                     Id = 1,
-                    StepName = "Account creation",
-                    Order = 1,
-                    Description = "The user create the community portal site account",
-                    SubSteps = new List<SubStep>
-                    {
-                        new SubStep
-                        {
-                            Id = 1,
-                            SubStepName = "SignUp",
-                            MainStepId = 1,
-                            Order = 1,
-                            Description = "The user must sign up"
-                        },
-
-                        new SubStep
-                        {
-                            Id = 2,
-                            SubStepName = "Codeforce handle",
-                            MainStepId = 1,
-                            Order = 2,
-                            Description = "The user provide codeforce handle"
-                        },
-
-                        new SubStep
-                        {
-                            Id = 3,
-                            SubStepName = "Leetcode handle",
-                            MainStepId = 1,
-                            Order = 3,
-                            Description = "The user provide Leetcode handle"
-                        }
-                    }
+                    StepName = "Register",
+                    Description = "Register to the system",
+                    Order = 1
                 },
-
-                new Step
+                new Step()
                 {
                     Id = 2,
-                    StepName = "Take contest",
-                    Order = 2,
-                    Description = "The user takes contests",
-                    SubSteps = new List<SubStep>
-                    {
-                        new SubStep
-                        {
-                            Id = 6,
-                            SubStepName = "Contest1",
-                            MainStepId = 2,
-                            Order = 1,
-                            Description = "The user must take the first contest"
-                        },
-
-                        new SubStep
-                        {
-                            Id = 7,
-                            SubStepName = "contest2",
-                            MainStepId = 2,
-                            Order = 2,
-                            Description = "The user must take the second contest"
-                        },
-                    }
-                }
+                    StepName = "Prerequisites",
+                    Description = "Complete the prerequisites",
+                    Order = 2
+                },
+                new Step()
+                {
+                    Id = 3,
+                    StepName = "Application",
+                    Description = "Apply to the program",
+                    Order = 3
+                },
+                new Step()
+                {
+                    Id = 4,
+                    StepName = "Waitlist",
+                    Description = "Wait for the results",
+                    Order = 4
+                },
             };
 
-            mockRepo.Setup(r => r.GetAllAsync()).ReturnsAsync(steps.Select(s => new Step
-            {
-                Id = s.Id,
-                StepName = s.StepName,
-                Description = s.Description,
-                Order = s.Order
-            }));
+            mockRepo.Setup(r => r.GetAllAsync()).ReturnsAsync(steps);
 
-            mockRepo.Setup(r => r.GetByIdAsync(It.IsAny<long>())).ReturnsAsync((long Id) =>
-            {
-                var step = steps.FirstOrDefault((r) => r.Id == Id);
-
-                if (step != null)
-                {
-                    return new Step
-                    {
-                        Id = step.Id,
-                        StepName = step.StepName,
-                        Description = step.Description,
-                        Order = step.Order
-                    };
-                }
-
-                return step;
+            mockRepo.Setup(r => r.GetByIdAsync(It.IsAny<long>())).ReturnsAsync((long id) => {
+                return steps.FirstOrDefault((s) => s.Id == id);
             });
 
             mockRepo.Setup(r => r.GetByIdWithSubStepsAsync(It.IsAny<long>())).ReturnsAsync((long Id) =>
@@ -135,6 +79,10 @@ namespace Application.UnitTest.Mocks
             mockRepo.Setup(r => r.Exists(It.IsAny<long>())).ReturnsAsync((long Id) =>
             {
                 return steps.FirstOrDefault((r) => r.Id == Id) != null;
+            });
+
+            mockRepo.Setup(r => r.IsOrderUnique(It.IsAny<int>())).ReturnsAsync((int order) => {
+                return steps.FirstOrDefault((r) => r.Order == order) is null;
             });
 
             return mockRepo;

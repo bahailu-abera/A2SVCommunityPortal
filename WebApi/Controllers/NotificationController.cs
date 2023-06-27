@@ -8,11 +8,11 @@ using Microsoft.AspNetCore.Mvc;
 
 namespace WebApi.Controllers
 {
-    
+
     [Authorize]
     public class NotificationsController : BaseApiController
     {
-        
+
         [HttpGet]
         public async Task<IActionResult> GetNotifications([FromQuery] int pageNumber = 1, int pageSize = 10)
         {

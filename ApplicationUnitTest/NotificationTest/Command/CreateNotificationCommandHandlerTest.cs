@@ -35,7 +35,7 @@ namespace ApplicationUnitTest.NotificationTest.Command
 
 
             _notificationDto = new CreateNotificationDto
-            { 
+            {
 
                 Content = "Hello world",
                 Title = "TestTitle",
@@ -70,7 +70,3 @@ namespace ApplicationUnitTest.NotificationTest.Command
         }
     }
 }
-
-
-
-
