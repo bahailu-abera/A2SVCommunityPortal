@@ -18,6 +18,10 @@ namespace Persistence.Repositories
                 .Where(u => u.GroupId == groupId)
                 .ToListAsync();
         }
+        public async Task<Group> GetGroupByName(string name)
+        {
+            return await _context.Groups.FirstOrDefaultAsync(g => g.Name.ToLower() == name.ToLower());
+        }
 
         public async Task AssignGroup(long groupId, string userId)
         {
