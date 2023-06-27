@@ -8,6 +8,7 @@ using Application.Features.Notification.Dto;
 using Application.Features.Notifications.Dto;
 using Application.Features.Profile.DTOs;
 using Application.Features.Questions.Dto;
+using Application.Features.Resource.DTOs;
 using Application.Features.Standings.Dto;
 using Application.Features.Steps.Dto;
 using Application.Features.Submissions.Dto;
@@ -147,6 +148,22 @@ namespace Application.Profiles
             CreateMap<SubStep, CreateSubStepDto>()
                 .ReverseMap();
             #endregion
+
+            #region Resource mapping
+            CreateMap<Resource, ResourceDto>();
+            CreateMap<Resource, ResourceListDto>();
+            CreateMap<Resource, CreateResourceDto>()
+                .ReverseMap();
+            CreateMap<Resource, UpdateResourceDto>()
+                .ReverseMap();
+            CreateMap<ResourceTopic, ResourceTopicsDto>();
+            CreateMap<ResourceTopic, CreateTopicDto>()
+                .ReverseMap();
+            CreateMap<ResourceTopic, UpdateResourceTopicDto>()
+                .ReverseMap();
+            #endregion
+
+
         }
     }
 }
