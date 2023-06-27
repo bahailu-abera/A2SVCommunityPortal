@@ -10,6 +10,5 @@ namespace Application.Features.Group.Dto
         public int MembersCount { get; set; }
         public string TelegramLink { get; set; }
         public long DivisionId { get; set; }
-        public List<UserProfileDto> Members { get; set; }
     }
 }
