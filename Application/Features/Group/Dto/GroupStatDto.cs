@@ -10,7 +10,5 @@ namespace Application.Features.Group.Dto
         public int TotalGroup { get; set; }
         public int TotalStudent { get; set; }
         public float MeanGroup { get; set; }
-
-
     }
 }
