@@ -9,6 +9,7 @@ namespace Application.UnitTest.Mocks
         public static Mock<IUnitOfWork> GetUnitOfWork()
         {
             var mockUow = new Mock<IUnitOfWork>();
+            
             var mockContestRepo = MockContestRepository.GetTaskRepository();
             var mockNotificationRepo = MockNotificationRepository.GetTaskRepository();
             var mockGroupRepo = MockGroupRepository.GetTaskRepository();
@@ -18,8 +19,23 @@ namespace Application.UnitTest.Mocks
             var mockWaitlistRepo = MockWaitlistRepository.GetWaitlistRepository();
             var mockStepRepo = MockStepRepository.GetTaskRepository();
             var mockSubStepRepo = MockSubStepRepository.GetTaskRepository();
+            var mockDivisionRepo = MockDivisionRepository.GetDivisionRepository();
+            var mockSubmissionRepo = MockSubmissionRepository.GetSubmissionRepository();
+            var userManager = MockUserManager.GetUserManager();
 
             mockUow.Setup(r => r.ContestsRepo).Returns(mockContestRepo.Object);
+
+            mockUow.Setup(r => r.UserManager).Returns(userManager);
+
+            mockUow.Setup(r => r.ContestsRepo).Returns(mockContestRepo.Object);
+
+            mockUow.Setup(r => r.NotificationRepo).Returns(mockNotificationRepo.Object);
+
+            mockUow.Setup(r => r.GroupRepo).Returns(mockGroupRepo.Object);
+
+            mockUow.Setup(r => r.SubmissionRepo).Returns(mockSubmissionRepo.Object);
+
+            mockUow.Setup(r => r.StepRepo).Returns(mockStepRepo.Object);
 
             mockUow.Setup(r => r.NotificationRepo).Returns(mockNotificationRepo.Object);
 
@@ -37,7 +53,6 @@ namespace Application.UnitTest.Mocks
 
             mockUow.Setup(r => r.StandingsRepo).Returns(mockStandingRepo.Object);
 
-            var mockDivisionRepo = MockDivisionRepository.GetDivisionRepository();
             mockUow.Setup(r => r.DivisionsRepo).Returns(mockDivisionRepo.Object);
 
             mockUow.Setup(r => r.SubStepRepo).Returns(mockSubStepRepo.Object);

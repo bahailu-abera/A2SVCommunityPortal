@@ -1,7 +1,7 @@
 ﻿using Application.Common;
 using Application.Contracts.Persistence;
-using Application.Features.Contests.Dto;
-using Application.Features.Contests.Query;
+using Application.Features.Submissions.Dto;
+using Application.Features.Submissions.Query;
 using Application.Profiles;
 using Application.UnitTest.Mocks;
 using AutoMapper;
@@ -17,7 +17,7 @@ namespace ApplicationUnitTest.SubmissionTest.Query
         private readonly IMapper _mapper;
         private readonly Mock<IUnitOfWork> _mockRepo;
         private long _id;
-        private readonly GetContestByIdQueryHandler _handler;
+        private readonly GetSubmissionByIdQueryHandler _handler;
         public GetSubmissionByIdQueryHandlerTest()
         {
             _mockRepo = MockUnitOfWork.GetUnitOfWork();
@@ -28,25 +28,25 @@ namespace ApplicationUnitTest.SubmissionTest.Query
             _mapper = mapperConfig.CreateMapper();
 
             _id = 1;
-            _handler = new GetContestByIdQueryHandler(_mockRepo.Object, _mapper);
+            _handler = new GetSubmissionByIdQueryHandler(_mockRepo.Object, _mapper);
 
         }
 
 
         [Fact]
-        public async Task GetContestById()
+        public async Task GetSubmissionById()
         {
-            var result = await _handler.Handle(new GetContestByIdQuery { Id = _id }, CancellationToken.None);
-            result.ShouldBeOfType<CommonResponse<ContestDto>>();
+            var result = await _handler.Handle(new GetSubmissionByIdQuery { Id = _id }, CancellationToken.None);
+            result.ShouldBeOfType<CommonResponse<SubmissionDto>>();
             result.Value.Id.ShouldBe(_id);
         }
 
         [Fact]
-        public async Task GetNonExistingContest()
+        public async Task GetNonExistingSubmission()
         {
             _id = 0;
-            var result = await _handler.Handle(new GetContestByIdQuery { Id = _id }, CancellationToken.None);
-            result.ShouldBeOfType<CommonResponse<ContestDto>>();
+            var result = await _handler.Handle(new GetSubmissionByIdQuery { Id = _id }, CancellationToken.None);
+            result.ShouldBeOfType<CommonResponse<SubmissionDto>>();
             result.Value.ShouldBeNull();
 
         }

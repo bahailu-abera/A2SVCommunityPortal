@@ -1,7 +1,7 @@
 ﻿using Application.Common;
 using Application.Contracts.Persistence;
-using Application.Features.Contests.Dto;
-using Application.Features.Contests.Query;
+using Application.Features.Submissions.Dto;
+using Application.Features.Submissions.Query;
 using Application.Profiles;
 using Application.UnitTest.Mocks;
 using AutoMapper;
@@ -10,14 +10,14 @@ using Shouldly;
 
 namespace ApplicationUnitTest.SubmissionTest.Query
 {
-    public class GetAllContestQueryHandlerTest
+    public class GetAllSubmissionQueryHandlerTest
     {
 
 
         private readonly IMapper _mapper;
         private readonly Mock<IUnitOfWork> _mockRepo;
-        private readonly GetAllContestQueryHandler _handler;
-        public GetAllContestQueryHandlerTest()
+        private readonly GetAllSubmissionQueryHandler _handler;
+        public GetAllSubmissionQueryHandlerTest()
         {
             _mockRepo = MockUnitOfWork.GetUnitOfWork();
             var mapperConfig = new MapperConfiguration(c =>
@@ -26,17 +26,17 @@ namespace ApplicationUnitTest.SubmissionTest.Query
             });
             _mapper = mapperConfig.CreateMapper();
 
-            _handler = new GetAllContestQueryHandler(_mockRepo.Object, _mapper);
+            _handler = new GetAllSubmissionQueryHandler(_mockRepo.Object, _mapper);
 
         }
 
 
         [Fact]
-        public async Task GetAllContest()
+        public async Task GetAllSubmission()
         {
-            var result = await _handler.Handle(new GetAllContestQuery(), CancellationToken.None);
+            var result = await _handler.Handle(new GetAllSubmissionQuery(), CancellationToken.None);
 
-            result.ShouldBeOfType<CommonResponse<List<ContestDto>>>();
+            result.ShouldBeOfType<CommonResponse<List<SubmissionDto>>>();
             result.Value.Count().ShouldBe(2);
 
         }
