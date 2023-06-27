@@ -20,6 +20,8 @@ namespace Persistence.Repositories
         private IQuestionRepository _questionRepository;
         private IStandingRepository _standingRepository;
         private IDivisionRepository _divisionRepository;
+        private IResourceRepository _resourceRepository;
+        private IResourceTopicRepository _resourceTopicRepository;
 
         public UnitOfWork(AppDbContext dbContext)
         {
@@ -139,6 +141,28 @@ namespace Persistence.Repositories
 
                 return _subStepRepository;
             }
+        }
+
+        public IResourceRepository ResourceRepository
+        {
+            get
+            {
+                if (_resourceRepository == null)
+                    _resourceRepository = new ResourceRepository(_dbContext);
+
+                return _resourceRepository;
+            }
+        }
+        public IResourceTopicRepository ResourceTopicRepository
+        {
+            get
+            {
+                if (_resourceTopicRepository == null)
+                    _resourceTopicRepository = new ResourceTopicRepository(_dbContext);
+
+                return _resourceTopicRepository;
+             }
+            
         }
 
         public void Dispose()
