@@ -1,18 +1,20 @@
 ﻿using Application.Common;
 using Application.Contracts.Persistence;
-using Application.Features.Notification.Dto;
 using Application.Features.Notifications.Dto;
 using AutoMapper;
+using Domain.Common;
 using MediatR;
 
-namespace Application.Features.Notification.Query
+namespace Application.Features.Notifications.Query
 {
-    public class GetAllNotificationQuery : IRequest<CommonResponse<List<NotificationDto>>>
+    public class GetAllNotificationQuery : IRequest<CommonResponse<PaginatedList<NotificationDto>>>
     {
         public string UserId { get; set; }
+        public int PageNumber { get; set; }
+        public int PageSize { get; set; }
     }
 
-    public class GetAllNotificationQueryHandler : IRequestHandler<GetAllNotificationQuery, CommonResponse<List<NotificationDto>>>
+    public class GetAllNotificationQueryHandler : IRequestHandler<GetAllNotificationQuery, CommonResponse<PaginatedList<NotificationDto>>>
     {
         private readonly IUnitOfWork _unitOfWork;
         private readonly IMapper _mapper;
@@ -22,12 +24,14 @@ namespace Application.Features.Notification.Query
             _unitOfWork = unitOfWork;
             _mapper = mapper;
         }
-        
-        public async Task<CommonResponse<List<NotificationDto>>> Handle(GetAllNotificationQuery request, CancellationToken cancellationToken)
+
+        public async Task<CommonResponse<PaginatedList<NotificationDto>>> Handle(GetAllNotificationQuery request, CancellationToken cancellationToken)
         {
-            var notifications = await _unitOfWork.NotificationRepo.GetUnreadNotifications(request.UserId);
-            var result = _mapper.Map<List<NotificationDto>>(notifications);
-            return CommonResponse<List<NotificationDto>>.Success(result);
+            var notifications = await _unitOfWork.NotificationRepo
+                .GetAllNotifications(request.UserId, request.PageNumber, request.PageSize);
+
+            return CommonResponse<PaginatedList<NotificationDto>>.Success(
+                new PaginatedList<NotificationDto>(_mapper.Map<List<NotificationDto>>(notifications.Items), notifications.TotalCount));
         }
     }
 }

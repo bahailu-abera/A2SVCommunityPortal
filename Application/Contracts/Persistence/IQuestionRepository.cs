@@ -5,5 +5,6 @@ namespace Application.Contracts.Persistence
     {
         Task<Question> GetByIdPopulatedAsync(long id);
         Task<List<Question>> GetAllPopulatedAsync();
+        Task<Question> GetQuestionByNameAndContestId(long contestId, string name);
     }
 }

@@ -22,7 +22,7 @@ namespace Application.Features.Contests.Query
         }
         public async Task<CommonResponse<List<ContestDto>>> Handle(GetAllContestQuery request, CancellationToken cancellationToken)
         {
-            var contest = await _unitOfWork.ContestsRepo.GetAllAsync();
+            var contest = await _unitOfWork.ContestsRepo.GetAllSortedByTime();
 
             var result = _mapper.Map<List<ContestDto>>(contest);
             return CommonResponse<List<ContestDto>>.Success(result);

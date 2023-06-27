@@ -18,8 +18,6 @@ namespace Persistence
             base.OnModelCreating(modelBuilder);
 
             modelBuilder.ApplyConfigurationsFromAssembly(typeof(AppDbContext).Assembly);
-
-
         }
 
         public override Task<int> SaveChangesAsync(CancellationToken cancellationToken = default)
@@ -55,5 +53,6 @@ namespace Persistence
 
         public DbSet<Resource> Resources => Set<Resource>();
         public DbSet<ResourceTopic> ResourceTopics => Set<ResourceTopic>();
+        public DbSet<Blog> Blogs => Set<Blog>();
     }
 }

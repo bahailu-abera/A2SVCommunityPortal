@@ -1,5 +1,6 @@
 using Application.Contracts.Persistence;
 using Domain;
+using Domain.Common;
 using Microsoft.EntityFrameworkCore;
 
 namespace Persistence.Repositories
@@ -23,6 +24,24 @@ namespace Persistence.Repositories
 
             return notifications;
         }
+
+        public async Task<PaginatedList<Notification>> GetAllNotifications(string userId, int pageNumber, int pageSize)
+        { 
+            var notifications =  _dbContext.Notifications
+                .Where(waitlist => waitlist.UserId == userId)
+                .OrderBy(waitlist => waitlist.IsRead ? 1: 0)
+                .ThenBy(waitlist => waitlist.DateCreated);
+
+            var count = notifications.Count();
+
+            var page = notifications
+                .Skip((pageNumber - 1) * pageSize)
+                .Take(pageSize)
+                .ToList();
+
+            return new PaginatedList<Notification>(page, count);
+        }
+
 
         public async Task MarkAsRead(string userId)
         {

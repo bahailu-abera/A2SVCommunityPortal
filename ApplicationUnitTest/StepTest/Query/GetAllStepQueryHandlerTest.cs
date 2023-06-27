@@ -1,0 +1,40 @@
+using Application.Common;
+using Application.Contracts.Persistence;
+using Application.Features.Steps.Dto;
+using Application.Features.Steps.Query;
+using Application.Profiles;
+using Application.UnitTest.Mocks;
+using AutoMapper;
+using Moq;
+using Shouldly;
+
+namespace ApplicationUnitTest.StepTest.Query
+{
+    public class GetAllStepQueryHandlerTest
+    {
+        private readonly Mock<IUnitOfWork> _mockUnitOfWork;
+        private readonly IMapper _mapper;
+        private readonly GetAllStepQueryHandler _handler;
+
+        public GetAllStepQueryHandlerTest()
+        {
+            _mockUnitOfWork = MockUnitOfWork.GetUnitOfWork();
+
+            var mapper = new MapperConfiguration(c => {
+                c.AddProfile<MappingProfile>();
+            });
+
+            _mapper = mapper.CreateMapper();
+
+            _handler = new GetAllStepQueryHandler(_mockUnitOfWork.Object, _mapper);
+        }
+
+        [Fact]
+        public async Task GetAllStep()
+        {
+            var result = await _handler.Handle(new GetAllStepQuery(), CancellationToken.None);
+
+            result.ShouldBeOfType<CommonResponse<List<StepDto>>>();
+        }
+    }
+}

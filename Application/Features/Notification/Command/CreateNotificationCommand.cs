@@ -1,12 +1,12 @@
 ﻿using Application.Common;
 using Application.Contracts.Persistence;
-using Application.Features.Notification.Dto;
 using Application.Features.Notifications.Dto;
 using Application.Features.Notifications.Dto.Validators;
 using AutoMapper;
+using Domain;
 using MediatR;
 
-namespace Application.Features.Notification.Command
+namespace Application.Features.Notifications.Command
 {
     public class CreateNotificationCommand : IRequest<CommonResponse<long>>
     {
@@ -26,21 +26,14 @@ namespace Application.Features.Notification.Command
 
         public async Task<CommonResponse<long>> Handle(CreateNotificationCommand request, CancellationToken cancellationToken)
         {
-            // var validator = new CreateNotificationDtoValidator();
-            // var validationResult = await validator.ValidateAsync(request.Notification, cancellationToken);
-            // if (!validationResult.IsValid) return CommonResponse<long>.FailureWithError("Validation failed", validationResult.Errors);
+            var validator = new CreateNotificationDtoValidator();
+            var validationResult = await validator.ValidateAsync(request.Notification, cancellationToken);
+            if (!validationResult.IsValid) return CommonResponse<long>.FailureWithError("Validation failed", validationResult.Errors);
 
-            // var notification = _mapper.Map<Domain.Notification>(request.Notification);
-            // await _unitOfWork.NotificationRepo.AddAsync(notification);
+            var notification = _mapper.Map<Notification>(request.Notification);
 
-            var notification = new Domain.Notification()
-            {
-                Title = request.Notification.Title,
-                Content = request.Notification.Content,
-                UserId = request.Notification.UserId
-            };
             await _unitOfWork.NotificationRepo.AddAsync(notification);
-            
+
             if (await _unitOfWork.SaveAsync() == 0)
                 return CommonResponse<long>.Failure("Error while saving changes");
 

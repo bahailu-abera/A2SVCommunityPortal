@@ -34,6 +34,7 @@ namespace Application.Features.Profile.CQRS.Handlers
             var standings = await _unitOfWork.StandingsRepo.GetStandingsByUserId(userId);
             // check is user is applied before or has a waitlist 
             var waitlistexist = await _unitOfWork.WaitlistRepo.GetWaitlistByUserIdAsync(userId);
+            
             if (waitlistexist != null)
             {
                 return CommonResponse<WaitlistDto>.Failure("You have been applied before :)");
@@ -53,6 +54,11 @@ namespace Application.Features.Profile.CQRS.Handlers
                 await _unitOfWork.WaitlistRepo.AddAsync(waitlist);
                 if (await _unitOfWork.SaveAsync() == 0)
                     return CommonResponse<WaitlistDto>.Failure("Error while saving Waitlist");
+                
+                var notification = new Domain.Notification
+                    { Title = "Application Acceptance", Content = "You have been added to waitlist  and you will be joining a group soon.", UserId = userId ,Type = Domain.NotificationType.APPLICATION_STATUS};
+
+                await _unitOfWork.NotificationRepo.AddAsync(notification);
 
                 // var waitlistDto = _mapper.Map<WaitlistDto>(user.WaitlistStatus);
                 return CommonResponse<WaitlistDto>.Success(waitlistDto);

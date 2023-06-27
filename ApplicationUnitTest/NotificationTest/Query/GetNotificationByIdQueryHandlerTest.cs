@@ -1,6 +1,5 @@
 ﻿using Application.Common;
 using Application.Contracts.Persistence;
-using Application.Features.Notification.Dto;
 using Application.Features.Notifications.Dto;
 using Application.Features.Notifications.Query;
 using Application.Profiles;

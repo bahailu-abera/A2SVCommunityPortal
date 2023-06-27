@@ -1,9 +1,10 @@
-﻿using System.Globalization;
+using System.Globalization;
 using Application.Contracts.Persistence;
+using Application.Features.Questions.Query;
 using Domain;
 using Moq;
 
-namespace Application.UnitTest.Mocks
+namespace ApplicationUnitTest.Mocks
 {
     public static class MockSubmissionRepository
     {
@@ -11,36 +12,37 @@ namespace Application.UnitTest.Mocks
         {
             var Submissions = new List<Submission>
             {
+                  new Submission
+                 {
+                     Id = 1,
+                     ContestId = 1,
+                     UserId = "userid",
+                     QuestionId = 1,
+                     Verdict = "Accepted",
+                     When = DateTime.ParseExact("20/02/2023 00:00", "dd/MM/yyyy hh:mm", CultureInfo.InvariantCulture),
+                     Link = "Submission link",
+                 },
+                
                  new Submission
-                {
-                    Id = 1,
-                    ContestId = 1,
-                    UserId = 1,
-                    QuestionId = 1,
-                    Verdict = "This is verdiction",
-                    When = DateTime.ParseExact("20/02/2023 00:00", "dd/MM/yyyy hh:mm", CultureInfo.InvariantCulture),
-                    Link = "Submission link",
-                },
-
-                new Submission
-                {
-                    Id = 2,
-                    ContestId = 2,
-                    UserId = 2,
-                    QuestionId = 2,
-                    Verdict = "This is verdiction",
-                    When = DateTime.ParseExact("20/02/2023 00:00", "dd/MM/yyyy hh:mm", CultureInfo.InvariantCulture),
-                    Link = "Submission link",
-                 }
+                 {
+                     Id = 2,
+                     ContestId = 2,
+                     UserId = "userid",
+                     QuestionId = 2,
+                     Verdict = "Accepted",
+                     When = DateTime.ParseExact("20/02/2023 00:00", "dd/MM/yyyy hh:mm", CultureInfo.InvariantCulture),
+                     Link = "Submission link",
+                  }
             };
 
             var mockRepo = new Mock<ISubmissionRepository>();
 
             mockRepo.Setup(r => r.GetAllAsync()).ReturnsAsync(Submissions);
+            mockRepo.Setup(r => r.GetAllPopulatedAsync()).ReturnsAsync(Submissions);
 
             mockRepo.Setup(r => r.AddAsync(It.IsAny<Submission>())).ReturnsAsync((Submission submission) =>
             {
-                submission.Id = Submissions.Count() + 1;
+                submission.Id = Submissions.Count + 1;
                 Submissions.Add(submission);
                 return submission;
             });
@@ -63,6 +65,18 @@ namespace Application.UnitTest.Mocks
                 return submission != null;
             });
 
+            mockRepo.Setup(r => r.GetByIdPopulatedAsync(It.IsAny<long>())).ReturnsAsync((long Id) =>
+            {
+                var submission =  Submissions.FirstOrDefault((r) => r.Id == Id);
+                return submission;
+            });
+
+            mockRepo.Setup(r => r.GetByContestId(It.IsAny<long>())).ReturnsAsync((long Id) =>
+            {
+                return new List<Submission>();
+            });
+
+
 
             mockRepo.Setup(r => r.GetByIdAsync(It.IsAny<long>())).ReturnsAsync((long Id) =>
             {
@@ -74,3 +88,4 @@ namespace Application.UnitTest.Mocks
         }
     }
 }
+

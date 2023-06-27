@@ -8,5 +8,6 @@ namespace Application.Features.Contests.Dto
         public string Description { get; set; }
         public DateTime Date { get; set; }
         public string Link { get; set; }
+        public long GymId { get; set; }
     }
 }

@@ -1,4 +1,3 @@
-
 using Application.Common;
 using Application.Contracts.Persistence;
 using Application.Features.Steps.Command;
@@ -22,17 +21,15 @@ namespace ApplicationUnitTest.StepTest.Command
         {
             _mockUnitOfWork = MockUnitOfWork.GetUnitOfWork();
 
-            var mapperConfig = new MapperConfiguration(c =>
-            {
-                c.AddProfile<MappingProfile>();
-            });
+            var mapperConfig = new MapperConfiguration(c => { c.AddProfile<MappingProfile>(); });
 
             _mapper = mapperConfig.CreateMapper();
+
             _stepDto = new CreateStepDto
             {
-                StepName = "Step 1 test",
-                Description = "step 1 descriptions",
-                Order = 10,
+                StepName = "step name",
+                Description = "step description",
+                Order = 3
             };
 
             _handler = new CreateStepCommandHandler(_mockUnitOfWork.Object, _mapper);
@@ -44,6 +41,7 @@ namespace ApplicationUnitTest.StepTest.Command
             var steps = await _mockUnitOfWork.Object.StepRepo.GetAllAsync();
             var stepsCount = steps.Count();
 
+            _stepDto.Order = stepsCount + 1;
             var result = await _handler.Handle(new CreateStepCommand() { Step = _stepDto }, CancellationToken.None);
             result.ShouldBeOfType<CommonResponse<long>>();
 

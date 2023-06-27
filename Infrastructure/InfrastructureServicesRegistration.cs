@@ -21,6 +21,7 @@ public static class InfrastructureServicesRegistration
         services.Configure<JwtSettings>(configuration.GetSection("JwtSettings"));
         services.AddTransient<IJwtFactory, JwtFactory>();
         services.AddTransient<IAuthService, AuthService>();
+        services.AddTransient<ISubStepConstraintSpecificationEvaluator, SubStepConstraintSpecificationEvaluator>();
 
         services.AddAuthentication(options =>
             {
@@ -71,6 +72,7 @@ public static class InfrastructureServicesRegistration
             password: codeforces.Password
         ));
         services.AddScoped<IContestParser, ContestParser>();
+        services.AddScoped<IAppUserAccessor, AppUserAccesssor>();
 
         return services;
     }

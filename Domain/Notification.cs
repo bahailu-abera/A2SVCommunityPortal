@@ -4,7 +4,8 @@ namespace Domain
 {
     public enum NotificationType
     {
-        APPLICATION_STATUS,   
+        APPLICATION_STATUS,
+        ANNOUNCEMENT
     }
     
     public class Notification : BaseEntity

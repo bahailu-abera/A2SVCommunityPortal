@@ -1,7 +1,10 @@
+using System.Text.Json;
+using System.Text.Json.Serialization;
 using Domain;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.Metadata.Builders;
+using Persistence.Seed;
 
 namespace Persistence.Configurations;
 
@@ -10,6 +13,7 @@ public class UserConfiguration : IEntityTypeConfiguration<AppUser>
     public void Configure(EntityTypeBuilder<AppUser> builder)
     {
         var hasher = new PasswordHasher<AppUser>();
+
         // TODO: Change to A2SV Community email
         builder.HasData(
             new AppUser
