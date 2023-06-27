@@ -1,4 +1,4 @@
-﻿namespace Application.Features.Notification.Dto
+﻿namespace Application.Features.Notifications.Dto
 {
     public class NotificationDto
     {

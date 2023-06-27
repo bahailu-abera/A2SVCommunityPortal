@@ -1,12 +1,11 @@
 ﻿using Application.Common;
 using Application.Contracts.Persistence;
-using Application.Features.Notification.Dto;
-using Application.Features.Notification.Query;
 using Application.Features.Notifications.Dto;
 using Application.Features.Notifications.Query;
 using Application.Profiles;
 using Application.UnitTest.Mocks;
 using AutoMapper;
+using Domain.Common;
 using Moq;
 using Shouldly;
 
@@ -34,9 +33,14 @@ namespace ApplicationUnitTest.Notificationtest.Query
         [Fact]
         public async Task GetAllNotification()
         {
-            var result = await _handler.Handle(new GetAllNotificationQuery(), CancellationToken.None);
+            var result = await _handler.Handle(new GetAllNotificationQuery()
+            {
+                UserId = "",
+                PageNumber = 1,
+                PageSize = 10
+            }, CancellationToken.None);
 
-            result.ShouldBeOfType<CommonResponse<List<NotificationDto>>>();
+            result.ShouldBeOfType<CommonResponse<PaginatedList<NotificationDto>>>();
 
         }
     }

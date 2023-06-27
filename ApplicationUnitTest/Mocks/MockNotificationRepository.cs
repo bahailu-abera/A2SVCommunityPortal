@@ -1,6 +1,7 @@
 ﻿using System.Globalization;
 using Application.Contracts.Persistence;
 using Domain;
+using Domain.Common;
 using Moq;
 
 namespace Application.UnitTest.Mocks
@@ -14,15 +15,17 @@ namespace Application.UnitTest.Mocks
                  new Notification
                 {
                     Id = 1,
-                    // NotifyTime = DateTime.ParseExact("20/02/2023 00:00", "dd/MM/yyyy hh:mm", CultureInfo.InvariantCulture),
-                    Content = "Hello world"
+                    Title = "Test",
+                    Content = "Hello world",
+                    UserId = "UserId"
                  },
 
                 new Notification
                 {
                     Id = 2,
-                    // NotifyTime = DateTime.ParseExact("20/02/2023 00:00", "dd/MM/yyyy hh:mm", CultureInfo.InvariantCulture),
-                    Content = "Hello world"
+                    Title = "Test2",
+                    Content = "Hello world",
+                    UserId = "UserId2"
                  }
             };
 
@@ -36,6 +39,25 @@ namespace Application.UnitTest.Mocks
                 Notifications.Add(task);
                 return task;
             });
+
+            mockRepo.Setup(r => r.GetAllNotifications(It.IsAny<string>(), It.IsAny<int>(), It.IsAny<int>())).ReturnsAsync((string UserId, int PageNumber, int PageSize) => 
+            {
+                var userNotifications = Notifications
+                    .Where(notification => notification.UserId == UserId)
+                    .OrderBy(notification => notification.IsRead ? 1 : 0)
+                    .ThenBy(notification => notification.DateCreated)
+                    .ToList();
+
+                var count = userNotifications.Count();
+
+                var page = userNotifications
+                          .Skip((PageNumber - 1) * PageSize)
+                          .Take(PageSize)
+                          .ToList();
+
+                return new PaginatedList<Notification>(page, count);
+            });
+
 
             mockRepo.Setup(r => r.UpdateAsync(It.IsAny<Notification>())).Callback((Notification task) =>
             {

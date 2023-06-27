@@ -1,8 +1,5 @@
 ﻿using System.Security.Claims;
 using Application.Features.Group.Command;
-using Application.Features.Notification.Command;
-using Application.Features.Notification.Dto;
-using Application.Features.Notification.Query;
 using Application.Features.Notifications.Command;
 using Application.Features.Notifications.Dto;
 using Application.Features.Notifications.Query;
