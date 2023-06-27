@@ -40,6 +40,10 @@ namespace Application.UnitTest.Mocks
             mockUow.Setup(r => r.QuestionsRepo).Returns(mockQuestionRepo.Object);
             mockUow.Setup(r => r.StandingsRepo).Returns(mockStandingRepo.Object);
 
+            var mockDivisionRepo = MockDivisionRepository.GetDivisionRepository();
+            mockUow.Setup(r => r.DivisionsRepo).Returns(mockDivisionRepo.Object);
+
+
             mockUow.Setup(r => r.SaveAsync()).ReturnsAsync(1);
 
             return mockUow;
