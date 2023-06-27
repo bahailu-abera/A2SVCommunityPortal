@@ -4,7 +4,6 @@ using Application.Features.Blogs.Dto;
 using Application.Features.Contests.Dto;
 using Application.Features.Divisions.Dto;
 using Application.Features.Group.Dto;
-using Application.Features.Notification.Dto;
 using Application.Features.Notifications.Dto;
 using Application.Features.Profile.DTOs;
 using Application.Features.Questions.Dto;
@@ -23,17 +22,21 @@ namespace Application.Profiles
         public MappingProfile()
         {
             #region contest mapping
+
             CreateMap<Contest, ContestDto>().ReverseMap();
             CreateMap<Contest, UpdateContestDto>().ReverseMap();
             CreateMap<Contest, CreateContestDto>().ReverseMap();
             CreateMap<Contest, ContestDetailDto>();
+
             #endregion
 
             #region UserProfile Mappings
+
             CreateMap<UserProfile, UserProfileDto>()
-                .ForMember(o => o.Cv, o => o.MapFrom(o => o.Cv  != null? o.Cv.Url:null))
-                .ForMember(o => o.ProfilePicture, o => o.MapFrom(o => o.ProfilePicture  != null? o.ProfilePicture.Url:null));
-                
+                .ForMember(o => o.Cv, o => o.MapFrom(o => o.Cv != null ? o.Cv.Url : null))
+                .ForMember(o => o.ProfilePicture,
+                    o => o.MapFrom(o => o.ProfilePicture != null ? o.ProfilePicture.Url : null));
+
             CreateMap<UpdateUserProfileDto, UserProfile>()
                 .ForMember(o => o.Cv, o => o.Ignore())
                 .ForMember(o => o.ProfilePicture, o => o.Ignore());
@@ -43,10 +46,13 @@ namespace Application.Profiles
             #endregion
 
             #region AppUser mappings
+
             CreateMap<AppUser, AppUserDto>().ReverseMap();
+
             #endregion AppUser;
 
             #region Application mapping
+
             CreateMap<ApplicationEntity, ApplicationDto>()
                 .ForMember(dest => dest.Status, opt => opt.MapFrom(src => src.Status.ToString()))
                 .ReverseMap();
@@ -58,9 +64,11 @@ namespace Application.Profiles
             CreateMap<ApplicationEntity, CreateApplicationDto>()
                 .ForMember(dest => dest.Status, opt => opt.MapFrom(src => src.Status.ToString()))
                 .ReverseMap();
+
             #endregion
 
             #region waitlist mapping
+
             CreateMap<Waitlist, WaitlistDto>()
                 .ReverseMap();
 
@@ -71,6 +79,7 @@ namespace Application.Profiles
             CreateMap<Waitlist, CreateWaitlistDto>()
                 .ForMember(dest => dest.Status, opt => opt.MapFrom(src => src.Status.ToString()))
                 .ReverseMap();
+
             #endregion
 
             #region notification mapping
@@ -81,18 +90,23 @@ namespace Application.Profiles
                 .ReverseMap();
             CreateMap<Notification, CreateNotificationDto>()
                 .ReverseMap();
+
             #endregion
 
             #region group mapping
+
             CreateMap<Group, GroupDto>()
                 .ReverseMap();
+            CreateMap<Group, GroupDetailDto>().ReverseMap();
             CreateMap<Group, UpdateGroupDto>()
                 .ReverseMap();
             CreateMap<Group, CreateGroupDto>()
                 .ReverseMap();
+
             #endregion
 
             #region notification
+
             CreateMap<Notification, NotificationDto>().ReverseMap();
             CreateMap<Notification, UpdateNotificationDto>().ReverseMap();
             CreateMap<Notification, CreateNotificationDto>().ReverseMap();
@@ -119,47 +133,59 @@ namespace Application.Profiles
             #region stainding mapping
 
             #region stainding mapping
+
             CreateMap<Standing, StandingDto>().ReverseMap();
             CreateMap<Standing, UpdateStandingDto>().ReverseMap();
             CreateMap<Standing, CreateStandingDto>().ReverseMap();
 
             #endregion stainding
+
             #endregion stainding mapping
 
             #region submission mapping
+
             CreateMap<Submission, SubmissionDto>().ReverseMap();
             CreateMap<Submission, UpdateSubmissionDto>().ReverseMap();
             CreateMap<Submission, CreateSubmissionDto>().ReverseMap();
+
             #endregion submission
+
             #region division mapping
 
             CreateMap<Division, DivisionDto>().ReverseMap();
             CreateMap<Division, UpdateDivisionDto>().ReverseMap();
             CreateMap<Division, CreateDivisionDto>().ReverseMap();
+
             #endregion division
 
             #region step mapping
+
             CreateMap<Step, StepDto>()
                 .ReverseMap();
             CreateMap<Step, UpdateStepDto>()
                 .ReverseMap();
             CreateMap<Step, CreateStepDto>()
                 .ReverseMap();
+
             #endregion
 
             #region subStep mapping
+
             CreateMap<SubStep, SubStepDto>()
                 .ReverseMap();
             CreateMap<SubStep, UpdateSubStepDto>()
                 .ReverseMap();
             CreateMap<SubStep, CreateSubStepDto>()
                 .ReverseMap();
+
             #endregion
 
             #region Blog mapping
+
             CreateMap<Blog, BlogDto>().ReverseMap();
             CreateMap<Blog, UpdateBlogDto>().ReverseMap();
             CreateMap<Blog, CreateBlogDto>().ReverseMap();
+
             #endregion blog
         }
     }

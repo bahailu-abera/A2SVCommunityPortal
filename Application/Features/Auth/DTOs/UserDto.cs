@@ -14,16 +14,15 @@ public class UserDto
 
     public static async Task<UserDto> FromUserAsync(AppUser user, string role, IUnitOfWork unitOfWork)
     {
+        var userProfile = await unitOfWork.UserProfileRepository.GetByUserIdAsync(user.Id);
 
-        var userProfile = await unitOfWork.UserProfileRepository.GetByUserIdAsync(user.Id); 
-
-        var fullName = userProfile?.FullName;
-        var profilePictureUrl = userProfile.ProfilePicture?.Url;
+        var fullName = userProfile!.FullName;
+        var profilePictureUrl = userProfile!.ProfilePicture?.Url;
 
         return new UserDto
         {
             Id = user.Id,
-            Email = user.Email,
+            Email = user.Email!,
             Role = role,
             FullName = fullName,
             ProfilePictureUrl = profilePictureUrl

@@ -21,7 +21,7 @@ public class UpdateUserProfileCommandHandler : IRequestHandler<UpdateUserProfile
     private readonly IFileUploader _fileUploader;
 
     public UpdateUserProfileCommandHandler(UserManager<AppUser> userManager,
-        IUnitOfWork unitOfWork, IMapper mapper,IFileUploader fileUploader)
+        IUnitOfWork unitOfWork, IMapper mapper, IFileUploader fileUploader)
     {
         _userManager = userManager;
         _unitOfWork = unitOfWork;
@@ -36,14 +36,14 @@ public class UpdateUserProfileCommandHandler : IRequestHandler<UpdateUserProfile
         var validationResult = await validator.ValidateAsync(request.UpdateUserProfileDto, cancellationToken);
 
         if (validationResult.IsValid == false)
-            throw new ValidationException(validationResult.Errors);
-        
+            return CommonResponse<UserProfileDto>.FailureWithError("ValidationError", validationResult.Errors);
+
 
         var user = await _userManager.FindByIdAsync(request.UserId);
         if (user == null) throw new NotFoundException(nameof(AppUser), request.UserId);
 
         var profile = await _unitOfWork.UserProfileRepository.GetByUserIdAsync(request.UserId);
-        
+
         user.Email = request.UpdateUserProfileDto.Email;
         var result = await _userManager.UpdateAsync(user);
         if (!result.Succeeded) throw new Exception("Failed to update email");
@@ -53,28 +53,34 @@ public class UpdateUserProfileCommandHandler : IRequestHandler<UpdateUserProfile
         if (request.UpdateUserProfileDto.Cv is IFormFile)
         {
             var cv_result = await _fileUploader.Upload(request.UpdateUserProfileDto.Cv);
-            if (profile.ProfilePicture != null) {
+            if (profile.ProfilePicture != null)
+            {
                 await _fileUploader.Delete(profile.ProfilePicture.PublicId);
-                _unitOfWork.FileRepository.DeleteAsync(profile.ProfilePicture);
             }
-            var uploadedFile =  new UploadedFile { Url = cv_result.Url, Type = cv_result.Type, PublicId = cv_result.PublicId };
+
+            var uploadedFile = new UploadedFile
+                { Url = cv_result.Url, Type = cv_result.Type, PublicId = cv_result.PublicId };
             uploadedFile = await _unitOfWork.FileRepository.AddAsync(uploadedFile);
 
             profile.Cv = uploadedFile;
             profile.CvUploadedFileId = uploadedFile.Id;
         }
+
         if (request.UpdateUserProfileDto.ProfilePicture is IFormFile)
         {
             var pr_result = await _fileUploader.Upload(request.UpdateUserProfileDto.ProfilePicture);
-            if (profile.Cv != null) {
+            if (profile.Cv != null)
+            {
                 await _fileUploader.Delete(profile.Cv.PublicId);
-                _unitOfWork.FileRepository.DeleteAsync(profile.Cv);
             }
-            var uploadedFile = new UploadedFile { Url = pr_result.Url, Type = pr_result.Type, PublicId = pr_result.PublicId };
+
+            var uploadedFile = new UploadedFile
+                { Url = pr_result.Url, Type = pr_result.Type, PublicId = pr_result.PublicId };
             uploadedFile = await _unitOfWork.FileRepository.AddAsync(uploadedFile);
             profile.AvatarUploadedFileId = uploadedFile.Id;
             profile.ProfilePicture = uploadedFile;
         }
+
         _unitOfWork.UserProfileRepository.UpdateAsync(profile);
 
         if (await _unitOfWork.SaveAsync() <= 0)

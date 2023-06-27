@@ -25,6 +25,10 @@ namespace Application.Features.Steps.Query
         public async Task<CommonResponse<StepDto>> Handle(GetStepByIdQuery request, CancellationToken cancellationToken)
         {
             var step = await _unitOfWork.StepRepo.GetByIdWithSubStepsAsync(request.Id);
+
+            if (step is null)
+                return null;
+
             var sortedSubSteps = step.SubSteps.OrderBy(s => s.Order).ToList();
 
             step.SubSteps = sortedSubSteps;

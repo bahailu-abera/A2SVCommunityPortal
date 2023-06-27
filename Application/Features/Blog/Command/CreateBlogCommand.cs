@@ -2,7 +2,6 @@
 using Application.Contracts.Persistence;
 using Application.Features.Blogs.Dto;
 using Application.Features.Blogs.Dto.Validators;
-using Application.Features.Notification.Dto;
 using AutoMapper;
 using Domain;
 using MediatR;
@@ -38,7 +37,7 @@ namespace Application.Features.Blogs.Command
 
             foreach(var user in users)
             {
-                var notification = new Domain.Notification()
+                var notification = new Notification()
                 {
                     Title = Blog.Title,
                     UserId = user.Id,

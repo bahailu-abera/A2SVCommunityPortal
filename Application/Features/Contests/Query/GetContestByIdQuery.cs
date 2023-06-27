@@ -31,34 +31,39 @@ namespace Application.Features.Contests.Query
             
 
             var submissions = await _unitOfWork.SubmissionRepo.GetByContestId(contest.Id);
-            var groupByQuestion = new Dictionary<string, int>();
-            var groupByUser = new Dictionary<string, int>();
             
+            var set = new HashSet<(string, long)>();
+            var groupByQuestion = new Dictionary<string, int>();
+            
+
             foreach (var submission in submissions.Where(submission => submission.Verdict == "Accepted"))
             {
+                if (set.Contains((submission.UserId, submission.QuestionId))) continue;
                 if (groupByQuestion.ContainsKey(submission.Question.Name))
                     groupByQuestion[submission.Question.Name] += 1;
                 else
                     groupByQuestion.Add(submission.Question.Name, 1);
-
-                if (groupByUser.ContainsKey(submission.User.Id))
-                    groupByUser[submission.User.Id] += 1;
-                else
-                    groupByUser.Add(submission.User.Id, 1);
+                set.Add((submission.UserId, submission.QuestionId));
             }
-
+           
             var questionSolved = new Dictionary<int, int>();
-            foreach (var count in groupByUser.Values)
+            foreach (var standing in contest.Standings)
             {
-                if(!questionSolved.ContainsKey(count))
-                    questionSolved.Add(count,0);
-                questionSolved[count] += 1;
+                if(!questionSolved.ContainsKey(standing.QuestionsSolved))
+                    questionSolved.Add(standing.QuestionsSolved,0);
+                questionSolved[standing.QuestionsSolved] += 1;
             }
             
             var result = _mapper.Map<ContestDetailDto>(contest);
 
             result.SolversCountForQuestion = groupByQuestion;
             result.UsersCountForNoQuestionSolved = questionSolved;
+        
+            result.TotalContestants = contest.Standings.Count();
+            if (result.TotalContestants != 0)
+                result.MeanQuestionSolved = contest.Standings.Sum(standing => standing.QuestionsSolved) / result.TotalContestants;
+            else result.MeanQuestionSolved = 0;
+
             return CommonResponse<ContestDetailDto>.Success(result);
         }
     }

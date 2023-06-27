@@ -6,11 +6,9 @@ namespace Application.Features.Notifications.Dto.Validators
     {
         public INotificationDtoValidator()
         {
-            RuleFor(p => p.Content)
-                .NotEmpty().WithMessage("{PropertyName} is required.")
-                .NotNull();
+            RuleFor(p => p.Content).NotEmpty().WithMessage("{PropertyName} is required.");
 
-            RuleFor(p => p.NotifyTime)
+            RuleFor(p => p.Title)
                 .NotEmpty().WithMessage("{PropertyName} is required.")
                 .NotNull();
         }

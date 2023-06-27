@@ -2,7 +2,7 @@
 {
     public interface INotificationDto
     {
+        public string Title { get; set; }
         public string Content { get; set; }
-        public DateTime NotifyTime { get; set; }
     }
 }
