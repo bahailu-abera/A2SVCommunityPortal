@@ -38,6 +38,7 @@ namespace ApplicationUnitTest.QuestionTest.Command
             {
                 Id = 1,
                 Name = "Name Update",
+                ContestId = 3
             };
             _handler = new UpdateQuestionCommandHandler(_mockUnitOfWork.Object, _mapper);
         }
@@ -59,7 +60,8 @@ namespace ApplicationUnitTest.QuestionTest.Command
         {
             _questionDto.Id = 0;
             var result = await _handler.Handle(new UpdateQuestionCommand() { Question = _questionDto }, CancellationToken.None);
-            result.ShouldBe(null);
+            result.IsSuccess.ShouldBe(false);
+
 
             var questions = await _mockUnitOfWork.Object.QuestionsRepo.GetAllAsync();
             questions.Count().ShouldBe(2);

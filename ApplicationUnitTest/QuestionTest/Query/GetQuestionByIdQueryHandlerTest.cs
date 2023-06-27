@@ -34,7 +34,7 @@ namespace ApplicationUnitTest.QuestionTest.Query
 
         [Fact]
 
-        public async Task GetContestById()
+        public async Task GetQuestionById()
         {
             var result = await _handler.Handle(new GetQuestionByIdQuery { Id = _id }, CancellationToken.None);
             result.ShouldBeOfType<CommonResponse<QuestionDto>>();

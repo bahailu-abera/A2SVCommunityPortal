@@ -16,17 +16,36 @@ namespace ApplicationUnitTest.Mocks
                 {
                     Id = 1,
                     Name = "Name1",
+                    ContestId = 1,
                  },
 
                 new Question
                 {
                     Id = 2,
                     Name = "Name2",
+                    ContestId = 2,
 
                  }
             };
 
             var mockRepo = new Mock<IQuestionRepository>();
+
+            mockRepo.Setup(r => r.GetAllPopulatedAsync()).ReturnsAsync(Questions);
+
+
+            mockRepo.Setup(r => r.GetByIdPopulatedAsync(It.IsAny<long>())).ReturnsAsync((long Id) =>
+            {
+                var result = Questions.FirstOrDefault((r) => r.Id == Id);
+                return result!;
+            });
+
+            mockRepo.Setup(r => r.GetQuestionByNameAndContestId(It.IsAny<long>(), It.IsAny<string>()))
+                .ReturnsAsync((long contestId, string name) =>
+                {
+                    var question = Questions.FirstOrDefault(q => q.Name.ToLower() == name.ToLower() && q.ContestId == contestId);
+                    return question!;
+                });
+
 
             mockRepo.Setup(r => r.GetAllAsync()).ReturnsAsync(Questions);
 
@@ -63,3 +82,4 @@ namespace ApplicationUnitTest.Mocks
         }
     }
 }
+

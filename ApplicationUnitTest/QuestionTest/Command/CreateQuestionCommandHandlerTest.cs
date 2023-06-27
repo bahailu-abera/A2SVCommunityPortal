@@ -37,6 +37,7 @@ namespace ApplicationUnitTest.QuestionTest.Command
             _questionDto = new CreateQuestionDto
             {
                 Name = "Name",
+                ContestId = 1
             };
 
             _handler = new CreateQuestionCommandHandler(_mockUnitOfWork.Object, _mapper);
