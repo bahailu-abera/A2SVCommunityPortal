@@ -507,7 +507,12 @@ namespace Persistence.Migrations
             migrationBuilder.InsertData(
                 table: "AspNetUsers",
                 columns: new[] { "Id", "AccessFailedCount", "ConcurrencyStamp", "Email", "EmailConfirmed", "LockoutEnabled", "LockoutEnd", "NormalizedEmail", "NormalizedUserName", "PasswordHash", "PhoneNumber", "PhoneNumberConfirmed", "SecurityStamp", "TwoFactorEnabled", "UserName" },
-                values: new object[] { "e6c52d57-24b6-4524-be10-eb7bce4d3217", 0, "4e77b6af-64f7-457d-bca5-a40f6799bd96", "admin@localhost.com", true, false, null, "ADMIN@LOCALHOST.COM", "ADMIN@LOCALHOST.COM", "AQAAAAIAAYagAAAAEEv4kPgIJU7spVHGRRMTxIy1qp389dsg64o7U2g83rUa+jYNNLedrnQ0EFcPLtIM1Q==", null, false, "dbc8c82a-7760-4f44-abd9-b91ed2452903", false, "admin@localhost.com" });
+                values: new object[] { "e6c52d57-24b6-4524-be10-eb7bce4d3217", 0, "7a636042-e92b-4a35-a322-809683aacd18", "admin@localhost.com", true, false, null, "ADMIN@LOCALHOST.COM", "ADMIN@LOCALHOST.COM", "AQAAAAIAAYagAAAAEBNAspaNKAr8+abPhbI86cKw/fWJ+WidAMkDcxHdgVL9RUAxmfaFaT01LM8rSCyysw==", null, false, "7bb20552-8caf-4bad-ae7d-f2cb3c04b6b7", false, "admin@localhost.com" });
+
+            migrationBuilder.InsertData(
+                table: "Contests",
+                columns: new[] { "Id", "Date", "DateCreated", "Description", "GymId", "LastModifiedDate", "Link", "Title" },
+                values: new object[] { 1L, new DateTime(2021, 10, 10, 0, 0, 0, 0, DateTimeKind.Unspecified), new DateTime(1, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified), "A2SV (Remote) Contest 25 Description", 447850L, new DateTime(1, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified), "https://codeforces.com/gym/447850", "A2SV (Remote) Contest 25" });
 
             migrationBuilder.InsertData(
                 table: "Divisions",
@@ -540,9 +545,9 @@ namespace Persistence.Migrations
                 columns: new[] { "Id", "Content", "DateCreated", "IsRead", "LastModifiedDate", "Title", "Type", "UserId" },
                 values: new object[,]
                 {
-                    { 1L, "Notification Content 1", new DateTime(1, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified), false, new DateTime(1, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified), "Notification Title 1", 0, "e6c52d57-24b6-4524-be10-eb7bce4d3217" },
-                    { 2L, "Notification Content 2", new DateTime(1, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified), false, new DateTime(1, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified), "Notification Title 2", 0, "e6c52d57-24b6-4524-be10-eb7bce4d3217" },
-                    { 3L, "Notification Content 3", new DateTime(1, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified), false, new DateTime(1, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified), "Notification Title 3", 0, "e6c52d57-24b6-4524-be10-eb7bce4d3217" }
+                    { 1L, "Notification Content 1", new DateTime(2021, 10, 10, 0, 0, 0, 0, DateTimeKind.Unspecified), false, new DateTime(1, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified), "Notification Title 1", 0, "e6c52d57-24b6-4524-be10-eb7bce4d3217" },
+                    { 2L, "Notification Content 2", new DateTime(2021, 12, 10, 0, 0, 0, 0, DateTimeKind.Unspecified), false, new DateTime(1, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified), "Notification Title 2", 0, "e6c52d57-24b6-4524-be10-eb7bce4d3217" },
+                    { 3L, "Notification Content 3", new DateTime(2021, 11, 10, 0, 0, 0, 0, DateTimeKind.Unspecified), false, new DateTime(1, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified), "Notification Title 3", 0, "e6c52d57-24b6-4524-be10-eb7bce4d3217" }
                 });
 
             migrationBuilder.InsertData(
