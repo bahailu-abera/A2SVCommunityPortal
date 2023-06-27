@@ -24,6 +24,17 @@ public class AuthService : IAuthService
         _unitOfWork = unitOfWork;
     }
 
+    public async Task<IdentityResult> ChangePassword(ChangePasswordDto changePasswordDto, string UserId)
+    {
+        var user = await _userManager.FindByIdAsync(UserId);
+        if (user == null)
+            return IdentityResult.Failed(new IdentityError
+                { Code = "user-not-found", Description = "User not found." });
+
+        return await _userManager.ChangePasswordAsync(user, changePasswordDto.CurrentPassword,
+            changePasswordDto.Password);
+    }
+
     public async Task<CommonResponse<LoginResponseDto>> Login(LoginUserDto authRequest,
         CancellationToken cancellationToken)
     {
