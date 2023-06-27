@@ -17,6 +17,8 @@ namespace ApplicationUnitTest.Mocks
                     Id = 1,
                     Rank = 1,
                     QuestionsSolved = 1,
+                    ContestId = 1,
+                    UserId = "1"
                 },
 
                 new Standing
@@ -24,6 +26,8 @@ namespace ApplicationUnitTest.Mocks
                     Id = 2,
                     Rank = 2,
                     QuestionsSolved = 2,
+                    ContestId = 2,
+                    UserId = "2"
 
                  }
             };

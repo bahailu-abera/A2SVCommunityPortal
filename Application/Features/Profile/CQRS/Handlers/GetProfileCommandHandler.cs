@@ -29,7 +29,7 @@ public class
         CancellationToken cancellationToken)
     {
         var user = await _userManager.FindByIdAsync(request.UserId);
-        if (user == null) throw new NotFoundException(nameof(AppUser), request.UserId);
+        if (user == null) return null;
 
         var profile = await _userProfileRepository.GetByUserIdAsync(request.UserId);
         var profileDto = _mapper.Map<UserProfileDto>(profile);

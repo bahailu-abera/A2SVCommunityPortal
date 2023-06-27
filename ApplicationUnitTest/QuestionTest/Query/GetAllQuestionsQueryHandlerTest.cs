@@ -37,7 +37,7 @@ namespace ApplicationUnitTest.QuestionTest.Query
         public async Task GetAllQuestions()
         {
             var result = await _handler.Handle(new GetAllQuestionsQuery(), CancellationToken.None);
-
+            result.IsSuccess.ShouldBeTrue();
             result.ShouldBeOfType<CommonResponse<List<QuestionDto>>>();
             result.Value.Count().ShouldBe(2);
 

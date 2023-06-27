@@ -1,12 +1,11 @@
 ﻿using Application.Common;
 using Application.Contracts.Persistence;
-using Application.Features.Notification.Dto;
 using Application.Features.Notifications.Dto;
 using AutoMapper;
 using Domain.Common;
 using MediatR;
 
-namespace Application.Features.Notification.Query
+namespace Application.Features.Notifications.Query
 {
     public class GetAllNotificationQuery : IRequest<CommonResponse<PaginatedList<NotificationDto>>>
     {

@@ -60,7 +60,9 @@ namespace Application.Features.Contests.Query
             result.UsersCountForNoQuestionSolved = questionSolved;
         
             result.TotalContestants = contest.Standings.Count();
-            result.MeanQuestionSolved = contest.Standings.Sum(standing => standing.QuestionsSolved) / result.TotalContestants;
+            if (result.TotalContestants != 0)
+                result.MeanQuestionSolved = contest.Standings.Sum(standing => standing.QuestionsSolved) / result.TotalContestants;
+            else result.MeanQuestionSolved = 0;
 
             return CommonResponse<ContestDetailDto>.Success(result);
         }
