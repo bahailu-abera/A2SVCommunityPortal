@@ -46,5 +46,12 @@ namespace Persistence.Repositories
                 .Include(c => c.Standings)
                 .ToListAsync();
         }
+
+        public Task<List<Contest>> GetAllSortedByTime()
+        {
+            return _dbContext.Contests
+                .OrderBy(c => c.Date)
+                .ToListAsync();
+        }
     }
 }
