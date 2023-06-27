@@ -26,6 +26,10 @@ namespace Application.Features.SubSteps.Query
             CancellationToken cancellationToken)
         {
             var subStep = await _unitOfWork.SubStepRepo.GetByIdAsync(request.Id);
+
+            if (subStep is null)
+                return null;
+
             var result = _mapper.Map<SubStepDto>(subStep);
             return CommonResponse<SubStepDto>.Success(result);
         }
