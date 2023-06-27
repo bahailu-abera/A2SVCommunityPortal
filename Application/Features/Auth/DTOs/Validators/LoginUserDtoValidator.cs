@@ -6,6 +6,7 @@ public class LoginUserDtoValidator : AbstractValidator<LoginUserDto>
 {
     public LoginUserDtoValidator()
     {
-        RuleFor(dto => dto.Email).NotEmpty().WithMessage("UserNameOrEmail is required.");
+        RuleFor(dto => dto.Email).NotEmpty().WithMessage("Email is required.");
+        RuleFor(dto => dto.Password).NotEmpty().WithMessage("Password is required.");
     }
 }

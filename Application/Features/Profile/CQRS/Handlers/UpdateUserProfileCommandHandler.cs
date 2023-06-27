@@ -55,7 +55,6 @@ public class UpdateUserProfileCommandHandler : IRequestHandler<UpdateUserProfile
             var cv_result = await _fileUploader.Upload(request.UpdateUserProfileDto.Cv);
             if (profile.ProfilePicture != null) {
                 await _fileUploader.Delete(profile.ProfilePicture.PublicId);
-                _unitOfWork.FileRepository.DeleteAsync(profile.ProfilePicture);
             }
             var uploadedFile =  new UploadedFile { Url = cv_result.Url, Type = cv_result.Type, PublicId = cv_result.PublicId };
             uploadedFile = await _unitOfWork.FileRepository.AddAsync(uploadedFile);
@@ -68,7 +67,6 @@ public class UpdateUserProfileCommandHandler : IRequestHandler<UpdateUserProfile
             var pr_result = await _fileUploader.Upload(request.UpdateUserProfileDto.ProfilePicture);
             if (profile.Cv != null) {
                 await _fileUploader.Delete(profile.Cv.PublicId);
-                _unitOfWork.FileRepository.DeleteAsync(profile.Cv);
             }
             var uploadedFile = new UploadedFile { Url = pr_result.Url, Type = pr_result.Type, PublicId = pr_result.PublicId };
             uploadedFile = await _unitOfWork.FileRepository.AddAsync(uploadedFile);
