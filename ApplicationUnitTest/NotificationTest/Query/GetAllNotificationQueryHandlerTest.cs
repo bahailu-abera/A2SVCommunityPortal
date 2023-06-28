@@ -42,6 +42,7 @@ namespace ApplicationUnitTest.Notificationtest.Query
 
             result.ShouldBeOfType<CommonResponse<PaginatedList<NotificationDto>>>();
 
+            result.ShouldBeOfType<CommonResponse<PaginatedList<NotificationDto>>>();
         }
     }
 }

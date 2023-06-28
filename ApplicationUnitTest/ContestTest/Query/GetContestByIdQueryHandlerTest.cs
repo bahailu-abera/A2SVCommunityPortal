@@ -8,7 +8,7 @@ using AutoMapper;
 using Moq;
 using Shouldly;
 
-namespace ApplicationUnitTest.Contesttest.Query
+namespace ApplicationUnitTest.ContestTest.Query
 {
     public class GetContestByIdQueryHandlerTest
     {
@@ -37,7 +37,7 @@ namespace ApplicationUnitTest.Contesttest.Query
         public async Task GetContestById()
         {
             var result = await _handler.Handle(new GetContestByIdQuery { Id = _id }, CancellationToken.None);
-            result.ShouldBeOfType<CommonResponse<ContestDto>>();
+            result.ShouldBeOfType<CommonResponse<ContestDetailDto>>();
             result.Value.Id.ShouldBe(_id);
         }
 
@@ -46,8 +46,7 @@ namespace ApplicationUnitTest.Contesttest.Query
         {
             _id = 0;
             var result = await _handler.Handle(new GetContestByIdQuery { Id = _id }, CancellationToken.None);
-            result.ShouldBeOfType<CommonResponse<ContestDto>>();
-            result.Value.ShouldBeNull();
+            result.ShouldBeNull();
 
         }
     }

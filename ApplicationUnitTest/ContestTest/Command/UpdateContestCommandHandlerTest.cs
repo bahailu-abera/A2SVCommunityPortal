@@ -10,7 +10,7 @@ using MediatR;
 using Moq;
 using Shouldly;
 
-namespace ApplicationUnitTest.Contesttest.Command
+namespace ApplicationUnitTest.ContestTest.Command
 {
     public class UpdateContestCommandHandlerTest
     {

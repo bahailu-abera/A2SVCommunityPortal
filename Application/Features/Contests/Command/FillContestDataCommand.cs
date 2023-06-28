@@ -40,7 +40,7 @@ public class FillContestDataCommandHandler : IRequestHandler<FillContestDataComm
             data = await _contestParser.GetContest(contest.GymId);
         } catch(Exception e)
         {
-            return CommonResponse<bool>.Failure(e.Message);
+            return CommonResponse<bool>.Failure("Error happened while parsing contest data");
         }
         
         _unitOfWork.ContestsRepo.DeleteAsync(contest);

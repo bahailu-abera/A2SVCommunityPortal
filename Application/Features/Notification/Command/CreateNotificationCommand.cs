@@ -31,9 +31,9 @@ namespace Application.Features.Notifications.Command
             if (!validationResult.IsValid) return CommonResponse<long>.FailureWithError("Validation failed", validationResult.Errors);
 
             var notification = _mapper.Map<Notification>(request.Notification);
-           
+
             await _unitOfWork.NotificationRepo.AddAsync(notification);
-            
+
             if (await _unitOfWork.SaveAsync() == 0)
                 return CommonResponse<long>.Failure("Error while saving changes");
 

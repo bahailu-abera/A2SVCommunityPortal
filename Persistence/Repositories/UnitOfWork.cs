@@ -22,6 +22,8 @@ namespace Persistence.Repositories
         private IQuestionRepository _questionRepository;
         private IStandingRepository _standingRepository;
         private IDivisionRepository _divisionRepository;
+        private IResourceRepository _resourceRepository;
+        private IResourceTopicRepository _resourceTopicRepository;
         private IFileRepository _fileRepository;
         private UserManager<AppUser> _userManager;
         private readonly IServiceProvider _services;
@@ -147,6 +149,7 @@ namespace Persistence.Repositories
                 return _subStepRepository;
             }
         }
+    
         public IFileRepository FileRepository {
             get
             {
@@ -154,6 +157,28 @@ namespace Persistence.Repositories
                     _fileRepository = new FileRepository(_dbContext);
                 return _fileRepository;
             }
+        }
+
+        public IResourceRepository ResourceRepository
+        {
+            get
+            {
+                if (_resourceRepository == null)
+                    _resourceRepository = new ResourceRepository(_dbContext);
+
+                return _resourceRepository;
+            }
+        }
+        public IResourceTopicRepository ResourceTopicRepository
+        {
+            get
+            {
+                if (_resourceTopicRepository == null)
+                    _resourceTopicRepository = new ResourceTopicRepository(_dbContext);
+
+                return _resourceTopicRepository;
+             }
+            
         }
 
         public UserManager<AppUser> UserManager
@@ -166,6 +191,7 @@ namespace Persistence.Repositories
 
             }
         }
+
 
         public IBlogRepository BlogRepo
         {

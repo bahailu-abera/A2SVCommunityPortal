@@ -43,12 +43,16 @@ namespace Persistence
         public DbSet<Group> Groups => Set<Group>();
         public DbSet<Question> Questions => Set<Question>();
         public DbSet<Standing> Standings => Set<Standing>();
+       
 
         public DbSet<Step> Steps => Set<Step>();
 
         public DbSet<SubStep> SubSteps => Set<SubStep>();
         public DbSet<Submission> Submissions => Set<Submission>();
         public DbSet<Division> Divisions => Set<Division>();
+
+        public DbSet<Resource> Resources => Set<Resource>();
+        public DbSet<ResourceTopic> ResourceTopics => Set<ResourceTopic>();
         public DbSet<Blog> Blogs => Set<Blog>();
     }
 }

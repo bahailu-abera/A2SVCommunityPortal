@@ -37,6 +37,23 @@ namespace Application.Features.Contests.Command
             if (await _unitOfWork.SaveAsync() == 0)
                 return CommonResponse<long>.Failure("Error while saving changes");
 
+            var users = _unitOfWork.UserManager.Users.ToList();
+
+            foreach(var user in users)
+            {
+                var notification = new Notification()
+                {
+                    Title = "Contest Created",
+                    UserId = user.Id,
+                    Content = contest.Description +$" \n Contest Date: {contest.Date}"
+                };
+
+                await _unitOfWork.NotificationRepo.AddAsync(notification);
+
+            }
+
+            await _unitOfWork.SaveAsync();
+
             return CommonResponse<long>.Success(contest.Id);
 
         }
