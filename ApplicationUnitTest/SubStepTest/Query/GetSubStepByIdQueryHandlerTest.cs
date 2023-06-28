@@ -20,7 +20,8 @@ namespace ApplicationUnitTest.SubStepTest.Query
         {
             _mockUnitOfWork = MockUnitOfWork.GetUnitOfWork();
 
-            var mapper = new MapperConfiguration(c => {
+            var mapper = new MapperConfiguration(c =>
+            {
                 c.AddProfile<MappingProfile>();
             });
 
@@ -32,7 +33,7 @@ namespace ApplicationUnitTest.SubStepTest.Query
         [Fact]
         public async Task GetSubStepById()
         {
-            var result = await _handler.Handle(new GetSubStepByIdQuery() { Id = 1}, CancellationToken.None);
+            var result = await _handler.Handle(new GetSubStepByIdQuery() { Id = 1 }, CancellationToken.None);
 
             result.ShouldBeOfType<CommonResponse<SubStepDto>>();
         }
@@ -40,7 +41,7 @@ namespace ApplicationUnitTest.SubStepTest.Query
         [Fact]
         public async Task GetNoneExistingSubStepById()
         {
-            var result = await _handler.Handle(new GetSubStepByIdQuery() { Id = -1}, CancellationToken.None);
+            var result = await _handler.Handle(new GetSubStepByIdQuery() { Id = -1 }, CancellationToken.None);
 
             result.ShouldBe(null);
         }

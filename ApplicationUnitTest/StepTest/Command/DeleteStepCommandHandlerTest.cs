@@ -20,7 +20,8 @@ namespace ApplicationUnitTest.StepTest.Command
         {
             _mockUnitOfWork = MockUnitOfWork.GetUnitOfWork();
 
-            var mapper = new MapperConfiguration(c => {
+            var mapper = new MapperConfiguration(c =>
+            {
                 c.AddProfile<MappingProfile>();
             });
 
@@ -35,7 +36,7 @@ namespace ApplicationUnitTest.StepTest.Command
             var steps = await _mockUnitOfWork.Object.StepRepo.GetAllAsync();
             var stepsCount = steps.Count();
 
-            var result = await _handler.Handle(new DeleteStepCommand(){ Id = 1 }, CancellationToken.None);
+            var result = await _handler.Handle(new DeleteStepCommand() { Id = 1 }, CancellationToken.None);
             result.ShouldBeOfType<CommonResponse<Unit>>();
 
             steps = await _mockUnitOfWork.Object.StepRepo.GetAllAsync();
@@ -48,7 +49,7 @@ namespace ApplicationUnitTest.StepTest.Command
             var steps = await _mockUnitOfWork.Object.StepRepo.GetAllAsync();
             var stepsCount = steps.Count();
 
-            var result = await _handler.Handle(new DeleteStepCommand() { Id = -1}, CancellationToken.None);
+            var result = await _handler.Handle(new DeleteStepCommand() { Id = -1 }, CancellationToken.None);
 
             result.ShouldBe(null);
 

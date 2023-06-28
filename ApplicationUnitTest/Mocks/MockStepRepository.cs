@@ -45,7 +45,8 @@ namespace Application.UnitTest.Mocks
 
             mockRepo.Setup(r => r.GetAllAsync()).ReturnsAsync(steps);
 
-            mockRepo.Setup(r => r.GetByIdAsync(It.IsAny<long>())).ReturnsAsync((long id) => {
+            mockRepo.Setup(r => r.GetByIdAsync(It.IsAny<long>())).ReturnsAsync((long id) =>
+            {
                 return steps.FirstOrDefault((s) => s.Id == id);
             });
 
@@ -81,7 +82,8 @@ namespace Application.UnitTest.Mocks
                 return steps.FirstOrDefault((r) => r.Id == Id) != null;
             });
 
-            mockRepo.Setup(r => r.IsOrderUnique(It.IsAny<int>())).ReturnsAsync((int order) => {
+            mockRepo.Setup(r => r.IsOrderUnique(It.IsAny<int>())).ReturnsAsync((int order) =>
+            {
                 return steps.FirstOrDefault((r) => r.Order == order) is null;
             });
 

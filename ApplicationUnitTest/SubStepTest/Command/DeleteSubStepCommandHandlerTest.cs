@@ -20,7 +20,8 @@ namespace ApplicationUnitTest.SubStepTest.Command
         {
             _mockUnitOfWork = MockUnitOfWork.GetUnitOfWork();
 
-            var mapper = new MapperConfiguration(c => {
+            var mapper = new MapperConfiguration(c =>
+            {
                 c.AddProfile<MappingProfile>();
             });
 
@@ -35,7 +36,7 @@ namespace ApplicationUnitTest.SubStepTest.Command
             var SubSteps = await _mockUnitOfWork.Object.SubStepRepo.GetAllAsync();
             var SubStepsCount = SubSteps.Count();
 
-            var result = await _handler.Handle(new DeleteSubStepCommand(){ Id = 1 }, CancellationToken.None);
+            var result = await _handler.Handle(new DeleteSubStepCommand() { Id = 1 }, CancellationToken.None);
             result.ShouldBeOfType<CommonResponse<Unit>>();
 
             SubSteps = await _mockUnitOfWork.Object.SubStepRepo.GetAllAsync();
@@ -48,7 +49,7 @@ namespace ApplicationUnitTest.SubStepTest.Command
             var SubSteps = await _mockUnitOfWork.Object.SubStepRepo.GetAllAsync();
             var SubStepsCount = SubSteps.Count();
 
-            var result = await _handler.Handle(new DeleteSubStepCommand() { Id = -1}, CancellationToken.None);
+            var result = await _handler.Handle(new DeleteSubStepCommand() { Id = -1 }, CancellationToken.None);
 
             result.ShouldBe(null);
 

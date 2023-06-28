@@ -26,7 +26,7 @@ namespace Application.UnitTest.Mocks
                     Id = 2,
                     Title = "Test2",
                     Content = "Hello world",
-                    UserId = "UserId2"
+                    UserId = "userid"
                  }
             };
 
