@@ -50,32 +50,32 @@ public class UpdateUserProfileCommandHandler : IRequestHandler<UpdateUserProfile
 
         _mapper.Map(request.UpdateUserProfileDto, profile);
 
-        if (request.UpdateUserProfileDto.Cv is IFormFile)
+        if (request.UpdateUserProfileDto.Cv != null)
         {
-            var cv_result = await _fileUploader.Upload(request.UpdateUserProfileDto.Cv);
+            var cvResult = await _fileUploader.Upload(request.UpdateUserProfileDto.Cv);
             if (profile.ProfilePicture != null)
             {
                 await _fileUploader.Delete(profile.ProfilePicture.PublicId);
             }
 
             var uploadedFile = new UploadedFile
-                { Url = cv_result.Url, Type = cv_result.Type, PublicId = cv_result.PublicId };
+                { Url = cvResult.Url, Type = cvResult.Type, PublicId = cvResult.PublicId };
             uploadedFile = await _unitOfWork.FileRepository.AddAsync(uploadedFile);
 
             profile.Cv = uploadedFile;
             profile.CvUploadedFileId = uploadedFile.Id;
         }
 
-        if (request.UpdateUserProfileDto.ProfilePicture is IFormFile)
+        if (request.UpdateUserProfileDto.ProfilePicture != null)
         {
-            var pr_result = await _fileUploader.Upload(request.UpdateUserProfileDto.ProfilePicture);
+            var prResult = await _fileUploader.Upload(request.UpdateUserProfileDto.ProfilePicture);
             if (profile.Cv != null)
             {
                 await _fileUploader.Delete(profile.Cv.PublicId);
             }
 
             var uploadedFile = new UploadedFile
-                { Url = pr_result.Url, Type = pr_result.Type, PublicId = pr_result.PublicId };
+                { Url = prResult.Url, Type = prResult.Type, PublicId = prResult.PublicId };
             uploadedFile = await _unitOfWork.FileRepository.AddAsync(uploadedFile);
             profile.AvatarUploadedFileId = uploadedFile.Id;
             profile.ProfilePicture = uploadedFile;
@@ -87,7 +87,7 @@ public class UpdateUserProfileCommandHandler : IRequestHandler<UpdateUserProfile
             return CommonResponse<UserProfileDto>.Failure("Failed to update profile");
 
         var profileDto = _mapper.Map<UserProfileDto>(user.UserProfile);
-        profileDto.Email = user.Email;
+        profileDto.Email = user.Email!;
         return CommonResponse<UserProfileDto>.Success(profileDto);
     }
 }
