@@ -17,6 +17,15 @@ public class ContestConfiguration : IEntityTypeConfiguration<Contest>
                 Date = new DateTime(2021, 10, 10),
                 Link = "https://codeforces.com/gym/447850", 
                 GymId = 447850
+            },
+            new Contest
+            {
+                Id = 2,
+                Title = "A2SV (Remote) Contest 27",
+                Description = "A2SV (Remote) Contest 27 Description",
+                Date = new DateTime(2021, 10, 15),
+                Link = "https://codeforces.com/gym/450159", 
+                GymId = 450159
             });
         
         builder.HasMany(g => g.Questions)

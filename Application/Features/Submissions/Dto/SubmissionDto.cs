@@ -1,10 +1,11 @@
 ﻿using Application.Common;
+using Application.Features.Common;
 using Application.Features.Contests.Dto;
 using Application.Features.Questions.Dto;
 
 namespace Application.Features.Submissions.Dto
 {
-    public class SubmissionDto
+    public class SubmissionDto:BaseDto
     {
         public long ContestId { get; set; }
         public string AppUserId {get; set;}

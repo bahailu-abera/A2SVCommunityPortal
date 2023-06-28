@@ -1,5 +1,6 @@
 ﻿using System.Globalization;
 using Application.Contracts.Persistence;
+using Application.Features.Notifications.Query;
 using Domain;
 using Domain.Common;
 using Moq;
@@ -33,6 +34,24 @@ namespace Application.UnitTest.Mocks
 
             mockRepo.Setup(r => r.GetAllAsync()).ReturnsAsync(Notifications);
 
+            mockRepo.Setup(r => r.GetAllNotifications(It.IsAny<string>(), It.IsAny<int>(), It.IsAny<int>())).ReturnsAsync((string userId, int pageNumber, int pageSize) =>
+            {
+                var userNotifications = Notifications
+                    .Where(notification => notification.UserId == userId)
+                    .OrderBy(notification => notification.IsRead ? 1 : 0)
+                    .ThenBy(notification => notification.DateCreated)
+                    .ToList();
+
+                var count = userNotifications.Count;
+
+                var page = userNotifications
+                    .Skip((pageNumber - 1) * pageSize)
+                    .Take(pageSize)
+                    .ToList();
+
+                return new PaginatedList<Notification>(page, count);
+            });
+
             mockRepo.Setup(r => r.AddAsync(It.IsAny<Notification>())).ReturnsAsync((Notification task) =>
             {
                 task.Id = Notifications.Count() + 1;
@@ -40,7 +59,7 @@ namespace Application.UnitTest.Mocks
                 return task;
             });
 
-            mockRepo.Setup(r => r.GetAllNotifications(It.IsAny<string>(), It.IsAny<int>(), It.IsAny<int>())).ReturnsAsync((string UserId, int PageNumber, int PageSize) => 
+            mockRepo.Setup(r => r.GetAllNotifications(It.IsAny<string>(), It.IsAny<int>(), It.IsAny<int>())).ReturnsAsync((string UserId, int PageNumber, int PageSize) =>
             {
                 var userNotifications = Notifications
                     .Where(notification => notification.UserId == UserId)
