@@ -507,12 +507,16 @@ namespace Persistence.Migrations
             migrationBuilder.InsertData(
                 table: "AspNetUsers",
                 columns: new[] { "Id", "AccessFailedCount", "ConcurrencyStamp", "Email", "EmailConfirmed", "LockoutEnabled", "LockoutEnd", "NormalizedEmail", "NormalizedUserName", "PasswordHash", "PhoneNumber", "PhoneNumberConfirmed", "SecurityStamp", "TwoFactorEnabled", "UserName" },
-                values: new object[] { "e6c52d57-24b6-4524-be10-eb7bce4d3217", 0, "7a636042-e92b-4a35-a322-809683aacd18", "admin@localhost.com", true, false, null, "ADMIN@LOCALHOST.COM", "ADMIN@LOCALHOST.COM", "AQAAAAIAAYagAAAAEBNAspaNKAr8+abPhbI86cKw/fWJ+WidAMkDcxHdgVL9RUAxmfaFaT01LM8rSCyysw==", null, false, "7bb20552-8caf-4bad-ae7d-f2cb3c04b6b7", false, "admin@localhost.com" });
+                values: new object[] { "e6c52d57-24b6-4524-be10-eb7bce4d3217", 0, "1dece0bc-2a63-4be7-b0c5-fea01602d7c5", "admin@localhost.com", true, false, null, "ADMIN@LOCALHOST.COM", "ADMIN@LOCALHOST.COM", "AQAAAAIAAYagAAAAEJwFsBNQidyR1QoqsVS2N/hdpt146BShfupo3Ur1KvHUaLQXYC6lzqBiE2EIjpthTQ==", null, false, "f864b205-c3c6-4f9c-b09c-8fabc6ca9a89", false, "admin@localhost.com" });
 
             migrationBuilder.InsertData(
                 table: "Contests",
                 columns: new[] { "Id", "Date", "DateCreated", "Description", "GymId", "LastModifiedDate", "Link", "Title" },
-                values: new object[] { 1L, new DateTime(2021, 10, 10, 0, 0, 0, 0, DateTimeKind.Unspecified), new DateTime(1, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified), "A2SV (Remote) Contest 25 Description", 447850L, new DateTime(1, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified), "https://codeforces.com/gym/447850", "A2SV (Remote) Contest 25" });
+                values: new object[,]
+                {
+                    { 1L, new DateTime(2021, 10, 10, 0, 0, 0, 0, DateTimeKind.Unspecified), new DateTime(1, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified), "A2SV (Remote) Contest 25 Description", 447850L, new DateTime(1, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified), "https://codeforces.com/gym/447850", "A2SV (Remote) Contest 25" },
+                    { 2L, new DateTime(2021, 10, 15, 0, 0, 0, 0, DateTimeKind.Unspecified), new DateTime(1, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified), "A2SV (Remote) Contest 27 Description", 450159L, new DateTime(1, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified), "https://codeforces.com/gym/450159", "A2SV (Remote) Contest 27" }
+                });
 
             migrationBuilder.InsertData(
                 table: "Divisions",
