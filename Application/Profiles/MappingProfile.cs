@@ -7,6 +7,7 @@ using Application.Features.Group.Dto;
 using Application.Features.Notifications.Dto;
 using Application.Features.Profile.DTOs;
 using Application.Features.Questions.Dto;
+using Application.Features.Resource.DTOs;
 using Application.Features.Standings.Dto;
 using Application.Features.Steps.Dto;
 using Application.Features.Submissions.Dto;
@@ -180,7 +181,22 @@ namespace Application.Profiles
 
             #endregion
 
-            #region Blog mapping
+            #region Resource mapping
+            CreateMap<Resource, ResourceDto>();
+            CreateMap<Resource, ResourceListDto>();
+            CreateMap<Resource, CreateResourceDto>()
+                .ReverseMap();
+            CreateMap<Resource, UpdateResourceDto>()
+                .ReverseMap();
+            CreateMap<ResourceTopic, ResourceTopicsDto>();
+            CreateMap<ResourceTopic, CreateTopicDto>()
+                .ReverseMap();
+            CreateMap<ResourceTopic, UpdateResourceTopicDto>()
+                .ReverseMap(); 
+            #endregion
+
+ 
+            #region Blog mapping 
 
             CreateMap<Blog, BlogDto>().ReverseMap();
             CreateMap<Blog, UpdateBlogDto>().ReverseMap();

@@ -17,6 +17,8 @@ namespace Application.Contracts.Persistence
         IDivisionRepository DivisionsRepo { get; }
         IStepRepository StepRepo { get; }
         ISubStepRepository SubStepRepo { get; }
+        IResourceRepository ResourceRepository { get; }
+        IResourceTopicRepository ResourceTopicRepository { get; }
         IFileRepository FileRepository { get; }
         UserManager<AppUser> UserManager { get; }
         IBlogRepository BlogRepo { get; }
