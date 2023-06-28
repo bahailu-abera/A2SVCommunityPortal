@@ -12,8 +12,8 @@ using Persistence;
 namespace Persistence.Migrations
 {
     [DbContext(typeof(AppDbContext))]
-    [Migration("20230628064130_Initial")]
-    partial class Initial
+    [Migration("20230628065757_initial")]
+    partial class initial
     {
         /// <inheritdoc />
         protected override void BuildTargetModel(ModelBuilder modelBuilder)
@@ -93,15 +93,15 @@ namespace Persistence.Migrations
                         {
                             Id = "e6c52d57-24b6-4524-be10-eb7bce4d3217",
                             AccessFailedCount = 0,
-                            ConcurrencyStamp = "1dece0bc-2a63-4be7-b0c5-fea01602d7c5",
+                            ConcurrencyStamp = "89c408ca-b221-497f-a2b2-1ab820fd572b",
                             Email = "admin@localhost.com",
                             EmailConfirmed = true,
                             LockoutEnabled = false,
                             NormalizedEmail = "ADMIN@LOCALHOST.COM",
                             NormalizedUserName = "ADMIN@LOCALHOST.COM",
-                            PasswordHash = "AQAAAAIAAYagAAAAEJwFsBNQidyR1QoqsVS2N/hdpt146BShfupo3Ur1KvHUaLQXYC6lzqBiE2EIjpthTQ==",
+                            PasswordHash = "AQAAAAIAAYagAAAAEEP7Jpbi9s7FeRsl/WOlna4l4bDyvRwOpEaPYW4MrT68DhctyPjDMC8udjEQU1B28Q==",
                             PhoneNumberConfirmed = false,
-                            SecurityStamp = "f864b205-c3c6-4f9c-b09c-8fabc6ca9a89",
+                            SecurityStamp = "4acd543a-0d2d-44f2-a6d9-244920c7665d",
                             TwoFactorEnabled = false,
                             UserName = "admin@localhost.com"
                         });
@@ -389,6 +389,103 @@ namespace Persistence.Migrations
                     b.HasIndex("ContestId");
 
                     b.ToTable("Questions");
+                });
+
+            modelBuilder.Entity("Domain.Resource", b =>
+                {
+                    b.Property<long>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("bigint");
+
+                    NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<long>("Id"));
+
+                    b.Property<string>("Content")
+                        .HasColumnType("text");
+
+                    b.Property<DateTime>("DateCreated")
+                        .HasColumnType("timestamp without time zone");
+
+                    b.Property<DateTime>("LastModifiedDate")
+                        .HasColumnType("timestamp without time zone");
+
+                    b.Property<string>("Title")
+                        .HasColumnType("text");
+
+                    b.Property<long>("TopicId")
+                        .HasColumnType("bigint");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("TopicId");
+
+                    b.ToTable("Resources");
+
+                    b.HasData(
+                        new
+                        {
+                            Id = 1L,
+                            Content = "C# is a general-purpose, multi-paradigm programming language encompassing static typing, strong typing, lexically scoped, imperative, declarative, functional, generic, object-oriented (class-based), and component-oriented programming disciplines.",
+                            DateCreated = new DateTime(1, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            LastModifiedDate = new DateTime(1, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            Title = "C#",
+                            TopicId = 1L
+                        },
+                        new
+                        {
+                            Id = 2L,
+                            Content = "C# is a general-purpose, multi-paradigm programming language encompassing static typing, strong typing, lexically scoped, imperative, declarative, functional, generic, object-oriented (class-based), and component-oriented programming disciplines.",
+                            DateCreated = new DateTime(1, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            LastModifiedDate = new DateTime(1, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            Title = "C#",
+                            TopicId = 1L
+                        },
+                        new
+                        {
+                            Id = 3L,
+                            Content = "C# is a general-purpose, multi-paradigm programming language encompassing static typing, strong typing, lexically scoped, imperative, declarative, functional, generic, object-oriented (class-based), and component-oriented programming disciplines.",
+                            DateCreated = new DateTime(1, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            LastModifiedDate = new DateTime(1, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            Title = "C#",
+                            TopicId = 1L
+                        });
+                });
+
+            modelBuilder.Entity("Domain.ResourceTopic", b =>
+                {
+                    b.Property<long>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("bigint");
+
+                    NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<long>("Id"));
+
+                    b.Property<DateTime>("DateCreated")
+                        .HasColumnType("timestamp without time zone");
+
+                    b.Property<DateTime>("LastModifiedDate")
+                        .HasColumnType("timestamp without time zone");
+
+                    b.Property<string>("Title")
+                        .HasColumnType("text");
+
+                    b.HasKey("Id");
+
+                    b.ToTable("ResourceTopics");
+
+                    b.HasData(
+                        new
+                        {
+                            Id = 1L,
+                            DateCreated = new DateTime(1, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            LastModifiedDate = new DateTime(1, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            Title = "C#"
+                        },
+                        new
+                        {
+                            Id = 2L,
+                            DateCreated = new DateTime(1, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            LastModifiedDate = new DateTime(1, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            Title = "JavaScript"
+                        });
                 });
 
             modelBuilder.Entity("Domain.Standing", b =>
@@ -979,6 +1076,17 @@ namespace Persistence.Migrations
                     b.Navigation("Contest");
                 });
 
+            modelBuilder.Entity("Domain.Resource", b =>
+                {
+                    b.HasOne("Domain.ResourceTopic", "Topic")
+                        .WithMany("Resources")
+                        .HasForeignKey("TopicId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("Topic");
+                });
+
             modelBuilder.Entity("Domain.Standing", b =>
                 {
                     b.HasOne("Domain.Contest", "Contest")
@@ -1155,6 +1263,11 @@ namespace Persistence.Migrations
             modelBuilder.Entity("Domain.Question", b =>
                 {
                     b.Navigation("Submissions");
+                });
+
+            modelBuilder.Entity("Domain.ResourceTopic", b =>
+                {
+                    b.Navigation("Resources");
                 });
 
             modelBuilder.Entity("Domain.Step", b =>

@@ -31,7 +31,7 @@ namespace Application.Features.Group.Command
             if (!validationResult.IsValid) return CommonResponse<GroupDto>.FailureWithError("Validation failed", validationResult.Errors);
 
              var old_group = _unitOfWork.GroupRepo.GetGroupByName(request.Group.Name);
-            if (old_group != null) return CommonResponse<GroupDto>.FailureWithError("Group with this name already exists", new{Name="Group with this name already exists"});
+            if (old_group != null && old_group.Id != request.Group.Id) return CommonResponse<GroupDto>.FailureWithError("Group with this name already exists", new{Name="Group with this name already exists"});
             var group = await _unitOfWork.GroupRepo.GetByIdAsync(request.Group.Id);
 
             _mapper.Map(request.Group, group);
