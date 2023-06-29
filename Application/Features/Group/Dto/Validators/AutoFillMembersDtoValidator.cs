@@ -19,5 +19,10 @@ public class AutoFillMembersDtoValidator : AbstractValidator<AutoFillMembersDto>
                 var group = await unitOfWork.GroupRepo.GetByIdAsync(id);
                 return group.MembersCount < group.Capacity;
             }).WithMessage("Group is full");
+        
+        RuleFor(p => p)
+            .MustAsync(async (p, token) => (await unitOfWork.WaitlistRepo.GetAllAsync()).Any())
+            .WithMessage("No User in waitlist");
+        
     }
 }
