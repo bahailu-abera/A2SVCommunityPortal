@@ -41,6 +41,11 @@ public class UpdateUserProfileCommandHandler : IRequestHandler<UpdateUserProfile
 
         var user = await _userManager.FindByIdAsync(request.UserId);
         if (user == null) throw new NotFoundException(nameof(AppUser), request.UserId);
+        
+        var oldUser = await _unitOfWork.UserManager.FindByEmailAsync(request.UpdateUserProfileDto.Email);
+
+        if (oldUser != null && oldUser.Id != request.UserId)
+            return CommonResponse<UserProfileDto>.Failure("Email already exists");
 
         var profile = await _unitOfWork.UserProfileRepository.GetByUserIdAsync(request.UserId);
 
