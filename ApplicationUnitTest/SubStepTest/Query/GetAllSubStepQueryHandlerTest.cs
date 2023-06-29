@@ -20,7 +20,8 @@ namespace ApplicationUnitTest.SubStepTest.Query
         {
             _mockUnitOfWork = MockUnitOfWork.GetUnitOfWork();
 
-            var mapper = new MapperConfiguration(c => {
+            var mapper = new MapperConfiguration(c =>
+            {
                 c.AddProfile<MappingProfile>();
             });
 

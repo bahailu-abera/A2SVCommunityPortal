@@ -46,7 +46,7 @@ namespace ApplicationUnitTest.Grouptest.Query
             _id = 0;
             var result = await _handler.Handle(new GetGroupByIdQuery { Id = _id }, CancellationToken.None);
             result.ShouldBeOfType<CommonResponse<GroupDto>>();
-            
+
             result.Value.ShouldBeNull();
 
         }

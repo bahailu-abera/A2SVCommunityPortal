@@ -37,7 +37,7 @@ namespace ApplicationUnitTest.SubStepTest.Command
 
             var SubStepDto = _mapper.Map<UpdateSubStepDto>(SubStep);
 
-            var result = await _handler.Handle( new UpdateSubStepCommand() { SubStep = SubStepDto}, CancellationToken.None);
+            var result = await _handler.Handle(new UpdateSubStepCommand() { SubStep = SubStepDto }, CancellationToken.None);
 
             result.ShouldBeOfType<CommonResponse<Unit>>();
 
@@ -59,7 +59,7 @@ namespace ApplicationUnitTest.SubStepTest.Command
                 Order = 12,
             };
 
-            var result = await _handler.Handle( new UpdateSubStepCommand() { SubStep = SubStepDto}, CancellationToken.None);
+            var result = await _handler.Handle(new UpdateSubStepCommand() { SubStep = SubStepDto }, CancellationToken.None);
 
             result.ShouldBe(null);
         }

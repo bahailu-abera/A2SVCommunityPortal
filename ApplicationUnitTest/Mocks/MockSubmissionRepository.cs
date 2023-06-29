@@ -22,7 +22,7 @@ namespace ApplicationUnitTest.Mocks
                      When = DateTime.ParseExact("20/02/2023 00:00", "dd/MM/yyyy hh:mm", CultureInfo.InvariantCulture),
                      Link = "Submission link",
                  },
-                
+
                  new Submission
                  {
                      Id = 2,
@@ -67,7 +67,7 @@ namespace ApplicationUnitTest.Mocks
 
             mockRepo.Setup(r => r.GetByIdPopulatedAsync(It.IsAny<long>())).ReturnsAsync((long Id) =>
             {
-                var submission =  Submissions.FirstOrDefault((r) => r.Id == Id);
+                var submission = Submissions.FirstOrDefault((r) => r.Id == Id);
                 return submission;
             });
 

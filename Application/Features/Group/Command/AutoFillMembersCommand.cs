@@ -51,7 +51,7 @@ public class AutoFillMembersCommandHandler : IRequestHandler<AutoFillMembersComm
             var notification = new Domain.Notification
             {
                 Title = "Group Assignment",
-                Content = $"You have been assigned to the group '{group.Name}'.",
+                Content = $"Congratulations! You have joined the A2SV community. We are excited to have you on board. You have been assigned to the group '{group.Name}'.  Join the group on Telegram using this link:  '{group.TelegramLink}' . We look forward to your active participation and meaningful interactions within the community. Welcome aboard!",
                 // User = await _unitOfWork.AppUserRepo.GetByIdAsync(waitlist.AppUserId),
                 UserId = waitlist.AppUserId
             };

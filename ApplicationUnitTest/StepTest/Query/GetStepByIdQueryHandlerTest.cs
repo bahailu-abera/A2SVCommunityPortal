@@ -20,7 +20,8 @@ namespace ApplicationUnitTest.StepTest.Query
         {
             _mockUnitOfWork = MockUnitOfWork.GetUnitOfWork();
 
-            var mapper = new MapperConfiguration(c => {
+            var mapper = new MapperConfiguration(c =>
+            {
                 c.AddProfile<MappingProfile>();
             });
 
@@ -32,7 +33,7 @@ namespace ApplicationUnitTest.StepTest.Query
         [Fact]
         public async Task GetStepById()
         {
-            var result = await _handler.Handle(new GetStepByIdQuery() { Id = 1}, CancellationToken.None);
+            var result = await _handler.Handle(new GetStepByIdQuery() { Id = 1 }, CancellationToken.None);
 
             result.ShouldBeOfType<CommonResponse<StepDto>>();
         }
@@ -40,7 +41,7 @@ namespace ApplicationUnitTest.StepTest.Query
         [Fact]
         public async Task GetNoneExistingStepById()
         {
-            var result = await _handler.Handle(new GetStepByIdQuery() { Id = -1}, CancellationToken.None);
+            var result = await _handler.Handle(new GetStepByIdQuery() { Id = -1 }, CancellationToken.None);
 
             result.ShouldBe(null);
         }

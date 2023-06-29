@@ -34,7 +34,8 @@ namespace Application.UnitTest.Mocks
             var mockRepo = new Mock<IContestRepository>();
 
             mockRepo.Setup(r => r.GetAllAsync()).ReturnsAsync(Contests);
-            mockRepo.Setup(r => r.GetAllSortedByTime()).ReturnsAsync( ()=>{
+            mockRepo.Setup(r => r.GetAllSortedByTime()).ReturnsAsync(() =>
+            {
                 Contests.Sort((a, b) => a.Date.CompareTo(b.Date));
                 return Contests;
             });
@@ -73,7 +74,7 @@ namespace Application.UnitTest.Mocks
 
             mockRepo.Setup(r => r.GetContestWithStandings(It.IsAny<long>())).ReturnsAsync((long Id) =>
             {
-                var contest =  Contests.FirstOrDefault((r) => r.Id == Id);
+                var contest = Contests.FirstOrDefault((r) => r.Id == Id);
                 if (contest != null) contest.Standings = new List<Standing>();
 
                 return contest;

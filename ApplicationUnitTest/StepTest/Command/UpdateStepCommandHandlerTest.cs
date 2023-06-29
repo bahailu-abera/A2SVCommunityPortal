@@ -37,7 +37,7 @@ namespace ApplicationUnitTest.StepTest.Command
 
             var stepDto = _mapper.Map<UpdateStepDto>(step);
 
-            var result = await _handler.Handle( new UpdateStepCommand() { Step = stepDto}, CancellationToken.None);
+            var result = await _handler.Handle(new UpdateStepCommand() { Step = stepDto }, CancellationToken.None);
 
             result.ShouldBeOfType<CommonResponse<Unit>>();
 
@@ -58,7 +58,7 @@ namespace ApplicationUnitTest.StepTest.Command
                 IsCompleted = false
             };
 
-            var result = await _handler.Handle( new UpdateStepCommand() { Step = stepDto}, CancellationToken.None);
+            var result = await _handler.Handle(new UpdateStepCommand() { Step = stepDto }, CancellationToken.None);
 
             result.ShouldBe(null);
         }

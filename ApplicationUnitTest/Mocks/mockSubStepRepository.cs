@@ -72,7 +72,8 @@ namespace Application.UnitTest.Mocks
 
             mockRepo.Setup(r => r.GetAllAsync()).ReturnsAsync(subSteps);
 
-            mockRepo.Setup(r => r.GetByIdAsync(It.IsAny<long>())).ReturnsAsync((long id) => {
+            mockRepo.Setup(r => r.GetByIdAsync(It.IsAny<long>())).ReturnsAsync((long id) =>
+            {
                 return subSteps.FirstOrDefault((s) => s.Id == id);
             });
 

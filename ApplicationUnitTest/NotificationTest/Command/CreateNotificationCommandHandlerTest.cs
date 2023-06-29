@@ -1,4 +1,5 @@
 ﻿using System.Globalization;
+using System.Globalization;
 using Application.Common;
 using Application.Contracts.Persistence;
 using Application.Features.Notifications.Command;
@@ -8,7 +9,6 @@ using Application.UnitTest.Mocks;
 using AutoMapper;
 using Moq;
 using Shouldly;
-using System.Globalization;
 
 namespace ApplicationUnitTest.NotificationTest.Command
 {

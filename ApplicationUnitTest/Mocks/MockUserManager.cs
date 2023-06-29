@@ -22,16 +22,18 @@ namespace ApplicationUnitTest.Mocks
                     Email = "email@email.com"
                  }
             };
-  
+
             var usermanager = new Mock<UserManager<AppUser>>(
                                Mock.Of<IUserStore<AppUser>>(),
                                               null, null, null, null, null, null, null, null);
 
             usermanager.Setup(um => um.FindByIdAsync(It.IsAny<string>()))
-                           .ReturnsAsync(new AppUser { Id = "user_id"});
+                           .ReturnsAsync(new AppUser { Id = "user_id" });
 
             usermanager.Setup(um => um.CreateAsync(It.IsAny<AppUser>(), It.IsAny<string>()))
                            .ReturnsAsync(IdentityResult.Success);
+
+            usermanager.Setup(um => um.Users).Returns(AppUsers.AsQueryable());
 
             var user = usermanager.Object.CreateAsync(new AppUser
             {
@@ -42,8 +44,6 @@ namespace ApplicationUnitTest.Mocks
             }, "password").Result;
 
             return usermanager.Object;
-
-           
         }
     }
 }
