@@ -25,7 +25,7 @@ namespace Persistence.Repositories
         {
             var standings = await _dbContext.Standings
                 .Include(s => s.User)
-                .Where(s => s.User != null)
+                .Where(s => s.UserId == userId)
                 .ToListAsync();
             return standings;
         }
