@@ -18,7 +18,7 @@ The A2SV Community Portal Mobile App is an essential tool in improving the effic
 This repository contains the codebase for the mobile app of the A2SV Community Portal. It is built using [insert technology/framework] and follows industry-standard coding practices.
 ## Installation and Setup
 To run the A2SV Community Portal Backend Server,follow these steps:
-1.Install dotnet sdk version:7
+1. Install dotnet sdk version:7
 2. Clone this repository.
 3. Add Neccessary EnvironmentVariable to Your device(Running Environment).
 4. Give Attention to your postgress.
