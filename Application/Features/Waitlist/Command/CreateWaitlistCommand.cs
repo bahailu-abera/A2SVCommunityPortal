@@ -28,7 +28,7 @@ namespace Application.Features.Waitlist.Command
             var validationResult = await validator.ValidateAsync(request.Waitlist, cancellationToken);
             if (!validationResult.IsValid) return CommonResponse<long>.FailureWithError("Validation failed", validationResult);
 
-            var userProfile = await _unitOfWork.UserProfileRepository.GetByUserIdAsync(request.Waitlist.UserId);
+            var userProfile = await _unitOfWork.UserProfileRepository.GetByUserIdAsync(request.Waitlist.AppUserId);
             if (userProfile == null)
             {
                 return CommonResponse<long>.Failure("User not found");

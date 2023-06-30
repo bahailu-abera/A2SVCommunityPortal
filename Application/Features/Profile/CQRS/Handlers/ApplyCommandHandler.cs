@@ -7,6 +7,8 @@ using Application.Contracts.Persistence;
 using Application.Features.Profile.CQRS.Commands;
 using Application.Features.Waitlist.Dto;
 using AutoMapper;
+using Domain.Common;
+using Domain;
 using MediatR;
 using Microsoft.AspNetCore.Identity;
 
@@ -45,11 +47,12 @@ namespace Application.Features.Profile.CQRS.Handlers
             {
                 // User has attended two contests, update waitlist status to "accepted"
                 var user = await _unitOfWork.UserProfileRepository.GetByUserIdAsync(userId);
-                var waitlistDto = new WaitlistDto
+                var createWaitlistDto = new CreateWaitlistDto
                 {
+                    Status = WaitlistStatus.Pending,
                     AppUserId = userId
                 };
-                var waitlist = _mapper.Map<Domain.Waitlist>(waitlistDto);
+                var waitlist = _mapper.Map<Domain.Waitlist>(createWaitlistDto);
                 waitlist.AppUser = user.AppUser;
                 await _unitOfWork.WaitlistRepo.AddAsync(waitlist);
                 if (await _unitOfWork.SaveAsync() == 0)
@@ -60,7 +63,7 @@ namespace Application.Features.Profile.CQRS.Handlers
 
                 await _unitOfWork.NotificationRepo.AddAsync(notification);
 
-                // var waitlistDto = _mapper.Map<WaitlistDto>(user.WaitlistStatus);
+                var waitlistDto = _mapper.Map<WaitlistDto>(waitlist);
                 return CommonResponse<WaitlistDto>.Success(waitlistDto);
             }
             else

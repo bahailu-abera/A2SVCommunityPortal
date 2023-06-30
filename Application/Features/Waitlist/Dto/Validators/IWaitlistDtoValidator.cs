@@ -12,7 +12,7 @@ namespace Application.Features.Waitlist.Dto.Validators
                      .Must(BeValidApplicationStatus)
                      .WithMessage("Invalid application status");
         }
-        private bool BeValidApplicationStatus(string status)
+        private bool BeValidApplicationStatus(WaitlistStatus status)
         {
             return Enum.IsDefined(typeof(WaitlistStatus), status);
         }

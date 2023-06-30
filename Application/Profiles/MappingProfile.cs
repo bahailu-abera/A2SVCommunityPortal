@@ -71,14 +71,12 @@ namespace Application.Profiles
             #region waitlist mapping
 
             CreateMap<Waitlist, WaitlistDto>()
-                .ReverseMap();
+                .ForMember(dest => dest.Status, opt => opt.MapFrom(src => src.Status.ToString()));
 
             CreateMap<Waitlist, UpdateWaitlistDto>()
-                .ForMember(dest => dest.Status, opt => opt.MapFrom(src => src.Status.ToString()))
                 .ReverseMap();
 
             CreateMap<Waitlist, CreateWaitlistDto>()
-                .ForMember(dest => dest.Status, opt => opt.MapFrom(src => src.Status.ToString()))
                 .ReverseMap();
 
             #endregion

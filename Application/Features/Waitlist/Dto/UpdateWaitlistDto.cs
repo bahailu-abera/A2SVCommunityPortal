@@ -1,10 +1,11 @@
 using Application.Features.Common;
+using Domain.Common;
 
 namespace Application.Features.Waitlist.Dto
 {
     public class UpdateWaitlistDto : BaseDto, IWaitlistDto
     {
-        public string Status { get; set; }
+        public WaitlistStatus Status { get; set; }
 
     }
 }
