@@ -30,7 +30,7 @@ namespace Application.Features.Group.Query
             var totalCapacity = groups.Sum(g => g.Capacity);
 
             // Calculate the average group capacity
-            int averageCapacity = totalCapacity / totalGroups;
+            int averageCapacity = totalGroups != 0 ? totalCapacity / totalGroups : 0;
 
             return CommonResponse<float>.Success(averageCapacity);
         }
