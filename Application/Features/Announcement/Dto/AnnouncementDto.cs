@@ -1,8 +1,9 @@
 ﻿using Application.Features.Common;
 
-namespace Application.Features.Blogs.Dto
+
+namespace Application.Features.Announcements.Dto
 {
-    public class BlogDto : BaseDto, IBlogDto
+    public class AnnouncementDto : BaseDto, IAnnouncementDto
     {
         public string Title { get; set; }
         public string Description { get; set; }

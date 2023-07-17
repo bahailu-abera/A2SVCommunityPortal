@@ -1,10 +1,11 @@
 ﻿using FluentValidation;
 
-namespace Application.Features.Blogs.Dto.Validators
+
+namespace Application.Features.Announcements.Dto.Validators
 {
-    public class IBlogDtoValidator : AbstractValidator<IBlogDto>
+    public class AnnouncementDtoValidator : AbstractValidator<IAnnouncementDto>
     {
-        public IBlogDtoValidator()
+        public AnnouncementDtoValidator()
         {
             RuleFor(p => p.Title)
                 .NotEmpty().WithMessage("{PropertyName} is required.")

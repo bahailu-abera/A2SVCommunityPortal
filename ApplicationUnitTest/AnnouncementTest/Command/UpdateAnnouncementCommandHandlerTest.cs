@@ -1,7 +1,7 @@
 using Application.Common;
 using Application.Contracts.Persistence;
-using Application.Features.Blogs.Command;
-using Application.Features.Blogs.Dto;
+using Application.Features.Announcements.Command;
+using Application.Features.Announcements.Dto;
 using Application.Profiles;
 using Application.UnitTest.Mocks;
 using AutoMapper;
@@ -9,16 +9,17 @@ using MediatR;
 using Moq;
 using Shouldly;
 
-namespace ApplicationUnitTest.BlogTest.Command
+
+namespace ApplicationUnitTest.AnnouncementTest.Command
 {
-    public class UpdateBlogCommandHandlerTest
+    public class UpdateAnnouncementCommandHandlerTest
     {
         private readonly Mock<IUnitOfWork> _mockUnitOfWork;
         private readonly IMapper _mapper;
-        private readonly UpdateBlogCommandHandler _handler;
-        private readonly UpdateBlogDto _blogDto;
+        private readonly UpdateAnnouncementCommandHandler _handler;
+        private readonly UpdateAnnouncementDto _blogDto;
 
-        public UpdateBlogCommandHandlerTest()
+        public UpdateAnnouncementCommandHandlerTest()
         {
             _mockUnitOfWork = MockUnitOfWork.GetUnitOfWork();
 
@@ -29,9 +30,9 @@ namespace ApplicationUnitTest.BlogTest.Command
 
             _mapper = mapper.CreateMapper();
 
-            _handler = new UpdateBlogCommandHandler(_mockUnitOfWork.Object, _mapper);
+            _handler = new UpdateAnnouncementCommandHandler(_mockUnitOfWork.Object, _mapper);
 
-            _blogDto = new UpdateBlogDto
+            _blogDto = new UpdateAnnouncementDto
             {
                 Title = "test title",
                 Description = "test description",
@@ -39,26 +40,26 @@ namespace ApplicationUnitTest.BlogTest.Command
         }
 
         [Fact]
-        public async Task UpdateValidBlog()
+        public async Task UpdateValidAnnouncement()
         {
             _blogDto.Id = 1;
             _blogDto.Title = "updated title";
 
-            var result = await _handler.Handle(new UpdateBlogCommand() { Blog = _blogDto }, CancellationToken.None);
+            var result = await _handler.Handle(new UpdateAnnouncementCommand() { Announcement = _blogDto }, CancellationToken.None);
             result.ShouldBeOfType<CommonResponse<Unit>>();
 
-            var blog = await _mockUnitOfWork.Object.BlogRepo.GetByIdAsync(1);
+            var blog = await _mockUnitOfWork.Object.AnnouncementRepo.GetByIdAsync(1);
 
             blog.Title.ShouldBe("updated title");
         }
 
         [Fact]
-        public async Task UpdateInValidBlog()
+        public async Task UpdateInValidAnnouncement()
         {
             _blogDto.Id = -1;
             _blogDto.Title = "updated title";
 
-            var result = await _handler.Handle(new UpdateBlogCommand() { Blog = _blogDto }, CancellationToken.None);
+            var result = await _handler.Handle(new UpdateAnnouncementCommand() { Announcement = _blogDto }, CancellationToken.None);
 
             result.ShouldBe(null);
         }

@@ -1,0 +1,45 @@
+﻿using Application.Features.Announcements.Command;
+using Application.Features.Announcements.Dto;
+using Application.Features.Announcements.Query;
+using Microsoft.AspNetCore.Authorization;
+using Microsoft.AspNetCore.Mvc;
+
+
+namespace WebApi.Controllers
+{
+    public class AnnouncementsController : BaseApiController
+    {
+        [HttpGet] //api/Announcements
+        public async Task<IActionResult> GetAnnouncements()
+        {
+            return HandleResult(await Mediator.Send(new GetAllAnnouncementQuery()));
+        }
+
+        [HttpGet("{id}")]
+        public async Task<IActionResult> GetAnnouncement(int id)
+        {
+            return HandleResult(await Mediator.Send(new GetAnnouncementByIdQuery { Id = id }));
+        }
+
+        [HttpPost]
+        [Authorize("AdminOnly")]
+        public async Task<IActionResult> CreateAnnouncement(CreateAnnouncementDto Announcement)
+        {
+            return HandleResult(await Mediator.Send(new CreateAnnouncementCommand { Announcement = Announcement }));
+        }
+
+        [HttpPut]
+        [Authorize("AdminOnly")]
+        public async Task<IActionResult> UpdateAnnouncement(UpdateAnnouncementDto Announcement)
+        {
+            return HandleResult(await Mediator.Send(new UpdateAnnouncementCommand { Announcement = Announcement }));
+        }
+
+        [HttpDelete("{id}")]
+        [Authorize("AdminOnly")]
+        public async Task<IActionResult> DeleteAnnouncement(int id)
+        {
+            return HandleResult(await Mediator.Send(new DeleteAnnouncementCommand { Id = id }));
+        }
+    }
+}

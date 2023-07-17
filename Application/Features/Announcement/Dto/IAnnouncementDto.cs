@@ -1,8 +1,6 @@
-using Domain.Common;
-
-namespace Domain
+﻿namespace Application.Features.Announcements.Dto
 {
-    public class Blog : BaseEntity
+    public interface IAnnouncementDto
     {
         public string Title { get; set; }
         public string Description { get; set; }

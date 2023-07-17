@@ -1,6 +1,9 @@
-﻿namespace Application.Features.Blogs.Dto
+using Domain.Common;
+
+
+namespace Domain
 {
-    public interface IBlogDto
+    public class Announcement : BaseEntity
     {
         public string Title { get; set; }
         public string Description { get; set; }
