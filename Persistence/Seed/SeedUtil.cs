@@ -7,11 +7,11 @@ namespace Persistence.Seed
     {
         public static List<Dictionary<string, string>> GetUsers()
         {
-            var dbContextDirectory = Path.GetDirectoryName(System.Reflection.Assembly.GetExecutingAssembly().Location);
+            string dbContextDirectory = Path.GetDirectoryName(System.Reflection.Assembly.GetExecutingAssembly().Location);
 
-            var usersJson = Path.GetFullPath(Path.Combine(dbContextDirectory!, @"../../../Seed/users.json"));
+            string usersJson = Path.GetFullPath(Path.Combine(dbContextDirectory!, @"../../../Seed/users.json"));
 
-            var jsonData = File.ReadAllText(usersJson);
+            string jsonData = File.ReadAllText(usersJson);
 
             return JsonSerializer.Deserialize<List<Dictionary<string, string>>>(jsonData);
         }

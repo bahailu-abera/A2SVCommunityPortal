@@ -1,13 +1,41 @@
+using System;
+using System.Collections.Generic;
+using System.Runtime.Serialization;
 using Microsoft.AspNetCore.Identity;
 
-namespace Application.Common.Exceptions;
-
-public class IdentityException : ApplicationException
+namespace Application.Common.Exceptions
 {
-    public List<IdentityError> Errors { get; }
-
-    public IdentityException(string message, List<IdentityError> errors) : base(message)
+    [Serializable]
+    public class IdentityException : Exception
     {
-        Errors = errors;
+        public List<IdentityError> Errors { get; }
+        private const string DefaultMessage = "Identity Exception";
+
+        public IdentityException(List<IdentityError> errors) : base(DefaultMessage)
+        {
+            Errors = errors;
+        }
+
+        public IdentityException(string message, List<IdentityError> errors) : base(message)
+        {
+            Errors = errors;
+        }
+
+        public IdentityException(string message, List<IdentityError> errors, Exception innerException) : base(message, innerException)
+        {
+            Errors = errors;
+        }
+
+        protected IdentityException(SerializationInfo info, StreamingContext context) : base(info, context)
+        {
+            Errors = (List<IdentityError>)info.GetValue(nameof(Errors), typeof(List<IdentityError>));
+        }
+
+        public override void GetObjectData(SerializationInfo info, StreamingContext context)
+        {
+            base.GetObjectData(info, context);
+
+            info.AddValue(nameof(Errors), Errors, typeof(List<IdentityError>));
+        }
     }
 }

@@ -2,6 +2,7 @@
 using ApplicationUnitTest.Mocks;
 using Moq;
 
+
 namespace Application.UnitTest.Mocks
 {
     public static class MockUnitOfWork
@@ -64,6 +65,5 @@ namespace Application.UnitTest.Mocks
 
             return mockUow;
         }
-
     }
 }

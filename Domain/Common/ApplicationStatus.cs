@@ -6,6 +6,5 @@ namespace Domain.Common
         Approved,
         Rejected,
         WaiteListed
-
     }
 }

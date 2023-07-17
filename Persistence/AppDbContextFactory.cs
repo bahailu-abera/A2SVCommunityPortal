@@ -14,7 +14,7 @@ namespace Persistence
                 .Build();
 
             var builder = new DbContextOptionsBuilder<AppDbContext>();
-            var connectionString = configuration.GetConnectionString("AppConnectionString");
+            string connectionString = configuration.GetConnectionString("AppConnectionString");
             builder.UseNpgsql(connectionString);
 
             return new AppDbContext(builder.Options);
