@@ -1,6 +1,6 @@
 ﻿using Application.Common;
 using Application.Features.ApplicationEntity.Dto;
-using Application.Features.Blogs.Dto;
+using Application.Features.Announcements.Dto;
 using Application.Features.Contests.Dto;
 using Application.Features.Divisions.Dto;
 using Application.Features.Group.Dto;
@@ -194,11 +194,11 @@ namespace Application.Profiles
             #endregion
 
  
-            #region Blog mapping 
+            #region Announcement mapping 
 
-            CreateMap<Blog, BlogDto>().ReverseMap();
-            CreateMap<Blog, UpdateBlogDto>().ReverseMap();
-            CreateMap<Blog, CreateBlogDto>().ReverseMap();
+            CreateMap<Announcement, AnnouncementDto>().ReverseMap();
+            CreateMap<Announcement, UpdateAnnouncementDto>().ReverseMap();
+            CreateMap<Announcement, CreateAnnouncementDto>().ReverseMap();
 
             #endregion blog
         }

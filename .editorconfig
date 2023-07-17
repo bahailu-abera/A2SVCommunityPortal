@@ -1,18 +1,83 @@
-# Top-most EditorConfig file
-root = true
-
-# C# files
 [*.cs]
+root = true
 
 # Indentation style
 indent_style = space
 indent_size = 4
+csharp_style_var_for_built_in_types=false:warning
+csharp_style_var_when_type_is_apparent=true:warning
+csharp_style_var_elsewhere=true:warning
+csharp_new_line_before_open_brace = all
+csharp_new_line_before_else = true
+csharp_new_line_before_catch = true
+csharp_new_line_before_finally = true
+csharp_new_line_before_members_in_object_initializers = true
+csharp_new_line_before_members_in_anonymous_types = true
+csharp_new_line_between_query_expression_clauses = true
+csharp_indent_case_contents = true
+csharp_indent_switch_labels = true
+csharp_indent_block_contents = true
 
-# Insert space inside parentheses
-space_in_parentheses = true
+##
+## StyleCop.Analyzers
+##
 
-# Specify line endings
-end_of_line = lf
+# All files must end with a newline character.
+dotnet_diagnostic.SA1013.severity = error
 
-# Organize usings
+# Trailing whitespace at the end of a line is not allowed.
+dotnet_diagnostic.SA1028.severity = error
+
+
+# All objects must be within the namespace within curl brace
+dotnet_style_qualification_for_field = false:error
+dotnet_style_qualification_for_property = false:error
+dotnet_style_qualification_for_method = false:error
+
+# All curl braces should start in new line
+csharp_prefer_braces_at_newline = true:error
+csharp_prefer_simple_using_statement = true:error
+
+# Only one statement per line
+csharp_new_line_before_open_brace = all
+csharp_new_line_before_catch = true:error
+csharp_new_line_before_else = true:error
+csharp_new_line_before_finally = true:error
+
+# Line length should be max of 100
+dotnet_diagnostic.CA1201.severity = warning
+dotnet_code_quality.block_structure.max_length = 100:error
+
+# No trailing new line and trailing new space
+csharp_new_line_before_members_in_object_initializers = false:error
+csharp_preserve_single_line_blocks = false:error
+csharp_preserve_single_line_statements = false:error
+csharp_indent_case_contents = true:error
+
+# The new lines between any statement should be less than 2 line
+dotnet_diagnostic.SA1513.severity = warning
+dotnet_style_allow_multiple_blank_lines = false:error
+
+# For methods within a class there should be one line gap
+csharp_new_line_before_members = true:error
+
+# For methods, classes, and structs the should be two line gap
+csharp_new_lines_between_classes = 2:error
+csharp_new_lines_between_methods = 2:error
+csharp_new_lines_between_type_members = 2:error
+
+# The file must end with new line
+end_of_line = crlf
+
+# Variable and function parameter should be like helloWorld
+dotnet_naming_style.camel_case.capitalization = camel_case:error
+dotnet_naming_rule.camel_case_parameters_and_locals.symbols = local_variables,parameters:error
+dotnet_naming_rule.camel_case_parameters_and_locals.style = camel_case:error
+
+# Class, enum and struct name should be like HelloWorld
+dotnet_naming_style.pascal_case.capitalization = pascal_case:error
+dotnet_naming_rule.pascal_case_types.symbols = types:error
+dotnet_naming_rule.pascal_case_types.style = pascal_case:error
 dotnet_sort_system_directives_first = true
+dotnet_separate_import_directive_groups = true
+dotnet_separate_import_directive_groups = true

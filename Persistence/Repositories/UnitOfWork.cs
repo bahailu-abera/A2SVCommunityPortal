@@ -3,6 +3,7 @@ using Domain;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.Extensions.DependencyInjection;
 
+
 namespace Persistence.Repositories
 {
     public class UnitOfWork : IUnitOfWork
@@ -17,7 +18,7 @@ namespace Persistence.Repositories
         private ISubmissionRepository _submissionRepository;
         private IStepRepository _stepRepository;
         private ISubStepRepository _subStepRepository;
-        
+
         private IApplicationRepository _applicationRepository;
         private IQuestionRepository _questionRepository;
         private IStandingRepository _standingRepository;
@@ -27,7 +28,7 @@ namespace Persistence.Repositories
         private IFileRepository _fileRepository;
         private UserManager<AppUser> _userManager;
         private readonly IServiceProvider _services;
-        private IBlogRepository _blogRepository;
+        private IAnnouncementRepository _blogRepository;
 
         public UnitOfWork(AppDbContext dbContext,IServiceProvider services)
         {
@@ -39,38 +40,39 @@ namespace Persistence.Repositories
         {
             get
             {
-                if (_contestRepositry == null)
-                    _contestRepositry = new ContestRepository(_dbContext);
-                return _contestRepositry;
+                return _contestRepositry ??= new ContestRepository(_dbContext);
             }
         }
 
         public IUserProfileRepository UserProfileRepository
         {
-            get { return _userProfileRepository ??= new UserProfileRepository(_dbContext); }
+            get
+            {
+                return _userProfileRepository ??= new UserProfileRepository(_dbContext);
+            }
         }
 
         public IApplicationRepository ApplicationRepo
         {
-            get { return _applicationRepository ??= new ApplicationRepository(_dbContext); }
+            get
+            {
+                return _applicationRepository ??= new ApplicationRepository(_dbContext);
+            }
         }
+
         public IWaitlistRepository WaitlistRepo
         {
             get
             {
-                if (_waitlistRepository == null)
-                    _waitlistRepository = new WaitlistRepository(_dbContext);
-                return _waitlistRepository;
+               return  _waitlistRepository ??= new WaitlistRepository(_dbContext);
             }
         }
+
         public INotificationRepository NotificationRepo
         {
             get
             {
-                if (_notificationRepository == null)
-                    _notificationRepository = new NotificationRepository(_dbContext);
-
-                return _notificationRepository;
+                return _notificationRepository ??= new NotificationRepository(_dbContext);
             }
         }
 
@@ -78,32 +80,24 @@ namespace Persistence.Repositories
         {
             get
             {
-                if (_groupRepository == null)
-                    _groupRepository = new GroupRepository(_dbContext);
+                return _groupRepository ??= new GroupRepository(_dbContext);
 
-                return _groupRepository;
             }
         }
+
         public IQuestionRepository QuestionsRepo
         {
             get
             {
-                if (_questionRepository == null)
-                    _questionRepository = new QuestionRepository(_dbContext);
-
-                return _questionRepository;
+               return  _questionRepository ??= new QuestionRepository(_dbContext);
             }
         }
-
 
         public IStandingRepository StandingsRepo
         {
             get
             {
-                if (_standingRepository == null)
-                    _standingRepository = new StandingRepository(_dbContext);
-
-                return _standingRepository;
+                return _standingRepository ??= new StandingRepository(_dbContext);
             }
         }
 
@@ -111,31 +105,23 @@ namespace Persistence.Repositories
         {
             get
             {
-                if (_divisionRepository == null)
-                    _divisionRepository = new DivisionRepository(_dbContext);
-
-                return _divisionRepository;
+                return _divisionRepository ??= new DivisionRepository(_dbContext);
             }
         }
-
 
         public ISubmissionRepository SubmissionRepo
         {
             get
             {
-                if (_submissionRepository is null)
-                    _submissionRepository = new SubmissionRepository(_dbContext);
-                return _submissionRepository;
+                return _submissionRepository ??= new SubmissionRepository(_dbContext);
             }
         }
+
         public IStepRepository StepRepo
         {
             get
             {
-                if (_stepRepository == null)
-                    _stepRepository = new StepRepository(_dbContext);
-
-                return _stepRepository;
+                return _stepRepository ??= new StepRepository(_dbContext);
             }
         }
 
@@ -143,19 +129,14 @@ namespace Persistence.Repositories
         {
             get
             {
-                if (_subStepRepository == null)
-                    _subStepRepository = new SubStepRepository(_dbContext);
-
-                return _subStepRepository;
+                return _subStepRepository ??= new SubStepRepository(_dbContext);
             }
         }
-    
+
         public IFileRepository FileRepository {
             get
             {
-                if (_fileRepository == null)
-                    _fileRepository = new FileRepository(_dbContext);
-                return _fileRepository;
+                return _fileRepository ??= new FileRepository(_dbContext);
             }
         }
 
@@ -163,50 +144,46 @@ namespace Persistence.Repositories
         {
             get
             {
-                if (_resourceRepository == null)
-                    _resourceRepository = new ResourceRepository(_dbContext);
-
-                return _resourceRepository;
+                return _resourceRepository ??= new ResourceRepository(_dbContext);
             }
         }
+
         public IResourceTopicRepository ResourceTopicRepository
         {
             get
             {
-                if (_resourceTopicRepository == null)
-                    _resourceTopicRepository = new ResourceTopicRepository(_dbContext);
-
-                return _resourceTopicRepository;
+                return _resourceTopicRepository ??= new ResourceTopicRepository(_dbContext);
              }
-            
         }
 
         public UserManager<AppUser> UserManager
         {
             get
             {
-                if (_userManager == null)
-                    _userManager = _services.GetService<UserManager<AppUser>>();
-                return _userManager;
-
+                return _userManager ??= _services.GetService<UserManager<AppUser>>();
             }
         }
 
-
-        public IBlogRepository BlogRepo
+        public IAnnouncementRepository AnnouncementRepo
         {
             get
             {
-                if (_blogRepository == null)
-                    _blogRepository = new BlogRepository(_dbContext);
-
-                return _blogRepository;
+                return _blogRepository ??= new AnnouncementRepository(_dbContext);
             }
         }
+
         public void Dispose()
         {
-            _dbContext.Dispose();
+            Dispose(true);
             GC.SuppressFinalize(this);
+        }
+
+        protected virtual void Dispose(bool disposing)
+        {
+            if (disposing)
+            {
+                _dbContext.Dispose();
+            }
         }
 
         public async Task<int> SaveAsync()

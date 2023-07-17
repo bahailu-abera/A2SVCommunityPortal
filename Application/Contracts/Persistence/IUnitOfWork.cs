@@ -3,7 +3,7 @@ using Microsoft.AspNetCore.Identity;
 
 namespace Application.Contracts.Persistence
 {
-    public interface IUnitOfWork
+    public interface IUnitOfWork : IDisposable
     {
         IContestRepository ContestsRepo { get; }
         IUserProfileRepository UserProfileRepository { get; }
@@ -21,8 +21,7 @@ namespace Application.Contracts.Persistence
         IResourceTopicRepository ResourceTopicRepository { get; }
         IFileRepository FileRepository { get; }
         UserManager<AppUser> UserManager { get; }
-        IBlogRepository BlogRepo { get; }
+        IAnnouncementRepository AnnouncementRepo { get; }
         Task<int> SaveAsync();
-        void Dispose();
     }
 }

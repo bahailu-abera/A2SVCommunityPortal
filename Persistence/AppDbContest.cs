@@ -3,6 +3,7 @@ using Domain.Common;
 using Microsoft.AspNetCore.Identity.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore;
 
+
 namespace Persistence
 {
     public class AppDbContext : IdentityDbContext<AppUser>
@@ -13,11 +14,11 @@ namespace Persistence
             AppContext.SetSwitch("Npgsql.DisableDateTimeInfinityConversions", true);
         }
 
-        protected override void OnModelCreating(ModelBuilder modelBuilder)
+        protected override void OnModelCreating(ModelBuilder builder)
         {
-            base.OnModelCreating(modelBuilder);
+            base.OnModelCreating(builder);
 
-            modelBuilder.ApplyConfigurationsFromAssembly(typeof(AppDbContext).Assembly);
+            builder.ApplyConfigurationsFromAssembly(typeof(AppDbContext).Assembly);
         }
 
         public override Task<int> SaveChangesAsync(CancellationToken cancellationToken = default)
@@ -25,6 +26,7 @@ namespace Persistence
             foreach (var entry in ChangeTracker.Entries<BaseEntity>())
             {
                 entry.Entity.LastModifiedDate = DateTime.Now;
+
                 if (entry.State == EntityState.Added)
                 {
                     entry.Entity.DateCreated = DateTime.Now;
@@ -43,16 +45,12 @@ namespace Persistence
         public DbSet<Group> Groups => Set<Group>();
         public DbSet<Question> Questions => Set<Question>();
         public DbSet<Standing> Standings => Set<Standing>();
-       
-
         public DbSet<Step> Steps => Set<Step>();
-
         public DbSet<SubStep> SubSteps => Set<SubStep>();
         public DbSet<Submission> Submissions => Set<Submission>();
         public DbSet<Division> Divisions => Set<Division>();
-
         public DbSet<Resource> Resources => Set<Resource>();
         public DbSet<ResourceTopic> ResourceTopics => Set<ResourceTopic>();
-        public DbSet<Blog> Blogs => Set<Blog>();
+        public DbSet<Announcement> Announcements => Set<Announcement>();
     }
 }

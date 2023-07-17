@@ -5,6 +5,7 @@ using Microsoft.OpenApi.Models;
 using Persistence;
 using WebApi.Middlewares;
 
+
 var builder = WebApplication.CreateBuilder(args);
 
 builder.Configuration.AddEnvironmentVariables("A2SV_PORTAL_");
@@ -32,9 +33,7 @@ builder.Services.AddAuthorization(options =>
 });
 
 builder.Services.AddControllers();
-// Learn more about configuring Swagger/OpenAPI at https://aka.ms/aspnetcore/swashbuckle
 builder.Services.AddEndpointsApiExplorer();
-// configure swagger for jwt auth
 var securityScheme = new OpenApiSecurityScheme()
 {
     Name = "Authorization",
@@ -56,7 +55,7 @@ var securityReq = new OpenApiSecurityRequirement()
                 Id = "Bearer"
             }
         },
-        new string[] { }
+        Array.Empty<string>()
     }
 };
 
@@ -69,15 +68,7 @@ builder.Services.AddSwaggerGen(o =>
 var app = builder.Build();
 
 
-
-// if (app.Environment.IsDevelopment())
-// {
-    app.UseSwagger();
-    app.UseSwaggerUI();
-// }
-
 app.UseStaticFiles();
-// Configure the HTTP request pipeline.
 app.UseMiddleware<ExceptionHandler>();
 
 app.UseHttpsRedirection();

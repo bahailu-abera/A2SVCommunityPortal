@@ -1,14 +1,19 @@
 using System.Text.Json;
 
-namespace Persistence.Seed;
 
-public static class SeedUtil
+namespace Persistence.Seed
 {
-    public static List<Dictionary<string, string>> GetUsers()
+    public static class SeedUtil
     {
-        var dbContextDirectory = Path.GetDirectoryName(System.Reflection.Assembly.GetExecutingAssembly().Location);
-        var usersJson = Path.GetFullPath(Path.Combine(dbContextDirectory!, @"../../../Seed/users.json"));
-        var jsonData = File.ReadAllText(usersJson);
-        return JsonSerializer.Deserialize<List<Dictionary<string, string>>>(jsonData);
+        public static List<Dictionary<string, string>> GetUsers()
+        {
+            var dbContextDirectory = Path.GetDirectoryName(System.Reflection.Assembly.GetExecutingAssembly().Location);
+
+            var usersJson = Path.GetFullPath(Path.Combine(dbContextDirectory!, @"../../../Seed/users.json"));
+
+            var jsonData = File.ReadAllText(usersJson);
+
+            return JsonSerializer.Deserialize<List<Dictionary<string, string>>>(jsonData);
+        }
     }
 }

@@ -6,6 +6,7 @@ using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
 using Persistence.Repositories;
 
+
 namespace Persistence
 {
     public static class PersistenceServicesRegistration
@@ -15,10 +16,14 @@ namespace Persistence
         {
             services.AddDbContext<AppDbContext>(opt =>
                 opt.UseNpgsql(configuration.GetConnectionString("AppConnectionString")));
+
             services.AddScoped<IUnitOfWork, UnitOfWork>();
+
             services.AddIdentity<AppUser, IdentityRole>()
                 .AddEntityFrameworkStores<AppDbContext>().AddDefaultTokenProviders();
+
             services.AddScoped<IUserProfileRepository, UserProfileRepository>();
+
             return services;
         }
     }
