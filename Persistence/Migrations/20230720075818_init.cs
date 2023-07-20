@@ -9,7 +9,7 @@ using Npgsql.EntityFrameworkCore.PostgreSQL.Metadata;
 namespace Persistence.Migrations
 {
     /// <inheritdoc />
-    public partial class initial : Migration
+    public partial class init : Migration
     {
         /// <inheritdoc />
         protected override void Up(MigrationBuilder migrationBuilder)
@@ -545,7 +545,7 @@ namespace Persistence.Migrations
             migrationBuilder.InsertData(
                 table: "AspNetUsers",
                 columns: new[] { "Id", "AccessFailedCount", "ConcurrencyStamp", "Email", "EmailConfirmed", "LockoutEnabled", "LockoutEnd", "NormalizedEmail", "NormalizedUserName", "PasswordHash", "PhoneNumber", "PhoneNumberConfirmed", "SecurityStamp", "TwoFactorEnabled", "UserName" },
-                values: new object[] { "e6c52d57-24b6-4524-be10-eb7bce4d3217", 0, "89c408ca-b221-497f-a2b2-1ab820fd572b", "admin@localhost.com", true, false, null, "ADMIN@LOCALHOST.COM", "ADMIN@LOCALHOST.COM", "AQAAAAIAAYagAAAAEEP7Jpbi9s7FeRsl/WOlna4l4bDyvRwOpEaPYW4MrT68DhctyPjDMC8udjEQU1B28Q==", null, false, "4acd543a-0d2d-44f2-a6d9-244920c7665d", false, "admin@localhost.com" });
+                values: new object[] { "e6c52d57-24b6-4524-be10-eb7bce4d3217", 0, "9afcbdde-a2e6-476b-94d5-66fdef265ed2", "admin@localhost.com", true, false, null, "ADMIN@LOCALHOST.COM", "ADMIN@LOCALHOST.COM", "AQAAAAIAAYagAAAAEGEzYfbF0rmgGlnXr0Ao0WlKfLjY6v2S3nqXukewtPpjp09dzMC7h13hm1nraMK5JA==", null, false, "c87240c6-36d2-4b69-b1b5-5934e6af02db", false, "admin@localhost.com" });
 
             migrationBuilder.InsertData(
                 table: "Contests",

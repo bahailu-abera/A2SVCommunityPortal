@@ -90,15 +90,15 @@ namespace Persistence.Migrations
                         {
                             Id = "e6c52d57-24b6-4524-be10-eb7bce4d3217",
                             AccessFailedCount = 0,
-                            ConcurrencyStamp = "89c408ca-b221-497f-a2b2-1ab820fd572b",
+                            ConcurrencyStamp = "9afcbdde-a2e6-476b-94d5-66fdef265ed2",
                             Email = "admin@localhost.com",
                             EmailConfirmed = true,
                             LockoutEnabled = false,
                             NormalizedEmail = "ADMIN@LOCALHOST.COM",
                             NormalizedUserName = "ADMIN@LOCALHOST.COM",
-                            PasswordHash = "AQAAAAIAAYagAAAAEEP7Jpbi9s7FeRsl/WOlna4l4bDyvRwOpEaPYW4MrT68DhctyPjDMC8udjEQU1B28Q==",
+                            PasswordHash = "AQAAAAIAAYagAAAAEGEzYfbF0rmgGlnXr0Ao0WlKfLjY6v2S3nqXukewtPpjp09dzMC7h13hm1nraMK5JA==",
                             PhoneNumberConfirmed = false,
-                            SecurityStamp = "4acd543a-0d2d-44f2-a6d9-244920c7665d",
+                            SecurityStamp = "c87240c6-36d2-4b69-b1b5-5934e6af02db",
                             TwoFactorEnabled = false,
                             UserName = "admin@localhost.com"
                         });

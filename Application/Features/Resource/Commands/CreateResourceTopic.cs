@@ -1,14 +1,19 @@
-﻿
-using MediatR;
-using Application.Features.Resource.CQRS.Commands;
-using Application.Common;
-using AutoMapper;
+﻿using Application.Common;
 using Application.Contracts.Persistence;
-using Domain;
+using Application.Features.Resource.DTOs;
 using Application.Features.Resource.DTOs.Validation;
+using AutoMapper;
+using Domain;
+using MediatR;
 
-namespace Application.Features.Resource.CQRS.Handllers
+namespace Application.Features.Resource.Commands
 {
+    public class CreateResourceTopic : IRequest<CommonResponse<long>>
+    {
+        public CreateTopicDto ResourceTopic { get; set; }
+    }
+
+
     public class CreateTopicHandler : IRequestHandler<CreateResourceTopic, CommonResponse<long>>
     {
         private readonly IMapper _mapper;
@@ -19,7 +24,7 @@ namespace Application.Features.Resource.CQRS.Handllers
             _mapper = mapper;
             _unitOfWork = unitOfWork;
         }
-        
+
         public async Task<CommonResponse<long>> Handle(CreateResourceTopic request, CancellationToken cancellationToken)
         {
             var validator = new CreateResourceTopicValidator();

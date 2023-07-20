@@ -1,14 +1,18 @@
-﻿
 using Application.Common;
 using Application.Contracts.Persistence;
-using Application.Features.Resource.CQRS.Commands;
+using Application.Features.Resource.DTOs;
 using Application.Features.Resource.DTOs.Validation;
 using AutoMapper;
 using MediatR;
 
-namespace Application.Features.Resource.CQRS.Handllers
+namespace Application.Features.Resource.Commands
 {
-    public class CreateResourceHandler:  IRequestHandler<CreateResource, CommonResponse<long>>
+    public class CreateResource : IRequest<CommonResponse<long>>
+    {
+        public CreateResourceDto Resource { get; set; }
+    }
+
+    public class CreateResourceHandler : IRequestHandler<CreateResource, CommonResponse<long>>
     {
         private readonly IMapper _mapper;
         private readonly IUnitOfWork _unitOfWork;

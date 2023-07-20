@@ -1,13 +1,17 @@
 using Application.Common;
 using Application.Contracts.Persistence;
-using Application.Features.Resource.CQRS.Commands;
 using Application.Features.Resource.DTOs;
 using Application.Features.Resource.DTOs.Validation;
 using AutoMapper;
 using MediatR;
 
-namespace Application.Features.Resource.CQRS.Handlers
+namespace Application.Features.Resource.Commands
 {
+    public class UpdateResource : IRequest<CommonResponse<Unit>>
+    {
+        public UpdateResourceDto UpdateResourceDto { get; set; }
+    }
+    
     public class UpdateResourceHandler : IRequestHandler<UpdateResource, CommonResponse<Unit>>
     {
         private readonly IUnitOfWork _unitOfWork;

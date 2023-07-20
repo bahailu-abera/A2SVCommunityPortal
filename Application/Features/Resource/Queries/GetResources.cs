@@ -1,13 +1,16 @@
-﻿using Application.Common;
+using Application.Common;
 using Application.Contracts.Persistence;
-using Application.Features.Group.Dto;
-using Application.Features.Resource.CQRS.Queries;
 using Application.Features.Resource.DTOs;
 using AutoMapper;
 using MediatR;
 
-namespace Application.Features.Resource.CQRS
+namespace Application.Features.Resource.Queries
 {
+    public class GetResources : IRequest<CommonResponse<List<ResourceTopicsDto>>>
+    {
+        
+    }
+    
     public class GetResourceTopicsHandler : IRequestHandler<GetResources, CommonResponse<List<ResourceTopicsDto>>>
     {
         private readonly IUnitOfWork _unitOfWork;

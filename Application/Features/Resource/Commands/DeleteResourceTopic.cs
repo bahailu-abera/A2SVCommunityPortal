@@ -1,11 +1,14 @@
 using Application.Common;
 using Application.Contracts.Persistence;
-using Application.Features.Resource.CQRS.Commands;
 using AutoMapper;
 using MediatR;
 
-namespace Application.Features.Resource.CQRS.Handlers
+namespace Application.Features.Resource.Commands
 {
+    public class DeleteResourceTopic : IRequest<CommonResponse<long>>
+    {
+        public long Id { get; set; }
+    }
     public class DeleteResourceTopicHandler : IRequestHandler<DeleteResourceTopic, CommonResponse<long>>
     {
         private readonly IUnitOfWork _unitOfWork;

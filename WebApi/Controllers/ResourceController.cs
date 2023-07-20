@@ -1,5 +1,5 @@
-﻿using Application.Features.Resource.CQRS.Commands;
-using Application.Features.Resource.CQRS.Queries;
+﻿using Application.Features.Resource.Commands;
+using Application.Features.Resource.Queries;
 using Application.Features.Resource.DTOs;
 using Application.Features.Standings.Command;
 using Application.Features.Standings.Dto;
@@ -12,7 +12,7 @@ namespace WebApi.Controllers
     public class ResourceController : BaseApiController
     {
         [HttpGet] 
-        [Authorize]
+        // [Authorize]
         public async Task<IActionResult> GetResources()
         {
             return HandleResult(await Mediator.Send(new GetResources()));
