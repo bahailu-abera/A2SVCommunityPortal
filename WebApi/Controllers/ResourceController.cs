@@ -12,7 +12,7 @@ namespace WebApi.Controllers
     public class ResourceController : BaseApiController
     {
         [HttpGet] 
-        // [Authorize]
+        [Authorize]
         public async Task<IActionResult> GetResources()
         {
             return HandleResult(await Mediator.Send(new GetResources()));
