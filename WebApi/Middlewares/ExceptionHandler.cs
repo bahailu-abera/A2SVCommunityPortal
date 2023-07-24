@@ -1,7 +1,9 @@
 ﻿using System.Net;
 using System.Text.Json;
+
 using Application.Common;
 using Application.Common.Exceptions;
+
 using MediatR;
 
 
@@ -12,13 +14,16 @@ namespace WebApi.Middlewares
         public readonly RequestDelegate _next;
         public readonly IHostEnvironment _env;
         public readonly ILogger<ExceptionHandler> _logger;
-        private const string errorMessageTemplate = "An error occurred: {ex.Message}. Exception type: {ex.GetType}";
+        private const string errorMessageTemplate = "An error occurred: \
+            {ex.Message}. Exception type: {ex.GetType}";
 
-        public static JsonSerializerOptions Options { get; set; } = new JsonSerializerOptions { PropertyNamingPolicy = JsonNamingPolicy.CamelCase };
+        public static JsonSerializerOptions Options { get; set; } =
+            new JsonSerializerOptions { PropertyNamingPolicy = JsonNamingPolicy.CamelCase };
 
         private CommonResponse<Unit> Response { get; set; }
 
-        public ExceptionHandler(RequestDelegate next, ILogger<ExceptionHandler> logger, IHostEnvironment env)
+        public ExceptionHandler(RequestDelegate next,
+                                ILogger<ExceptionHandler> logger, IHostEnvironment env)
         {
             _env = env;
             _next = next;

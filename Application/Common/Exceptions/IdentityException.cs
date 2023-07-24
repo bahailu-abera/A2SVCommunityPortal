@@ -1,7 +1,9 @@
 using System;
 using System.Collections.Generic;
 using System.Runtime.Serialization;
+
 using Microsoft.AspNetCore.Identity;
+
 
 namespace Application.Common.Exceptions
 {

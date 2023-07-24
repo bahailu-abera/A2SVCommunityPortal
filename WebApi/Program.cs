@@ -1,9 +1,14 @@
 using Application;
+
 using Infrastructure;
+
 using Microsoft.AspNetCore.Identity;
 using Microsoft.OpenApi.Models;
+
 using Persistence;
+
 using WebApi.Middlewares;
+
 
 var builder = WebApplication.CreateBuilder(args);
 
