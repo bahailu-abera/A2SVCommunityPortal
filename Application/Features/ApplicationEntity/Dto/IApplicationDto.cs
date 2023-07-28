@@ -1,4 +1,4 @@
-namespace Application.Features.ApplicationEntity.Dto
+namespace Application.Features.ApplicationEntities.Dto
 {
     public interface IApplicationDto
     {

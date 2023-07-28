@@ -1,6 +1,7 @@
-
 using Application.Contracts.Persistence;
+
 using Domain;
+
 using Moq;
 
 namespace Application.UnitTest.Mocks
@@ -27,7 +28,8 @@ namespace Application.UnitTest.Mocks
                     Id = 2,
                     MainStepId = 2,
                     SubStepName = "Solve 3 problems",
-                    Description = "Solve 3 problems on our platform. You can solve any problem you want.",
+                    Description =
+                        "Solve 3 problems on our platform. You can solve any problem you want.",
                     Order = 1,
                     ConstraintSpecification = "true"
                 },
@@ -72,35 +74,55 @@ namespace Application.UnitTest.Mocks
 
             mockRepo.Setup(r => r.GetAllAsync()).ReturnsAsync(subSteps);
 
-            mockRepo.Setup(r => r.GetByIdAsync(It.IsAny<long>())).ReturnsAsync((long id) =>
-            {
-                return subSteps.FirstOrDefault((s) => s.Id == id);
-            });
+            mockRepo
+                .Setup(r => r.GetByIdAsync(It.IsAny<long>()))
+                .ReturnsAsync(
+                    (long id) =>
+                    {
+                        return subSteps.FirstOrDefault((s) => s.Id == id);
+                    }
+                );
 
-            mockRepo.Setup(r => r.AddAsync(It.IsAny<SubStep>())).ReturnsAsync((SubStep task) =>
-            {
-                task.Id = subSteps.Count + 1;
-                subSteps.Add(task);
+            mockRepo
+                .Setup(r => r.AddAsync(It.IsAny<SubStep>()))
+                .ReturnsAsync(
+                    (SubStep task) =>
+                    {
+                        task.Id = subSteps.Count + 1;
+                        subSteps.Add(task);
 
-                return task;
-            });
+                        return task;
+                    }
+                );
 
-            mockRepo.Setup(r => r.UpdateAsync(It.IsAny<SubStep>())).Callback((SubStep task) =>
-            {
-                var newTasks = subSteps.Where((r) => r.Id != task.Id);
-                subSteps = newTasks.ToList();
-                subSteps.Add(task);
-            });
+            mockRepo
+                .Setup(r => r.UpdateAsync(It.IsAny<SubStep>()))
+                .Callback(
+                    (SubStep task) =>
+                    {
+                        var newTasks = subSteps.Where((r) => r.Id != task.Id);
+                        subSteps = newTasks.ToList();
+                        subSteps.Add(task);
+                    }
+                );
 
-            mockRepo.Setup(r => r.DeleteAsync(It.IsAny<SubStep>())).Callback((SubStep task) =>
-            {
-                subSteps.Remove(task);
-            });
+            mockRepo
+                .Setup(r => r.DeleteAsync(It.IsAny<SubStep>()))
+                .Callback(
+                    (SubStep task) =>
+                    {
+                        subSteps.Remove(task);
+                    }
+                );
 
-            mockRepo.Setup(r => r.Exists(It.IsAny<long>())).ReturnsAsync((long Id) =>
-            {
-                return subSteps.FirstOrDefault((r) => r.Id == Id) != null;
-            });
+            mockRepo
+                .Setup(r => r.Exists(It.IsAny<long>()))
+                .ReturnsAsync(
+                    (long Id) =>
+                    {
+                        return subSteps.FirstOrDefault((r) => r.Id == Id) != null;
+                    }
+                );
 
             return mockRepo;
         }

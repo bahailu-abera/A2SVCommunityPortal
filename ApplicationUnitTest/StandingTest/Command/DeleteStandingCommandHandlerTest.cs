@@ -1,13 +1,15 @@
-
-
 using Application.Common;
 using Application.Contracts.Persistence;
 using Application.Features.Standings.Command;
 using Application.Profiles;
 using Application.UnitTest.Mocks;
+
 using AutoMapper;
+
 using MediatR;
+
 using Moq;
+
 using Shouldly;
 
 namespace ApplicationUnitTest.StandingTest.Command
@@ -34,25 +36,29 @@ namespace ApplicationUnitTest.StandingTest.Command
         }
 
         [Fact]
-
         public async Task DeleteStanding()
         {
-            var result = await _handler.Handle(new DeleteStandingCommand() { Id = _id }, CancellationToken.None);
+            var result = await _handler.Handle(
+                new DeleteStandingCommand() { Id = _id },
+                CancellationToken.None
+            );
             result.ShouldBeOfType<CommonResponse<Unit>>();
 
-            var standings = await _mockUnitOfWork.Object.StandingsRepo.GetAllAsync();
+            var standings = await _mockUnitOfWork.Object.StandingsRepository.GetAllAsync();
             standings.Count().ShouldBe(1);
         }
 
         [Fact]
-
         public async Task Delete_Standing_Doesnt_Exist()
         {
             _id = 0;
-            var result = await _handler.Handle(new DeleteStandingCommand() { Id = _id }, CancellationToken.None);
+            var result = await _handler.Handle(
+                new DeleteStandingCommand() { Id = _id },
+                CancellationToken.None
+            );
             result.ShouldBe(null);
 
-            var standings = await _mockUnitOfWork.Object.StandingsRepo.GetAllAsync();
+            var standings = await _mockUnitOfWork.Object.StandingsRepository.GetAllAsync();
             standings.Count().ShouldBe(2);
         }
     }

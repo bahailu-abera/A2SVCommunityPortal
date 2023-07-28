@@ -1,10 +1,12 @@
 using Application.Common;
+
 using Microsoft.AspNetCore.Http;
 
-namespace Application.Contracts.Infrastructure;
-
-public interface IFileUploader
+namespace Application.Contracts.Infrastructure
 {
-    public Task<UploadedFileInfo> Upload(IFormFile file);
-    public Task<bool> Delete(string publicId);
+    public interface IFileUploader
+    {
+        public Task<UploadedFileDto> UploadAsync(IFormFile file);
+        public Task<bool> DeleteAsync(string publicId);
+    }
 }

@@ -1,6 +1,4 @@
-﻿using Application.Features.Groups.Dto.Validators;
-using FluentValidation;
-
+﻿using FluentValidation;
 
 namespace Application.Features.Divisions.Dto.Validators
 {
@@ -8,7 +6,7 @@ namespace Application.Features.Divisions.Dto.Validators
     {
         public UpdateDivisionDtoValidator()
         {
-            Include(new IDivisionDtoValidator());
+            Include(new DivisionDtoValidator());
 
             RuleFor(p => p.Id).NotNull().WithMessage("{PropertyName} is required");
         }

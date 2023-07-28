@@ -2,24 +2,24 @@
 using Application.Contracts.Persistence;
 using Application.Features.Group.Command;
 using Application.Features.Group.Dto;
-using Application.Features.Groups.Dto;
 using Application.Profiles;
 using Application.UnitTest.Mocks;
+
 using AutoMapper;
+
 using Moq;
+
 using Shouldly;
 
 namespace ApplicationUnitTest.GroupTest.Command
 {
     public class CreateGroupCommandHandlerTest
     {
-
         private readonly IMapper _mapper;
         private readonly Mock<IUnitOfWork> _mockUnitOfWork;
 
-        private readonly CreateGroupDto _GroupDto;
+        private readonly CreateGroupDto _groupDto;
         private readonly CreateGroupCommandHandler _handler;
-
 
         public CreateGroupCommandHandlerTest()
         {
@@ -32,42 +32,40 @@ namespace ApplicationUnitTest.GroupTest.Command
 
             _mapper = mapperConfig.CreateMapper();
 
-
-            _GroupDto = new CreateGroupDto
+            _groupDto = new CreateGroupDto
             {
                 Name = "Group 3",
                 // Members = new List<long>()
             };
 
             _handler = new CreateGroupCommandHandler(_mockUnitOfWork.Object, _mapper);
-
         }
-
 
         [Fact]
         public async Task CreateGroup()
         {
-            var result = await _handler.Handle(new CreateGroupCommand() { Group = _GroupDto }, CancellationToken.None);
+            var result = await _handler.Handle(
+                new CreateGroupCommand() { Group = _groupDto },
+                CancellationToken.None
+            );
             result.ShouldBeOfType<CommonResponse<long>>();
 
-            var Groups = await _mockUnitOfWork.Object.GroupRepo.GetAllAsync();
+            var Groups = await _mockUnitOfWork.Object.GroupRepository.GetAllAsync();
             Groups.Count().ShouldBe(3);
         }
 
         [Fact]
         public async Task InvalidGroup_Added()
         {
-            _GroupDto.Name = null;
-            await _handler.Handle(new CreateGroupCommand() { Group = _GroupDto }, CancellationToken.None);
+            _groupDto.Name = null;
+            await _handler.Handle(
+                new CreateGroupCommand() { Group = _groupDto },
+                CancellationToken.None
+            );
 
-            var tasks = await _mockUnitOfWork.Object.GroupRepo.GetAllAsync();
+            var tasks = await _mockUnitOfWork.Object.GroupRepository.GetAllAsync();
 
             tasks.Count().ShouldBe(2);
-
         }
     }
 }
-
-
-
-

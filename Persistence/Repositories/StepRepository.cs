@@ -1,5 +1,7 @@
 using Application.Contracts.Persistence;
+
 using Domain;
+
 using Microsoft.EntityFrameworkCore;
 
 namespace Persistence.Repositories
@@ -8,16 +10,15 @@ namespace Persistence.Repositories
     {
         private readonly AppDbContext _dbContext;
 
-        public StepRepository(AppDbContext dbContext) : base(dbContext)
+        public StepRepository(AppDbContext dbContext)
+            : base(dbContext)
         {
             _dbContext = dbContext;
         }
 
         public async Task<List<Step>> GetAllStepsWithSubStepsAsync()
         {
-            return await _dbContext.Steps
-                .Include(s => s.SubSteps)
-                .ToListAsync();
+            return await _dbContext.Steps.Include(s => s.SubSteps).ToListAsync();
         }
 
         public async Task<Step> GetByIdWithSubStepsAsync(long id)

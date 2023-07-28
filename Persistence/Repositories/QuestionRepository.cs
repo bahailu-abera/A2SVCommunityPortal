@@ -1,6 +1,7 @@
-
 using Application.Contracts.Persistence;
+
 using Domain;
+
 using Microsoft.EntityFrameworkCore;
 
 namespace Persistence.Repositories
@@ -8,7 +9,9 @@ namespace Persistence.Repositories
     public class QuestionRepository : GenericRepository<Question>, IQuestionRepository
     {
         private readonly AppDbContext _dbContext;
-        public QuestionRepository(AppDbContext dbContext) : base(dbContext)
+
+        public QuestionRepository(AppDbContext dbContext)
+            : base(dbContext)
         {
             _dbContext = dbContext;
         }
@@ -23,16 +26,14 @@ namespace Persistence.Repositories
 
         public async Task<List<Question>> GetAllPopulatedAsync()
         {
-            return await _dbContext.Questions
-                .Include(p => p.Contest)
-                .AsNoTracking()
-                .ToListAsync();
+            return await _dbContext.Questions.Include(p => p.Contest).AsNoTracking().ToListAsync();
         }
 
         public async Task<Question> GetQuestionByNameAndContestId(long contestId, string name)
         {
-            return await _dbContext.Questions
-                .FirstOrDefaultAsync(q => q.Name.ToLower() == name.ToLower() && q.ContestId == contestId);
+            return await _dbContext.Questions.FirstOrDefaultAsync(
+                q => q.Name.ToLower() == name.ToLower() && q.ContestId == contestId
+            );
         }
     }
 }

@@ -2,7 +2,9 @@
 using Application.Contracts.Persistence;
 using Application.Features.SubSteps.Dto;
 using Application.Features.SubSteps.Dto.Validators;
+
 using AutoMapper;
+
 using MediatR;
 
 namespace Application.Features.SubSteps.Command
@@ -12,7 +14,8 @@ namespace Application.Features.SubSteps.Command
         public CreateSubStepDto SubStep { get; set; }
     }
 
-    public class CreateSubStepCommandHandler : IRequestHandler<CreateSubStepCommand, CommonResponse<long>>
+    public class CreateSubStepCommandHandler
+        : IRequestHandler<CreateSubStepCommand, CommonResponse<long>>
     {
         private readonly IUnitOfWork _unitOfWork;
         private readonly IMapper _mapper;
@@ -23,19 +26,32 @@ namespace Application.Features.SubSteps.Command
             _mapper = mapper;
         }
 
-        public async Task<CommonResponse<long>> Handle(CreateSubStepCommand request,
-            CancellationToken cancellationToken)
+        public async Task<CommonResponse<long>> Handle(
+            CreateSubStepCommand request,
+            CancellationToken cancellationToken
+        )
         {
             var validator = new CreateSubStepDtoValidator();
-            var validationResult = await validator.ValidateAsync(request.SubStep, cancellationToken);
+            var validationResult = await validator.ValidateAsync(
+                request.SubStep,
+                cancellationToken
+            );
             if (!validationResult.IsValid)
-                return CommonResponse<long>.FailureWithError("Validation failed", validationResult.Errors);
+            {
+                return CommonResponse<long>.FailureWithError(
+                    "Validation failed",
+                    validationResult.Errors
+                );
+            }
 
             var subStep = _mapper.Map<Domain.SubStep>(request.SubStep);
-            await _unitOfWork.SubStepRepo.AddAsync(subStep);
+            await _unitOfWork.SubStepRepository.AddAsync(subStep);
 
             if (await _unitOfWork.SaveAsync() == 0)
+            {
                 return CommonResponse<long>.Failure("Error while saving changes");
+            }
+
             return CommonResponse<long>.Success(subStep.Id);
         }
     }

@@ -1,13 +1,12 @@
 using FluentValidation;
 
-namespace Application.Features.ApplicationEntity.Dto.Validators
+namespace Application.Features.ApplicationEntities.Dto.Validators
 {
     public class CreateApplicationDtoValidator : AbstractValidator<CreateApplicationDto>
     {
         public CreateApplicationDtoValidator()
         {
-            Include(new IApplicationDtoValidator());
-
+            Include(new ApplicationDtoValidator());
         }
     }
 }

@@ -1,14 +1,16 @@
 ﻿using Application.Features.Divisions.Command;
 using Application.Features.Divisions.Dto;
 using Application.Features.Divisions.Query;
+
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 
 namespace WebApi.Controllers
 {
+    [Route("/api/divisions")]
     public class DivisionsController : BaseApiController
     {
-        [HttpGet] //api/Divisions
+        [HttpGet]
         [Authorize("AdminOnly")]
         public async Task<IActionResult> GetDivision()
         {
@@ -26,15 +28,18 @@ namespace WebApi.Controllers
         [Authorize("AdminOnly")]
         public async Task<IActionResult> CreateDivision(CreateDivisionDto Division)
         {
-            return HandleResult(await Mediator.Send(new CreateDivisionCommand { Division = Division }));
+            return HandleResult(
+                await Mediator.Send(new CreateDivisionCommand { Division = Division })
+            );
         }
-
 
         [HttpPut]
         [Authorize("AdminOnly")]
         public async Task<IActionResult> UpdateDivision(UpdateDivisionDto Division)
         {
-            return HandleResult(await Mediator.Send(new UpdateDivisionCommand { Division = Division }));
+            return HandleResult(
+                await Mediator.Send(new UpdateDivisionCommand { Division = Division })
+            );
         }
 
         [HttpDelete("{id}")]

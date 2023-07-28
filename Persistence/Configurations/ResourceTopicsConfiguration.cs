@@ -1,9 +1,5 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
-using Domain;
+﻿using Domain;
+
 using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.Metadata.Builders;
 
@@ -14,17 +10,9 @@ namespace Persistence.Configurations
         public void Configure(EntityTypeBuilder<ResourceTopic> builder)
         {
             builder.HasData(
-                new ResourceTopic
-                {
-                    Id = 1,
-                    Title = "C#",
-                },
-                new ResourceTopic
-                {
-                    Id = 2,
-                    Title = "JavaScript",
-                }
-                );
+                new ResourceTopic { Id = 1, Title = "C#", },
+                new ResourceTopic { Id = 2, Title = "JavaScript", }
+            );
         }
     }
 }

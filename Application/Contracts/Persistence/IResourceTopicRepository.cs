@@ -1,5 +1,4 @@
-﻿using Application.Features.Resource.DTOs;
-using Domain;
+﻿using Domain;
 
 namespace Application.Contracts.Persistence
 {

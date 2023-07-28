@@ -4,20 +4,22 @@ using Application.Features.Submissions.Dto;
 using Application.Features.Submissions.Query;
 using Application.Profiles;
 using Application.UnitTest.Mocks;
+
 using AutoMapper;
+
 using Moq;
+
 using Shouldly;
 
 namespace ApplicationUnitTest.SubmissionTest.Query
 {
     public class GetSubmissionByIdQueryHandlerTest
     {
-
-
         private readonly IMapper _mapper;
         private readonly Mock<IUnitOfWork> _mockRepo;
         private long _id;
         private readonly GetSubmissionByIdQueryHandler _handler;
+
         public GetSubmissionByIdQueryHandlerTest()
         {
             _mockRepo = MockUnitOfWork.GetUnitOfWork();
@@ -29,14 +31,15 @@ namespace ApplicationUnitTest.SubmissionTest.Query
 
             _id = 1;
             _handler = new GetSubmissionByIdQueryHandler(_mockRepo.Object, _mapper);
-
         }
-
 
         [Fact]
         public async Task GetSubmissionById()
         {
-            var result = await _handler.Handle(new GetSubmissionByIdQuery { Id = _id }, CancellationToken.None);
+            var result = await _handler.Handle(
+                new GetSubmissionByIdQuery { Id = _id },
+                CancellationToken.None
+            );
             result.ShouldBeOfType<CommonResponse<SubmissionDto>>();
             result.Value.Id.ShouldBe(_id);
         }
@@ -45,10 +48,12 @@ namespace ApplicationUnitTest.SubmissionTest.Query
         public async Task GetNonExistingSubmission()
         {
             _id = 0;
-            var result = await _handler.Handle(new GetSubmissionByIdQuery { Id = _id }, CancellationToken.None);
+            var result = await _handler.Handle(
+                new GetSubmissionByIdQuery { Id = _id },
+                CancellationToken.None
+            );
             result.ShouldBeOfType<CommonResponse<SubmissionDto>>();
             result.Value.ShouldBeNull();
-
         }
     }
 }

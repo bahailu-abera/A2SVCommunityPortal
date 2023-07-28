@@ -1,16 +1,16 @@
 using Application.Common;
 using Application.Contracts.Persistence;
-using Application.Features.Group.Dto;
+
 using AutoMapper;
+
 using MediatR;
 
 namespace Application.Features.Group.Query
 {
-    public class GetTotalNumberOfStudentInGroupQuery : IRequest<CommonResponse<int>>
-    {
-    }
+    public class GetTotalNumberOfStudentInGroupQuery : IRequest<CommonResponse<int>> { }
 
-    public class GetTotalNumberOfStudentInGroupQueryHandler : IRequestHandler<GetTotalNumberOfStudentInGroupQuery, CommonResponse<int>>
+    public class GetTotalNumberOfStudentInGroupQueryHandler
+        : IRequestHandler<GetTotalNumberOfStudentInGroupQuery, CommonResponse<int>>
     {
         private readonly IUnitOfWork _unitOfWork;
         private readonly IMapper _mapper;
@@ -21,16 +21,17 @@ namespace Application.Features.Group.Query
             _mapper = mapper;
         }
 
-        public async Task<CommonResponse<int>> Handle(GetTotalNumberOfStudentInGroupQuery request, CancellationToken cancellationToken)
+        public async Task<CommonResponse<int>> Handle(
+            GetTotalNumberOfStudentInGroupQuery request,
+            CancellationToken cancellationToken
+        )
         {
-            var groups = await _unitOfWork.GroupRepo.GetAllAsync();
+            var groups = await _unitOfWork.GroupRepository.GetAllAsync();
 
             // Calculate the total number of students across all groups
-            var totalMembersCount = groups.Sum(g => g.MembersCount);
+            int totalMembersCount = groups.Sum(g => g.MembersCount);
 
             return CommonResponse<int>.Success(totalMembersCount);
         }
-
-
     }
 }

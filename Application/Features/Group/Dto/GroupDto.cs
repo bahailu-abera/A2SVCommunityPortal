@@ -1,6 +1,4 @@
-﻿using Application.Features.Profile.DTOs;
-
-namespace Application.Features.Group.Dto
+﻿namespace Application.Features.Group.Dto
 {
     public class GroupDto
     {

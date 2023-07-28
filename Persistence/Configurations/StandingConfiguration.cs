@@ -1,15 +1,15 @@
 using Domain;
+
 using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.Metadata.Builders;
 
-namespace Persistence.Configurations;
-
-public class StandingConfiguration : IEntityTypeConfiguration<Standing>
+namespace Persistence.Configurations
 {
-    public void Configure(EntityTypeBuilder<Standing> builder)
+    public class StandingConfiguration : IEntityTypeConfiguration<Standing>
     {
-        builder.HasOne(s => s.User)
-            .WithMany()
-            .HasForeignKey(s => s.UserId);
+        public void Configure(EntityTypeBuilder<Standing> builder)
+        {
+            builder.HasOne(s => s.User).WithMany().HasForeignKey(s => s.UserId);
+        }
     }
 }

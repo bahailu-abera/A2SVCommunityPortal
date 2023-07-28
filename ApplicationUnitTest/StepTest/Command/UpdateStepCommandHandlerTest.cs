@@ -4,9 +4,13 @@ using Application.Features.Steps.Command;
 using Application.Features.Steps.Dto;
 using Application.Profiles;
 using Application.UnitTest.Mocks;
+
 using AutoMapper;
+
 using MediatR;
+
 using Moq;
+
 using Shouldly;
 
 namespace ApplicationUnitTest.StepTest.Command
@@ -21,7 +25,10 @@ namespace ApplicationUnitTest.StepTest.Command
         {
             _mockUnitOfWork = MockUnitOfWork.GetUnitOfWork();
 
-            var mapperConfig = new MapperConfiguration(c => { c.AddProfile<MappingProfile>(); });
+            var mapperConfig = new MapperConfiguration(c =>
+            {
+                c.AddProfile<MappingProfile>();
+            });
 
             _mapper = mapperConfig.CreateMapper();
 
@@ -31,17 +38,20 @@ namespace ApplicationUnitTest.StepTest.Command
         [Fact]
         public async Task UpdateExistingStep()
         {
-            var step = await _mockUnitOfWork.Object.StepRepo.GetByIdAsync(1);
+            var step = await _mockUnitOfWork.Object.StepRepository.GetByIdAsync(1);
 
             step.StepName = "updated name";
 
             var stepDto = _mapper.Map<UpdateStepDto>(step);
 
-            var result = await _handler.Handle(new UpdateStepCommand() { Step = stepDto }, CancellationToken.None);
+            var result = await _handler.Handle(
+                new UpdateStepCommand() { Step = stepDto },
+                CancellationToken.None
+            );
 
             result.ShouldBeOfType<CommonResponse<Unit>>();
 
-            var updatedStep = await _mockUnitOfWork.Object.StepRepo.GetByIdAsync(1);
+            var updatedStep = await _mockUnitOfWork.Object.StepRepository.GetByIdAsync(1);
 
             updatedStep.StepName.ShouldBe("updated name");
         }
@@ -58,7 +68,10 @@ namespace ApplicationUnitTest.StepTest.Command
                 IsCompleted = false
             };
 
-            var result = await _handler.Handle(new UpdateStepCommand() { Step = stepDto }, CancellationToken.None);
+            var result = await _handler.Handle(
+                new UpdateStepCommand() { Step = stepDto },
+                CancellationToken.None
+            );
 
             result.ShouldBe(null);
         }

@@ -2,7 +2,9 @@
 using Application.Contracts.Persistence;
 using Application.Features.Steps.Dto;
 using Application.Features.Steps.Dto.Validators;
+
 using AutoMapper;
+
 using MediatR;
 
 namespace Application.Features.Steps.Command
@@ -23,19 +25,33 @@ namespace Application.Features.Steps.Command
             _mapper = mapper;
         }
 
-        public async Task<CommonResponse<Unit>> Handle(UpdateStepCommand request, CancellationToken cancellationToken)
+        public async Task<CommonResponse<Unit>> Handle(
+            UpdateStepCommand request,
+            CancellationToken cancellationToken
+        )
         {
             var validator = new UpdateStepDtoValidator();
             var validationResult = await validator.ValidateAsync(request.Step, cancellationToken);
             if (!validationResult.IsValid)
-                return CommonResponse<Unit>.FailureWithError("Validation failed", validationResult.Errors);
+            {
+                return CommonResponse<Unit>.FailureWithError(
+                    "Validation failed",
+                    validationResult.Errors
+                );
+            }
 
-            var step = await _unitOfWork.StepRepo.GetByIdAsync(request.Step.Id);
-            if (step == null) return null;
+            var step = await _unitOfWork.StepRepository.GetByIdAsync(request.Step.Id);
+            if (step == null)
+            {
+                return null;
+            }
 
             _mapper.Map(request.Step, step);
 
-            if (await _unitOfWork.SaveAsync() == 0) return CommonResponse<Unit>.Failure("Error while saving changes");
+            if (await _unitOfWork.SaveAsync() == 0)
+            {
+                return CommonResponse<Unit>.Failure("Error while saving changes");
+            }
 
             return CommonResponse<Unit>.Success(Unit.Value);
         }

@@ -1,13 +1,16 @@
-﻿using System.Globalization;
-using Application.Common;
+﻿using Application.Common;
 using Application.Contracts.Persistence;
 using Application.Features.Notifications.Command;
 using Application.Features.Notifications.Dto;
 using Application.Profiles;
 using Application.UnitTest.Mocks;
+
 using AutoMapper;
+
 using MediatR;
+
 using Moq;
+
 using Shouldly;
 
 namespace ApplicationUnitTest.Notificationtest.Command
@@ -16,8 +19,9 @@ namespace ApplicationUnitTest.Notificationtest.Command
     {
         private readonly IMapper _mapper;
         private readonly Mock<IUnitOfWork> _mockUnitOfWork;
-        private readonly UpdateNotificationDto _NotificationDto;
+        private readonly UpdateNotificationDto _notificationDto;
         private readonly UpdateNotificationCommandHandler _handler;
+
         public UpdateNotificationCommandHandlerTest()
         {
             _mockUnitOfWork = MockUnitOfWork.GetUnitOfWork();
@@ -27,35 +31,19 @@ namespace ApplicationUnitTest.Notificationtest.Command
             });
             _mapper = mapperConfig.CreateMapper();
 
-            _NotificationDto = new UpdateNotificationDto
-            {
-                Id = 1,
-                Content = "Hello mars"
-            };
+            _notificationDto = new UpdateNotificationDto { Id = 1, Content = "Hello mars" };
 
             _handler = new UpdateNotificationCommandHandler(_mockUnitOfWork.Object, _mapper);
-
         }
-
 
         [Fact]
         public async Task UpdateNotification()
         {
-            var result = await _handler.Handle(new UpdateNotificationCommand() { Notification = _NotificationDto }, CancellationToken.None);
+            var result = await _handler.Handle(
+                new UpdateNotificationCommand() { Notification = _notificationDto },
+                CancellationToken.None
+            );
             result.ShouldBeOfType<CommonResponse<Unit>>();
-
-            var Task = await _mockUnitOfWork.Object.NotificationRepo.GetByIdAsync(_NotificationDto.Id);
         }
-
-        [Fact]
-        public async Task Update_With_Invalid_TaskNO()
-        {
-            _NotificationDto.Id = -1;
-            await _handler.Handle(new UpdateNotificationCommand() { Notification = _NotificationDto }, CancellationToken.None);
-
-
-        }
-
-
     }
 }

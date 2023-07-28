@@ -1,7 +1,9 @@
 ﻿using Application.Common;
 using Application.Contracts.Persistence;
 using Application.Features.Submissions.Dto;
+
 using AutoMapper;
+
 using MediatR;
 
 namespace Application.Features.Submissions.Query
@@ -11,7 +13,8 @@ namespace Application.Features.Submissions.Query
         public long Id { get; set; }
     }
 
-    public class GetSubmissionByIdQueryHandler : IRequestHandler<GetSubmissionByIdQuery, CommonResponse<SubmissionDto>>
+    public class GetSubmissionByIdQueryHandler
+        : IRequestHandler<GetSubmissionByIdQuery, CommonResponse<SubmissionDto>>
     {
         private readonly IUnitOfWork _unitOfWork;
         private readonly IMapper _mapper;
@@ -21,9 +24,15 @@ namespace Application.Features.Submissions.Query
             _unitOfWork = unitOfWork;
             _mapper = mapper;
         }
-        public async Task<CommonResponse<SubmissionDto>> Handle(GetSubmissionByIdQuery request, CancellationToken cancellationToken)
+
+        public async Task<CommonResponse<SubmissionDto>> Handle(
+            GetSubmissionByIdQuery request,
+            CancellationToken cancellationToken
+        )
         {
-            var Submission = await _unitOfWork.SubmissionRepo.GetByIdPopulatedAsync(request.Id);
+            var Submission = await _unitOfWork.SubmissionRepository.GetByIdPopulatedAsync(
+                request.Id
+            );
             var result = _mapper.Map<SubmissionDto>(Submission);
             return CommonResponse<SubmissionDto>.Success(result);
         }

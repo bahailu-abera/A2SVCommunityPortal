@@ -1,8 +1,9 @@
 using Domain;
 
-namespace Application.Contracts.Infrastructure;
-
-public interface ISubStepConstraintSpecificationEvaluator
+namespace Application.Contracts.Infrastructure
 {
-    Task<bool> EvaluateAsync(string subStepConstraintSpecification, QueryableUserInfo userInfo);
+    public interface ISubStepConstraintSpecificationEvaluator
+    {
+        Task<bool> EvaluateAsync(string subStepConstraintSpecification, QueryableUserInfo userInfo);
+    }
 }

@@ -1,12 +1,15 @@
 ﻿using Domain;
+
 using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.Metadata.Builders;
 
-namespace Persistence.Configurations;
-
-public class SubmissionConfig : IEntityTypeConfiguration<Submission>
+namespace Persistence.Configurations
 {
-    public void Configure(EntityTypeBuilder<Submission> builder)
+    public class SubmissionConfig : IEntityTypeConfiguration<Submission>
     {
+        public void Configure(EntityTypeBuilder<Submission> builder)
+        {
+            // Method intentionally left empty.
+        }
     }
 }

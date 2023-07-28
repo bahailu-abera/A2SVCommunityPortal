@@ -1,6 +1,7 @@
-﻿namespace Application.Contracts.Identity;
-
-public interface IAppUserAccessor
+﻿namespace Application.Contracts.Identity
 {
-    string GetEmail();
+    public interface IAppUserAccessor
+    {
+        string GetEmail();
+    }
 }

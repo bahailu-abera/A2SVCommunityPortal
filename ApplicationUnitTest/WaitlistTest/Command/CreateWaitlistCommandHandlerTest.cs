@@ -1,24 +1,25 @@
 using Application.Common;
 using Application.Contracts.Persistence;
-using Application.Features.Waitlist.Command;
-using Application.Features.Waitlist.Dto;
+using Application.Features.Waitlists.Command;
+using Application.Features.Waitlists.Dto;
 using Application.Profiles;
 using Application.UnitTest.Mocks;
+
 using AutoMapper;
+
 using Moq;
+
 using Shouldly;
 
 namespace ApplicationUnitTest.WaitlistTest.Command
 {
     public class CreateWaitlistCommandHandlerTest
     {
-
         private readonly IMapper _mapper;
         private readonly Mock<IUnitOfWork> _mockUnitOfWork;
 
         private readonly CreateWaitlistDto _waitlistDto;
         private readonly CreateWaitlistCommandHandler _handler;
-
 
         public CreateWaitlistCommandHandlerTest()
         {
@@ -31,25 +32,21 @@ namespace ApplicationUnitTest.WaitlistTest.Command
 
             _mapper = mapperConfig.CreateMapper();
 
-
-            _waitlistDto = new CreateWaitlistDto
-            {
-
-
-            };
+            _waitlistDto = new CreateWaitlistDto { };
 
             _handler = new CreateWaitlistCommandHandler(_mockUnitOfWork.Object, _mapper);
-
         }
-
 
         [Fact]
         public async Task CreateWaitlist()
         {
-            var result = await _handler.Handle(new CreateWaitlistCommand() { Waitlist = _waitlistDto }, CancellationToken.None);
+            var result = await _handler.Handle(
+                new CreateWaitlistCommand() { Waitlist = _waitlistDto },
+                CancellationToken.None
+            );
             result.ShouldBeOfType<CommonResponse<long>>();
 
-            var Waitlists = await _mockUnitOfWork.Object.WaitlistRepo.GetAllAsync();
+            var Waitlists = await _mockUnitOfWork.Object.WaitlistRepository.GetAllAsync();
             Waitlists.Count().ShouldBe(3);
         }
 
@@ -58,19 +55,17 @@ namespace ApplicationUnitTest.WaitlistTest.Command
         {
             // _waitlistDto.Id =-2;
             // _WaitlistDto.Status = Domain.Common.WaitlistStatus.Approved;
-            var result = await _handler.Handle(new CreateWaitlistCommand() { Waitlist = _waitlistDto }, CancellationToken.None);
+            var result = await _handler.Handle(
+                new CreateWaitlistCommand() { Waitlist = _waitlistDto },
+                CancellationToken.None
+            );
 
             result.Message.ShouldBe(null);
             result.ShouldBeOfType<CommonResponse<long>>();
             result.IsSuccess.ShouldBeTrue();
 
-            var Waitlists = await _mockUnitOfWork.Object.WaitlistRepo.GetAllAsync();
+            var Waitlists = await _mockUnitOfWork.Object.WaitlistRepository.GetAllAsync();
             Waitlists.Count().ShouldBe(3); // The Tasks should not be created
-
         }
     }
 }
-
-
-
-

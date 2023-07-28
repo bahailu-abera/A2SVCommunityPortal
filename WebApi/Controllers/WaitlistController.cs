@@ -1,23 +1,33 @@
-using Application.Features.Waitlist.Command;
-using Application.Features.Waitlist.Dto;
-using Application.Features.Waitlist.Query;
+using Application.Features.Waitlists.Command;
+using Application.Features.Waitlists.Dto;
+using Application.Features.Waitlists.Query;
+
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 
 namespace WebApi.Controllers
 {
+    [Route("/api/waitlist")]
     public class WaitlistController : BaseApiController
     {
-        [HttpGet] //api/Waitlist
+        [HttpGet]
         [Authorize("AdminOnly")]
-        public async Task<IActionResult> GetWaitlists([FromQuery] string searchTerm = "", [FromQuery] int pageNumber = 1, [FromQuery] int pageSize = 10)
+        public async Task<IActionResult> GetWaitlists(
+            [FromQuery] string searchTerm = "",
+            [FromQuery] int pageNumber = 1,
+            [FromQuery] int pageSize = 10
+        )
         {
-            return HandleResult(await Mediator.Send(new GetAllWaitlistQuery()
-            {
-                SearchTerm = searchTerm,
-                PageNumber = pageNumber,
-                PageSize = pageSize,
-            }));
+            return HandleResult(
+                await Mediator.Send(
+                    new GetAllWaitlistQuery()
+                    {
+                        SearchTerm = searchTerm,
+                        PageNumber = pageNumber,
+                        PageSize = pageSize,
+                    }
+                )
+            );
         }
 
         [HttpGet("{id}")]
@@ -31,15 +41,18 @@ namespace WebApi.Controllers
         [Authorize("AdminOnly")]
         public async Task<IActionResult> CreateWaitlist(CreateWaitlistDto waitlist)
         {
-            return HandleResult(await Mediator.Send(new CreateWaitlistCommand { Waitlist = waitlist }));
+            return HandleResult(
+                await Mediator.Send(new CreateWaitlistCommand { Waitlist = waitlist })
+            );
         }
-
 
         [HttpPut]
         [Authorize("AdminOnly")]
         public async Task<IActionResult> UpdateWaitlist(UpdateWaitlistDto waitlist)
         {
-            return HandleResult(await Mediator.Send(new UpdateWaitlistCommand { Waitlist = waitlist }));
+            return HandleResult(
+                await Mediator.Send(new UpdateWaitlistCommand { Waitlist = waitlist })
+            );
         }
 
         [HttpDelete("{id}")]

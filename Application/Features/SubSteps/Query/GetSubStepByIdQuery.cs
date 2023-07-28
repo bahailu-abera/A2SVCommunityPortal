@@ -1,7 +1,9 @@
 ﻿using Application.Common;
 using Application.Contracts.Persistence;
 using Application.Features.SubSteps.Dto;
+
 using AutoMapper;
+
 using MediatR;
 
 namespace Application.Features.SubSteps.Query
@@ -11,7 +13,8 @@ namespace Application.Features.SubSteps.Query
         public long Id { get; set; }
     }
 
-    public class GetSubStepByIdQueryHandler : IRequestHandler<GetSubStepByIdQuery, CommonResponse<SubStepDto>>
+    public class GetSubStepByIdQueryHandler
+        : IRequestHandler<GetSubStepByIdQuery, CommonResponse<SubStepDto>>
     {
         private readonly IUnitOfWork _unitOfWork;
         private readonly IMapper _mapper;
@@ -22,13 +25,17 @@ namespace Application.Features.SubSteps.Query
             _mapper = mapper;
         }
 
-        public async Task<CommonResponse<SubStepDto>> Handle(GetSubStepByIdQuery request,
-            CancellationToken cancellationToken)
+        public async Task<CommonResponse<SubStepDto>> Handle(
+            GetSubStepByIdQuery request,
+            CancellationToken cancellationToken
+        )
         {
-            var subStep = await _unitOfWork.SubStepRepo.GetByIdAsync(request.Id);
+            var subStep = await _unitOfWork.SubStepRepository.GetByIdAsync(request.Id);
 
             if (subStep is null)
+            {
                 return null;
+            }
 
             var result = _mapper.Map<SubStepDto>(subStep);
             return CommonResponse<SubStepDto>.Success(result);

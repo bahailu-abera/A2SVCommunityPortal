@@ -1,8 +1,12 @@
 using Application;
+
 using Infrastructure;
+
 using Microsoft.AspNetCore.Identity;
 using Microsoft.OpenApi.Models;
+
 using Persistence;
+
 using WebApi.Middlewares;
 
 var builder = WebApplication.CreateBuilder(args);
@@ -32,8 +36,10 @@ builder.Services.AddAuthorization(options =>
 });
 
 builder.Services.AddControllers();
+
 // Learn more about configuring Swagger/OpenAPI at https://aka.ms/aspnetcore/swashbuckle
 builder.Services.AddEndpointsApiExplorer();
+
 // configure swagger for jwt auth
 var securityScheme = new OpenApiSecurityScheme()
 {
@@ -50,11 +56,7 @@ var securityReq = new OpenApiSecurityRequirement()
     {
         new OpenApiSecurityScheme
         {
-            Reference = new OpenApiReference
-            {
-                Type = ReferenceType.SecurityScheme,
-                Id = "Bearer"
-            }
+            Reference = new OpenApiReference { Type = ReferenceType.SecurityScheme, Id = "Bearer" }
         },
         new string[] { }
     }
@@ -68,25 +70,21 @@ builder.Services.AddSwaggerGen(o =>
 
 var app = builder.Build();
 
-
-
-// if (app.Environment.IsDevelopment())
-// {
+if (app.Environment.IsDevelopment())
+{
     app.UseSwagger();
     app.UseSwaggerUI();
-// }
+}
 
 app.UseStaticFiles();
+
 // Configure the HTTP request pipeline.
 app.UseMiddleware<ExceptionHandler>();
 
 app.UseHttpsRedirection();
 
 app.UseAuthorization();
-app.UseCors(x => x
-    .AllowAnyOrigin()
-    .AllowAnyMethod()
-    .AllowAnyHeader());
+app.UseCors(x => x.AllowAnyOrigin().AllowAnyMethod().AllowAnyHeader());
 app.MapControllers();
 
 app.Run();

@@ -1,5 +1,3 @@
-
-
 using FluentValidation;
 
 namespace Application.Features.Standings.Dto.Validators
@@ -10,8 +8,6 @@ namespace Application.Features.Standings.Dto.Validators
         {
             Include(new IStandingDtoValidator());
             RuleFor(s => s.UserId).NotNull().WithMessage("{PropertyName} is required");
-
         }
     }
-
 }

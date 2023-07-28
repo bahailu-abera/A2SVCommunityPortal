@@ -4,9 +4,13 @@ using Application.Features.SubSteps.Command;
 using Application.Features.SubSteps.Dto;
 using Application.Profiles;
 using Application.UnitTest.Mocks;
+
 using AutoMapper;
+
 using MediatR;
+
 using Moq;
+
 using Shouldly;
 
 namespace ApplicationUnitTest.SubStepTest.Command
@@ -21,7 +25,10 @@ namespace ApplicationUnitTest.SubStepTest.Command
         {
             _mockUnitOfWork = MockUnitOfWork.GetUnitOfWork();
 
-            var mapperConfig = new MapperConfiguration(c => { c.AddProfile<MappingProfile>(); });
+            var mapperConfig = new MapperConfiguration(c =>
+            {
+                c.AddProfile<MappingProfile>();
+            });
 
             _mapper = mapperConfig.CreateMapper();
 
@@ -31,17 +38,20 @@ namespace ApplicationUnitTest.SubStepTest.Command
         [Fact]
         public async Task UpdateExistingSubStep()
         {
-            var SubStep = await _mockUnitOfWork.Object.SubStepRepo.GetByIdAsync(1);
+            var SubStep = await _mockUnitOfWork.Object.SubStepRepository.GetByIdAsync(1);
 
             SubStep.SubStepName = "updated name";
 
             var SubStepDto = _mapper.Map<UpdateSubStepDto>(SubStep);
 
-            var result = await _handler.Handle(new UpdateSubStepCommand() { SubStep = SubStepDto }, CancellationToken.None);
+            var result = await _handler.Handle(
+                new UpdateSubStepCommand() { SubStep = SubStepDto },
+                CancellationToken.None
+            );
 
             result.ShouldBeOfType<CommonResponse<Unit>>();
 
-            var updatedSubStep = await _mockUnitOfWork.Object.SubStepRepo.GetByIdAsync(1);
+            var updatedSubStep = await _mockUnitOfWork.Object.SubStepRepository.GetByIdAsync(1);
 
             updatedSubStep.SubStepName.ShouldBe("updated name");
         }
@@ -59,7 +69,10 @@ namespace ApplicationUnitTest.SubStepTest.Command
                 Order = 12,
             };
 
-            var result = await _handler.Handle(new UpdateSubStepCommand() { SubStep = SubStepDto }, CancellationToken.None);
+            var result = await _handler.Handle(
+                new UpdateSubStepCommand() { SubStep = SubStepDto },
+                CancellationToken.None
+            );
 
             result.ShouldBe(null);
         }

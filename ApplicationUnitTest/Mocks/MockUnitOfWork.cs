@@ -1,5 +1,7 @@
-﻿using Application.Contracts.Persistence;
+using Application.Contracts.Persistence;
+
 using ApplicationUnitTest.Mocks;
+
 using Moq;
 
 namespace Application.UnitTest.Mocks
@@ -20,50 +22,41 @@ namespace Application.UnitTest.Mocks
             var mockStepRepo = MockStepRepository.GetTaskRepository();
             var mockDivisionRepo = MockDivisionRepository.GetDivisionRepository();
             var mockSubStepRepo = MockSubStepRepository.GetTaskRepository();
-            var mockBlogRepo = MockBlogRepository.GetBlogRepository();
+            var mockAnnouncementRepo = MockAnnouncementRepository.GetAnnouncementRepository();
             var mockSubmissionRepo = MockSubmissionRepository.GetSubmissionRepository();
             var userManager = MockUserManager.GetUserManager();
 
-            mockUow.Setup(r => r.ContestsRepo).Returns(mockContestRepo.Object);
+            mockUow.Setup(r => r.ContestsRepository).Returns(mockContestRepo.Object);
 
             mockUow.Setup(r => r.UserManager).Returns(userManager);
 
-            mockUow.Setup(r => r.ContestsRepo).Returns(mockContestRepo.Object);
+            mockUow.Setup(r => r.NotificationRepository).Returns(mockNotificationRepo.Object);
 
-            mockUow.Setup(r => r.NotificationRepo).Returns(mockNotificationRepo.Object);
+            mockUow.Setup(r => r.GroupRepository).Returns(mockGroupRepo.Object);
 
-            mockUow.Setup(r => r.GroupRepo).Returns(mockGroupRepo.Object);
+            mockUow.Setup(r => r.SubmissionRepository).Returns(mockSubmissionRepo.Object);
 
-            mockUow.Setup(r => r.SubmissionRepo).Returns(mockSubmissionRepo.Object);
+            mockUow.Setup(r => r.StepRepository).Returns(mockStepRepo.Object);
 
-            mockUow.Setup(r => r.StepRepo).Returns(mockStepRepo.Object);
+            mockUow.Setup(r => r.StepRepository).Returns(mockStepRepo.Object);
 
-            mockUow.Setup(r => r.NotificationRepo).Returns(mockNotificationRepo.Object);
+            mockUow.Setup(r => r.ApplicationRepository).Returns(mockApplicationRepo.Object);
 
-            mockUow.Setup(r => r.GroupRepo).Returns(mockGroupRepo.Object);
+            mockUow.Setup(r => r.WaitlistRepository).Returns(mockWaitlistRepo.Object);
 
-            mockUow.Setup(r => r.StepRepo).Returns(mockStepRepo.Object);
+            mockUow.Setup(r => r.QuestionsRepository).Returns(mockQuestionRepo.Object);
 
-            mockUow.Setup(r => r.ApplicationRepo).Returns(mockApplicationRepo.Object);
+            mockUow.Setup(r => r.StandingsRepository).Returns(mockStandingRepo.Object);
 
-            mockUow.Setup(r => r.WaitlistRepo).Returns(mockWaitlistRepo.Object);
+            mockUow.Setup(r => r.DivisionsRepository).Returns(mockDivisionRepo.Object);
 
-            mockUow.Setup(r => r.ContestsRepo).Returns(mockContestRepo.Object);
+            mockUow.Setup(r => r.SubStepRepository).Returns(mockSubStepRepo.Object);
 
-            mockUow.Setup(r => r.QuestionsRepo).Returns(mockQuestionRepo.Object);
-
-            mockUow.Setup(r => r.StandingsRepo).Returns(mockStandingRepo.Object);
-
-            mockUow.Setup(r => r.DivisionsRepo).Returns(mockDivisionRepo.Object);
-
-            mockUow.Setup(r => r.SubStepRepo).Returns(mockSubStepRepo.Object);
-
-            mockUow.Setup(r => r.BlogRepo).Returns(mockBlogRepo.Object);
+            mockUow.Setup(r => r.AnnouncementRepository).Returns(mockAnnouncementRepo.Object);
 
             mockUow.Setup(r => r.SaveAsync()).ReturnsAsync(1);
 
             return mockUow;
         }
-
     }
 }

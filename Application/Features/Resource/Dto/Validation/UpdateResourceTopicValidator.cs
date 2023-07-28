@@ -1,4 +1,3 @@
-using Application.Contracts.Persistence;
 using FluentValidation;
 
 namespace Application.Features.Resource.Dto.Validation

@@ -1,8 +1,9 @@
-
 using Application.Common;
 using Application.Contracts.Persistence;
 using Application.Features.Standings.Dto;
+
 using AutoMapper;
+
 using MediatR;
 
 namespace Application.Features.Standings.Query
@@ -12,8 +13,8 @@ namespace Application.Features.Standings.Query
         public long Id { get; set; }
     }
 
-
-    public class GetStandingByIdQueryHandler : IRequestHandler<GetStandingByIdQuery, CommonResponse<StandingDto>>
+    public class GetStandingByIdQueryHandler
+        : IRequestHandler<GetStandingByIdQuery, CommonResponse<StandingDto>>
     {
         private readonly IUnitOfWork _unitOfWork;
         private readonly IMapper _mapper;
@@ -23,13 +24,15 @@ namespace Application.Features.Standings.Query
             _unitOfWork = unitOfWork;
             _mapper = mapper;
         }
-        public async Task<CommonResponse<StandingDto>> Handle(GetStandingByIdQuery request, CancellationToken cancellationToken)
+
+        public async Task<CommonResponse<StandingDto>> Handle(
+            GetStandingByIdQuery request,
+            CancellationToken cancellationToken
+        )
         {
-            var standing = await _unitOfWork.StandingsRepo.GetByIdAsync(request.Id);
+            var standing = await _unitOfWork.StandingsRepository.GetByIdAsync(request.Id);
             var result = _mapper.Map<StandingDto>(standing);
             return CommonResponse<StandingDto>.Success(result);
         }
     }
-
-
 }

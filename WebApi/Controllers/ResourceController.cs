@@ -1,6 +1,3 @@
-﻿using Application.Features.Standings.Command;
-using Application.Features.Standings.Dto;
-using Application.Features.Standings.Query;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using Application.Features.Resource.Command;

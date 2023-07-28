@@ -3,9 +3,13 @@ using Application.Contracts.Persistence;
 using Application.Features.SubSteps.Command;
 using Application.Profiles;
 using Application.UnitTest.Mocks;
+
 using AutoMapper;
+
 using MediatR;
+
 using Moq;
+
 using Shouldly;
 
 namespace ApplicationUnitTest.SubStepTest.Command
@@ -33,27 +37,33 @@ namespace ApplicationUnitTest.SubStepTest.Command
         [Fact]
         public async Task DeleteExistingSubStep()
         {
-            var SubSteps = await _mockUnitOfWork.Object.SubStepRepo.GetAllAsync();
-            var SubStepsCount = SubSteps.Count();
+            var SubSteps = await _mockUnitOfWork.Object.SubStepRepository.GetAllAsync();
+            int SubStepsCount = SubSteps.Count();
 
-            var result = await _handler.Handle(new DeleteSubStepCommand() { Id = 1 }, CancellationToken.None);
+            var result = await _handler.Handle(
+                new DeleteSubStepCommand() { Id = 1 },
+                CancellationToken.None
+            );
             result.ShouldBeOfType<CommonResponse<Unit>>();
 
-            SubSteps = await _mockUnitOfWork.Object.SubStepRepo.GetAllAsync();
+            SubSteps = await _mockUnitOfWork.Object.SubStepRepository.GetAllAsync();
             SubSteps.Count().ShouldBe(SubStepsCount - 1);
         }
 
         [Fact]
         public async Task DeleteNonExisitingSubStep()
         {
-            var SubSteps = await _mockUnitOfWork.Object.SubStepRepo.GetAllAsync();
-            var SubStepsCount = SubSteps.Count();
+            var SubSteps = await _mockUnitOfWork.Object.SubStepRepository.GetAllAsync();
+            int SubStepsCount = SubSteps.Count();
 
-            var result = await _handler.Handle(new DeleteSubStepCommand() { Id = -1 }, CancellationToken.None);
+            var result = await _handler.Handle(
+                new DeleteSubStepCommand() { Id = -1 },
+                CancellationToken.None
+            );
 
             result.ShouldBe(null);
 
-            SubSteps = await _mockUnitOfWork.Object.SubStepRepo.GetAllAsync();
+            SubSteps = await _mockUnitOfWork.Object.SubStepRepository.GetAllAsync();
 
             SubSteps.Count().ShouldBe(SubStepsCount);
         }

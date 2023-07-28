@@ -1,6 +1,5 @@
 using Application.Common;
 using Application.Contracts.Persistence;
-using Application.Features.ApplicationEntity.Command;
 using Application.Features.Divisions.Command;
 using Application.Features.Divisions.Dto;
 using Application.Profiles;
@@ -13,13 +12,11 @@ namespace ApplicationUnitTest.DivisionTest.Command
 {
     public class CreateDivisionCommandHandlerTest
     {
-
         private readonly IMapper _mapper;
         private readonly Mock<IUnitOfWork> _mockUnitOfWork;
 
         private readonly CreateDivisionDto _divisionDto;
         private readonly CreateDivisionCommandHandler _handler;
-
 
         public CreateDivisionCommandHandlerTest()
         {
@@ -32,24 +29,21 @@ namespace ApplicationUnitTest.DivisionTest.Command
 
             _mapper = mapperConfig.CreateMapper();
 
-
-            _divisionDto = new CreateDivisionDto
-            {
-                Level = 2,
-            };
+            _divisionDto = new CreateDivisionDto { Level = 2, };
 
             _handler = new CreateDivisionCommandHandler(_mockUnitOfWork.Object, _mapper);
-
         }
-
 
         [Fact]
         public async Task CreateApplication()
         {
-            var result = await _handler.Handle(new CreateDivisionCommand() { Division = _divisionDto }, CancellationToken.None);
+            var result = await _handler.Handle(
+                new CreateDivisionCommand() { Division = _divisionDto },
+                CancellationToken.None
+            );
             result.ShouldBeOfType<CommonResponse<long>>();
 
-            var divisions = await _mockUnitOfWork.Object.DivisionsRepo.GetAllAsync();
+            var divisions = await _mockUnitOfWork.Object.DivisionsRepository.GetAllAsync();
             divisions.Count().ShouldBe(3);
         }
 
@@ -57,19 +51,17 @@ namespace ApplicationUnitTest.DivisionTest.Command
         public async Task InvalidApplication_Added()
         {
             _divisionDto.Level = 0;
-            var result = await _handler.Handle(new CreateDivisionCommand() { Division = _divisionDto }, CancellationToken.None);
+            var result = await _handler.Handle(
+                new CreateDivisionCommand() { Division = _divisionDto },
+                CancellationToken.None
+            );
 
             result.Message.ShouldBe("Validation failed");
             result.ShouldBeOfType<CommonResponse<long>>();
             result.IsSuccess.ShouldBeFalse();
 
-            var divisions = await _mockUnitOfWork.Object.ApplicationRepo.GetAllAsync();
+            var divisions = await _mockUnitOfWork.Object.ApplicationRepository.GetAllAsync();
             divisions.Count().ShouldBe(2); // The Tasks should not be created
-
         }
     }
 }
-
-
-
-

@@ -126,7 +126,7 @@ namespace Persistence.Migrations
                     b.ToTable("Applications");
                 });
 
-            modelBuilder.Entity("Domain.Blog", b =>
+            modelBuilder.Entity("Domain.Announcement", b =>
                 {
                     b.Property<long>("Id")
                         .ValueGeneratedOnAdd()
@@ -148,7 +148,7 @@ namespace Persistence.Migrations
 
                     b.HasKey("Id");
 
-                    b.ToTable("Blogs");
+                    b.ToTable("Announcements");
                 });
 
             modelBuilder.Entity("Domain.Contest", b =>

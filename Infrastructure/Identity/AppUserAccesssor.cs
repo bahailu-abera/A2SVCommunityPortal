@@ -1,21 +1,26 @@
-﻿using System.Security.Claims;
+using System.Security.Claims;
+
 using Application.Contracts.Identity;
+
 using Microsoft.AspNetCore.Http;
 using Microsoft.IdentityModel.JsonWebTokens;
 
-namespace Infrastructure.Identity;
-
-public class AppUserAccesssor : IAppUserAccessor
+namespace Infrastructure.Identity
 {
-    public readonly IHttpContextAccessor _httpContextAccessor;
-
-    public AppUserAccesssor(IHttpContextAccessor httpContextAccessor)
+    public class AppUserAccesssor : IAppUserAccessor
     {
-        _httpContextAccessor = httpContextAccessor;
-    }
+        public readonly IHttpContextAccessor _httpContextAccessor;
 
-    public string GetEmail()
-    {
-        return _httpContextAccessor.HttpContext.User.FindFirstValue(JwtRegisteredClaimNames.UniqueName);
+        public AppUserAccesssor(IHttpContextAccessor httpContextAccessor)
+        {
+            _httpContextAccessor = httpContextAccessor;
+        }
+
+        public string GetEmail()
+        {
+            return _httpContextAccessor.HttpContext.User.FindFirstValue(
+                JwtRegisteredClaimNames.UniqueName
+            );
+        }
     }
 }
