@@ -48,7 +48,7 @@ namespace ApplicationUnitTest.AnnouncementTest.Command
             var result = await _handler.Handle(new UpdateAnnouncementCommand() { Announcement = _blogDto }, CancellationToken.None);
             result.ShouldBeOfType<CommonResponse<Unit>>();
 
-            var blog = await _mockUnitOfWork.Object.AnnouncementRepo.GetByIdAsync(1);
+            var blog = await _mockUnitOfWork.Object.AnnouncementRepository.GetByIdAsync(1);
 
             blog.Title.ShouldBe("updated title");
         }

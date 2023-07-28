@@ -51,7 +51,7 @@ namespace WebApi.Middlewares
             {
                 failed = true;
                 context.Response.StatusCode = (int)HttpStatusCode.NotFound;
-               _logger.LogError(ex, _errorMessageTemplate, ex.Message, ex.GetType());
+                _logger.LogError(ex, _errorMessageTemplate, ex.Message, ex.GetType());
                 Response = CommonResponse<Unit>.Failure(ex.Message);
 
             }
@@ -59,21 +59,21 @@ namespace WebApi.Middlewares
             {
                 failed = true;
                 context.Response.StatusCode = (int)HttpStatusCode.BadRequest;
-               _logger.LogError(ex, _errorMessageTemplate, ex.Message, ex.GetType());
+                _logger.LogError(ex, _errorMessageTemplate, ex.Message, ex.GetType());
                 Response = CommonResponse<Unit>.Failure(ex.Message);
             }
             catch (IdentityException ex)
             {
                 failed = true;
                 context.Response.StatusCode = (int)HttpStatusCode.BadRequest;
-               _logger.LogError(ex, _errorMessageTemplate, ex.Message, ex.GetType());
+                _logger.LogError(ex, _errorMessageTemplate, ex.Message, ex.GetType());
                 Response = CommonResponse<Unit>.FailureWithError(ex.Message, ex.Errors);
             }
             catch (ApplicationException ex)
             {
                 failed = true;
                 context.Response.StatusCode = (int)HttpStatusCode.InternalServerError;
-               _logger.LogError(ex, _errorMessageTemplate, ex.Message, ex.GetType());
+                _logger.LogError(ex, _errorMessageTemplate, ex.Message, ex.GetType());
                 Response = CommonResponse<Unit>.Failure(ex.Message);
 
             }
@@ -81,7 +81,7 @@ namespace WebApi.Middlewares
             {
                 failed = true;
                 context.Response.StatusCode = (int)HttpStatusCode.InternalServerError;
-               _logger.LogError(ex, _errorMessageTemplate, ex.Message, ex.GetType());
+                _logger.LogError(ex, _errorMessageTemplate, ex.Message, ex.GetType());
                 Response = CommonResponse<Unit>.Failure(ex.Message);
             }
             finally
