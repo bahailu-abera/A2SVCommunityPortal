@@ -102,9 +102,6 @@ dotnet_naming_rule.camel_case_parameters_and_locals.style = camel_case:error
 dotnet_naming_style.pascal_case.capitalization = pascal_case:error
 dotnet_naming_rule.pascal_case_types.symbols = types:error
 dotnet_naming_rule.pascal_case_types.style = pascal_case:error
-dotnet_sort_system_directives_first = true:error
-dotnet_separate_import_directive_groups = true:error
-dotnet_separate_import_directive_groups = true:error
 
 # use blog scoped namespace declarations
 csharp_style_namespace_declarations = block_scoped:error
@@ -169,6 +166,9 @@ csharp_prefer_braces = true:error
 csharp_using_directive_placement = outside_namespace
 dotnet_diagnostic.IDE0065.severity = error
 dotnet_diagnostic.IDE0005.severity = error
+dotnet_sort_system_directives_first = true:error
+dotnet_separate_import_directive_groups = true:error
+dotnet_separate_import_directive_groups.severity = error
 
 csharp_new_lines_between_classes = 2:error
 csharp_new_lines_between_methods = true:error
@@ -181,15 +181,3 @@ dotnet_naming_symbols.private_fields.applicable_kinds = field
 dotnet_naming_symbols.private_fields.applicable_accessibilities = private
 dotnet_naming_style.camel_case_style.required_prefix = _
 dotnet_naming_style.camel_case_style.capitalization = camel_case
-
-# SYMBOL GROUPS - Defining the 'method_symbols' symbol group.
-
-dotnet_naming_rule.pascal_case_types.symbols = method_symbols
-dotnet_naming_rule.pascal_case.severity = error
-dotnet_naming_symbols.pascal_case.applicable_accessibilities=*
-dotnet_naming_symbols.pascal_case.applicable_kinds = methods
-
-[*.{cs,vb}]
-dotnet_naming_rule.methods_pascal_case.severity = error
-dotnet_naming_rule.methods_pascal_case.symbols = method
-dotnet_naming_rule.methods_pascal_case.style = PascalCase

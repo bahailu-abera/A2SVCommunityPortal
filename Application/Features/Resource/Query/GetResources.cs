@@ -1,10 +1,11 @@
 using Application.Common;
 using Application.Contracts.Persistence;
-using Application.Features.Resource.Dto;
+using Application.Features.Resources.Dto;
+
 using AutoMapper;
 using MediatR;
 
-namespace Application.Features.Resource.Query
+namespace Application.Features.Resources.Query
 {
     public class GetResources : IRequest<CommonResponse<List<ResourceTopicsDto>>> { }
 
@@ -27,7 +28,9 @@ namespace Application.Features.Resource.Query
         {
             var resources = await _unitOfWork.ResourceTopicRepository.GetResourceTopics();
             if (resources == null)
+            {
                 return null;
+            }
 
             var resourceDto = _mapper.Map<List<ResourceTopicsDto>>(resources);
 

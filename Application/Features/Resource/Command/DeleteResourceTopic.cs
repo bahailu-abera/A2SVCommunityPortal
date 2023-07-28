@@ -1,9 +1,8 @@
 using Application.Common;
 using Application.Contracts.Persistence;
-using AutoMapper;
 using MediatR;
 
-namespace Application.Features.Resource.Command
+namespace Application.Features.Resources.Command
 {
     public class DeleteResourceTopic : IRequest<CommonResponse<long>>
     {
@@ -14,12 +13,10 @@ namespace Application.Features.Resource.Command
         : IRequestHandler<DeleteResourceTopic, CommonResponse<long>>
     {
         private readonly IUnitOfWork _unitOfWork;
-        private readonly IMapper _mapper;
 
-        public DeleteResourceTopicHandler(IUnitOfWork unitOfWork, IMapper mapper)
+        public DeleteResourceTopicHandler(IUnitOfWork unitOfWork)
         {
             _unitOfWork = unitOfWork;
-            _mapper = mapper;
         }
 
         public async Task<CommonResponse<long>> Handle(
@@ -28,13 +25,18 @@ namespace Application.Features.Resource.Command
         )
         {
             var resourceTopic = await _unitOfWork.ResourceTopicRepository.GetByIdAsync(request.Id);
+
             if (resourceTopic == null)
+            {
                 return null;
+            }
 
             _unitOfWork.ResourceTopicRepository.DeleteAsync(resourceTopic);
 
             if (await _unitOfWork.SaveAsync() == 0)
+            {
                 return CommonResponse<long>.Failure("Error while saving changes");
+            }
 
             return CommonResponse<long>.Success(resourceTopic.Id);
         }

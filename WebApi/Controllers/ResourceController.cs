@@ -1,8 +1,8 @@
+using Application.Features.Resources.Command;
+using Application.Features.Resources.Dto;
+using Application.Features.Resources.Query;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
-using Application.Features.Resource.Command;
-using Application.Features.Resource.Dto;
-using Application.Features.Resource.Query;
 
 namespace WebApi.Controllers
 {

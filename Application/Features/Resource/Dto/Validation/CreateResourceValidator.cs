@@ -1,6 +1,6 @@
 using FluentValidation;
 
-namespace Application.Features.Resource.Dto.Validation
+namespace Application.Features.Resources.Dto.Validation
 {
     public class CreateResourceValidator : AbstractValidator<CreateResourceDto>
     {

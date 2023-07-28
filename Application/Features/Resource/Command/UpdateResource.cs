@@ -1,11 +1,13 @@
 using Application.Common;
 using Application.Contracts.Persistence;
-using Application.Features.Resource.Dto;
-using Application.Features.Resource.Dto.Validation;
+using Application.Features.Resources.Dto;
+using Application.Features.Resources.Dto.Validation;
+
 using AutoMapper;
+
 using MediatR;
 
-namespace Application.Features.Resource.Command
+namespace Application.Features.Resources.Command
 {
     public class UpdateResource : IRequest<CommonResponse<Unit>>
     {
@@ -29,24 +31,33 @@ namespace Application.Features.Resource.Command
         )
         {
             var validator = new UpdateResourceValidator();
-            var validationResult = await validator.ValidateAsync(request.UpdateResourceDto);
+            var validationResult = await validator.ValidateAsync(request.UpdateResourceDto, cancellationToken);
+
             if (!validationResult.IsValid)
+            {
                 return CommonResponse<Unit>.FailureWithError(
                     "Validation failed",
                     validationResult.Errors
                 );
+            }
 
             var resource = await _unitOfWork.ResourceRepository.GetByIdAsync(
                 request.UpdateResourceDto.Id
             );
+
             if (resource == null)
+            {
                 return null;
+            }
 
             _mapper.Map(request.UpdateResourceDto, resource);
+
             _unitOfWork.ResourceRepository.UpdateAsync(resource);
 
             if (await _unitOfWork.SaveAsync() == 0)
+            {
                 return CommonResponse<Unit>.Failure("Error while saving changes");
+            }
 
             return CommonResponse<Unit>.Success(Unit.Value);
         }
