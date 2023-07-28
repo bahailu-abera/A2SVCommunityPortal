@@ -1,23 +1,22 @@
 using Application.Common;
 using Application.Contracts.Persistence;
-using Application.Features.Resource.CQRS.Commands;
-
-using AutoMapper;
-
 using MediatR;
 
-namespace Application.Features.Resource.CQRS.Handlers
+namespace Application.Features.Resources.Command
 {
+    public class DeleteResourceTopic : IRequest<CommonResponse<long>>
+    {
+        public long Id { get; set; }
+    }
+
     public class DeleteResourceTopicHandler
         : IRequestHandler<DeleteResourceTopic, CommonResponse<long>>
     {
         private readonly IUnitOfWork _unitOfWork;
-        private readonly IMapper _mapper;
 
-        public DeleteResourceTopicHandler(IUnitOfWork unitOfWork, IMapper mapper)
+        public DeleteResourceTopicHandler(IUnitOfWork unitOfWork)
         {
             _unitOfWork = unitOfWork;
-            _mapper = mapper;
         }
 
         public async Task<CommonResponse<long>> Handle(
@@ -26,6 +25,7 @@ namespace Application.Features.Resource.CQRS.Handlers
         )
         {
             var resourceTopic = await _unitOfWork.ResourceTopicRepository.GetByIdAsync(request.Id);
+
             if (resourceTopic == null)
             {
                 return null;

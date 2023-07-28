@@ -1,4 +1,4 @@
-﻿namespace Application.Features.Announcements.Dto
+namespace Application.Features.Announcements.Dto
 {
     public class CreateAnnouncementDto : IAnnouncementDto
     {

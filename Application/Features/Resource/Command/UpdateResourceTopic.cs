@@ -1,14 +1,19 @@
 using Application.Common;
 using Application.Contracts.Persistence;
-using Application.Features.Resource.CQRS.Commands;
-using Application.Features.Resource.Dto.Validation;
+using Application.Features.Resources.Dto;
+using Application.Features.Resources.Dto.Validation;
 
 using AutoMapper;
 
 using MediatR;
 
-namespace Application.Features.Resource.CQRS.Handlers
+namespace Application.Features.Resources.Command
 {
+    public class UpdateResourceTopic : IRequest<CommonResponse<Unit>>
+    {
+        public UpdateResourceTopicDto UpdateResourceTopicDto { get; set; }
+    }
+
     public class UpdateResourceTopicHandler
         : IRequestHandler<UpdateResourceTopic, CommonResponse<Unit>>
     {
@@ -27,10 +32,8 @@ namespace Application.Features.Resource.CQRS.Handlers
         )
         {
             var validator = new UpdateResourceTopicValidator();
-            var validationResult = await validator.ValidateAsync(
-                request.UpdateResourceTopicDto,
-                cancellationToken
-            );
+            var validationResult = await validator.ValidateAsync(request.UpdateResourceTopicDto, cancellationToken);
+
             if (!validationResult.IsValid)
             {
                 return CommonResponse<Unit>.FailureWithError(
@@ -42,6 +45,7 @@ namespace Application.Features.Resource.CQRS.Handlers
             var resourceTopic = await _unitOfWork.ResourceTopicRepository.GetByIdAsync(
                 request.UpdateResourceTopicDto.Id
             );
+
             if (resourceTopic == null)
             {
                 return null;

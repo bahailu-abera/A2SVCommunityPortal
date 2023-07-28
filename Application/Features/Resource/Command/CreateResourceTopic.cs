@@ -1,7 +1,7 @@
 using Application.Common;
 using Application.Contracts.Persistence;
-using Application.Features.Resource.CQRS.Commands;
-using Application.Features.Resource.Dto.Validation;
+using Application.Features.Resources.Dto;
+using Application.Features.Resources.Dto.Validation;
 
 using AutoMapper;
 
@@ -9,8 +9,13 @@ using Domain;
 
 using MediatR;
 
-namespace Application.Features.Resource.CQRS.Handllers
+namespace Application.Features.Resources.Command
 {
+    public class CreateResourceTopic : IRequest<CommonResponse<long>>
+    {
+        public CreateTopicDto ResourceTopic { get; set; }
+    }
+
     public class CreateTopicHandler : IRequestHandler<CreateResourceTopic, CommonResponse<long>>
     {
         private readonly IMapper _mapper;
@@ -28,10 +33,7 @@ namespace Application.Features.Resource.CQRS.Handllers
         )
         {
             var validator = new CreateResourceTopicValidator();
-            var validationResult = await validator.ValidateAsync(
-                request.ResourceTopic,
-                cancellationToken
-            );
+            var validationResult = await validator.ValidateAsync(request.ResourceTopic, cancellationToken);
 
             if (!validationResult.IsValid)
             {

@@ -1,14 +1,17 @@
 using Application.Common;
 using Application.Contracts.Persistence;
-using Application.Features.Resource.CQRS.Queries;
-using Application.Features.Resource.Dto;
+using Application.Features.Resources.Dto;
 
 using AutoMapper;
-
 using MediatR;
 
-namespace Application.Features.Resource.CQRS.Handllers
+namespace Application.Features.Resources.Query
 {
+    public class GetResourceById : IRequest<CommonResponse<ResourceDto>>
+    {
+        public long Id { get; set; }
+    }
+
     public class GetResourceHandler : IRequestHandler<GetResourceById, CommonResponse<ResourceDto>>
     {
         private readonly IUnitOfWork _unitOfWork;

@@ -1,4 +1,4 @@
-namespace Application.Features.Resource.Dto
+namespace Application.Features.Resources.Dto
 {
     public class CreateResourceDto
     {

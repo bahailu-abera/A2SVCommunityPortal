@@ -1,14 +1,21 @@
 using Application.Common;
 using Application.Contracts.Persistence;
-using Application.Features.Resource.CQRS.Commands;
-using Application.Features.Resource.Dto.Validation;
+using Application.Features.Resources.Dto;
+using Application.Features.Resources.Dto.Validation;
 
 using AutoMapper;
 
+using Domain;
+
 using MediatR;
 
-namespace Application.Features.Resource.CQRS.Handllers
+namespace Application.Features.Resources.Command
 {
+    public class CreateResource : IRequest<CommonResponse<long>>
+    {
+        public CreateResourceDto Resource { get; set; }
+    }
+
     public class CreateResourceHandler : IRequestHandler<CreateResource, CommonResponse<long>>
     {
         private readonly IMapper _mapper;
@@ -26,7 +33,8 @@ namespace Application.Features.Resource.CQRS.Handllers
         )
         {
             var validator = new CreateResourceValidator();
-            var validationResult = await validator.ValidateAsync(request.Resource);
+            var validationResult = await validator.ValidateAsync(request.Resource, cancellationToken);
+
             if (!validationResult.IsValid)
             {
                 return CommonResponse<long>.FailureWithError(
@@ -35,7 +43,7 @@ namespace Application.Features.Resource.CQRS.Handllers
                 );
             }
 
-            var resource = _mapper.Map<Domain.Resource>(request.Resource);
+            var resource = _mapper.Map<Resource>(request.Resource);
             await _unitOfWork.ResourceRepository.AddAsync(resource);
 
             if (await _unitOfWork.SaveAsync() == 0)
