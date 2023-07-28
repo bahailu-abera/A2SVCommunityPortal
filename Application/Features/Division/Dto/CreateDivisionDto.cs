@@ -1,6 +1,4 @@
-﻿
-
-namespace Application.Features.Divisions.Dto
+﻿namespace Application.Features.Divisions.Dto
 {
     public class CreateDivisionDto : IDivisionDto
     {

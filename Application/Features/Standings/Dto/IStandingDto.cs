@@ -1,5 +1,3 @@
-
-
 namespace Application.Features.Standings.Dto
 {
     public interface IStandingDto

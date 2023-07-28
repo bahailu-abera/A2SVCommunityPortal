@@ -1,10 +1,9 @@
 using Application.Common;
 
-namespace Application.Contracts.Infrastructure;
-
-public interface IContestParser
+namespace Application.Contracts.Infrastructure
 {
-    public Task<ContestParsed> GetContest(long gymId);
-    public List<SubmissionParsed> GetContestStatus(string page);
-    public List<StandingParsed> GetContestStandings(string page);
+    public interface IContestParser
+    {
+        public Task<ContestParsed> GetContestAsync(long gymId);
+    }
 }

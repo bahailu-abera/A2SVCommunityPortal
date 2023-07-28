@@ -1,9 +1,10 @@
 ﻿using Application.Common;
 using Application.Contracts.Persistence;
 using Application.Features.Divisions.Dto;
-using AutoMapper;
-using MediatR;
 
+using AutoMapper;
+
+using MediatR;
 
 namespace Application.Features.Divisions.Query
 {
@@ -11,7 +12,9 @@ namespace Application.Features.Divisions.Query
     {
         public int Id { get; set; }
     }
-    public class GetDivisionByIdQueryHandler : IRequestHandler<GetDivisionByIdQuery, CommonResponse<DivisionDto>>
+
+    public class GetDivisionByIdQueryHandler
+        : IRequestHandler<GetDivisionByIdQuery, CommonResponse<DivisionDto>>
     {
         private readonly IUnitOfWork _unitOfWork;
         private readonly IMapper _mapper;
@@ -21,9 +24,13 @@ namespace Application.Features.Divisions.Query
             _unitOfWork = unitOfWork;
             _mapper = mapper;
         }
-        public async Task<CommonResponse<DivisionDto>> Handle(GetDivisionByIdQuery request, CancellationToken cancellationToken)
+
+        public async Task<CommonResponse<DivisionDto>> Handle(
+            GetDivisionByIdQuery request,
+            CancellationToken cancellationToken
+        )
         {
-            var division = await _unitOfWork.DivisionsRepo.GetByIdAsync(request.Id);
+            var division = await _unitOfWork.DivisionsRepository.GetByIdAsync(request.Id);
             var result = _mapper.Map<DivisionDto>(division);
             return CommonResponse<DivisionDto>.Success(result);
         }

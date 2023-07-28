@@ -1,8 +1,9 @@
-using Application.Features.Profile.DTOs;
+using Application.Features.Profile.Dto;
 
-namespace Application.Features.Group.Dto;
-
-public class GroupDetailDto : GroupDto
+namespace Application.Features.Group.Dto
 {
-    public List<UserProfileDto> Members { get; set; }
+    public class GroupDetailDto : GroupDto
+    {
+        public List<UserProfileDto> Members { get; set; }
+    }
 }

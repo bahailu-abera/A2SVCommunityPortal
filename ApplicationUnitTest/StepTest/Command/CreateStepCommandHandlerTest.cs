@@ -4,8 +4,11 @@ using Application.Features.Steps.Command;
 using Application.Features.Steps.Dto;
 using Application.Profiles;
 using Application.UnitTest.Mocks;
+
 using AutoMapper;
+
 using Moq;
+
 using Shouldly;
 
 namespace ApplicationUnitTest.StepTest.Command
@@ -21,7 +24,10 @@ namespace ApplicationUnitTest.StepTest.Command
         {
             _mockUnitOfWork = MockUnitOfWork.GetUnitOfWork();
 
-            var mapperConfig = new MapperConfiguration(c => { c.AddProfile<MappingProfile>(); });
+            var mapperConfig = new MapperConfiguration(c =>
+            {
+                c.AddProfile<MappingProfile>();
+            });
 
             _mapper = mapperConfig.CreateMapper();
 
@@ -38,14 +44,17 @@ namespace ApplicationUnitTest.StepTest.Command
         [Fact]
         public async Task CreateValidStep()
         {
-            var steps = await _mockUnitOfWork.Object.StepRepo.GetAllAsync();
-            var stepsCount = steps.Count();
+            var steps = await _mockUnitOfWork.Object.StepRepository.GetAllAsync();
+            int stepsCount = steps.Count();
 
             _stepDto.Order = stepsCount + 1;
-            var result = await _handler.Handle(new CreateStepCommand() { Step = _stepDto }, CancellationToken.None);
+            var result = await _handler.Handle(
+                new CreateStepCommand() { Step = _stepDto },
+                CancellationToken.None
+            );
             result.ShouldBeOfType<CommonResponse<long>>();
 
-            steps = await _mockUnitOfWork.Object.StepRepo.GetAllAsync();
+            steps = await _mockUnitOfWork.Object.StepRepository.GetAllAsync();
             steps.Count().ShouldBe(stepsCount + 1);
         }
 
@@ -54,12 +63,15 @@ namespace ApplicationUnitTest.StepTest.Command
         {
             _stepDto.StepName = null;
 
-            var steps = await _mockUnitOfWork.Object.StepRepo.GetAllAsync();
-            var stepsCount = steps.Count();
+            var steps = await _mockUnitOfWork.Object.StepRepository.GetAllAsync();
+            int stepsCount = steps.Count();
 
-            await _handler.Handle(new CreateStepCommand() { Step = _stepDto }, CancellationToken.None);
+            await _handler.Handle(
+                new CreateStepCommand() { Step = _stepDto },
+                CancellationToken.None
+            );
 
-            steps = await _mockUnitOfWork.Object.StepRepo.GetAllAsync();
+            steps = await _mockUnitOfWork.Object.StepRepository.GetAllAsync();
             steps.Count().ShouldBe(stepsCount);
         }
     }

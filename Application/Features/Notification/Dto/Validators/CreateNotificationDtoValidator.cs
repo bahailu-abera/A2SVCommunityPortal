@@ -1,5 +1,4 @@
-﻿using Application.Features.Notifications.Dto;
-using FluentValidation;
+﻿using FluentValidation;
 
 namespace Application.Features.Notifications.Dto.Validators
 {
@@ -7,10 +6,8 @@ namespace Application.Features.Notifications.Dto.Validators
     {
         public CreateNotificationDtoValidator()
         {
-            Include(new INotificationDtoValidator());
-            RuleFor(p => p.UserId)
-                .NotEmpty().WithMessage("{PropertyName} is required.")
-                .NotNull();
+            Include(new NotificationDtoValidator());
+            RuleFor(p => p.UserId).NotEmpty().WithMessage("{PropertyName} is required.").NotNull();
         }
     }
 }

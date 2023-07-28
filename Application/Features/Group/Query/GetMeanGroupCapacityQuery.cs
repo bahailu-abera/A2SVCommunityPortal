@@ -1,17 +1,16 @@
-
 using Application.Common;
 using Application.Contracts.Persistence;
-using Application.Features.Group.Dto;
+
 using AutoMapper;
+
 using MediatR;
 
 namespace Application.Features.Group.Query
 {
-    public class GetMeanGroupCapacityQuery : IRequest<CommonResponse<float>>
-    {
-    }
+    public class GetMeanGroupCapacityQuery : IRequest<CommonResponse<float>> { }
 
-    public class GetMeanGroupCapacityQueryHandler : IRequestHandler<GetMeanGroupCapacityQuery, CommonResponse<float>>
+    public class GetMeanGroupCapacityQueryHandler
+        : IRequestHandler<GetMeanGroupCapacityQuery, CommonResponse<float>>
     {
         private readonly IUnitOfWork _unitOfWork;
         private readonly IMapper _mapper;
@@ -22,12 +21,15 @@ namespace Application.Features.Group.Query
             _mapper = mapper;
         }
 
-        public async Task<CommonResponse<float>> Handle(GetMeanGroupCapacityQuery request, CancellationToken cancellationToken)
+        public async Task<CommonResponse<float>> Handle(
+            GetMeanGroupCapacityQuery request,
+            CancellationToken cancellationToken
+        )
         {
-            var groups = await _unitOfWork.GroupRepo.GetAllAsync();
+            var groups = await _unitOfWork.GroupRepository.GetAllAsync();
 
-            var totalGroups = groups.Count();
-            var totalCapacity = groups.Sum(g => g.Capacity);
+            int totalGroups = groups.Count();
+            int totalCapacity = groups.Sum(g => g.Capacity);
 
             // Calculate the average group capacity
             int averageCapacity = totalGroups != 0 ? totalCapacity / totalGroups : 0;

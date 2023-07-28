@@ -1,7 +1,17 @@
-namespace Application.Common;
+using Domain.Common;
 
-public class SubmissionParsed
+namespace Application.Common
 {
-    public string link, handle, problem, verdict;
-    public DateTime datetime;
+    public class SubmissionParsed
+    {
+        public string Link { get; set; }
+
+        public string Handle { get; set; }
+
+        public string Problem { get; set; }
+
+        public VerdictStatus Verdict { get; set; }
+
+        public DateTime DateTime { get; set; }
+    }
 }

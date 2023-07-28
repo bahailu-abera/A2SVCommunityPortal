@@ -1,16 +1,19 @@
 using Domain;
+
 using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.Metadata.Builders;
 
-namespace Persistence.Configurations;
-
-public class DivisionConfiguration : IEntityTypeConfiguration<Division>
+namespace Persistence.Configurations
 {
-    public void Configure(EntityTypeBuilder<Division> builder)
+    public class DivisionConfiguration : IEntityTypeConfiguration<Division>
     {
-        builder.HasData( 
-            new Division { Id = 1, Level = 1 }, 
-            new Division { Id = 2, Level = 2 },  
-            new Division { Id = 3, Level = 3 });
+        public void Configure(EntityTypeBuilder<Division> builder)
+        {
+            builder.HasData(
+                new Division { Id = 1, Level = 1 },
+                new Division { Id = 2, Level = 2 },
+                new Division { Id = 3, Level = 3 }
+            );
+        }
     }
 }

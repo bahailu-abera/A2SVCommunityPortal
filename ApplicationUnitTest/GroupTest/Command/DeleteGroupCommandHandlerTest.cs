@@ -3,20 +3,24 @@ using Application.Contracts.Persistence;
 using Application.Features.Group.Command;
 using Application.Profiles;
 using Application.UnitTest.Mocks;
+
 using AutoMapper;
+
 using MediatR;
+
 using Moq;
+
 using Shouldly;
 
 namespace ApplicationUnitTest.GroupTest.Command
 {
     public class DeleteGroupCommandHandlerTest
     {
-
         private readonly IMapper _mapper;
         private readonly Mock<IUnitOfWork> _mockRepo;
         private long _id { get; set; }
         private readonly DeleteGroupCommandHandler _handler;
+
         public DeleteGroupCommandHandlerTest()
         {
             _mockRepo = MockUnitOfWork.GetUnitOfWork();
@@ -29,18 +33,18 @@ namespace ApplicationUnitTest.GroupTest.Command
             _id = 2;
 
             _handler = new DeleteGroupCommandHandler(_mockRepo.Object, _mapper);
-
         }
-
 
         [Fact]
         public async Task DeleteGroup()
         {
-
-            var result = await _handler.Handle(new DeleteGroupCommand() { Id = _id }, CancellationToken.None);
+            var result = await _handler.Handle(
+                new DeleteGroupCommand() { Id = _id },
+                CancellationToken.None
+            );
             result.ShouldBeOfType<CommonResponse<Unit>>();
 
-            var Groups = await _mockRepo.Object.GroupRepo.GetAllAsync();
+            var Groups = await _mockRepo.Object.GroupRepository.GetAllAsync();
 
             Groups.Count().ShouldBe(1);
         }
@@ -48,17 +52,15 @@ namespace ApplicationUnitTest.GroupTest.Command
         [Fact]
         public async Task Delete_Group_Doesnt_Exist()
         {
-
             _id = 0;
-            var result = await _handler.Handle(new DeleteGroupCommand() { Id = _id }, CancellationToken.None);
+            var result = await _handler.Handle(
+                new DeleteGroupCommand() { Id = _id },
+                CancellationToken.None
+            );
             result.ShouldBe(null);
 
-            var Groups = await _mockRepo.Object.GroupRepo.GetAllAsync();
+            var Groups = await _mockRepo.Object.GroupRepository.GetAllAsync();
             Groups.Count().ShouldBe(2);
-
         }
     }
 }
-
-
-

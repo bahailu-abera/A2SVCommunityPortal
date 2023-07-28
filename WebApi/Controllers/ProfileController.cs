@@ -1,70 +1,73 @@
-using System.Security.Claims;
-using Application.Features.Profile.CQRS.Commands;
-using Application.Features.Profile.CQRS.Handlers;
-using Application.Features.Profile.CQRS.Query;
-using Application.Features.Profile.DTOs;
+using Application.Features.Profile.Command;
+using Application.Features.Profile.Dto;
+using Application.Features.Profile.Query;
+
 using Domain;
+
 using MediatR;
+
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Mvc;
 
-namespace WebApi.Controllers;
-
-[Route("api/[Controller]")]
-[ApiController]
-public class ProfileController : BaseApiController
+namespace WebApi.Controllers
 {
-    private readonly IMediator _mediator;
-    private readonly UserManager<AppUser> _userManager;
-
-    public ProfileController(IMediator mediator, UserManager<AppUser> userManager)
+    [Route("api/profiles")]
+    public class ProfileController : BaseApiController
     {
-        _mediator = mediator;
-        _userManager = userManager;
-    }
+        private readonly IMediator _mediator;
+        private readonly UserManager<AppUser> _userManager;
 
-    [HttpGet("me")]
-    [Authorize]
-    public async Task<ActionResult> GetProfile()
-    {
-        return HandleResult(await _mediator.Send(new GetUserProfileCommand
+        public ProfileController(IMediator mediator, UserManager<AppUser> userManager)
         {
-            UserId = _userManager.GetUserId(User)
-        }));
-    }
+            _mediator = mediator;
+            _userManager = userManager;
+        }
 
-    [HttpPost("me")]
-    [Authorize]
-   public async Task<ActionResult> UpdateProfile([FromForm] UpdateUserProfileDto updateUserProfileDto)
-    {
-        return HandleResult(await _mediator.Send(
-            new UpdateUserProfileCommand
-            {
-                UserId = _userManager.GetUserId(User),
-                UpdateUserProfileDto = updateUserProfileDto
-            }));
-    }
-
-    [HttpGet]
-    [Authorize("AdminOnly")]
-    public async Task<ActionResult> GetProfile([FromQuery(Name = "userId")] string userId)
-    {
-        return HandleResult(await _mediator.Send(new GetUserProfileCommand
+        [HttpGet("me")]
+        [Authorize]
+        public async Task<ActionResult> GetProfileAsync()
         {
-            UserId = userId
-        }));
-    }
+            return HandleResult(
+                await _mediator.Send(
+                    new GetUserProfileCommand { UserId = _userManager.GetUserId(User) }
+                )
+            );
+        }
 
-    [HttpPost("Apply")]
-    [Authorize]
-    public async Task<ActionResult> Applay()
-    {
-        return HandleResult(await _mediator.Send(
-            new ApplyCommand
-            {
-                UserId = _userManager.GetUserId(User),
-            }));
-    }
+        [HttpGet]
+        [Authorize("AdminOnly")]
+        public async Task<ActionResult> GetProfileAsync([FromQuery(Name = "userId")] string userId)
+        {
+            return HandleResult(
+                await _mediator.Send(new GetUserProfileCommand { UserId = userId })
+            );
+        }
 
+        [HttpPost("me")]
+        [Authorize]
+        public async Task<ActionResult> UpdateProfileAsync(
+            [FromForm] UpdateUserProfileDto updateUserProfileDto
+        )
+        {
+            return HandleResult(
+                await _mediator.Send(
+                    new UpdateUserProfileCommand
+                    {
+                        UserId = _userManager.GetUserId(User),
+                        UpdateUserProfileDto = updateUserProfileDto
+                    }
+                )
+            );
+        }
+
+        [HttpPost("apply")]
+        [Authorize]
+        public async Task<ActionResult> ApplayAsync()
+        {
+            return HandleResult(
+                await _mediator.Send(new ApplyCommand { UserId = _userManager.GetUserId(User), })
+            );
+        }
+    }
 }

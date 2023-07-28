@@ -1,30 +1,43 @@
 ﻿using System.Security.Claims;
+
 using Application.Features.Group.Command;
-using Application.Features.Notifications.Command;
-using Application.Features.Notifications.Dto;
 using Application.Features.Notifications.Query;
+
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 
 namespace WebApi.Controllers
 {
-
     [Authorize]
+    [Route("/api/notification")]
     public class NotificationsController : BaseApiController
     {
-
         [HttpGet]
-        public async Task<IActionResult> GetNotifications([FromQuery] int pageNumber = 1, int pageSize = 10)
+        public async Task<IActionResult> GetNotifications(
+            [FromQuery] int pageNumber = 1,
+            int pageSize = 10
+        )
         {
-            var userId = HttpContext.User.FindFirst(ClaimTypes.NameIdentifier)?.Value;
-            return HandleResult(await Mediator.Send(new GetAllNotificationQuery() { UserId = userId, PageNumber  = pageNumber, PageSize = pageSize}));
+            string userId = HttpContext.User.FindFirst(ClaimTypes.NameIdentifier)?.Value;
+            return HandleResult(
+                await Mediator.Send(
+                    new GetAllNotificationQuery()
+                    {
+                        UserId = userId,
+                        PageNumber = pageNumber,
+                        PageSize = pageSize
+                    }
+                )
+            );
         }
 
         [HttpPost]
         public async Task<IActionResult> ReadAllNotifications()
         {
-            var userId = HttpContext.User.FindFirst(ClaimTypes.NameIdentifier)?.Value;
-            return HandleResult(await Mediator.Send(new ReadAllNotificationsCommand() { UserId = userId }));
+            string userId = HttpContext.User.FindFirst(ClaimTypes.NameIdentifier)?.Value;
+            return HandleResult(
+                await Mediator.Send(new ReadAllNotificationsCommand() { UserId = userId })
+            );
         }
     }
 }

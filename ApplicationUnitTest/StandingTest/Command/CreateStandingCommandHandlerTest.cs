@@ -1,12 +1,14 @@
-
 using Application.Common;
 using Application.Contracts.Persistence;
 using Application.Features.Standings.Command;
 using Application.Features.Standings.Dto;
 using Application.Profiles;
 using Application.UnitTest.Mocks;
+
 using AutoMapper;
+
 using Moq;
+
 using Shouldly;
 
 namespace ApplicationUnitTest.StandingTest.Command
@@ -35,11 +37,9 @@ namespace ApplicationUnitTest.StandingTest.Command
                 QuestionsSolved = 3,
                 ContestId = 3,
                 UserId = "3"
-
             };
 
             _handler = new CreateStandingCommandHandler(_mockUnitOfWork.Object, _mapper);
-
         }
 
         // [Fact]
@@ -49,21 +49,21 @@ namespace ApplicationUnitTest.StandingTest.Command
         //     var result = await _handler.Handle(new CreateStandingCommand{ Standing = _standingDto }, CancellationToken.None);
         //     // result.ShouldBeOfType<CommonResponse<long>>();
         //     // result.IsSuccess.ShouldBeTrue();
-        //     // var standings = await _mockUnitOfWork.Object.StandingsRepo.GetAllAsync();
+        //     // var standings = await _mockUnitOfWork.Object.StandingsRepository.GetAllAsync();
         //     // standings.Count().ShouldBe(3);
         // }
 
         [Fact]
         public async Task InvalidStanding_Added()
         {
-            var result = await _handler.Handle(new CreateStandingCommand() { Standing = new CreateStandingDto() }, CancellationToken.None);
+            var result = await _handler.Handle(
+                new CreateStandingCommand() { Standing = new CreateStandingDto() },
+                CancellationToken.None
+            );
             result.ShouldBeOfType<CommonResponse<long>>();
 
-            var standings = await _mockUnitOfWork.Object.StandingsRepo.GetAllAsync();
+            var standings = await _mockUnitOfWork.Object.StandingsRepository.GetAllAsync();
             standings.Count().ShouldBe(2);
         }
-
     }
-
-
 }

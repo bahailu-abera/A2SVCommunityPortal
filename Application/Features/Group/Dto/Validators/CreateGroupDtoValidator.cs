@@ -1,4 +1,5 @@
 ﻿using Application.Contracts.Persistence;
+
 using FluentValidation;
 
 namespace Application.Features.Group.Dto.Validators
@@ -11,7 +12,7 @@ namespace Application.Features.Group.Dto.Validators
             RuleFor(p => p.Name).NotNull().NotEmpty();
             RuleFor(p => p.TelegramLink).NotNull().NotEmpty();
             RuleFor(p => p.DivisionId)
-                .MustAsync(async (div, token) => await unitOfWork.DivisionsRepo.Exists(div))
+                .MustAsync(async (div, token) => await unitOfWork.DivisionsRepository.Exists(div))
                 .WithMessage("Division doesn't exist");
         }
     }

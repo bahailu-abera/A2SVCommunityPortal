@@ -1,15 +1,23 @@
 using Application.Common;
-using Application.Features.Auth.DTOs;
+using Application.Features.Auth.Dto;
+
 using Microsoft.AspNetCore.Identity;
 
-namespace Application.Contracts.Identity;
-
-public interface IAuthService
+namespace Application.Contracts.Identity
 {
-    Task<CommonResponse<LoginResponseDto>> Login(LoginUserDto authRequest, CancellationToken cancellationToken);
-
-    Task<CommonResponse<LoginResponseDto>> Register(RegisterUserDto registrationRequest,
-        CancellationToken cancellationToken);
-
-    Task<IdentityResult> ChangePassword(ChangePasswordDto changePasswordDto, string UserId);
+    public interface IAuthService
+    {
+        Task<CommonResponse<LoginResponseDto>> LoginAsync(
+            LoginUserDto authRequest,
+            CancellationToken cancellationToken
+        );
+        Task<CommonResponse<LoginResponseDto>> RegisterAsync(
+            RegisterUserDto registrationRequest,
+            CancellationToken cancellationToken
+        );
+        Task<IdentityResult> ChangePasswordAsync(
+            ChangePasswordDto changePasswordDto,
+            string UserId
+        );
+    }
 }

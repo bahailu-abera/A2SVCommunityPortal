@@ -6,7 +6,7 @@ namespace Application.Features.Notifications.Dto.Validators
     {
         public UpdateNotificationDtoValidator()
         {
-            Include(new INotificationDtoValidator());
+            Include(new NotificationDtoValidator());
 
             RuleFor(p => p.Id).NotNull().WithMessage("{PropertyName} is required");
         }

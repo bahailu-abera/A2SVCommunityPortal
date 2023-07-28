@@ -1,29 +1,38 @@
 using Application.Common;
 using Application.Contracts.Persistence;
-using Application.Features.Group.Dto;
-using Application.Features.Group.Dto.Validators;
-using AutoMapper;
+
 using MediatR;
 
-namespace Application.Features.Group.Command;
-
-public class ReadAllNotificationsCommand : IRequest<CommonResponse<Unit>>
+namespace Application.Features.Group.Command
 {
-    public string UserId { get; set; }
-}
-
-public class ReadAllNotificationsCommandHandler : IRequestHandler<ReadAllNotificationsCommand, CommonResponse<Unit>>
-{
-    private readonly IUnitOfWork _unitOfWork;
-
-    public ReadAllNotificationsCommandHandler(IUnitOfWork unitOfWork)
+    public class ReadAllNotificationsCommand : IRequest<CommonResponse<Unit>>
     {
-        _unitOfWork = unitOfWork;
+        public string UserId { get; set; }
     }
 
-    public async Task<CommonResponse<Unit>> Handle(ReadAllNotificationsCommand request, CancellationToken cancellationToken)
+    public class ReadAllNotificationsCommandHandler
+        : IRequestHandler<ReadAllNotificationsCommand, CommonResponse<Unit>>
     {
-        await _unitOfWork.NotificationRepo.MarkAsRead(request.UserId);
-        return CommonResponse<Unit>.Success(new Unit());
+        private readonly IUnitOfWork _unitOfWork;
+
+        public ReadAllNotificationsCommandHandler(IUnitOfWork unitOfWork)
+        {
+            _unitOfWork = unitOfWork;
+        }
+
+        public async Task<CommonResponse<Unit>> Handle(
+            ReadAllNotificationsCommand request,
+            CancellationToken cancellationToken
+        )
+        {
+            await _unitOfWork.NotificationRepository.MarkAsRead(request.UserId);
+
+            if (await _unitOfWork.SaveAsync() == 0)
+            {
+                return CommonResponse<Unit>.Failure("Error while saving changes");
+            }
+
+            return CommonResponse<Unit>.Success(new Unit());
+        }
     }
 }

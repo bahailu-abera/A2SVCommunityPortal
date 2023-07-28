@@ -8,6 +8,5 @@ namespace Application.Features.Questions.Dto
         public string Name { get; set; }
         public long ContestId { get; set; }
         public ContestDto Contest { get; set; }
-
     }
 }

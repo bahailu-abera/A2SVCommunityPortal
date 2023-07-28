@@ -1,5 +1,5 @@
-
 using Application.Contracts.Persistence;
+
 using FluentValidation;
 
 namespace Application.Features.Questions.Dto.Validators
@@ -13,8 +13,6 @@ namespace Application.Features.Questions.Dto.Validators
             _unitOfWork = unitOfWork;
             Include(new IQuestionDtoValidator(_unitOfWork));
             RuleFor(q => q.Id).NotNull().WithMessage("{PropertyName} is required");
-
         }
     }
-
 }

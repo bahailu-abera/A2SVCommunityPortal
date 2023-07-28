@@ -1,7 +1,9 @@
 ﻿using Application.Common;
 using Application.Contracts.Persistence;
 using Application.Features.Notifications.Dto;
+
 using AutoMapper;
+
 using MediatR;
 
 namespace Application.Features.Notifications.Query
@@ -11,7 +13,8 @@ namespace Application.Features.Notifications.Query
         public long Id { get; set; }
     }
 
-    public class GetNotificationByIdQueryHandler : IRequestHandler<GetNotificationByIdQuery, CommonResponse<NotificationDto>>
+    public class GetNotificationByIdQueryHandler
+        : IRequestHandler<GetNotificationByIdQuery, CommonResponse<NotificationDto>>
     {
         private readonly IUnitOfWork _unitOfWork;
         private readonly IMapper _mapper;
@@ -21,9 +24,13 @@ namespace Application.Features.Notifications.Query
             _unitOfWork = unitOfWork;
             _mapper = mapper;
         }
-        public async Task<CommonResponse<NotificationDto>> Handle(GetNotificationByIdQuery request, CancellationToken cancellationToken)
+
+        public async Task<CommonResponse<NotificationDto>> Handle(
+            GetNotificationByIdQuery request,
+            CancellationToken cancellationToken
+        )
         {
-            var notification = await _unitOfWork.NotificationRepo.GetByIdAsync(request.Id);
+            var notification = await _unitOfWork.NotificationRepository.GetByIdAsync(request.Id);
             var result = _mapper.Map<NotificationDto>(notification);
             return CommonResponse<NotificationDto>.Success(result);
         }

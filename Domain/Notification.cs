@@ -7,7 +7,7 @@ namespace Domain
         APPLICATION_STATUS,
         ANNOUNCEMENT
     }
-    
+
     public class Notification : BaseEntity
     {
         public string Title { get; set; }

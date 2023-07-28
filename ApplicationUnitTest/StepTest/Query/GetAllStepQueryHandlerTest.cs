@@ -4,8 +4,11 @@ using Application.Features.Steps.Dto;
 using Application.Features.Steps.Query;
 using Application.Profiles;
 using Application.UnitTest.Mocks;
+
 using AutoMapper;
+
 using Moq;
+
 using Shouldly;
 
 namespace ApplicationUnitTest.StepTest.Query

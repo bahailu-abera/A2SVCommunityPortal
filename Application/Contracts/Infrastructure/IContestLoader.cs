@@ -1,9 +1,17 @@
-namespace Application.Contracts.Infrastructure;
-
-public interface IContestLoader
+namespace Application.Contracts.Infrastructure
 {
-    public Task Login();
-    public Task<string> GetProblemsPage(long gymId);
-    public Task<string> GetStandingsPage(long gymId, int page = 1, bool showUnofficial = false);
-    public Task<string> GetStatusPage(long gymId, int page = 1);
+    public interface IContestLoader
+    {
+        public Task LoginAsync();
+
+        public Task<string> GetProblemsPageAsync(long gymId);
+
+        public Task<string> GetStandingsPageAsync(
+            long gymId,
+            int page = 1,
+            bool showUnofficial = false
+        );
+
+        public Task<string> GetStatusPageAsync(long gymId, int page = 1);
+    }
 }

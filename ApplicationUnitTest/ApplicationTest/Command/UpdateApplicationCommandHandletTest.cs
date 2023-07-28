@@ -1,7 +1,7 @@
 using Application.Common;
 using Application.Contracts.Persistence;
-using Application.Features.ApplicationEntity.Command;
-using Application.Features.ApplicationEntity.Dto;
+using Application.Features.ApplicationEntities.Command;
+using Application.Features.ApplicationEntities.Dto;
 using Application.Profiles;
 using Application.UnitTest.Mocks;
 using AutoMapper;
@@ -17,6 +17,7 @@ namespace ApplicationUnitTest.Applicationtest.Command
         private readonly Mock<IUnitOfWork> _mockUnitOfWork;
         private readonly UpdateApplicationDto _applicationDto;
         private readonly UpdateApplicationCommandHandler _handler;
+
         public UpdateApplicationCommandHandlerTest()
         {
             _mockUnitOfWork = MockUnitOfWork.GetUnitOfWork();
@@ -31,32 +32,33 @@ namespace ApplicationUnitTest.Applicationtest.Command
                 Id = 2,
                 Status = "Approved"
                 // Status = Domain.Common.ApplicationStatus.Approved
-
             };
 
             _handler = new UpdateApplicationCommandHandler(_mockUnitOfWork.Object, _mapper);
-
         }
-
 
         [Fact]
         public async Task UpdateApplication()
         {
-            var result = await _handler.Handle(new UpdateApplicationCommand() { Application = _applicationDto }, CancellationToken.None);
+            var result = await _handler.Handle(
+                new UpdateApplicationCommand() { Application = _applicationDto },
+                CancellationToken.None
+            );
             result.ShouldBeOfType<CommonResponse<Unit>>();
 
-            var Task = await _mockUnitOfWork.Object.ApplicationRepo.GetByIdAsync(_applicationDto.Id);
+            var Task = await _mockUnitOfWork.Object.ApplicationRepository.GetByIdAsync(
+                _applicationDto.Id
+            );
         }
 
         [Fact]
         public async Task Update_With_Invalid_TaskNO()
         {
             _applicationDto.Id = -1;
-            await _handler.Handle(new UpdateApplicationCommand() { Application = _applicationDto }, CancellationToken.None);
-
-
+            await _handler.Handle(
+                new UpdateApplicationCommand() { Application = _applicationDto },
+                CancellationToken.None
+            );
         }
-
-
     }
 }

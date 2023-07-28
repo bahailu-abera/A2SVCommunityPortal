@@ -1,7 +1,7 @@
-using Application.Common;
 using Application.Contracts.Persistence;
-using Application.Features.Submissions.Dto;
+
 using Domain;
+
 using Microsoft.EntityFrameworkCore;
 
 namespace Persistence.Repositories
@@ -10,11 +10,11 @@ namespace Persistence.Repositories
     {
         private readonly AppDbContext _dbContext;
 
-        public SubmissionRepository(AppDbContext dbContext) : base(dbContext)
+        public SubmissionRepository(AppDbContext dbContext)
+            : base(dbContext)
         {
             _dbContext = dbContext;
         }
-
 
         public async Task<List<Submission>> GetAllPopulatedAsync()
         {

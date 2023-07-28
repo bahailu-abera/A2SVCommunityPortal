@@ -1,12 +1,16 @@
 using Application.Common;
 using Application.Contracts.Persistence;
-using Application.Features.Waitlist.Command;
-using Application.Features.Waitlist.Dto;
+using Application.Features.Waitlists.Command;
+using Application.Features.Waitlists.Dto;
 using Application.Profiles;
 using Application.UnitTest.Mocks;
+
 using AutoMapper;
+
 using MediatR;
+
 using Moq;
+
 using Shouldly;
 
 namespace ApplicationUnitTest.WaitlistTest.Command
@@ -17,6 +21,7 @@ namespace ApplicationUnitTest.WaitlistTest.Command
         private readonly Mock<IUnitOfWork> _mockUnitOfWork;
         private readonly UpdateWaitlistDto _waitlistDto;
         private readonly UpdateWaitlistCommandHandler _handler;
+
         public UpdateWaitlistCommandHandlerTest()
         {
             _mockUnitOfWork = MockUnitOfWork.GetUnitOfWork();
@@ -31,35 +36,33 @@ namespace ApplicationUnitTest.WaitlistTest.Command
                 Id = 2,
                 // Status = "Approved"
                 // Status = Domain.Common.WaitlistStatus.Approved
-
             };
 
             _handler = new UpdateWaitlistCommandHandler(_mockUnitOfWork.Object, _mapper);
-
         }
-
 
         [Fact]
         public async Task UpdateWaitlist()
         {
-            var result = await _handler.Handle(new UpdateWaitlistCommand() { Waitlist = _waitlistDto }, CancellationToken.None);
+            var result = await _handler.Handle(
+                new UpdateWaitlistCommand() { Waitlist = _waitlistDto },
+                CancellationToken.None
+            );
             result.ShouldBeOfType<CommonResponse<Unit>>();
 
-            var waitlist = await _mockUnitOfWork.Object.WaitlistRepo.GetByIdAsync(_waitlistDto.Id);
+            var waitlist = await _mockUnitOfWork.Object.WaitlistRepository.GetByIdAsync(
+                _waitlistDto.Id
+            );
         }
 
         [Fact]
         public async Task Update_With_Invalid_TaskNO()
         {
             _waitlistDto.Id = -1;
-            await _handler.Handle(new UpdateWaitlistCommand() { Waitlist = _waitlistDto }, CancellationToken.None);
-
-
+            await _handler.Handle(
+                new UpdateWaitlistCommand() { Waitlist = _waitlistDto },
+                CancellationToken.None
+            );
         }
-
-
     }
 }
-
-
-

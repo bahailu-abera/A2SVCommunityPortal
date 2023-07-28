@@ -1,4 +1,3 @@
-
 using Application.Features.Common;
 
 namespace Application.Features.Standings.Dto
@@ -9,6 +8,5 @@ namespace Application.Features.Standings.Dto
         public int QuestionsSolved { get; set; }
         public int ContestId { get; set; }
         public string UserId { get; set; }
-
     }
 }

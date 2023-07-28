@@ -1,20 +1,21 @@
 ﻿using Application.Features.Steps.Command;
 using Application.Features.Steps.Dto;
 using Application.Features.Steps.Query;
+
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 
 namespace WebApi.Controllers
 {
+    [Route("/api/steps")]
     public class StepsController : BaseApiController
     {
-        [HttpGet] //api/Steps
+        [HttpGet]
         [Authorize]
         public async Task<IActionResult> GetSteps()
         {
             return HandleResult(await Mediator.Send(new GetAllStepQuery()));
         }
-
 
         [HttpGet("{id}")]
         [Authorize]
@@ -29,7 +30,6 @@ namespace WebApi.Controllers
         {
             return HandleResult(await Mediator.Send(new CreateStepCommand { Step = Step }));
         }
-
 
         [HttpPut]
         [Authorize("AdminOnly")]

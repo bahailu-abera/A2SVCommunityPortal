@@ -1,17 +1,16 @@
 ﻿using Application.Features.Resource.CQRS.Commands;
 using Application.Features.Resource.CQRS.Queries;
-using Application.Features.Resource.DTOs;
-using Application.Features.Standings.Command;
-using Application.Features.Standings.Dto;
-using Application.Features.Standings.Query;
+using Application.Features.Resource.Dto;
+
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 
 namespace WebApi.Controllers
 {
+    [Route("/api/resources")]
     public class ResourceController : BaseApiController
     {
-        [HttpGet] 
+        [HttpGet]
         [Authorize]
         public async Task<IActionResult> GetResources()
         {
@@ -29,7 +28,9 @@ namespace WebApi.Controllers
         [Authorize("AdminOnly")]
         public async Task<IActionResult> CreateTopic(CreateTopicDto resourceTopicDto)
         {
-            return HandleResult(await Mediator.Send(new CreateResourceTopic { ResourceTopic = resourceTopicDto }));
+            return HandleResult(
+                await Mediator.Send(new CreateResourceTopic { ResourceTopic = resourceTopicDto })
+            );
         }
 
         [HttpPost()]
@@ -43,14 +44,20 @@ namespace WebApi.Controllers
         [Authorize("AdminOnly")]
         public async Task<IActionResult> UpdateTopic(UpdateResourceTopicDto resourceTopicDto)
         {
-            return HandleResult(await Mediator.Send(new UpdateResourceTopic { UpdateResourceTopicDto = resourceTopicDto }));
+            return HandleResult(
+                await Mediator.Send(
+                    new UpdateResourceTopic { UpdateResourceTopicDto = resourceTopicDto }
+                )
+            );
         }
 
         [HttpPut()]
         [Authorize("AdminOnly")]
         public async Task<IActionResult> UpdateResource(UpdateResourceDto resourceDto)
         {
-            return HandleResult(await Mediator.Send(new UpdateResource { UpdateResourceDto = resourceDto }));
+            return HandleResult(
+                await Mediator.Send(new UpdateResource { UpdateResourceDto = resourceDto })
+            );
         }
 
         [HttpDelete("{id}")]
@@ -66,7 +73,5 @@ namespace WebApi.Controllers
         {
             return HandleResult(await Mediator.Send(new DeleteResourceTopic { Id = id }));
         }
-
-        
     }
 }

@@ -2,7 +2,5 @@
 
 namespace Application.Contracts.Persistence
 {
-    public interface ISubStepRepository : IGenericRepository<SubStep>
-    {
-    }
+    public interface ISubStepRepository : IGenericRepository<SubStep> { }
 }

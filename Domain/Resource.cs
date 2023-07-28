@@ -9,6 +9,6 @@ namespace Domain
 
         // navigation properties
         public long TopicId { get; set; }
-        public ResourceTopic Topic { get; set; }  
+        public ResourceTopic Topic { get; set; }
     }
 }

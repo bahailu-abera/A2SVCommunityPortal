@@ -1,5 +1,5 @@
-
 using Application.Contracts.Persistence;
+
 using FluentValidation;
 
 namespace Application.Features.Questions.Dto.Validators
@@ -14,5 +14,4 @@ namespace Application.Features.Questions.Dto.Validators
             Include(new IQuestionDtoValidator(_unitOfWork));
         }
     }
-
 }

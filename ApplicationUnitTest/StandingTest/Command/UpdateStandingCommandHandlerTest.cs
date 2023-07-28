@@ -1,13 +1,16 @@
-
 using Application.Common;
 using Application.Contracts.Persistence;
 using Application.Features.Standings.Command;
 using Application.Features.Standings.Dto;
 using Application.Profiles;
 using Application.UnitTest.Mocks;
+
 using AutoMapper;
+
 using MediatR;
+
 using Moq;
+
 using Shouldly;
 
 namespace ApplicationUnitTest.StandingTest.Command
@@ -18,6 +21,7 @@ namespace ApplicationUnitTest.StandingTest.Command
         private readonly Mock<IUnitOfWork> _mockUnitOfWork;
         private readonly UpdateStandingDto _standingDto;
         private readonly UpdateStandingCommandHandler _handler;
+
         public UpdateStandingCommandHandlerTest()
         {
             _mockUnitOfWork = MockUnitOfWork.GetUnitOfWork();
@@ -37,29 +41,34 @@ namespace ApplicationUnitTest.StandingTest.Command
             };
 
             _handler = new UpdateStandingCommandHandler(_mockUnitOfWork.Object, _mapper);
-
         }
 
         [Fact]
         public async Task UpdateStanding()
         {
-            var result = await _handler.Handle(new UpdateStandingCommand() { Standing = _standingDto }, CancellationToken.None);
+            var result = await _handler.Handle(
+                new UpdateStandingCommand() { Standing = _standingDto },
+                CancellationToken.None
+            );
             result.ShouldBeOfType<CommonResponse<Unit>>();
 
-            var standings = await _mockUnitOfWork.Object.StandingsRepo.GetByIdAsync(_standingDto.Id);
+            var standings = await _mockUnitOfWork.Object.StandingsRepository.GetByIdAsync(
+                _standingDto.Id
+            );
         }
 
         [Fact]
-
         public async Task Update_Standing_Doesnt_Exist()
         {
             _standingDto.Id = 0;
-            var result = await _handler.Handle(new UpdateStandingCommand() { Standing = _standingDto }, CancellationToken.None);
+            var result = await _handler.Handle(
+                new UpdateStandingCommand() { Standing = _standingDto },
+                CancellationToken.None
+            );
             result.ShouldBe(null);
 
-            var standings = await _mockUnitOfWork.Object.StandingsRepo.GetAllAsync();
+            var standings = await _mockUnitOfWork.Object.StandingsRepository.GetAllAsync();
             standings.Count().ShouldBe(2);
         }
-
     }
 }

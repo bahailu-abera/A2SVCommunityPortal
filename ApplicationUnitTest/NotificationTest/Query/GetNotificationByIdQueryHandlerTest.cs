@@ -4,8 +4,11 @@ using Application.Features.Notifications.Dto;
 using Application.Features.Notifications.Query;
 using Application.Profiles;
 using Application.UnitTest.Mocks;
+
 using AutoMapper;
+
 using Moq;
+
 using Shouldly;
 
 namespace ApplicationUnitTest.Notificationtest.Query
@@ -16,6 +19,7 @@ namespace ApplicationUnitTest.Notificationtest.Query
         private readonly Mock<IUnitOfWork> _mockRepo;
         private long _id;
         private readonly GetNotificationByIdQueryHandler _handler;
+
         public GetNotificationByIdQueryHandlerTest()
         {
             _mockRepo = MockUnitOfWork.GetUnitOfWork();
@@ -27,27 +31,29 @@ namespace ApplicationUnitTest.Notificationtest.Query
 
             _id = 1;
             _handler = new GetNotificationByIdQueryHandler(_mockRepo.Object, _mapper);
-
         }
-
 
         [Fact]
         public async Task GetNotificationById()
         {
-            var result = await _handler.Handle(new GetNotificationByIdQuery { Id = _id }, CancellationToken.None);
+            var result = await _handler.Handle(
+                new GetNotificationByIdQuery { Id = _id },
+                CancellationToken.None
+            );
             result.ShouldBeOfType<CommonResponse<NotificationDto>>();
-            // result.Value.Id.ShouldBe(_id);
         }
 
         [Fact]
         public async Task GetNonExistingNotification()
         {
             _id = 0;
-            var result = await _handler.Handle(new GetNotificationByIdQuery { Id = _id }, CancellationToken.None);
+            var result = await _handler.Handle(
+                new GetNotificationByIdQuery { Id = _id },
+                CancellationToken.None
+            );
             result.ShouldBeOfType<CommonResponse<NotificationDto>>();
 
             result.Value.ShouldBeNull();
-
         }
     }
 }

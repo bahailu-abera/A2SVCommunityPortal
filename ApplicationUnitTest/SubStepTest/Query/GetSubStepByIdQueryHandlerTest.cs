@@ -4,8 +4,11 @@ using Application.Features.SubSteps.Dto;
 using Application.Features.SubSteps.Query;
 using Application.Profiles;
 using Application.UnitTest.Mocks;
+
 using AutoMapper;
+
 using Moq;
+
 using Shouldly;
 
 namespace ApplicationUnitTest.SubStepTest.Query
@@ -33,7 +36,10 @@ namespace ApplicationUnitTest.SubStepTest.Query
         [Fact]
         public async Task GetSubStepById()
         {
-            var result = await _handler.Handle(new GetSubStepByIdQuery() { Id = 1 }, CancellationToken.None);
+            var result = await _handler.Handle(
+                new GetSubStepByIdQuery() { Id = 1 },
+                CancellationToken.None
+            );
 
             result.ShouldBeOfType<CommonResponse<SubStepDto>>();
         }
@@ -41,7 +47,10 @@ namespace ApplicationUnitTest.SubStepTest.Query
         [Fact]
         public async Task GetNoneExistingSubStepById()
         {
-            var result = await _handler.Handle(new GetSubStepByIdQuery() { Id = -1 }, CancellationToken.None);
+            var result = await _handler.Handle(
+                new GetSubStepByIdQuery() { Id = -1 },
+                CancellationToken.None
+            );
 
             result.ShouldBe(null);
         }

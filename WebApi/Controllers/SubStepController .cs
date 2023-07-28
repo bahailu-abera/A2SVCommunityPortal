@@ -1,14 +1,16 @@
 ﻿using Application.Features.SubSteps.Command;
 using Application.Features.SubSteps.Dto;
 using Application.Features.SubSteps.Query;
+
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 
 namespace WebApi.Controllers
 {
+    [Route("/api/sub-steps")]
     public class SubStepsController : BaseApiController
     {
-        [HttpGet] //api/SubSteps
+        [HttpGet]
         [Authorize]
         public async Task<IActionResult> GetSubSteps()
         {
@@ -26,15 +28,18 @@ namespace WebApi.Controllers
         [Authorize("AdminOnly")]
         public async Task<IActionResult> CreateSubStep(CreateSubStepDto SubStep)
         {
-            return HandleResult(await Mediator.Send(new CreateSubStepCommand { SubStep = SubStep }));
+            return HandleResult(
+                await Mediator.Send(new CreateSubStepCommand { SubStep = SubStep })
+            );
         }
-
 
         [HttpPut]
         [Authorize("AdminOnly")]
         public async Task<IActionResult> UpdateSubStep(UpdateSubStepDto SubStep)
         {
-            return HandleResult(await Mediator.Send(new UpdateSubStepCommand { SubStep = SubStep }));
+            return HandleResult(
+                await Mediator.Send(new UpdateSubStepCommand { SubStep = SubStep })
+            );
         }
 
         [HttpDelete("{id}")]

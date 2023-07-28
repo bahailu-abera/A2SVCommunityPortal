@@ -1,6 +1,7 @@
-namespace Application.Features.Group.Dto;
-
-public class AutoFillMembersDto
+namespace Application.Features.Group.Dto
 {
-    public long Id { get; set; }
+    public class AutoFillMembersDto
+    {
+        public long Id { get; set; }
+    }
 }

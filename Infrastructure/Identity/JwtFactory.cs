@@ -1,49 +1,62 @@
 using System.IdentityModel.Tokens.Jwt;
 using System.Security.Claims;
 using System.Text;
+
 using Domain;
+
 using Microsoft.AspNetCore.Identity;
 using Microsoft.Extensions.Options;
 using Microsoft.IdentityModel.Tokens;
 
-namespace Infrastructure.Identity;
-
-public class JwtFactory : IJwtFactory
+namespace Infrastructure.Identity
 {
-    private readonly JwtSettings _jwtSettings;
-    private readonly UserManager<AppUser> _userManager;
-
-    public JwtFactory(IOptions<JwtSettings> jwtSettings, UserManager<AppUser> userManager)
+    public class JwtFactory : IJwtFactory
     {
-        _jwtSettings = jwtSettings.Value;
-        _userManager = userManager;
-    }
+        private readonly JwtSettings _jwtSettings;
+        private readonly UserManager<AppUser> _userManager;
 
-    public async Task<SecurityToken> GenerateToken(AppUser user)
-    {
-        var userClaims = await _userManager.GetClaimsAsync(user);
-        var roles = await _userManager.GetRolesAsync(user);
-        var roleClaims = roles.Select(role => new Claim(ClaimTypes.Role, role, "string")).ToList();
+        public JwtFactory(IOptions<JwtSettings> jwtSettings, UserManager<AppUser> userManager)
+        {
+            _jwtSettings = jwtSettings.Value;
+            _userManager = userManager;
+        }
 
-        var claims = new[]
+        public async Task<SecurityToken> GenerateTokenAsync(AppUser user)
+        {
+            var userClaims = await _userManager.GetClaimsAsync(user);
+            var roles = await _userManager.GetRolesAsync(user);
+            var roleClaims = roles
+                .Select(role => new Claim(ClaimTypes.Role, role, "string"))
+                .ToList();
+
+            var claims = new[]
             {
                 new Claim(JwtRegisteredClaimNames.Sub, user.Id),
                 new Claim(JwtRegisteredClaimNames.Jti, Guid.NewGuid().ToString()),
                 new Claim(JwtRegisteredClaimNames.Email, user.Email!),
                 new Claim(JwtRegisteredClaimNames.UniqueName, user.Email)
             }
-            .Union(userClaims)
-            .Union(roleClaims);
+                .Union(userClaims)
+                .Union(roleClaims);
 
-        var symmetricSecurityKey = new SymmetricSecurityKey(Encoding.UTF8.GetBytes(_jwtSettings.Key));
-        var signingCredentials = new SigningCredentials(symmetricSecurityKey, SecurityAlgorithms.HmacSha256);
+            var symmetricSecurityKey = new SymmetricSecurityKey(
+                Encoding.UTF8.GetBytes(_jwtSettings.Key)
+            );
 
-        var jwtSecurityToken = new JwtSecurityToken(
-            _jwtSettings.Issuer,
-            _jwtSettings.Audience,
-            claims,
-            expires: DateTime.UtcNow.AddMinutes(_jwtSettings.DurationInMinutes),
-            signingCredentials: signingCredentials);
-        return jwtSecurityToken;
+            var signingCredentials = new SigningCredentials(
+                symmetricSecurityKey,
+                SecurityAlgorithms.HmacSha256
+            );
+
+            var jwtSecurityToken = new JwtSecurityToken(
+                _jwtSettings.Issuer,
+                _jwtSettings.Audience,
+                claims,
+                expires: DateTime.UtcNow.AddMinutes(_jwtSettings.DurationInMinutes),
+                signingCredentials: signingCredentials
+            );
+
+            return jwtSecurityToken;
+        }
     }
 }

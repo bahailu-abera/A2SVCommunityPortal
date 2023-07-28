@@ -1,16 +1,17 @@
 using Application.Common;
 using Application.Contracts.Persistence;
 using Application.Features.Group.Dto;
+
 using AutoMapper;
+
 using MediatR;
 
 namespace Application.Features.Group.Query
 {
-    public class GetGroupStatsQuery : IRequest<CommonResponse<GroupStatDto>>
-    {
-    }
+    public class GetGroupStatsQuery : IRequest<CommonResponse<GroupStatDto>> { }
 
-    public class GetGroupStatsQueryHandler : IRequestHandler<GetGroupStatsQuery, CommonResponse<GroupStatDto>>
+    public class GetGroupStatsQueryHandler
+        : IRequestHandler<GetGroupStatsQuery, CommonResponse<GroupStatDto>>
     {
         private readonly IUnitOfWork _unitOfWork;
         private readonly IMapper _mapper;
@@ -21,9 +22,12 @@ namespace Application.Features.Group.Query
             _mapper = mapper;
         }
 
-        public async Task<CommonResponse<GroupStatDto>> Handle(GetGroupStatsQuery request, CancellationToken cancellationToken)
+        public async Task<CommonResponse<GroupStatDto>> Handle(
+            GetGroupStatsQuery request,
+            CancellationToken cancellationToken
+        )
         {
-            var groups = await _unitOfWork.GroupRepo.GetAllAsync();
+            var groups = await _unitOfWork.GroupRepository.GetAllAsync();
 
             var groupStatDto = new GroupStatDto
             {
@@ -33,10 +37,9 @@ namespace Application.Features.Group.Query
             };
 
             return CommonResponse<GroupStatDto>.Success(groupStatDto);
-
         }
 
-        private int CalculateTotalStudents(IEnumerable<Domain.Group> groups)
+        private static int CalculateTotalStudents(IEnumerable<Domain.Group> groups)
         {
             int totalStudents = 0;
             foreach (var group in groups)
@@ -46,10 +49,12 @@ namespace Application.Features.Group.Query
             return totalStudents;
         }
 
-        private int CalculateMeanGroupCapacity(IEnumerable<Domain.Group> groups)
+        private static int CalculateMeanGroupCapacity(IEnumerable<Domain.Group> groups)
         {
-            if (groups.Count() == 0)
+            if (!groups.Any())
+            {
                 return 0;
+            }
 
             int totalGroupsCapacity = 0;
             foreach (var group in groups)

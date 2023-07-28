@@ -2,11 +2,13 @@
 using Application.Contracts.Persistence;
 using Application.Features.Group.Dto;
 using Application.Features.Group.Query;
-using Application.Features.Groups.Dto;
 using Application.Profiles;
 using Application.UnitTest.Mocks;
+
 using AutoMapper;
+
 using Moq;
+
 using Shouldly;
 
 namespace ApplicationUnitTest.Grouptest.Query
@@ -16,6 +18,7 @@ namespace ApplicationUnitTest.Grouptest.Query
         private readonly IMapper _mapper;
         private readonly Mock<IUnitOfWork> _mockRepo;
         private readonly GetAllGroupQueryHandler _handler;
+
         public GetAllGroupQueryHandlerTest()
         {
             _mockRepo = MockUnitOfWork.GetUnitOfWork();
@@ -26,9 +29,7 @@ namespace ApplicationUnitTest.Grouptest.Query
             _mapper = mapperConfig.CreateMapper();
 
             _handler = new GetAllGroupQueryHandler(_mockRepo.Object, _mapper);
-
         }
-
 
         [Fact]
         public async Task GetAllGroup()
@@ -37,7 +38,6 @@ namespace ApplicationUnitTest.Grouptest.Query
 
             result.ShouldBeOfType<CommonResponse<List<GroupDto>>>();
             result.Value.Count().ShouldBe(2);
-
         }
     }
 }

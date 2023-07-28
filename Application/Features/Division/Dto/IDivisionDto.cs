@@ -1,5 +1,4 @@
-﻿
-namespace Application.Features.Divisions.Dto
+﻿namespace Application.Features.Divisions.Dto
 {
     public interface IDivisionDto
     {
