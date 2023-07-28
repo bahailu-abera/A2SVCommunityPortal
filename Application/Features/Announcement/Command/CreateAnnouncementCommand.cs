@@ -1,4 +1,4 @@
-﻿using Application.Common;
+using Application.Common;
 using Application.Contracts.Persistence;
 using Application.Features.Announcements.Dto;
 using Application.Features.Announcements.Dto.Validators;

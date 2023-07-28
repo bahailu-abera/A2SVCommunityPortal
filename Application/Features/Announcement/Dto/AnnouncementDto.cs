@@ -1,4 +1,4 @@
-﻿using Application.Features.Common;
+using Application.Features.Common;
 
 namespace Application.Features.Announcements.Dto
 {

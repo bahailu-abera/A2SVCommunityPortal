@@ -1,7 +1,5 @@
 using Application.Contracts.Persistence;
-
 using Domain;
-
 using Moq;
 
 namespace ApplicationUnitTest.Mocks
@@ -12,78 +10,62 @@ namespace ApplicationUnitTest.Mocks
         {
             var mockRepo = new Mock<IAnnouncementRepository>();
 
-            var announcements = new List<Announcement>
+            var blogs = new List<Announcement>
             {
                 new Announcement
                 {
                     Id = 1,
-                    Title = "announcement one",
+                    Title = "blog one",
                     Description = "Description",
                 },
+
                 new Announcement
                 {
                     Id = 2,
-                    Title = "announcement two",
+                    Title = "blog two",
                     Description = "Description",
                 },
+
                 new Announcement
                 {
                     Id = 3,
-                    Title = "announcement three",
+                    Title = "blog three",
                     Description = "Description",
                 }
             };
 
-            mockRepo
-                .Setup(b => b.AddAsync(It.IsAny<Announcement>()))
-                .ReturnsAsync(
-                    (Announcement announcement) =>
-                    {
-                        announcement.Id = announcements.Count + 1;
-                        announcements.Add(announcement);
+            mockRepo.Setup(b => b.AddAsync(It.IsAny<Announcement>())).ReturnsAsync((Announcement blog) =>
+            {
 
-                        return announcement;
-                    }
-                );
+                blog.Id = blogs.Count + 1;
+                blogs.Add(blog);
 
-            mockRepo
-                .Setup(b => b.UpdateAsync(It.IsAny<Announcement>()))
-                .Callback(
-                    (Announcement announcement) =>
-                    {
-                        var newAnnouncements = announcements
-                            .Where((b) => b.Id != announcement.Id)
-                            .ToList();
-                        newAnnouncements.Add(announcement);
+                return blog;
+            });
 
-                        announcements = newAnnouncements;
-                    }
-                );
+            mockRepo.Setup(b => b.UpdateAsync(It.IsAny<Announcement>())).Callback((Announcement blog) =>
+            {
 
-            mockRepo
-                .Setup(b => b.DeleteAsync(It.IsAny<Announcement>()))
-                .Callback(
-                    (Announcement announcement) =>
-                    {
-                        announcements.Remove(announcement);
-                    }
-                );
+                var newAnnouncements = blogs.Where((b) => b.Id != blog.Id).ToList();
+                newAnnouncements.Add(blog);
 
-            mockRepo
-                .Setup(b => b.GetByIdAsync(It.IsAny<long>()))
-                .ReturnsAsync(
-                    (long Id) =>
-                    {
-                        return announcements.Find((b) => b.Id == Id);
-                    }
-                );
+                blogs = newAnnouncements;
+            });
 
-            mockRepo
-                .Setup(b => b.GetAllAsync())
-                .ReturnsAsync(() =>
-                {
-                    return announcements;
-                });
+            mockRepo.Setup(b => b.DeleteAsync(It.IsAny<Announcement>())).Callback((Announcement blog) =>
+            {
+                blogs.Remove(blog);
+            });
+
+            mockRepo.Setup(b => b.GetByIdAsync(It.IsAny<long>())).ReturnsAsync((long Id) =>
+            {
+                return blogs.Find((b) => b.Id == Id);
+            });
+
+            mockRepo.Setup(b => b.GetAllAsync()).ReturnsAsync(() =>
+            {
+                return blogs;
+            });
 
             return mockRepo;
         }

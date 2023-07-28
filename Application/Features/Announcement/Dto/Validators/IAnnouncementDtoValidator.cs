@@ -1,4 +1,5 @@
-using FluentValidation;
+﻿using FluentValidation;
+
 
 namespace Application.Features.Announcements.Dto.Validators
 {
@@ -6,11 +7,12 @@ namespace Application.Features.Announcements.Dto.Validators
     {
         public AnnouncementDtoValidator()
         {
-            RuleFor(p => p.Title).NotEmpty().WithMessage("{PropertyName} is required.").NotNull();
+            RuleFor(p => p.Title)
+                .NotEmpty().WithMessage("{PropertyName} is required.")
+                .NotNull();
 
             RuleFor(p => p.Description)
-                .NotEmpty()
-                .WithMessage("{PropertyName} is required.")
+                .NotEmpty().WithMessage("{PropertyName} is required.")
                 .NotNull();
         }
     }
