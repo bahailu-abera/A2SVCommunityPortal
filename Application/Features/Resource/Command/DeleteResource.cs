@@ -3,7 +3,7 @@ using Application.Contracts.Persistence;
 using AutoMapper;
 using MediatR;
 
-namespace Application.Features.Resource.Commands
+namespace Application.Features.Resource.Command
 {
     public class DeleteResource : IRequest<CommonResponse<long>>
     {
@@ -21,17 +21,21 @@ namespace Application.Features.Resource.Commands
             _mapper = mapper;
         }
 
-        public async Task<CommonResponse<long>> Handle(DeleteResource request, CancellationToken cancellationToken)
+        public async Task<CommonResponse<long>> Handle(
+            DeleteResource request,
+            CancellationToken cancellationToken
+        )
         {
             var resource = await _unitOfWork.ResourceRepository.GetByIdAsync(request.Id);
-            if (resource == null) return null;
+            if (resource == null)
+                return null;
 
             _unitOfWork.ResourceRepository.DeleteAsync(resource);
 
-            if (await _unitOfWork.SaveAsync() == 0) return CommonResponse<long>.Failure("Error while saving changes");
+            if (await _unitOfWork.SaveAsync() == 0)
+                return CommonResponse<long>.Failure("Error while saving changes");
 
             return CommonResponse<long>.Success(resource.Id);
-
         }
     }
 }

@@ -1,17 +1,17 @@
 using Application.Common;
 using Application.Contracts.Persistence;
-using Application.Features.Resource.DTOs;
-using Application.Features.Resource.DTOs.Validation;
+using Application.Features.Resource.Dto;
+using Application.Features.Resource.Dto.Validation;
 using AutoMapper;
 using MediatR;
 
-namespace Application.Features.Resource.Commands
+namespace Application.Features.Resource.Command
 {
     public class UpdateResource : IRequest<CommonResponse<Unit>>
     {
         public UpdateResourceDto UpdateResourceDto { get; set; }
     }
-    
+
     public class UpdateResourceHandler : IRequestHandler<UpdateResource, CommonResponse<Unit>>
     {
         private readonly IUnitOfWork _unitOfWork;
@@ -23,23 +23,32 @@ namespace Application.Features.Resource.Commands
             _mapper = mapper;
         }
 
-        public async Task<CommonResponse<Unit>> Handle(UpdateResource request, CancellationToken cancellationToken)
+        public async Task<CommonResponse<Unit>> Handle(
+            UpdateResource request,
+            CancellationToken cancellationToken
+        )
         {
             var validator = new UpdateResourceValidator();
             var validationResult = await validator.ValidateAsync(request.UpdateResourceDto);
-            if (!validationResult.IsValid) return CommonResponse<Unit>.FailureWithError("Validation failed", validationResult.Errors);
+            if (!validationResult.IsValid)
+                return CommonResponse<Unit>.FailureWithError(
+                    "Validation failed",
+                    validationResult.Errors
+                );
 
-            var resource = await _unitOfWork.ResourceRepository.GetByIdAsync(request.UpdateResourceDto.Id);
-            if (resource == null) return null;
+            var resource = await _unitOfWork.ResourceRepository.GetByIdAsync(
+                request.UpdateResourceDto.Id
+            );
+            if (resource == null)
+                return null;
 
             _mapper.Map(request.UpdateResourceDto, resource);
             _unitOfWork.ResourceRepository.UpdateAsync(resource);
 
-            if (await _unitOfWork.SaveAsync() == 0) return CommonResponse<Unit>.Failure("Error while saving changes");
+            if (await _unitOfWork.SaveAsync() == 0)
+                return CommonResponse<Unit>.Failure("Error while saving changes");
 
             return CommonResponse<Unit>.Success(Unit.Value);
-            
-
         }
     }
 }

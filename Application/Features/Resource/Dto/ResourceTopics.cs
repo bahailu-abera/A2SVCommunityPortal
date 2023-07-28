@@ -4,7 +4,7 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 
-namespace Application.Features.Resource.DTOs
+namespace Application.Features.Resource.Dto
 {
     public class ResourceTopicsDto
     {

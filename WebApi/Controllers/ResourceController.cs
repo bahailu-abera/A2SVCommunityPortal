@@ -1,17 +1,18 @@
-﻿using Application.Features.Resource.Commands;
-using Application.Features.Resource.Queries;
-using Application.Features.Resource.DTOs;
-using Application.Features.Standings.Command;
+﻿using Application.Features.Standings.Command;
 using Application.Features.Standings.Dto;
 using Application.Features.Standings.Query;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
+using Application.Features.Resource.Command;
+using Application.Features.Resource.Dto;
+using Application.Features.Resource.Query;
 
 namespace WebApi.Controllers
 {
+    [Route("api/resources")]
     public class ResourceController : BaseApiController
     {
-        [HttpGet] 
+        [HttpGet]
         [Authorize]
         public async Task<IActionResult> GetResources()
         {
@@ -66,7 +67,5 @@ namespace WebApi.Controllers
         {
             return HandleResult(await Mediator.Send(new DeleteResourceTopic { Id = id }));
         }
-
-        
     }
 }

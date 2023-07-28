@@ -1,16 +1,17 @@
 using Application.Common;
 using Application.Contracts.Persistence;
-using Application.Features.Resource.DTOs;
+using Application.Features.Resource.Dto;
 using AutoMapper;
 using MediatR;
 
-namespace Application.Features.Resource.Queries
+namespace Application.Features.Resource.Query
 {
     public class GetResourceById : IRequest<CommonResponse<ResourceDto>>
     {
         public long Id { get; set; }
     }
-     public class GetResourceHandler : IRequestHandler<GetResourceById, CommonResponse<ResourceDto>>
+
+    public class GetResourceHandler : IRequestHandler<GetResourceById, CommonResponse<ResourceDto>>
     {
         private readonly IUnitOfWork _unitOfWork;
         private readonly IMapper _mapper;
@@ -21,10 +22,14 @@ namespace Application.Features.Resource.Queries
             _mapper = mapper;
         }
 
-        public async Task<CommonResponse<ResourceDto>> Handle(GetResourceById request, CancellationToken cancellationToken)
+        public async Task<CommonResponse<ResourceDto>> Handle(
+            GetResourceById request,
+            CancellationToken cancellationToken
+        )
         {
             var resource = await _unitOfWork.ResourceRepository.GetByIdAsync(request.Id);
-            if (resource == null) return null;
+            if (resource == null)
+                return null;
 
             var resourceDto = _mapper.Map<ResourceDto>(resource);
 
