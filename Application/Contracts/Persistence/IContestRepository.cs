@@ -4,11 +4,14 @@ namespace Application.Contracts.Persistence
 {
     public interface IContestRepository : IGenericRepository<Contest>
     {
-        Task<Contest> GetContestWithStandings(long Id);
-        Task<List<Contest>> GetAllContestWithStandings();
-        Task<List<Contest>> GetAllSortedByTime();
+        Task<Contest> GetContestWithStandingAsync(long id);
+
+        Task<List<Contest>> GetAllContestWithStandingAsync();
+
+        Task<List<Contest>> GetAllSortedByTimeAsync();
 
         Task<IEnumerable<Contest>> GetAllUpcomingContestAsync();
+
         Task<IEnumerable<Contest>> GetAllRecentContestAsync();
     }
 }

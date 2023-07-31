@@ -1,6 +1,6 @@
 using FluentValidation;
 
-namespace Application.Features.Waitlist.Dto.Validators
+namespace Application.Features.Waitlists.Dto.Validators
 {
     public class CreateWaitlistDtoValidator : AbstractValidator<CreateWaitlistDto>
     {
@@ -8,10 +8,9 @@ namespace Application.Features.Waitlist.Dto.Validators
         {
             // Include(new IWaitlistDtoValidator());
             RuleFor(p => p.AppUserId)
-              .NotEmpty().WithMessage("{PropertyName} is required.")
-              .NotNull();
-
+                .NotEmpty()
+                .WithMessage("{PropertyName} is required.")
+                .NotNull();
         }
-
     }
 }

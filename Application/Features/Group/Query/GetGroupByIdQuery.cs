@@ -1,8 +1,10 @@
 ﻿using Application.Common;
 using Application.Contracts.Persistence;
 using Application.Features.Group.Dto;
-using Application.Features.Profile.DTOs;
+using Application.Features.Profile.Dto;
+
 using AutoMapper;
+
 using MediatR;
 
 namespace Application.Features.Group.Query
@@ -12,7 +14,8 @@ namespace Application.Features.Group.Query
         public long Id { get; set; }
     }
 
-    public class GetGroupByIdQueryHandler : IRequestHandler<GetGroupByIdQuery, CommonResponse<GroupDetailDto>>
+    public class GetGroupByIdQueryHandler
+        : IRequestHandler<GetGroupByIdQuery, CommonResponse<GroupDetailDto>>
     {
         private readonly IUnitOfWork _unitOfWork;
         private readonly IMapper _mapper;
@@ -23,11 +26,13 @@ namespace Application.Features.Group.Query
             _mapper = mapper;
         }
 
-        public async Task<CommonResponse<GroupDetailDto>> Handle(GetGroupByIdQuery request,
-            CancellationToken cancellationToken)
+        public async Task<CommonResponse<GroupDetailDto>> Handle(
+            GetGroupByIdQuery request,
+            CancellationToken cancellationToken
+        )
         {
-            var group = await _unitOfWork.GroupRepo.GetByIdAsync(request.Id);
-            var groupMembers = await _unitOfWork.GroupRepo.GetMembersOfGroup(request.Id);
+            var group = await _unitOfWork.GroupRepository.GetByIdAsync(request.Id);
+            var groupMembers = await _unitOfWork.GroupRepository.GetMembersOfGroup(request.Id);
             var result = _mapper.Map<GroupDetailDto>(group);
             result.Members = groupMembers.ConvertAll(member => _mapper.Map<UserProfileDto>(member));
             return CommonResponse<GroupDetailDto>.Success(result);

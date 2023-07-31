@@ -1,4 +1,5 @@
 ﻿using Application.Contracts.Persistence;
+
 using FluentValidation;
 
 namespace Application.Features.Steps.Dto.Validators
@@ -14,7 +15,7 @@ namespace Application.Features.Steps.Dto.Validators
             Include(new IStepDtoValidator());
 
             RuleFor(s => s.Order)
-                .MustAsync(async (O, C) => await _unitOfWork.StepRepo.IsOrderUnique(O))
+                .MustAsync(async (O, C) => await _unitOfWork.StepRepository.IsOrderUnique(O))
                 .WithMessage("Order must be unique");
         }
     }

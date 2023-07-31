@@ -1,4 +1,5 @@
 ﻿using Application.Features.Group.Dto;
+
 using FluentValidation;
 
 namespace Application.Features.Groups.Dto.Validators
@@ -7,9 +8,7 @@ namespace Application.Features.Groups.Dto.Validators
     {
         public IGroupDtoValidator()
         {
-            RuleFor(p => p.Name)
-                .NotEmpty().WithMessage("{PropertyName} is required.")
-                .NotNull();
+            RuleFor(p => p.Name).NotEmpty().WithMessage("{PropertyName} is required.").NotNull();
         }
     }
 }

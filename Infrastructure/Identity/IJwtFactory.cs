@@ -1,9 +1,11 @@
 using Domain;
+
 using Microsoft.IdentityModel.Tokens;
 
-namespace Infrastructure.Identity;
-
-public interface IJwtFactory
+namespace Infrastructure.Identity
 {
-    Task<SecurityToken> GenerateToken(AppUser user);
+    public interface IJwtFactory
+    {
+        Task<SecurityToken> GenerateTokenAsync(AppUser user);
+    }
 }

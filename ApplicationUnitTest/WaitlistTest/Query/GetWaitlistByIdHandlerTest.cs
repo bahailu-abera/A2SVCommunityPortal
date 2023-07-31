@@ -1,23 +1,25 @@
 using Application.Common;
 using Application.Contracts.Persistence;
-using Application.Features.Waitlist.Dto;
-using Application.Features.Waitlist.Query;
+using Application.Features.Waitlists.Dto;
+using Application.Features.Waitlists.Query;
 using Application.Profiles;
 using Application.UnitTest.Mocks;
+
 using AutoMapper;
+
 using Moq;
+
 using Shouldly;
 
 namespace ApplicationUnitTest.WaitlistTest.Query
 {
     public class GetWaitlistByIdQueryHandlerTest
     {
-
-
         private readonly IMapper _mapper;
         private readonly Mock<IUnitOfWork> _mockRepo;
         private long _id;
         private readonly GetWaitlistByIdQueryHandler _handler;
+
         public GetWaitlistByIdQueryHandlerTest()
         {
             _mockRepo = MockUnitOfWork.GetUnitOfWork();
@@ -29,14 +31,15 @@ namespace ApplicationUnitTest.WaitlistTest.Query
 
             _id = 1;
             _handler = new GetWaitlistByIdQueryHandler(_mockRepo.Object, _mapper);
-
         }
-
 
         [Fact]
         public async Task GetWaitlistById()
         {
-            var result = await _handler.Handle(new GetWaitlistByIdQuery { Id = _id }, CancellationToken.None);
+            var result = await _handler.Handle(
+                new GetWaitlistByIdQuery { Id = _id },
+                CancellationToken.None
+            );
             result.ShouldBeOfType<CommonResponse<WaitlistDto>>();
         }
 
@@ -44,11 +47,13 @@ namespace ApplicationUnitTest.WaitlistTest.Query
         public async Task GetNonExistingWaitlist()
         {
             _id = 0;
-            var result = await _handler.Handle(new GetWaitlistByIdQuery { Id = _id }, CancellationToken.None);
+            var result = await _handler.Handle(
+                new GetWaitlistByIdQuery { Id = _id },
+                CancellationToken.None
+            );
             result.ShouldBeOfType<CommonResponse<WaitlistDto>>();
 
             result.Value.ShouldBeNull();
-
         }
     }
 }

@@ -1,5 +1,4 @@
-﻿using Application.Features.Groups.Dto.Validators;
-using FluentValidation;
+﻿using FluentValidation;
 
 namespace Application.Features.Divisions.Dto.Validators
 {
@@ -7,7 +6,7 @@ namespace Application.Features.Divisions.Dto.Validators
     {
         public CreateDivisionDtoValidator()
         {
-            Include(new IDivisionDtoValidator());
+            Include(new DivisionDtoValidator());
         }
     }
 }

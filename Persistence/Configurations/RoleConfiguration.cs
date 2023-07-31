@@ -1,27 +1,27 @@
 using Microsoft.AspNetCore.Identity;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.Metadata.Builders;
-using Persistence.Seed;
 
-namespace Persistence.Configurations;
-
-public class RoleConfiguration : IEntityTypeConfiguration<IdentityRole>
+namespace Persistence.Configurations
 {
-    public void Configure(EntityTypeBuilder<IdentityRole> builder)
+    public class RoleConfiguration : IEntityTypeConfiguration<IdentityRole>
     {
-        builder.HasData(
-            new IdentityRole
-            {
-                Id = "6123c2b5bf21e81f7ccf9385",
-                Name = "Student",
-                NormalizedName = "STUDENT"
-            },
-            new IdentityRole
-            {
-                Id = "6123c2c9bf21e81f7ccf9386",
-                Name = "HeadOfEducation",
-                NormalizedName = "HEAD_OF_EDUCATION"
-            }
-        );
+        public void Configure(EntityTypeBuilder<IdentityRole> builder)
+        {
+            builder.HasData(
+                new IdentityRole
+                {
+                    Id = "6123c2b5bf21e81f7ccf9385",
+                    Name = "Student",
+                    NormalizedName = "STUDENT"
+                },
+                new IdentityRole
+                {
+                    Id = "6123c2c9bf21e81f7ccf9386",
+                    Name = "HeadOfEducation",
+                    NormalizedName = "HEAD_OF_EDUCATION"
+                }
+            );
+        }
     }
 }

@@ -2,11 +2,13 @@
 using Application.Contracts.Persistence;
 using Application.Features.Group.Dto;
 using Application.Features.Group.Query;
-using Application.Features.Groups.Dto;
 using Application.Profiles;
 using Application.UnitTest.Mocks;
+
 using AutoMapper;
+
 using Moq;
+
 using Shouldly;
 
 namespace ApplicationUnitTest.Grouptest.Query
@@ -17,6 +19,7 @@ namespace ApplicationUnitTest.Grouptest.Query
         private readonly Mock<IUnitOfWork> _mockRepo;
         private long _id;
         private readonly GetGroupByIdQueryHandler _handler;
+
         public GetGroupByIdQueryHandlerTest()
         {
             _mockRepo = MockUnitOfWork.GetUnitOfWork();
@@ -28,14 +31,15 @@ namespace ApplicationUnitTest.Grouptest.Query
 
             _id = 1;
             _handler = new GetGroupByIdQueryHandler(_mockRepo.Object, _mapper);
-
         }
-
 
         [Fact]
         public async Task GetGroupById()
         {
-            var result = await _handler.Handle(new GetGroupByIdQuery { Id = _id }, CancellationToken.None);
+            var result = await _handler.Handle(
+                new GetGroupByIdQuery { Id = _id },
+                CancellationToken.None
+            );
             result.ShouldBeOfType<CommonResponse<GroupDto>>();
             result.Value.Id.ShouldBe(_id);
         }
@@ -44,11 +48,13 @@ namespace ApplicationUnitTest.Grouptest.Query
         public async Task GetNonExistingGroup()
         {
             _id = 0;
-            var result = await _handler.Handle(new GetGroupByIdQuery { Id = _id }, CancellationToken.None);
+            var result = await _handler.Handle(
+                new GetGroupByIdQuery { Id = _id },
+                CancellationToken.None
+            );
             result.ShouldBeOfType<CommonResponse<GroupDto>>();
 
             result.Value.ShouldBeNull();
-
         }
     }
 }

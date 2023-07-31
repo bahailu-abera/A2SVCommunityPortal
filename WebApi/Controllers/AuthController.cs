@@ -1,46 +1,57 @@
-using Application.Features.Auth.CQRS.Commands;
-using Application.Features.Auth.DTOs;
+using Application.Features.Auth.Command;
+using Application.Features.Auth.Dto;
+
 using Domain;
+
 using MediatR;
+
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Mvc;
 
-namespace WebApi.Controllers;
-
-[Route("api/[Controller]")]
-[ApiController]
-public class AuthController : BaseApiController
+namespace WebApi.Controllers
 {
-    private readonly IMediator _mediator;
-    private readonly UserManager<AppUser> _userManager;
-
-    public AuthController(IMediator mediator, UserManager<AppUser> userManager)
+    [Route("api/auth")]
+    public class AuthController : BaseApiController
     {
-        _mediator = mediator;
-        _userManager = userManager;
-    }
+        private readonly IMediator _mediator;
+        private readonly UserManager<AppUser> _userManager;
 
-    [HttpPost("login")]
-    public async Task<ActionResult> Login([FromBody] LoginUserDto loginDto)
-    {
-        var command = new LoginUserCommand { LoginUserDto = loginDto };
-        return HandleResult(await _mediator.Send(command));
-    }
+        public AuthController(IMediator mediator, UserManager<AppUser> userManager)
+        {
+            _mediator = mediator;
+            _userManager = userManager;
+        }
 
-    [HttpPost("register")]
-    public async Task<ActionResult> Register([FromBody] RegisterUserDto registerDto)
-    {
-        var command = new RegisterUserCommand { RegisterUserDto = registerDto };
-        return HandleResult(await _mediator.Send(command));
-    }
+        [HttpPost("login")]
+        public async Task<ActionResult> LoginAsync([FromBody] LoginUserDto loginDto)
+        {
+            var command = new LoginUserCommand { LoginUserDto = loginDto };
 
-    [Authorize]
-    [HttpPost("change-password")]
-    public async Task<ActionResult> ChangePassword([FromBody] ChangePasswordDto changePasswordDto)
-    {
-        var command = new ChangePasswordCommand
-            { ChangePasswordDto = changePasswordDto, UserId = _userManager.GetUserId(User)! };
-        return HandleResult(await _mediator.Send(command));
+            return HandleResult(await _mediator.Send(command));
+        }
+
+        [HttpPost("register")]
+        public async Task<ActionResult> RegisterAsync([FromBody] RegisterUserDto registerDto)
+        {
+            var command = new RegisterUserCommand { RegisterUserDto = registerDto };
+
+            return HandleResult(await _mediator.Send(command));
+        }
+
+        [Authorize]
+        [HttpPost("change-password")]
+        public async Task<ActionResult> ChangePasswordAsync(
+            [FromBody] ChangePasswordDto changePasswordDto
+        )
+        {
+            var command = new ChangePasswordCommand
+            {
+                ChangePasswordDto = changePasswordDto,
+                UserId = _userManager.GetUserId(User)!
+            };
+
+            return HandleResult(await _mediator.Send(command));
+        }
     }
 }

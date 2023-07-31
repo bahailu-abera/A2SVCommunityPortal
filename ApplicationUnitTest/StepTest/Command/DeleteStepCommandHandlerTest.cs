@@ -3,9 +3,13 @@ using Application.Contracts.Persistence;
 using Application.Features.Steps.Command;
 using Application.Profiles;
 using Application.UnitTest.Mocks;
+
 using AutoMapper;
+
 using MediatR;
+
 using Moq;
+
 using Shouldly;
 
 namespace ApplicationUnitTest.StepTest.Command
@@ -33,27 +37,33 @@ namespace ApplicationUnitTest.StepTest.Command
         [Fact]
         public async Task DeleteExistingStep()
         {
-            var steps = await _mockUnitOfWork.Object.StepRepo.GetAllAsync();
-            var stepsCount = steps.Count();
+            var steps = await _mockUnitOfWork.Object.StepRepository.GetAllAsync();
+            int stepsCount = steps.Count();
 
-            var result = await _handler.Handle(new DeleteStepCommand() { Id = 1 }, CancellationToken.None);
+            var result = await _handler.Handle(
+                new DeleteStepCommand() { Id = 1 },
+                CancellationToken.None
+            );
             result.ShouldBeOfType<CommonResponse<Unit>>();
 
-            steps = await _mockUnitOfWork.Object.StepRepo.GetAllAsync();
+            steps = await _mockUnitOfWork.Object.StepRepository.GetAllAsync();
             steps.Count().ShouldBe(stepsCount - 1);
         }
 
         [Fact]
         public async Task DeleteNonExisitingStep()
         {
-            var steps = await _mockUnitOfWork.Object.StepRepo.GetAllAsync();
-            var stepsCount = steps.Count();
+            var steps = await _mockUnitOfWork.Object.StepRepository.GetAllAsync();
+            int stepsCount = steps.Count();
 
-            var result = await _handler.Handle(new DeleteStepCommand() { Id = -1 }, CancellationToken.None);
+            var result = await _handler.Handle(
+                new DeleteStepCommand() { Id = -1 },
+                CancellationToken.None
+            );
 
             result.ShouldBe(null);
 
-            steps = await _mockUnitOfWork.Object.StepRepo.GetAllAsync();
+            steps = await _mockUnitOfWork.Object.StepRepository.GetAllAsync();
 
             steps.Count().ShouldBe(stepsCount);
         }

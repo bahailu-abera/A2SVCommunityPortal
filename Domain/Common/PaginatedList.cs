@@ -1,13 +1,14 @@
-namespace Domain.Common;
-
-public class PaginatedList<T>
+namespace Domain.Common
 {
-    public PaginatedList(List<T> items, int count)
+    public class PaginatedList<T>
     {
-        TotalCount = count;
-        Items = items;
-    }
+        public PaginatedList(List<T> items, int count)
+        {
+            TotalCount = count;
+            Items = items;
+        }
 
-    public List<T> Items { get; }
-    public int TotalCount { get; }
+        public List<T> Items { get; }
+        public int TotalCount { get; }
+    }
 }

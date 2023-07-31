@@ -2,8 +2,11 @@
 using Application.Contracts.Persistence;
 using Application.Features.Divisions.Dto;
 using Application.Features.Divisions.Dto.Validators;
+
 using AutoMapper;
+
 using Domain;
+
 using MediatR;
 
 namespace Application.Features.Divisions.Command
@@ -12,7 +15,9 @@ namespace Application.Features.Divisions.Command
     {
         public CreateDivisionDto Division { get; set; }
     }
-    public class CreateDivisionCommandHandler : IRequestHandler<CreateDivisionCommand, CommonResponse<long>>
+
+    public class CreateDivisionCommandHandler
+        : IRequestHandler<CreateDivisionCommand, CommonResponse<long>>
     {
         private readonly IUnitOfWork _unitOfWork;
         private readonly IMapper _mapper;
@@ -23,20 +28,33 @@ namespace Application.Features.Divisions.Command
             _mapper = mapper;
         }
 
-        public async Task<CommonResponse<long>> Handle(CreateDivisionCommand request, CancellationToken cancellationToken)
+        public async Task<CommonResponse<long>> Handle(
+            CreateDivisionCommand request,
+            CancellationToken cancellationToken
+        )
         {
             var validator = new CreateDivisionDtoValidator();
-            var validationResult = await validator.ValidateAsync(request.Division, cancellationToken);
-            if (!validationResult.IsValid) return CommonResponse<long>.FailureWithError("Validation failed", validationResult.Errors);
+            var validationResult = await validator.ValidateAsync(
+                request.Division,
+                cancellationToken
+            );
+            if (!validationResult.IsValid)
+            {
+                return CommonResponse<long>.FailureWithError(
+                    "Validation failed",
+                    validationResult.Errors
+                );
+            }
 
             var division = _mapper.Map<Division>(request.Division);
-            await _unitOfWork.DivisionsRepo.AddAsync(division);
+            await _unitOfWork.DivisionsRepository.AddAsync(division);
 
             if (await _unitOfWork.SaveAsync() == 0)
+            {
                 return CommonResponse<long>.Failure("Error while saving changes");
+            }
 
             return CommonResponse<long>.Success(division.Id);
-
         }
     }
 }

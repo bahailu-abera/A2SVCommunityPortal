@@ -2,8 +2,11 @@
 using Application.Contracts.Persistence;
 using Application.Features.Steps.Dto;
 using Application.Features.Steps.Dto.Validators;
+
 using AutoMapper;
+
 using Domain;
+
 using MediatR;
 
 namespace Application.Features.Steps.Command
@@ -24,18 +27,28 @@ namespace Application.Features.Steps.Command
             _mapper = mapper;
         }
 
-        public async Task<CommonResponse<long>> Handle(CreateStepCommand request, CancellationToken cancellationToken)
+        public async Task<CommonResponse<long>> Handle(
+            CreateStepCommand request,
+            CancellationToken cancellationToken
+        )
         {
             var validator = new CreateStepDtoValidator(_unitOfWork);
             var validationResult = await validator.ValidateAsync(request.Step, cancellationToken);
             if (!validationResult.IsValid)
-                return CommonResponse<long>.FailureWithError("Validation failed", validationResult.Errors);
+            {
+                return CommonResponse<long>.FailureWithError(
+                    "Validation failed",
+                    validationResult.Errors
+                );
+            }
 
             var step = _mapper.Map<Step>(request.Step);
-            await _unitOfWork.StepRepo.AddAsync(step);
+            await _unitOfWork.StepRepository.AddAsync(step);
 
             if (await _unitOfWork.SaveAsync() == 0)
+            {
                 return CommonResponse<long>.Failure("Error while saving changes");
+            }
 
             return CommonResponse<long>.Success(step.Id);
         }

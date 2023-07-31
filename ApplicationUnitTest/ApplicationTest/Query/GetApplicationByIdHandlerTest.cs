@@ -1,7 +1,7 @@
 using Application.Common;
 using Application.Contracts.Persistence;
-using Application.Features.ApplicationEntity.Dto;
-using Application.Features.ApplicationEntity.Query;
+using Application.Features.ApplicationEntities.Dto;
+using Application.Features.ApplicationEntities.Query;
 using Application.Profiles;
 using Application.UnitTest.Mocks;
 using AutoMapper;
@@ -12,12 +12,11 @@ namespace ApplicationUnitTest.Applicationtest.Query
 {
     public class GetApplicationByIdQueryHandlerTest
     {
-
-
         private readonly IMapper _mapper;
         private readonly Mock<IUnitOfWork> _mockRepo;
         private long _id;
         private readonly GetApplicationByIdQueryHandler _handler;
+
         public GetApplicationByIdQueryHandlerTest()
         {
             _mockRepo = MockUnitOfWork.GetUnitOfWork();
@@ -29,14 +28,15 @@ namespace ApplicationUnitTest.Applicationtest.Query
 
             _id = 1;
             _handler = new GetApplicationByIdQueryHandler(_mockRepo.Object, _mapper);
-
         }
-
 
         [Fact]
         public async Task GetApplicationById()
         {
-            var result = await _handler.Handle(new GetApplicationByIdQuery { Id = _id }, CancellationToken.None);
+            var result = await _handler.Handle(
+                new GetApplicationByIdQuery { Id = _id },
+                CancellationToken.None
+            );
             result.ShouldBeOfType<CommonResponse<ApplicationDto>>();
             result.Value.Id.ShouldBe(_id);
         }
@@ -45,11 +45,13 @@ namespace ApplicationUnitTest.Applicationtest.Query
         public async Task GetNonExistingApplication()
         {
             _id = 0;
-            var result = await _handler.Handle(new GetApplicationByIdQuery { Id = _id }, CancellationToken.None);
+            var result = await _handler.Handle(
+                new GetApplicationByIdQuery { Id = _id },
+                CancellationToken.None
+            );
             result.ShouldBeOfType<CommonResponse<ApplicationDto>>();
 
             result.Value.ShouldBeNull();
-
         }
     }
 }

@@ -1,12 +1,13 @@
 ﻿using Application.Features.Group.Command;
 using Application.Features.Group.Dto;
 using Application.Features.Group.Query;
-using Application.Features.Groups.Dto;
+
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 
 namespace WebApi.Controllers
 {
+    [Route("/api/groups")]
     public class GroupsController : BaseApiController
     {
         [HttpGet]
@@ -22,6 +23,7 @@ namespace WebApi.Controllers
         {
             return HandleResult(await Mediator.Send(new GetGroupByIdQuery { Id = id }));
         }
+
         [HttpGet("total-students")]
         [Authorize("AdminOnly")]
         public async Task<IActionResult> GetTotalNumStudentsGroup()
@@ -35,12 +37,14 @@ namespace WebApi.Controllers
         {
             return HandleResult(await Mediator.Send(new GetGroupStatsQuery { }));
         }
+
         [HttpGet("total-group")]
         [Authorize("AdminOnly")]
         public async Task<IActionResult> GetTotalGroups()
         {
             return HandleResult(await Mediator.Send(new GetTotalGroupsQuery { }));
         }
+
         [HttpGet("mean-capacity")]
         [Authorize("AdminOnly")]
         public async Task<IActionResult> GetMeanCapacityGroups()
@@ -52,15 +56,20 @@ namespace WebApi.Controllers
         [Authorize("AdminOnly")]
         public async Task<IActionResult> AddMembers(AddMembersDto addMembersDto)
         {
-            return HandleResult(await Mediator.Send(new AddMembersCommand() { AddMembersDto = addMembersDto }));
+            return HandleResult(
+                await Mediator.Send(new AddMembersCommand() { AddMembersDto = addMembersDto })
+            );
         }
-
 
         [HttpPost("auto-fill-members")]
         [Authorize("AdminOnly")]
         public async Task<IActionResult> AddMembers(AutoFillMembersDto autoFillMembersDto)
         {
-            return HandleResult(await Mediator.Send(new AutoFillMembersCommand() { AutoFillMembersDto = autoFillMembersDto }));
+            return HandleResult(
+                await Mediator.Send(
+                    new AutoFillMembersCommand() { AutoFillMembersDto = autoFillMembersDto }
+                )
+            );
         }
 
         [HttpPost]

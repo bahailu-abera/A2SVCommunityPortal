@@ -1,29 +1,37 @@
 using Application.Contracts.Infrastructure;
+
 using Domain;
+
 using MoonSharp.Interpreter;
 
-namespace Infrastructure;
-
-public class SubStepConstraintSpecificationEvaluator : ISubStepConstraintSpecificationEvaluator
+namespace Infrastructure
 {
-    private Script _script;
-
-    public SubStepConstraintSpecificationEvaluator()
+    public class SubStepConstraintSpecificationEvaluator : ISubStepConstraintSpecificationEvaluator
     {
-        // Create a new script with no modules loaded for security reasons
-        _script = new Script(CoreModules.None);
-    }
+        private readonly Script _script;
 
-    public Task<bool> EvaluateAsync(string subStepConstraintSpecification, QueryableUserInfo userInfo)
-    {
-        // Set the value of the variables in the script
-        _script.Globals["NumberOfContestsParticipatedIn"] = userInfo.NumberOfContestsParticipatedIn;
-        _script.Globals["IsProfileComplete"] = userInfo.IsProfileComplete;
-        _script.Globals["IsInWaitList"] = userInfo.IsInWaitList;
-        _script.Globals["IsAcceptedInWaitList"] = userInfo.IsAcceptedInWaitList;
+        public SubStepConstraintSpecificationEvaluator()
+        {
+            // Create a new script with no modules loaded for security reasons
+            _script = new Script(CoreModules.None);
+        }
 
-        // Evaluate the subStepConstraintSpecification
-        var res = _script.DoString("return " + subStepConstraintSpecification);
-        return Task.FromResult(res.Boolean);
+        public Task<bool> EvaluateAsync(
+            string subStepConstraintSpecification,
+            QueryableUserInfo userInfo
+        )
+        {
+            // Set the value of the variables in the script
+            _script.Globals["NumberOfContestsParticipatedIn"] =
+                userInfo.NumberOfContestsParticipatedIn;
+            _script.Globals["IsProfileComplete"] = userInfo.IsProfileComplete;
+            _script.Globals["IsInWaitList"] = userInfo.IsInWaitList;
+            _script.Globals["IsAcceptedInWaitList"] = userInfo.IsAcceptedInWaitList;
+
+            // Evaluate the subStepConstraintSpecification
+            var res = _script.DoString("return " + subStepConstraintSpecification);
+
+            return Task.FromResult(res.Boolean);
+        }
     }
 }

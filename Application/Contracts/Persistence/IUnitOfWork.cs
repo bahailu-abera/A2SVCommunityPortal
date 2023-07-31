@@ -1,28 +1,45 @@
-﻿using Domain;
+using Domain;
+
 using Microsoft.AspNetCore.Identity;
 
 namespace Application.Contracts.Persistence
 {
-    public interface IUnitOfWork
+    public interface IUnitOfWork : IDisposable
     {
-        IContestRepository ContestsRepo { get; }
+        IContestRepository ContestsRepository { get; }
+
         IUserProfileRepository UserProfileRepository { get; }
-        IApplicationRepository ApplicationRepo { get; }
-        IWaitlistRepository WaitlistRepo { get; }
-        INotificationRepository NotificationRepo { get; }
-        IGroupRepository GroupRepo { get; }
-        IQuestionRepository QuestionsRepo { get; }
-        IStandingRepository StandingsRepo { get; }
-        ISubmissionRepository SubmissionRepo { get; }
-        IDivisionRepository DivisionsRepo { get; }
-        IStepRepository StepRepo { get; }
-        ISubStepRepository SubStepRepo { get; }
+
+        IApplicationRepository ApplicationRepository { get; }
+
+        IWaitlistRepository WaitlistRepository { get; }
+
+        INotificationRepository NotificationRepository { get; }
+
+        IGroupRepository GroupRepository { get; }
+
+        IQuestionRepository QuestionsRepository { get; }
+
+        IStandingRepository StandingsRepository { get; }
+
+        ISubmissionRepository SubmissionRepository { get; }
+
+        IDivisionRepository DivisionsRepository { get; }
+
+        IStepRepository StepRepository { get; }
+
+        ISubStepRepository SubStepRepository { get; }
+
         IResourceRepository ResourceRepository { get; }
+
         IResourceTopicRepository ResourceTopicRepository { get; }
+
         IFileRepository FileRepository { get; }
+
         UserManager<AppUser> UserManager { get; }
-        IBlogRepository BlogRepo { get; }
+
+        IAnnouncementRepository AnnouncementRepository { get; }
+
         Task<int> SaveAsync();
-        void Dispose();
     }
 }

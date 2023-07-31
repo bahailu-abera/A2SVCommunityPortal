@@ -1,6 +1,7 @@
-
 using Application.Contracts.Persistence;
+
 using Domain;
+
 using Moq;
 
 namespace Application.UnitTest.Mocks
@@ -45,47 +46,75 @@ namespace Application.UnitTest.Mocks
 
             mockRepo.Setup(r => r.GetAllAsync()).ReturnsAsync(steps);
 
-            mockRepo.Setup(r => r.GetByIdAsync(It.IsAny<long>())).ReturnsAsync((long id) =>
-            {
-                return steps.FirstOrDefault((s) => s.Id == id);
-            });
+            mockRepo
+                .Setup(r => r.GetByIdAsync(It.IsAny<long>()))
+                .ReturnsAsync(
+                    (long id) =>
+                    {
+                        return steps.FirstOrDefault((s) => s.Id == id);
+                    }
+                );
 
-            mockRepo.Setup(r => r.GetByIdWithSubStepsAsync(It.IsAny<long>())).ReturnsAsync((long Id) =>
-            {
-                return steps.FirstOrDefault((r) => r.Id == Id);
-            });
+            mockRepo
+                .Setup(r => r.GetByIdWithSubStepsAsync(It.IsAny<long>()))
+                .ReturnsAsync(
+                    (long Id) =>
+                    {
+                        return steps.FirstOrDefault((r) => r.Id == Id);
+                    }
+                );
 
             mockRepo.Setup(r => r.GetAllStepsWithSubStepsAsync()).ReturnsAsync(steps);
 
-            mockRepo.Setup(r => r.AddAsync(It.IsAny<Step>())).ReturnsAsync((Step task) =>
-            {
-                task.Id = steps.Count + 1;
-                steps.Add(task);
+            mockRepo
+                .Setup(r => r.AddAsync(It.IsAny<Step>()))
+                .ReturnsAsync(
+                    (Step task) =>
+                    {
+                        task.Id = steps.Count + 1;
+                        steps.Add(task);
 
-                return task;
-            });
+                        return task;
+                    }
+                );
 
-            mockRepo.Setup(r => r.UpdateAsync(It.IsAny<Step>())).Callback((Step task) =>
-            {
-                var newTasks = steps.Where((r) => r.Id != task.Id);
-                steps = newTasks.ToList();
-                steps.Add(task);
-            });
+            mockRepo
+                .Setup(r => r.UpdateAsync(It.IsAny<Step>()))
+                .Callback(
+                    (Step task) =>
+                    {
+                        var newTasks = steps.Where((r) => r.Id != task.Id);
+                        steps = newTasks.ToList();
+                        steps.Add(task);
+                    }
+                );
 
-            mockRepo.Setup(r => r.DeleteAsync(It.IsAny<Step>())).Callback((Step task) =>
-            {
-                steps.Remove(task);
-            });
+            mockRepo
+                .Setup(r => r.DeleteAsync(It.IsAny<Step>()))
+                .Callback(
+                    (Step task) =>
+                    {
+                        steps.Remove(task);
+                    }
+                );
 
-            mockRepo.Setup(r => r.Exists(It.IsAny<long>())).ReturnsAsync((long Id) =>
-            {
-                return steps.FirstOrDefault((r) => r.Id == Id) != null;
-            });
+            mockRepo
+                .Setup(r => r.Exists(It.IsAny<long>()))
+                .ReturnsAsync(
+                    (long Id) =>
+                    {
+                        return steps.FirstOrDefault((r) => r.Id == Id) != null;
+                    }
+                );
 
-            mockRepo.Setup(r => r.IsOrderUnique(It.IsAny<int>())).ReturnsAsync((int order) =>
-            {
-                return steps.FirstOrDefault((r) => r.Order == order) is null;
-            });
+            mockRepo
+                .Setup(r => r.IsOrderUnique(It.IsAny<int>()))
+                .ReturnsAsync(
+                    (int order) =>
+                    {
+                        return steps.FirstOrDefault((r) => r.Order == order) is null;
+                    }
+                );
 
             return mockRepo;
         }

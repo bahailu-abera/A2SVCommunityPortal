@@ -1,8 +1,11 @@
-﻿namespace Application.Common;
-
-public class AppUserDto
+namespace Application.Common
 {
-    public string Id { get; set; }
-    public string email { get; set; }
-    public string FullName { get; set; }
+    public class AppUserDto
+    {
+        public string Id { get; set; }
+
+        public string Email { get; set; }
+
+        public string FullName { get; set; }
+    }
 }

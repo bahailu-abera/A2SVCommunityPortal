@@ -1,10 +1,15 @@
+#nullable enable
 using Microsoft.AspNetCore.Identity;
 
-namespace Domain;
-
-public class AppUser : IdentityUser
+namespace Domain
 {
-    public UserProfile? UserProfile { get; set; }
-    public Waitlist Waitlist { get; set; }
-    public List<Notification> Notifications { get; set; }
+    public class AppUser : IdentityUser
+    {
+        public UserProfile? UserProfile { get; set; }
+
+#nullable disable warnings
+        public Waitlist Waitlist { get; set; }
+        public List<Notification> Notifications { get; set; }
+#nullable restore warnings
+    }
 }

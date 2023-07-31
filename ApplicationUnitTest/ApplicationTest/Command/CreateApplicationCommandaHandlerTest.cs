@@ -1,7 +1,7 @@
 using Application.Common;
 using Application.Contracts.Persistence;
-using Application.Features.ApplicationEntity.Command;
-using Application.Features.ApplicationEntity.Dto;
+using Application.Features.ApplicationEntities.Command;
+using Application.Features.ApplicationEntities.Dto;
 using Application.Profiles;
 using Application.UnitTest.Mocks;
 using AutoMapper;
@@ -12,13 +12,11 @@ namespace ApplicationUnitTest.ApplicationTest.Command
 {
     public class CreateApplicationCommandHandlerTest
     {
-
         private readonly IMapper _mapper;
         private readonly Mock<IUnitOfWork> _mockUnitOfWork;
 
         private readonly CreateApplicationDto _applicationDto;
         private readonly CreateApplicationCommandHandler _handler;
-
 
         public CreateApplicationCommandHandlerTest()
         {
@@ -31,26 +29,25 @@ namespace ApplicationUnitTest.ApplicationTest.Command
 
             _mapper = mapperConfig.CreateMapper();
 
-
             _applicationDto = new CreateApplicationDto
             {
                 Status = "Pending"
                 // Status = Domain.Common.ApplicationStatus.Pending
-
             };
 
             _handler = new CreateApplicationCommandHandler(_mockUnitOfWork.Object, _mapper);
-
         }
-
 
         [Fact]
         public async Task CreateApplication()
         {
-            var result = await _handler.Handle(new CreateApplicationCommand() { Application = _applicationDto }, CancellationToken.None);
+            var result = await _handler.Handle(
+                new CreateApplicationCommand() { Application = _applicationDto },
+                CancellationToken.None
+            );
             result.ShouldBeOfType<CommonResponse<long>>();
 
-            var applications = await _mockUnitOfWork.Object.ApplicationRepo.GetAllAsync();
+            var applications = await _mockUnitOfWork.Object.ApplicationRepository.GetAllAsync();
             applications.Count().ShouldBe(3);
         }
 
@@ -59,19 +56,17 @@ namespace ApplicationUnitTest.ApplicationTest.Command
         {
             _applicationDto.Status = "not selected";
             // _applicationDto.Status = Domain.Common.ApplicationStatus.Approved;
-            var result = await _handler.Handle(new CreateApplicationCommand() { Application = _applicationDto }, CancellationToken.None);
+            var result = await _handler.Handle(
+                new CreateApplicationCommand() { Application = _applicationDto },
+                CancellationToken.None
+            );
 
             result.Message.ShouldBe("Validation failed");
             result.ShouldBeOfType<CommonResponse<long>>();
             result.IsSuccess.ShouldBeFalse();
 
-            var applications = await _mockUnitOfWork.Object.ApplicationRepo.GetAllAsync();
+            var applications = await _mockUnitOfWork.Object.ApplicationRepository.GetAllAsync();
             applications.Count().ShouldBe(2); // The Tasks should not be created
-
         }
     }
 }
-
-
-
-

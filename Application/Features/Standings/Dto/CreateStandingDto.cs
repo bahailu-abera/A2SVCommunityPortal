@@ -1,4 +1,3 @@
-
 namespace Application.Features.Standings.Dto
 {
     public class CreateStandingDto : IStandingDto
@@ -8,6 +7,5 @@ namespace Application.Features.Standings.Dto
 
         public int ContestId { get; set; }
         public string UserId { get; set; }
-
     }
 }

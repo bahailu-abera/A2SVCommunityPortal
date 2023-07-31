@@ -1,131 +1,55 @@
-using System.Globalization;
 using Application.Common;
 using Application.Contracts.Infrastructure;
-using HtmlAgilityPack;
 
-namespace Infrastructure.codeforces;
-
-public class ContestParser : IContestParser
+namespace Infrastructure.Codeforces
 {
-    private readonly IContestLoader _contestLoader;
-
-    public ContestParser(IContestLoader contestLoader)
+    public class ContestParser : IContestParser
     {
-        _contestLoader = contestLoader;
-    }
+        private readonly IContestLoader _contestLoader;
 
-    public async Task<ContestParsed> GetContest(long gymId)
-    {
-        var numberOfStandingsPages = GetNumberOfPages(await _contestLoader.GetStandingsPage(gymId));
-        var numberOfStatusPages = GetNumberOfPages(await _contestLoader.GetStatusPage(gymId));
-
-        var contest = new ContestParsed()
+        public ContestParser(IContestLoader contestLoader)
         {
-            problems = GetProblems(await _contestLoader.GetProblemsPage(gymId)),
-            standings = new List<StandingParsed>(),
-            status = new List<SubmissionParsed>()
-        };
-
-        for (var page = 1; page <= numberOfStandingsPages; ++page)
-        {
-            contest.standings.AddRange(GetContestStandings(await _contestLoader.GetStandingsPage(gymId, page)));
+            _contestLoader = contestLoader;
         }
 
-        for (var page = 1; page <= numberOfStatusPages; ++page)
+        public async Task<ContestParsed> GetContestAsync(long gymId)
         {
-            contest.status.AddRange(GetContestStatus(await _contestLoader.GetStatusPage(gymId, page)));
+            int numberOfStandingsPages = ContestParserUtils.GetNumberOfPages(
+                await _contestLoader.GetStandingsPageAsync(gymId)
+            );
+
+            int numberOfStatusPages = ContestParserUtils.GetNumberOfPages(
+                await _contestLoader.GetStatusPageAsync(gymId)
+            );
+
+            var contest = new ContestParsed()
+            {
+                Problems = ContestParserUtils.GetProblems(
+                    await _contestLoader.GetProblemsPageAsync(gymId)
+                ),
+                Standings = new List<StandingParsed>(),
+                Submissions = new List<SubmissionParsed>(),
+            };
+
+            for (int page = 1; page <= numberOfStandingsPages; ++page)
+            {
+                contest.Standings.AddRange(
+                    ContestParserUtils.GetContestStandings(
+                        await _contestLoader.GetStandingsPageAsync(gymId, page)
+                    )
+                );
+            }
+
+            for (int page = 1; page <= numberOfStatusPages; ++page)
+            {
+                contest.Submissions.AddRange(
+                    ContestParserUtils.GetContestStatus(
+                        await _contestLoader.GetStatusPageAsync(gymId, page)
+                    )
+                );
+            }
+
+            return contest;
         }
-
-        return contest;
-    }
-
-    private List<string> GetProblems(string problemsPage)
-    {
-        var htmlDoc = new HtmlDocument();
-        htmlDoc.LoadHtml(problemsPage);
-
-        var table = htmlDoc.DocumentNode.SelectSingleNode("//*[@id=\"pageContent\"]/div[2]/div[6]/table");
-
-        List<string> problems = new();
-
-        foreach (var row in table.Descendants("tr"))
-        {
-            var tds = row.Descendants("td").ToList();
-            if (tds.Any() && tds[0].InnerText.Trim().Any()) problems.Add(tds[0].InnerText.Trim());
-        }
-
-        return problems;
-    }
-
-    private int GetNumberOfPages(string page)
-    {
-        var htmlDoc = new HtmlDocument();
-        htmlDoc.LoadHtml(page);
-
-        var pages = htmlDoc.DocumentNode.Descendants("span")
-            .Where(n => n.Attributes["class"] != null && n.Attributes["class"].Value.Contains("page-index")).ToList();
-
-        return pages.Any() ? pages.Count : 1;
-    }
-
-    public List<SubmissionParsed> GetContestStatus(string page)
-    {
-        var htmlDoc = new HtmlDocument();
-        htmlDoc.LoadHtml(page);
-
-        var submissions = htmlDoc.DocumentNode.Descendants()
-            .Where(n => n.Attributes["data-submission-id"] != null).ToList();
-
-        if (!submissions.Any())
-            throw new Exception("No submissions found");
-
-        List<SubmissionParsed> contestStatus = new();
-
-        foreach (var submission in submissions)
-        {
-            var data = submission.Descendants("td").Select(x => x.InnerText.Trim()).ToList();
-
-            if (!data.Any())
-                throw new Exception("No Data found for a submission");
-
-            var link = data[0];
-            var datetime = DateTime.ParseExact(data[1], "MMM/dd/yyyy HH:mm", CultureInfo.InvariantCulture);
-            var handle = data[2].ToLower();
-            var problem = data[3].Split("-")[0].Trim();
-            var verdict = data[5];
-
-            contestStatus.Add(new SubmissionParsed()
-            { link = link, datetime = datetime, handle = handle, problem = problem, verdict = verdict });
-        }
-
-        return contestStatus;
-    }
-
-    public List<StandingParsed> GetContestStandings(string page)
-    {
-        var htmlDoc = new HtmlDocument();
-        htmlDoc.LoadHtml(page);
-
-        var standings = htmlDoc.DocumentNode.Descendants("tr").Where(standing =>
-        {
-            var data = standing.Descendants("td").ToList();
-            int dummy;
-            return data.Any() && int.TryParse(data[0].InnerText.Trim(), out dummy);
-        });
-
-        List<StandingParsed> contestStandings = new();
-
-        foreach (var standing in standings)
-        {
-            var data = standing.Descendants("td").ToList();
-
-            var rank = int.Parse(data[0].InnerText);
-            var handle = data[1].SelectSingleNode("a").InnerText.Trim().ToLower();
-            var solved = int.Parse(data[2].InnerText);
-
-            contestStandings.Add(new StandingParsed() { rank = rank, handle = handle, solved = solved });
-        }
-
-        return contestStandings;
     }
 }

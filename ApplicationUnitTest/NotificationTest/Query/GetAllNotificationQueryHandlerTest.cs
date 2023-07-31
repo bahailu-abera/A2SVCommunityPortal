@@ -4,9 +4,13 @@ using Application.Features.Notifications.Dto;
 using Application.Features.Notifications.Query;
 using Application.Profiles;
 using Application.UnitTest.Mocks;
+
 using AutoMapper;
+
 using Domain.Common;
+
 using Moq;
+
 using Shouldly;
 
 namespace ApplicationUnitTest.Notificationtest.Query
@@ -16,6 +20,7 @@ namespace ApplicationUnitTest.Notificationtest.Query
         private readonly IMapper _mapper;
         private readonly Mock<IUnitOfWork> _mockRepo;
         private readonly GetAllNotificationQueryHandler _handler;
+
         public GetAllNotificationQueryHandlerTest()
         {
             _mockRepo = MockUnitOfWork.GetUnitOfWork();
@@ -26,19 +31,20 @@ namespace ApplicationUnitTest.Notificationtest.Query
             _mapper = mapperConfig.CreateMapper();
 
             _handler = new GetAllNotificationQueryHandler(_mockRepo.Object, _mapper);
-
         }
-
 
         [Fact]
         public async Task GetAllNotification()
         {
-            var result = await _handler.Handle(new GetAllNotificationQuery()
-            {
-                UserId = "",
-                PageNumber = 1,
-                PageSize = 10
-            }, CancellationToken.None);
+            var result = await _handler.Handle(
+                new GetAllNotificationQuery()
+                {
+                    UserId = "",
+                    PageNumber = 1,
+                    PageSize = 10
+                },
+                CancellationToken.None
+            );
 
             result.ShouldBeOfType<CommonResponse<PaginatedList<NotificationDto>>>();
 

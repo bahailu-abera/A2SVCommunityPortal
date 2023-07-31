@@ -4,8 +4,11 @@ using Application.Features.Steps.Dto;
 using Application.Features.Steps.Query;
 using Application.Profiles;
 using Application.UnitTest.Mocks;
+
 using AutoMapper;
+
 using Moq;
+
 using Shouldly;
 
 namespace ApplicationUnitTest.StepTest.Query
@@ -33,7 +36,10 @@ namespace ApplicationUnitTest.StepTest.Query
         [Fact]
         public async Task GetStepById()
         {
-            var result = await _handler.Handle(new GetStepByIdQuery() { Id = 1 }, CancellationToken.None);
+            var result = await _handler.Handle(
+                new GetStepByIdQuery() { Id = 1 },
+                CancellationToken.None
+            );
 
             result.ShouldBeOfType<CommonResponse<StepDto>>();
         }
@@ -41,7 +47,10 @@ namespace ApplicationUnitTest.StepTest.Query
         [Fact]
         public async Task GetNoneExistingStepById()
         {
-            var result = await _handler.Handle(new GetStepByIdQuery() { Id = -1 }, CancellationToken.None);
+            var result = await _handler.Handle(
+                new GetStepByIdQuery() { Id = -1 },
+                CancellationToken.None
+            );
 
             result.ShouldBe(null);
         }

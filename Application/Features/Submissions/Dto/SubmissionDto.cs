@@ -5,10 +5,10 @@ using Application.Features.Questions.Dto;
 
 namespace Application.Features.Submissions.Dto
 {
-    public class SubmissionDto:BaseDto
+    public class SubmissionDto : BaseDto
     {
         public long ContestId { get; set; }
-        public string AppUserId {get; set;}
+        public string AppUserId { get; set; }
         public long QuestionId { get; set; }
         public string Link { get; set; }
         public DateTime When { get; set; }

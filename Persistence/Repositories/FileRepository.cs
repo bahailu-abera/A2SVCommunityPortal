@@ -1,4 +1,5 @@
 using Application.Contracts.Persistence;
+
 using Domain;
 
 namespace Persistence.Repositories
@@ -7,7 +8,8 @@ namespace Persistence.Repositories
     {
         private readonly AppDbContext _dbContext;
 
-        public FileRepository(AppDbContext dbContext) : base(dbContext)
+        public FileRepository(AppDbContext dbContext)
+            : base(dbContext)
         {
             _dbContext = dbContext;
         }

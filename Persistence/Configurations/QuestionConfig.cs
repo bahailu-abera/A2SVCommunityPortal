@@ -1,17 +1,19 @@
 ﻿using Domain;
+
 using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.Metadata.Builders;
 
-namespace Persistence.Configurations;
-
-public class QuestionConfig : IEntityTypeConfiguration<Question>
+namespace Persistence.Configurations
 {
-    public void Configure(EntityTypeBuilder<Question> builder)
+    public class QuestionConfig : IEntityTypeConfiguration<Question>
     {
-        builder
-            .HasMany(g => g.Submissions)
-            .WithOne(u => u.Question)
-            .HasForeignKey(u => u.QuestionId)
-            .OnDelete(DeleteBehavior.Cascade);
+        public void Configure(EntityTypeBuilder<Question> builder)
+        {
+            builder
+                .HasMany(g => g.Submissions)
+                .WithOne(u => u.Question)
+                .HasForeignKey(u => u.QuestionId)
+                .OnDelete(DeleteBehavior.Cascade);
+        }
     }
 }
