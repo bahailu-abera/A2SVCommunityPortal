@@ -50,7 +50,12 @@ namespace Application.Features.Contests.Command
             var contest = _mapper.Map<Contest>(request.Contest);
             await _unitOfWork.ContestsRepository.AddAsync(contest);
 
-            await AddNotificationsToDatabaseAsync(contest);
+            var users = _unitOfWork.UserManager.Users.ToList();
+
+            foreach (var user in users)
+            {
+                await NotifyAsync(contest, user.Id);
+            }
 
             if (await _unitOfWork.SaveAsync() == 0)
             {
@@ -60,21 +65,14 @@ namespace Application.Features.Contests.Command
             return CommonResponse<long>.Success(contest.Id);
         }
 
-        public async Task AddNotificationsToDatabaseAsync(Contest contest)
+        public async Task NotifyAsync(Contest contest, string userId)
         {
-            var users = _unitOfWork.UserManager.Users.ToList();
-
-            foreach (var user in users)
+            var notification = new ContestCreatedNotification(contest)
             {
-                var notification = new Notification()
-                {
-                    Title = "Contest Created",
-                    UserId = user.Id,
-                    Content = contest.Description + $" \n Contest Date: {contest.Date}",
-                };
+                UserId = userId
+            };
 
-                await _unitOfWork.NotificationRepository.AddAsync(notification);
-            }
+            await _unitOfWork.NotificationRepository.AddAsync(notification);
         }
     }
 }

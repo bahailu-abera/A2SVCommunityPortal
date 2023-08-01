@@ -76,13 +76,9 @@ namespace Application.Features.Profile.Command
                     return CommonResponse<WaitlistDto>.Failure("Error while saving Waitlist");
                 }
 
-                var notification = new Notification
+                var notification = new ApplicationAcceptanceNotification
                 {
-                    Title = "Application Acceptance",
-                    Content =
-                        "You have been added to waitlist  and you will be joining a group soon.",
                     UserId = userId,
-                    Type = NotificationType.APPLICATIONSTATUS
                 };
 
                 await _unitOfWork.NotificationRepository.AddAsync(notification);

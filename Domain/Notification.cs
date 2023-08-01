@@ -17,7 +17,7 @@ namespace Domain
     {
         public string Title { get; set; }
         public string Content { get; set; }
-        public NotificationType Type { get; set; } = NotificationType.APPLICATIONSTATUS;
+        public NotificationType Type { get; set; }
         public bool IsRead { get; set; } = false;
         public AppUser User { get; set; }
         public string UserId { get; set; }

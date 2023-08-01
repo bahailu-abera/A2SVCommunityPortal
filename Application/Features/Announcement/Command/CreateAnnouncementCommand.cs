@@ -47,29 +47,32 @@ namespace Application.Features.Announcements.Command
                 );
             }
 
-            var Announcement = _mapper.Map<Announcement>(request.Announcement);
-            await _unitOfWork.AnnouncementRepository.AddAsync(Announcement);
+            var announcement = _mapper.Map<Announcement>(request.Announcement);
+            await _unitOfWork.AnnouncementRepository.AddAsync(announcement);
 
             var users = _unitOfWork.UserManager.Users;
 
             foreach (var user in users)
             {
-                var notification = new Notification()
-                {
-                    Title = Announcement.Title,
-                    UserId = user.Id,
-                    Content = Announcement.Description
-                };
-
-                await _unitOfWork.NotificationRepository.AddAsync(notification);
+                await NotifyAsync(announcement, user.Id);
             }
 
             if (await _unitOfWork.SaveAsync() > 0)
             {
-                return CommonResponse<long>.Success(Announcement.Id);
+                return CommonResponse<long>.Success(announcement.Id);
             }
 
             return CommonResponse<long>.Failure("Error while saving changes");
+        }
+
+        public async Task NotifyAsync(Announcement announcement, string userId)
+        {
+            var notification = new AnnouncementNotification(announcement)
+            {
+                UserId = userId
+            };
+
+            await _unitOfWork.NotificationRepository.AddAsync(notification);
         }
     }
 }
