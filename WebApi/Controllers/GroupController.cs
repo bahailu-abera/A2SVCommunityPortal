@@ -1,6 +1,6 @@
-﻿using Application.Features.Group.Command;
-using Application.Features.Group.Dto;
-using Application.Features.Group.Query;
+﻿using Application.Features.Groups.Command;
+using Application.Features.Groups.Dto;
+using Application.Features.Groups.Query;
 
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
@@ -8,53 +8,53 @@ using Microsoft.AspNetCore.Mvc;
 namespace WebApi.Controllers
 {
     [Route("/api/groups")]
-    public class GroupsController : BaseApiController
+    public class GroupController : BaseApiController
     {
         [HttpGet]
         [Authorize("AdminOnly")]
-        public async Task<IActionResult> GetGroups()
+        public async Task<IActionResult> GetAllGroupsAsync()
         {
             return HandleResult(await Mediator.Send(new GetAllGroupQuery()));
         }
 
         [HttpGet("{id}")]
         [Authorize("AdminOnly")]
-        public async Task<IActionResult> GetGroup(int id)
+        public async Task<IActionResult> GetGroupAsync(int id)
         {
             return HandleResult(await Mediator.Send(new GetGroupByIdQuery { Id = id }));
         }
 
         [HttpGet("total-students")]
         [Authorize("AdminOnly")]
-        public async Task<IActionResult> GetTotalNumStudentsGroup()
+        public async Task<IActionResult> GetTotalNumStudentsGroupAsync()
         {
             return HandleResult(await Mediator.Send(new GetTotalNumberOfStudentInGroupQuery { }));
         }
 
         [HttpGet("group-stat")]
         [Authorize("AdminOnly")]
-        public async Task<IActionResult> GetGroupStats()
+        public async Task<IActionResult> GetGroupStatsAsync()
         {
             return HandleResult(await Mediator.Send(new GetGroupStatsQuery { }));
         }
 
         [HttpGet("total-group")]
         [Authorize("AdminOnly")]
-        public async Task<IActionResult> GetTotalGroups()
+        public async Task<IActionResult> GetTotalGroupsAsync()
         {
             return HandleResult(await Mediator.Send(new GetTotalGroupsQuery { }));
         }
 
         [HttpGet("mean-capacity")]
         [Authorize("AdminOnly")]
-        public async Task<IActionResult> GetMeanCapacityGroups()
+        public async Task<IActionResult> GetMeanCapacityGroupsAsync()
         {
             return HandleResult(await Mediator.Send(new GetMeanGroupCapacityQuery { }));
         }
 
         [HttpPost("add-members")]
         [Authorize("AdminOnly")]
-        public async Task<IActionResult> AddMembers(AddMembersDto addMembersDto)
+        public async Task<IActionResult> AddMembersAsync(AddMembersDto addMembersDto)
         {
             return HandleResult(
                 await Mediator.Send(new AddMembersCommand() { AddMembersDto = addMembersDto })
@@ -63,7 +63,7 @@ namespace WebApi.Controllers
 
         [HttpPost("auto-fill-members")]
         [Authorize("AdminOnly")]
-        public async Task<IActionResult> AddMembers(AutoFillMembersDto autoFillMembersDto)
+        public async Task<IActionResult> AddMembersAsync(AutoFillMembersDto autoFillMembersDto)
         {
             return HandleResult(
                 await Mediator.Send(
@@ -74,21 +74,21 @@ namespace WebApi.Controllers
 
         [HttpPost]
         [Authorize("AdminOnly")]
-        public async Task<IActionResult> CreateGroup(CreateGroupDto group)
+        public async Task<IActionResult> CreateGroupAsync(CreateGroupDto group)
         {
             return HandleResult(await Mediator.Send(new CreateGroupCommand { Group = group }));
         }
 
         [HttpPut]
         [Authorize("AdminOnly")]
-        public async Task<IActionResult> UpdateGroup(UpdateGroupDto group)
+        public async Task<IActionResult> UpdateGroupAsync(UpdateGroupDto group)
         {
             return HandleResult(await Mediator.Send(new UpdateGroupCommand { Group = group }));
         }
 
         [HttpDelete("{id}")]
         [Authorize("AdminOnly")]
-        public async Task<IActionResult> DeleteGroup(int id)
+        public async Task<IActionResult> DeleteGroupAsync(int id)
         {
             return HandleResult(await Mediator.Send(new DeleteGroupCommand { Id = id }));
         }

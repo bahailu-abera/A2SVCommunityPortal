@@ -74,5 +74,17 @@ namespace Persistence.Repositories
 
             return result != null;
         }
+
+        public async Task<UserProfile> GetByIdAsync(string userId)
+        {
+            return await GetByUserIdAsync(userId);
+        }
+
+        public async Task<bool> Exists(string userId)
+        {
+            var entity = await _dbContext.Set<UserProfile>().FindAsync(userId);
+
+            return entity != null;
+        }
     }
 }

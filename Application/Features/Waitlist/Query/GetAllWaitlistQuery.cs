@@ -2,8 +2,6 @@ using Application.Common;
 using Application.Contracts.Persistence;
 using Application.Features.Auth.Dto;
 
-using AutoMapper;
-
 using Domain.Common;
 
 using MediatR;
@@ -21,12 +19,10 @@ namespace Application.Features.Waitlists.Query
         : IRequestHandler<GetAllWaitlistQuery, CommonResponse<PaginatedList<UserInWaitlistDto>>>
     {
         private readonly IUnitOfWork _unitOfWork;
-        private readonly IMapper _mapper;
 
-        public GetAllWaitlistQueryHandler(IUnitOfWork unitOfWork, IMapper mapper)
+        public GetAllWaitlistQueryHandler(IUnitOfWork unitOfWork)
         {
             _unitOfWork = unitOfWork;
-            _mapper = mapper;
         }
 
         public async Task<CommonResponse<PaginatedList<UserInWaitlistDto>>> Handle(
@@ -34,8 +30,6 @@ namespace Application.Features.Waitlists.Query
             CancellationToken cancellationToken
         )
         {
-            //TODO: Add validation such as pagesize limit
-
             var waitlist = await _unitOfWork.WaitlistRepository.GetAllPendingUsers(
                 pageNumber: request.PageNumber,
                 pageSize: request.PageSize,

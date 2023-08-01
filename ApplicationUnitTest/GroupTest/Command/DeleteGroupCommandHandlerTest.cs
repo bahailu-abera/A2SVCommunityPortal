@@ -1,10 +1,7 @@
 ﻿using Application.Common;
 using Application.Contracts.Persistence;
-using Application.Features.Group.Command;
-using Application.Profiles;
+using Application.Features.Groups.Command;
 using Application.UnitTest.Mocks;
-
-using AutoMapper;
 
 using MediatR;
 
@@ -16,7 +13,6 @@ namespace ApplicationUnitTest.GroupTest.Command
 {
     public class DeleteGroupCommandHandlerTest
     {
-        private readonly IMapper _mapper;
         private readonly Mock<IUnitOfWork> _mockRepo;
         private long _id { get; set; }
         private readonly DeleteGroupCommandHandler _handler;
@@ -24,15 +20,10 @@ namespace ApplicationUnitTest.GroupTest.Command
         public DeleteGroupCommandHandlerTest()
         {
             _mockRepo = MockUnitOfWork.GetUnitOfWork();
-            var mapperConfig = new MapperConfiguration(c =>
-            {
-                c.AddProfile<MappingProfile>();
-            });
-            _mapper = mapperConfig.CreateMapper();
 
             _id = 2;
 
-            _handler = new DeleteGroupCommandHandler(_mockRepo.Object, _mapper);
+            _handler = new DeleteGroupCommandHandler(_mockRepo.Object);
         }
 
         [Fact]
@@ -50,7 +41,7 @@ namespace ApplicationUnitTest.GroupTest.Command
         }
 
         [Fact]
-        public async Task Delete_Group_Doesnt_Exist()
+        public async Task DeleteGroupDoesntExist()
         {
             _id = 0;
             var result = await _handler.Handle(

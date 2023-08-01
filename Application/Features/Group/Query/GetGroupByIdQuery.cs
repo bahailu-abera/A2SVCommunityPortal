@@ -1,13 +1,13 @@
 ﻿using Application.Common;
 using Application.Contracts.Persistence;
-using Application.Features.Group.Dto;
+using Application.Features.Groups.Dto;
 using Application.Features.Profile.Dto;
 
 using AutoMapper;
 
 using MediatR;
 
-namespace Application.Features.Group.Query
+namespace Application.Features.Groups.Query
 {
     public class GetGroupByIdQuery : IRequest<CommonResponse<GroupDetailDto>>
     {
@@ -32,9 +32,12 @@ namespace Application.Features.Group.Query
         )
         {
             var group = await _unitOfWork.GroupRepository.GetByIdAsync(request.Id);
-            var groupMembers = await _unitOfWork.GroupRepository.GetMembersOfGroup(request.Id);
+
+            var groupMembers = await _unitOfWork.GroupRepository.GetMembersOfGroupAsync(request.Id);
             var result = _mapper.Map<GroupDetailDto>(group);
+
             result.Members = groupMembers.ConvertAll(member => _mapper.Map<UserProfileDto>(member));
+
             return CommonResponse<GroupDetailDto>.Success(result);
         }
     }

@@ -1,12 +1,12 @@
 ﻿using Application.Common;
 using Application.Contracts.Persistence;
-using Application.Features.Group.Dto;
+using Application.Features.Groups.Dto;
 
 using AutoMapper;
 
 using MediatR;
 
-namespace Application.Features.Group.Query
+namespace Application.Features.Groups.Query
 {
     public class GetAllGroupQuery : IRequest<CommonResponse<List<GroupDto>>> { }
 
@@ -30,6 +30,7 @@ namespace Application.Features.Group.Query
             var group = await _unitOfWork.GroupRepository.GetAllAsync();
 
             var result = _mapper.Map<List<GroupDto>>(group);
+
             return CommonResponse<List<GroupDto>>.Success(result);
         }
     }

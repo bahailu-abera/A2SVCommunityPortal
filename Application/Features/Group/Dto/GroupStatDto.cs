@@ -1,4 +1,4 @@
-namespace Application.Features.Group.Dto
+namespace Application.Features.Groups.Dto
 {
     public class GroupStatDto
     {

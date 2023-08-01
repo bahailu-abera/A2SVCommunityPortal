@@ -6,7 +6,7 @@ namespace Application.Features.SubSteps.Dto.Validators
     {
         public CreateSubStepDtoValidator()
         {
-            Include(new ISubStepDtoValidator());
+            Include(new SubStepDtoValidator());
         }
     }
 }

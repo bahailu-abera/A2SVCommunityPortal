@@ -2,38 +2,21 @@ using Application.Contracts.Persistence;
 
 using FluentValidation;
 
-namespace Application.Features.Group.Dto.Validators
+namespace Application.Features.Groups.Dto.Validators
 {
     public class AutoFillMembersDtoValidator : AbstractValidator<AutoFillMembersDto>
     {
+        private readonly IUnitOfWork _unitOfWork;
+
         public AutoFillMembersDtoValidator(IUnitOfWork unitOfWork)
         {
-            RuleFor(p => p.Id)
-                .MustAsync(async (id, token) => await unitOfWork.GroupRepository.Exists(id))
-                .WithMessage("Group doesn't exist");
+            _unitOfWork = unitOfWork;
 
-            RuleFor(p => p.Id)
-                .MustAsync(
-                    async (id, _) =>
-                    {
-                        if (await unitOfWork.GroupRepository.Exists(id))
-                        {
-                            return true;
-                        }
-
-                        var group = await unitOfWork.GroupRepository.GetByIdAsync(id);
-                        return group.MembersCount < group.Capacity;
-                    }
-                )
-                .WithMessage("Group is full");
+            Include(new AddToGroupDtoValidator(_unitOfWork));
 
             RuleFor(p => p)
                 .MustAsync(
-                    async (p, token) =>
-                        (
-                            await unitOfWork.WaitlistRepository.GetAllPendingUsers(1, 1, "")
-                        ).TotalCount > 0
-                )
+                    async (p, token) => await _unitOfWork.WaitlistRepository.GetNumberOfPendingWaitlist() > 0)
                 .WithMessage("No User in waitlist");
         }
     }

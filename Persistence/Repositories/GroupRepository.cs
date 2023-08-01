@@ -16,19 +16,19 @@ namespace Persistence.Repositories
             _context = dbContext;
         }
 
-        public async Task<List<UserProfile>> GetMembersOfGroup(long groupId)
+        public async Task<List<UserProfile>> GetMembersOfGroupAsync(long groupId)
         {
             return await _context.UserProfiles.Where(u => u.GroupId == groupId).ToListAsync();
         }
 
-        public async Task<Group> GetGroupByName(string name)
+        public async Task<Group> GetGroupByNameAsync(string name)
         {
             return await _context.Groups.FirstOrDefaultAsync(
                 g => g.Name.ToLower() == name.ToLower()
             );
         }
 
-        public async Task AssignGroup(long groupId, string userId)
+        public async Task AssignGroupAsync(long groupId, string userId)
         {
             var group = await _context.Groups.FindAsync(groupId);
             group!.MembersCount++;

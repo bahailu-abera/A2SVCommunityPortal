@@ -2,9 +2,9 @@
 
 namespace Application.Features.SubSteps.Dto.Validators
 {
-    public class ISubStepDtoValidator : AbstractValidator<ISubStepDto>
+    public class SubStepDtoValidator : AbstractValidator<ISubStepDto>
     {
-        public ISubStepDtoValidator()
+        public SubStepDtoValidator()
         {
             RuleFor(p => p.SubStepName)
                 .NotEmpty()

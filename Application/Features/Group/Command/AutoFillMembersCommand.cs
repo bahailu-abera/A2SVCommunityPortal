@@ -1,13 +1,13 @@
 using Application.Common;
 using Application.Contracts.Persistence;
-using Application.Features.Group.Dto;
-using Application.Features.Group.Dto.Validators;
+using Application.Features.Groups.Dto;
+using Application.Features.Groups.Dto.Validators;
 
 using Domain.Common;
 
 using MediatR;
 
-namespace Application.Features.Group.Command
+namespace Application.Features.Groups.Command
 {
     public class AutoFillMembersCommand : IRequest<CommonResponse<Unit>>
     {
@@ -15,13 +15,10 @@ namespace Application.Features.Group.Command
     }
 
     public class AutoFillMembersCommandHandler
-        : IRequestHandler<AutoFillMembersCommand, CommonResponse<Unit>>
+        : AddMembersCommandHandlerBase, IRequestHandler<AutoFillMembersCommand, CommonResponse<Unit>>
     {
-        private readonly IUnitOfWork _unitOfWork;
-
-        public AutoFillMembersCommandHandler(IUnitOfWork unitOfWork)
+        public AutoFillMembersCommandHandler(IUnitOfWork unitOfWork) : base(unitOfWork)
         {
-            _unitOfWork = unitOfWork;
         }
 
         public async Task<CommonResponse<Unit>> Handle(
@@ -30,10 +27,12 @@ namespace Application.Features.Group.Command
         )
         {
             var validator = new AutoFillMembersDtoValidator(_unitOfWork);
+
             var validationResult = await validator.ValidateAsync(
                 request.AutoFillMembersDto,
                 cancellationToken
             );
+
             if (!validationResult.IsValid)
             {
                 return CommonResponse<Unit>.FailureWithError(
@@ -43,39 +42,23 @@ namespace Application.Features.Group.Command
             }
 
             var group = await _unitOfWork.GroupRepository.GetByIdAsync(
-                request.AutoFillMembersDto.Id
+                request.AutoFillMembersDto.GroupId
             );
 
-            var waitlists = (await _unitOfWork.WaitlistRepository.GetAllAsync())
+            var usersId = (await _unitOfWork.WaitlistRepository.GetAllAsync())
                 .Where(waitlist => waitlist.Status == WaitlistStatus.Pending)
                 .OrderBy(waitlist => waitlist.DateCreated)
-                .Take(group.Capacity - group.MembersCount);
+                .Take(group.Capacity - group.MembersCount)
+                .Select(waitlist => waitlist.AppUserId)
+                .ToList();
 
-            foreach (var waitlist in waitlists)
+            foreach (string userId in usersId)
             {
-                await _unitOfWork.GroupRepository.AssignGroup(
-                    request.AutoFillMembersDto.Id,
-                    waitlist.AppUserId
-                );
+                await AssignGroupAsync(group.Id, userId);
 
-                // update waitlist status to accepted
-                var waitlistMember = await _unitOfWork.WaitlistRepository.GetWaitlistByUserIdAsync(
-                    waitlist.AppUserId
-                );
-                waitlistMember.Status = WaitlistStatus.Accepted;
-                _unitOfWork.WaitlistRepository.UpdateAsync(waitlistMember);
+                await UpdateWaitlistAsync(userId);
 
-                // Create a notification for the user
-                var notification = new Domain.Notification
-                {
-                    Title = "Group Assignment",
-                    Content =
-                        $"Congratulations! You have joined the A2SV community. We are excited to have you on board. You have been assigned to the group '{group.Name}'.  Join the group on Telegram using this link:  '{group.TelegramLink}' . We look forward to your active participation and meaningful interactions within the community. Welcome aboard!",
-                    // User = await _unitOfWork.AppUserRepo.GetByIdAsync(waitlist.AppUserId),
-                    UserId = waitlist.AppUserId
-                };
-
-                await _unitOfWork.NotificationRepository.AddAsync(notification);
+                await NotifyAsync(group, userId);
             }
 
             if (await _unitOfWork.SaveAsync() == 0)

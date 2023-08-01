@@ -2,9 +2,9 @@ using FluentValidation;
 
 namespace Application.Features.Standings.Dto.Validators
 {
-    public class IStandingDtoValidator : AbstractValidator<IStandingDto>
+    public class StandingDtoValidator : AbstractValidator<IStandingDto>
     {
-        public IStandingDtoValidator()
+        public StandingDtoValidator()
         {
             RuleFor(s => s.Rank)
                 .GreaterThanOrEqualTo(0)

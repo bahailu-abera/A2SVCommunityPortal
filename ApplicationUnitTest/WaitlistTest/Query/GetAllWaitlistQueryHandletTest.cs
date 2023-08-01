@@ -2,10 +2,8 @@ using Application.Common;
 using Application.Contracts.Persistence;
 using Application.Features.Waitlists.Dto;
 using Application.Features.Waitlists.Query;
-using Application.Profiles;
 using Application.UnitTest.Mocks;
 
-using AutoMapper;
 
 using Moq;
 
@@ -15,20 +13,14 @@ namespace ApplicationUnitTest.WaitlistTest.Query
 {
     public class GetAllWaitlistQueryHandlerTest
     {
-        private readonly IMapper _mapper;
         private readonly Mock<IUnitOfWork> _mockRepo;
         private readonly GetAllWaitlistQueryHandler _handler;
 
         public GetAllWaitlistQueryHandlerTest()
         {
             _mockRepo = MockUnitOfWork.GetUnitOfWork();
-            var mapperConfig = new MapperConfiguration(c =>
-            {
-                c.AddProfile<MappingProfile>();
-            });
-            _mapper = mapperConfig.CreateMapper();
 
-            _handler = new GetAllWaitlistQueryHandler(_mockRepo.Object, _mapper);
+            _handler = new GetAllWaitlistQueryHandler(_mockRepo.Object);
         }
 
         [Fact]

@@ -1,10 +1,7 @@
 using Application.Common;
 using Application.Contracts.Persistence;
 using Application.Features.Standings.Command;
-using Application.Profiles;
 using Application.UnitTest.Mocks;
-
-using AutoMapper;
 
 using MediatR;
 
@@ -16,7 +13,6 @@ namespace ApplicationUnitTest.StandingTest.Command
 {
     public class DeleteStandingCommandHandlerTest
     {
-        private readonly IMapper _mapper;
         private readonly Mock<IUnitOfWork> _mockUnitOfWork;
         private long _id { get; set; }
         private readonly DeleteStandingCommandHandler _handler;
@@ -24,15 +20,10 @@ namespace ApplicationUnitTest.StandingTest.Command
         public DeleteStandingCommandHandlerTest()
         {
             _mockUnitOfWork = MockUnitOfWork.GetUnitOfWork();
-            var mapperConfig = new MapperConfiguration(c =>
-            {
-                c.AddProfile<MappingProfile>();
-            });
-            _mapper = mapperConfig.CreateMapper();
 
             _id = 2;
 
-            _handler = new DeleteStandingCommandHandler(_mockUnitOfWork.Object, _mapper);
+            _handler = new DeleteStandingCommandHandler(_mockUnitOfWork.Object);
         }
 
         [Fact]

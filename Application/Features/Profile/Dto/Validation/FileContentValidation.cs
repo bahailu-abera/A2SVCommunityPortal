@@ -1,3 +1,4 @@
+#nullable enable
 using Application.Common;
 using FileTypeChecker;
 

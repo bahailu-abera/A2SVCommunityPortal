@@ -82,7 +82,7 @@ namespace Application.Features.Profile.Command
                     Content =
                         "You have been added to waitlist  and you will be joining a group soon.",
                     UserId = userId,
-                    Type = NotificationType.APPLICATION_STATUS
+                    Type = NotificationType.APPLICATIONSTATUS
                 };
 
                 await _unitOfWork.NotificationRepository.AddAsync(notification);

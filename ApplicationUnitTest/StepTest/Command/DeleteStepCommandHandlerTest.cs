@@ -1,10 +1,7 @@
 using Application.Common;
 using Application.Contracts.Persistence;
 using Application.Features.Steps.Command;
-using Application.Profiles;
 using Application.UnitTest.Mocks;
-
-using AutoMapper;
 
 using MediatR;
 
@@ -17,21 +14,13 @@ namespace ApplicationUnitTest.StepTest.Command
     public class DeleteStepCommandHandlerTest
     {
         private readonly Mock<IUnitOfWork> _mockUnitOfWork;
-        private readonly IMapper _mapper;
         private readonly DeleteStepCommandHandler _handler;
 
         public DeleteStepCommandHandlerTest()
         {
             _mockUnitOfWork = MockUnitOfWork.GetUnitOfWork();
 
-            var mapper = new MapperConfiguration(c =>
-            {
-                c.AddProfile<MappingProfile>();
-            });
-
-            _mapper = mapper.CreateMapper();
-
-            _handler = new DeleteStepCommandHandler(_mockUnitOfWork.Object, _mapper);
+            _handler = new DeleteStepCommandHandler(_mockUnitOfWork.Object);
         }
 
         [Fact]

@@ -6,7 +6,7 @@ namespace Application.Features.SubSteps.Dto.Validators
     {
         public UpdateSubStepDtoValidator()
         {
-            Include(new ISubStepDtoValidator());
+            Include(new SubStepDtoValidator());
 
             RuleFor(p => p.Id).NotNull().WithMessage("{PropertyName} is required");
         }

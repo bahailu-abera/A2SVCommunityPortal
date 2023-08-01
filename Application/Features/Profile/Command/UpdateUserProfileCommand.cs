@@ -81,7 +81,7 @@ namespace Application.Features.Profile.Command
 
             if (!result.Succeeded)
             {
-                throw new Exception("Failed to update email");
+                throw new IdentityException("Failed to update email", result.Errors.ToList());
             }
 
             _mapper.Map(request.UpdateUserProfileDto, profile);

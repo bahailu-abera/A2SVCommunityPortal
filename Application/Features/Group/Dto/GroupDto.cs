@@ -1,6 +1,6 @@
-﻿namespace Application.Features.Group.Dto
+﻿namespace Application.Features.Groups.Dto
 {
-    public class GroupDto
+    public class GroupDto : IGroupDto
     {
         public long Id { get; set; }
         public string Name { get; set; }

@@ -1,8 +1,6 @@
 ﻿using Application.Common;
 using Application.Contracts.Persistence;
 
-using AutoMapper;
-
 using MediatR;
 
 namespace Application.Features.Submissions.Command
@@ -16,12 +14,10 @@ namespace Application.Features.Submissions.Command
         : IRequestHandler<DeleteSubmissionCommand, CommonResponse<Unit>>
     {
         private readonly IUnitOfWork _unitOfWork;
-        private readonly IMapper _mapper;
 
-        public DeleteSubmissionCommandHandler(IUnitOfWork unitOfWork, IMapper mapper)
+        public DeleteSubmissionCommandHandler(IUnitOfWork unitOfWork)
         {
             _unitOfWork = unitOfWork;
-            _mapper = mapper;
         }
 
         public async Task<CommonResponse<Unit>> Handle(

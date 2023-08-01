@@ -1,7 +1,7 @@
 ﻿using Application.Common;
 using Application.Contracts.Persistence;
-using Application.Features.Group.Dto;
-using Application.Features.Group.Query;
+using Application.Features.Groups.Dto;
+using Application.Features.Groups.Query;
 using Application.Profiles;
 using Application.UnitTest.Mocks;
 
@@ -37,7 +37,7 @@ namespace ApplicationUnitTest.Grouptest.Query
             var result = await _handler.Handle(new GetAllGroupQuery(), CancellationToken.None);
 
             result.ShouldBeOfType<CommonResponse<List<GroupDto>>>();
-            result.Value.Count().ShouldBe(2);
+            result.Value.Count.ShouldBe(2);
         }
     }
 }

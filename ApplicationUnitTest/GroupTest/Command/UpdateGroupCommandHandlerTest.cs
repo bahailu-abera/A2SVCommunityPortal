@@ -1,7 +1,7 @@
 ﻿using Application.Common;
 using Application.Contracts.Persistence;
-using Application.Features.Group.Command;
-using Application.Features.Group.Dto;
+using Application.Features.Groups.Command;
+using Application.Features.Groups.Dto;
 using Application.Profiles;
 using Application.UnitTest.Mocks;
 
@@ -44,18 +44,6 @@ namespace ApplicationUnitTest.Grouptest.Command
                 CancellationToken.None
             );
             result.ShouldBeOfType<CommonResponse<Unit>>();
-
-            var Task = await _mockUnitOfWork.Object.GroupRepository.GetByIdAsync(_groupDto.Id);
-        }
-
-        [Fact]
-        public async Task Update_With_Invalid_TaskNO()
-        {
-            _groupDto.Id = -1;
-            await _handler.Handle(
-                new UpdateGroupCommand() { Group = _groupDto },
-                CancellationToken.None
-            );
         }
     }
 }

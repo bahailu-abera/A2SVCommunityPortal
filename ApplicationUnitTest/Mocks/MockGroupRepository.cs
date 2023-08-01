@@ -35,7 +35,7 @@ namespace Application.UnitTest.Mocks
                 .ReturnsAsync(
                     (Group task) =>
                     {
-                        task.Id = Groups.Count() + 1;
+                        task.Id = Groups.Count + 1;
                         Groups.Add(task);
                         return task;
                     }

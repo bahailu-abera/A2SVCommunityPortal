@@ -1,8 +1,6 @@
 using Application.Common;
 using Application.Contracts.Persistence;
 
-using AutoMapper;
-
 using MediatR;
 
 namespace Application.Features.Standings.Command
@@ -16,12 +14,10 @@ namespace Application.Features.Standings.Command
         : IRequestHandler<DeleteStandingCommand, CommonResponse<Unit>>
     {
         private readonly IUnitOfWork _unitOfWork;
-        private readonly IMapper _mapper;
 
-        public DeleteStandingCommandHandler(IUnitOfWork unitOfWork, IMapper mapper)
+        public DeleteStandingCommandHandler(IUnitOfWork unitOfWork)
         {
             _unitOfWork = unitOfWork;
-            _mapper = mapper;
         }
 
         public async Task<CommonResponse<Unit>> Handle(

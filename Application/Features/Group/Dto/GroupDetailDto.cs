@@ -1,6 +1,6 @@
 using Application.Features.Profile.Dto;
 
-namespace Application.Features.Group.Dto
+namespace Application.Features.Groups.Dto
 {
     public class GroupDetailDto : GroupDto
     {

@@ -1,8 +1,6 @@
 using Application.Common;
 using Application.Contracts.Persistence;
 
-using AutoMapper;
-
 using MediatR;
 
 namespace Application.Features.Waitlists.Command
@@ -16,11 +14,9 @@ namespace Application.Features.Waitlists.Command
         : IRequestHandler<DeleteWaitlistCommand, CommonResponse<Unit>>
     {
         private readonly IUnitOfWork _unitofwork;
-        private readonly IMapper _maper;
 
-        public DeleteWaitlistCommandHandler(IUnitOfWork unitOfWork, IMapper maper)
+        public DeleteWaitlistCommandHandler(IUnitOfWork unitOfWork)
         {
-            _maper = maper;
             _unitofwork = unitOfWork;
         }
 

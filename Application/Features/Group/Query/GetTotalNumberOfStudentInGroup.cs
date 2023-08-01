@@ -1,11 +1,9 @@
 using Application.Common;
 using Application.Contracts.Persistence;
 
-using AutoMapper;
-
 using MediatR;
 
-namespace Application.Features.Group.Query
+namespace Application.Features.Groups.Query
 {
     public class GetTotalNumberOfStudentInGroupQuery : IRequest<CommonResponse<int>> { }
 
@@ -13,12 +11,10 @@ namespace Application.Features.Group.Query
         : IRequestHandler<GetTotalNumberOfStudentInGroupQuery, CommonResponse<int>>
     {
         private readonly IUnitOfWork _unitOfWork;
-        private readonly IMapper _mapper;
 
-        public GetTotalNumberOfStudentInGroupQueryHandler(IUnitOfWork unitOfWork, IMapper mapper)
+        public GetTotalNumberOfStudentInGroupQueryHandler(IUnitOfWork unitOfWork)
         {
             _unitOfWork = unitOfWork;
-            _mapper = mapper;
         }
 
         public async Task<CommonResponse<int>> Handle(

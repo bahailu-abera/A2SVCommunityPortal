@@ -1,10 +1,7 @@
 using Application.Common;
 using Application.Contracts.Persistence;
 using Application.Features.Waitlists.Command;
-using Application.Profiles;
 using Application.UnitTest.Mocks;
-
-using AutoMapper;
 
 using MediatR;
 
@@ -16,7 +13,6 @@ namespace ApplicationUnitTest.WaitlistTest.Command
 {
     public class DeleteWaitlistCommandHandlerTest
     {
-        private readonly IMapper _mapper;
         private readonly Mock<IUnitOfWork> _mockRepo;
         private long _id { get; set; }
         private readonly DeleteWaitlistCommandHandler _handler;
@@ -24,15 +20,10 @@ namespace ApplicationUnitTest.WaitlistTest.Command
         public DeleteWaitlistCommandHandlerTest()
         {
             _mockRepo = MockUnitOfWork.GetUnitOfWork();
-            var mapperConfig = new MapperConfiguration(c =>
-            {
-                c.AddProfile<MappingProfile>();
-            });
-            _mapper = mapperConfig.CreateMapper();
 
             _id = 2;
 
-            _handler = new DeleteWaitlistCommandHandler(_mockRepo.Object, _mapper);
+            _handler = new DeleteWaitlistCommandHandler(_mockRepo.Object);
         }
 
         [Fact]

@@ -1,9 +1,9 @@
 using Application.Contracts.Persistence;
-using Application.Features.Group.Command;
+using Application.Features.Groups.Command;
 
 using FluentValidation;
 
-namespace Application.Features.Group.Dto.Validators
+namespace Application.Features.Groups.Dto.Validators
 {
     public class DeleteGroupCommandValidator : AbstractValidator<DeleteGroupCommand>
     {

@@ -13,7 +13,7 @@ namespace Persistence.Repositories
         public ContestRepository(AppDbContext dbContext)
             : base(dbContext)
         {
-            dbContext = dbContext;
+            _dbContext = dbContext;
         }
 
         public async Task<IEnumerable<Contest>> GetAllRecentContestAsync()

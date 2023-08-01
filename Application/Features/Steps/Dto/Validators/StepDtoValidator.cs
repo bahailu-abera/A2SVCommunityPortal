@@ -2,9 +2,9 @@
 
 namespace Application.Features.Steps.Dto.Validators
 {
-    public class IStepDtoValidator : AbstractValidator<IStepDto>
+    public class StepDtoValidator : AbstractValidator<IStepDto>
     {
-        public IStepDtoValidator()
+        public StepDtoValidator()
         {
             RuleFor(p => p.StepName)
                 .NotEmpty()

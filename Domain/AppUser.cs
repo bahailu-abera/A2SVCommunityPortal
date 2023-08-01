@@ -9,6 +9,7 @@ namespace Domain
 
 #nullable disable warnings
         public Waitlist Waitlist { get; set; }
+
         public List<Notification> Notifications { get; set; }
 #nullable restore warnings
     }

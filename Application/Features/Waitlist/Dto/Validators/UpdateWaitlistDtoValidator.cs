@@ -6,7 +6,7 @@ namespace Application.Features.Waitlists.Dto.Validators
     {
         public UpdateWaitlistDtoValidator()
         {
-            Include(new IWaitlistDtoValidator());
+            Include(new WaitlistDtoValidator());
             RuleFor(p => p.Id).NotEmpty().WithMessage("{PropertyName} is required.").NotNull();
         }
     }

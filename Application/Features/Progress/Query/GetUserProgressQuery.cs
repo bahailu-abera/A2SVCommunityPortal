@@ -4,8 +4,6 @@ using Application.Contracts.Infrastructure;
 using Application.Contracts.Persistence;
 using Application.Features.Progress.Dto;
 
-using AutoMapper;
-
 using Domain;
 using Domain.Common;
 
@@ -22,17 +20,14 @@ namespace Application.Features.Progress.Query
         : IRequestHandler<GetUserProgressQuery, CommonResponse<List<StepProgressDto>>>
     {
         private readonly IUnitOfWork _unitOfWork;
-        private readonly IMapper _mapper;
         private readonly ISubStepConstraintSpecificationEvaluator _evaluator;
 
         public GetUserProgressQueryHandler(
             IUnitOfWork unitOfWork,
-            IMapper mapper,
             ISubStepConstraintSpecificationEvaluator evaluator
         )
         {
             _unitOfWork = unitOfWork;
-            _mapper = mapper;
             _evaluator = evaluator;
         }
 
@@ -99,7 +94,7 @@ namespace Application.Features.Progress.Query
             ).ToList();
 
             stepsProgress.ForEach(
-                step => step.isCompleted = step.SubSteps.All(subStep => subStep.IsCompleted)
+                step => step.isCompleted = step.SubSteps.TrueForAll(subStep => subStep.IsCompleted)
             );
             return CommonResponse<List<StepProgressDto>>.Success(stepsProgress);
         }

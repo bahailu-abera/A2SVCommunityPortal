@@ -12,7 +12,7 @@ namespace Application.Features.Steps.Dto.Validators
         {
             _unitOfWork = unitOfWork;
 
-            Include(new IStepDtoValidator());
+            Include(new StepDtoValidator());
 
             RuleFor(s => s.Order)
                 .MustAsync(async (O, C) => await _unitOfWork.StepRepository.IsOrderUnique(O))

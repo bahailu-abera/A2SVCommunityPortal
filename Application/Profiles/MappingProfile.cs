@@ -3,7 +3,7 @@ using Application.Features.Announcements.Dto;
 using Application.Features.ApplicationEntities.Dto;
 using Application.Features.Contests.Dto;
 using Application.Features.Divisions.Dto;
-using Application.Features.Group.Dto;
+using Application.Features.Groups.Dto;
 using Application.Features.Notifications.Dto;
 using Application.Features.Profile.Dto;
 using Application.Features.Questions.Dto;

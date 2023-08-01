@@ -1,6 +1,6 @@
 ﻿using System.Security.Claims;
 
-using Application.Features.Group.Command;
+using Application.Features.Groups.Command;
 using Application.Features.Notifications.Query;
 
 using Microsoft.AspNetCore.Authorization;

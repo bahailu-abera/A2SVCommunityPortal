@@ -1,54 +1,48 @@
+#nullable enable
 using Application.Contracts.Persistence;
 
 using FluentValidation;
 
-namespace Application.Features.Group.Dto.Validators
+namespace Application.Features.Groups.Dto.Validators
 {
     public class AddMembersDtoValidator : AbstractValidator<AddMembersDto>
     {
+        private readonly IUnitOfWork _unitOfWork;
+
         public AddMembersDtoValidator(IUnitOfWork unitOfWork)
         {
-            RuleFor(p => p.GroupId)
-                .NotNull()
-                .MustAsync(async (id, token) => await unitOfWork.GroupRepository.Exists(id))
-                .WithMessage("Group doesn't exist");
+            _unitOfWork = unitOfWork;
+
+            Include(new AddToGroupDtoValidator(_unitOfWork));
+
+            RuleFor(p => p)
+                .MustAsync(
+                    async (p, token) => await CheckCapacity(p.GroupId, p.Members.Count))
+                .WithMessage("No enough space");
 
             RuleFor(p => p.Members)
                 .NotNull()
                 .NotEmpty()
-                .MustAsync(
-                    async (members, token) =>
-                    {
-                        foreach (string? member in members)
-                        {
-                            if (
-                                await unitOfWork.UserProfileRepository.GetByUserIdAsync(member)
-                                == null
-                            )
-                            {
-                                return false;
-                            }
-                        }
-
-                        return true;
-                    }
-                )
+                .MustAsync(async (members, token) => await CheckMembersExistance(members))
                 .WithMessage("Some Users don't exist");
+        }
 
-            RuleFor(p => p)
-                .MustAsync(
-                    async (p, token) =>
-                    {
-                        var group = await unitOfWork.GroupRepository.GetByIdAsync(p.GroupId);
-                        if (group == null)
-                        {
-                            return true;
-                        }
+        public async Task<bool> CheckMembersExistance(List<string> members)
+        {
+            var tasks = members.Select(_unitOfWork.UserProfileRepository.Exists);
 
-                        return group.Capacity - group.MembersCount >= p.Members.Count;
-                    }
-                )
-                .WithMessage("No enough space");
+            bool[] results = await Task.WhenAll(tasks);
+
+            var lst  = results.ToList();
+
+            return lst.TrueForAll(result => result);
+        }
+
+        public async Task<bool> CheckCapacity(long id, int required)
+        {
+            var group = await _unitOfWork.GroupRepository.GetByIdAsync(id);
+
+            return group.Capacity - group.MembersCount >= required;
         }
     }
 }

@@ -2,8 +2,6 @@ using Application.Common;
 using Application.Contracts.Persistence;
 using Application.Features.Auth.Dto;
 
-using AutoMapper;
-
 using Domain.Common;
 
 using MediatR;
@@ -25,12 +23,10 @@ namespace Application.Features.Waitlists.Query
         >
     {
         private readonly IUnitOfWork _unitOfWork;
-        private readonly IMapper _mapper;
 
-        public GetAllUsersInPendingStateQueryHandler(IUnitOfWork unitOfWork, IMapper mapper)
+        public GetAllUsersInPendingStateQueryHandler(IUnitOfWork unitOfWork)
         {
             _unitOfWork = unitOfWork;
-            _mapper = mapper;
         }
 
         public async Task<CommonResponse<PaginatedList<UserInWaitlistDto>>> Handle(

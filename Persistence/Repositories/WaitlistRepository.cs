@@ -66,5 +66,13 @@ namespace Persistence.Repositories
 
             return new PaginatedList<UserInWaitlistDto>(usersInRequiredPage, count);
         }
+
+        public async Task<long> GetNumberOfPendingWaitlist()
+        {
+            var result = await _dbContext.Waitlists
+                                        .Where(waitlist => waitlist.Status == WaitlistStatus.Pending)
+                                        .ToListAsync();
+            return result.Count;
+        }
     }
 }

@@ -4,9 +4,9 @@ using FluentValidation;
 
 namespace Application.Features.Waitlists.Dto.Validators
 {
-    public class IWaitlistDtoValidator : AbstractValidator<IWaitlistDto>
+    public class WaitlistDtoValidator : AbstractValidator<IWaitlistDto>
     {
-        public IWaitlistDtoValidator()
+        public WaitlistDtoValidator()
         {
             RuleFor(p => p.Status)
                 .NotEmpty()

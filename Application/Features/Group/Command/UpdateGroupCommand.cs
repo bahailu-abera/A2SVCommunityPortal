@@ -1,13 +1,13 @@
 ﻿using Application.Common;
 using Application.Contracts.Persistence;
-using Application.Features.Group.Dto;
-using Application.Features.Group.Dto.Validators;
+using Application.Features.Groups.Dto;
+using Application.Features.Groups.Dto.Validators;
 
 using AutoMapper;
 
 using MediatR;
 
-namespace Application.Features.Group.Command
+namespace Application.Features.Groups.Command
 {
     public class UpdateGroupCommand : IRequest<CommonResponse<GroupDto>>
     {
@@ -33,6 +33,7 @@ namespace Application.Features.Group.Command
         {
             var validator = new UpdateGroupDtoValidator(_unitOfWork);
             var validationResult = await validator.ValidateAsync(request.Group, cancellationToken);
+
             if (!validationResult.IsValid)
             {
                 return CommonResponse<GroupDto>.FailureWithError(
@@ -41,7 +42,8 @@ namespace Application.Features.Group.Command
                 );
             }
 
-            var old_group = await _unitOfWork.GroupRepository.GetGroupByName(request.Group.Name);
+            var old_group = await _unitOfWork.GroupRepository.GetGroupByNameAsync(request.Group.Name);
+
             if (old_group != null && old_group.Id != request.Group.Id)
             {
                 return CommonResponse<GroupDto>.FailureWithError(

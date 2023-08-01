@@ -1,11 +1,9 @@
 using Application.Common;
 using Application.Contracts.Persistence;
 
-using AutoMapper;
-
 using MediatR;
 
-namespace Application.Features.Group.Query
+namespace Application.Features.Groups.Query
 {
     public class GetMeanGroupCapacityQuery : IRequest<CommonResponse<float>> { }
 
@@ -13,12 +11,10 @@ namespace Application.Features.Group.Query
         : IRequestHandler<GetMeanGroupCapacityQuery, CommonResponse<float>>
     {
         private readonly IUnitOfWork _unitOfWork;
-        private readonly IMapper _mapper;
 
-        public GetMeanGroupCapacityQueryHandler(IUnitOfWork unitOfWork, IMapper mapper)
+        public GetMeanGroupCapacityQueryHandler(IUnitOfWork unitOfWork)
         {
             _unitOfWork = unitOfWork;
-            _mapper = mapper;
         }
 
         public async Task<CommonResponse<float>> Handle(
@@ -29,6 +25,7 @@ namespace Application.Features.Group.Query
             var groups = await _unitOfWork.GroupRepository.GetAllAsync();
 
             int totalGroups = groups.Count();
+
             int totalCapacity = groups.Sum(g => g.Capacity);
 
             // Calculate the average group capacity

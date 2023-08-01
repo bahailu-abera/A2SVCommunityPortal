@@ -6,7 +6,7 @@ namespace Application.Features.Steps.Dto.Validators
     {
         public UpdateStepDtoValidator()
         {
-            Include(new IStepDtoValidator());
+            Include(new StepDtoValidator());
 
             RuleFor(p => p.Id).NotNull().WithMessage("{PropertyName} is required");
         }

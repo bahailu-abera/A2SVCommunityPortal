@@ -1,8 +1,6 @@
 ﻿using Application.Common;
 using Application.Contracts.Persistence;
 
-using AutoMapper;
-
 using MediatR;
 
 namespace Application.Features.Steps.Command
@@ -15,12 +13,10 @@ namespace Application.Features.Steps.Command
     public class DeleteStepCommandHandler : IRequestHandler<DeleteStepCommand, CommonResponse<Unit>>
     {
         private readonly IUnitOfWork _unitOfWork;
-        private readonly IMapper _mapper;
 
-        public DeleteStepCommandHandler(IUnitOfWork unitOfWork, IMapper mapper)
+        public DeleteStepCommandHandler(IUnitOfWork unitOfWork)
         {
             _unitOfWork = unitOfWork;
-            _mapper = mapper;
         }
 
         public async Task<CommonResponse<Unit>> Handle(

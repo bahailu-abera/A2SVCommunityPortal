@@ -4,13 +4,14 @@ using FluentValidation;
 
 namespace Application.Features.Questions.Dto.Validators
 {
-    public class IQuestionDtoValidator : AbstractValidator<IQuestionDto>
+    public class QuestionDtoValidator : AbstractValidator<IQuestionDto>
     {
         private readonly IUnitOfWork _unitOfWork;
 
-        public IQuestionDtoValidator(IUnitOfWork unitOfWork)
+        public QuestionDtoValidator(IUnitOfWork unitOfWork)
         {
             _unitOfWork = unitOfWork;
+
             RuleFor(q => q.Name).NotEmpty().WithMessage("{PropertyName} is required").NotNull();
 
             RuleFor(q => q.ContestId)

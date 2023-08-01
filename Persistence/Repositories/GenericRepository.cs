@@ -26,9 +26,9 @@ namespace Persistence.Repositories
             _dbContext.Set<T>().Remove(entity);
         }
 
-        public virtual async Task<bool> Exists(long Id)
+        public virtual async Task<bool> Exists(long id)
         {
-            var entity = await GetByIdAsync(Id);
+            var entity = await GetByIdAsync(id);
 
             return entity != null;
         }
@@ -38,9 +38,9 @@ namespace Persistence.Repositories
             return await _dbContext.Set<T>().ToListAsync();
         }
 
-        public virtual async Task<T> GetByIdAsync(long Id)
+        public virtual async Task<T> GetByIdAsync(long id)
         {
-            return await _dbContext.Set<T>().FindAsync(Id);
+            return await _dbContext.Set<T>().FindAsync(id);
         }
 
         public virtual void UpdateAsync(T entity)

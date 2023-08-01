@@ -1,8 +1,6 @@
 using Application.Common;
 using Application.Contracts.Persistence;
 
-using AutoMapper;
-
 using MediatR;
 
 namespace Application.Features.Questions.Command
@@ -16,12 +14,10 @@ namespace Application.Features.Questions.Command
         : IRequestHandler<DeleteQuestionCommand, CommonResponse<Unit>>
     {
         private readonly IUnitOfWork _unitOfWork;
-        private readonly IMapper _mapper;
 
-        public DeleteQuestionCommandHandler(IUnitOfWork unitOfWork, IMapper mapper)
+        public DeleteQuestionCommandHandler(IUnitOfWork unitOfWork)
         {
             _unitOfWork = unitOfWork;
-            _mapper = mapper;
         }
 
         public async Task<CommonResponse<Unit>> Handle(

@@ -6,7 +6,7 @@ namespace Application.Features.Standings.Dto.Validators
     {
         public CreateStandingDtoValidator()
         {
-            Include(new IStandingDtoValidator());
+            Include(new StandingDtoValidator());
             RuleFor(s => s.UserId).NotNull().WithMessage("{PropertyName} is required");
         }
     }

@@ -3,7 +3,7 @@ using Application.Contracts.Persistence;
 
 using MediatR;
 
-namespace Application.Features.Group.Command
+namespace Application.Features.Groups.Command
 {
     public class ReadAllNotificationsCommand : IRequest<CommonResponse<Unit>>
     {

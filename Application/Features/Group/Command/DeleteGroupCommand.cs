@@ -1,12 +1,10 @@
 ﻿using Application.Common;
 using Application.Contracts.Persistence;
-using Application.Features.Group.Dto.Validators;
-
-using AutoMapper;
+using Application.Features.Groups.Dto.Validators;
 
 using MediatR;
 
-namespace Application.Features.Group.Command
+namespace Application.Features.Groups.Command
 {
     public class DeleteGroupCommand : IRequest<CommonResponse<Unit>>
     {
@@ -17,12 +15,10 @@ namespace Application.Features.Group.Command
         : IRequestHandler<DeleteGroupCommand, CommonResponse<Unit>>
     {
         private readonly IUnitOfWork _unitOfWork;
-        private readonly IMapper _mapper;
 
-        public DeleteGroupCommandHandler(IUnitOfWork unitOfWork, IMapper mapper)
+        public DeleteGroupCommandHandler(IUnitOfWork unitOfWork)
         {
             _unitOfWork = unitOfWork;
-            _mapper = mapper;
         }
 
         public async Task<CommonResponse<Unit>> Handle(
@@ -32,6 +28,7 @@ namespace Application.Features.Group.Command
         {
             var validator = new DeleteGroupCommandValidator(_unitOfWork);
             var validationResult = await validator.ValidateAsync(request, cancellationToken);
+
             if (!validationResult.IsValid)
             {
                 return CommonResponse<Unit>.FailureWithError(

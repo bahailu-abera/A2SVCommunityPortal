@@ -1,10 +1,7 @@
 using Application.Common;
 using Application.Contracts.Persistence;
 using Application.Features.Questions.Command;
-using Application.Profiles;
 using Application.UnitTest.Mocks;
-
-using AutoMapper;
 
 using MediatR;
 
@@ -16,7 +13,6 @@ namespace ApplicationUnitTest.QuestionTest.Command
 {
     public class DeleteQuestionCommandHandlerTest
     {
-        private readonly IMapper _mapper;
         private readonly Mock<IUnitOfWork> _mockRepo;
         private long _id { get; set; }
 
@@ -25,15 +21,9 @@ namespace ApplicationUnitTest.QuestionTest.Command
         public DeleteQuestionCommandHandlerTest()
         {
             _mockRepo = MockUnitOfWork.GetUnitOfWork();
-            var mapperConfig = new MapperConfiguration(c =>
-            {
-                c.AddProfile<MappingProfile>();
-            });
-
             _id = 2;
-            _mapper = mapperConfig.CreateMapper();
 
-            _handler = new DeleteQuestionCommandHandler(_mockRepo.Object, _mapper);
+            _handler = new DeleteQuestionCommandHandler(_mockRepo.Object);
         }
 
         [Fact]
