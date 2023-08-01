@@ -6,11 +6,9 @@ using Application.Features.Divisions.Dto;
 using Application.Features.Groups.Dto;
 using Application.Features.Notifications.Dto;
 using Application.Features.Profile.Dto;
-using Application.Features.Questions.Dto;
 using Application.Features.Resources.Dto;
 using Application.Features.Standings.Dto;
 using Application.Features.Steps.Dto;
-using Application.Features.Submissions.Dto;
 using Application.Features.SubSteps.Dto;
 using Application.Features.Waitlists.Dto;
 using AutoMapper;
@@ -97,24 +95,12 @@ namespace Application.Profiles
             CreateMap<CreateGroupDto, Group>();
             #endregion group
 
-            #region question mapping
-            CreateMap<Question, QuestionDto>().ReverseMap();
-            CreateMap<Question, UpdateQuestionDto>().ReverseMap();
-            CreateMap<Question, CreateQuestionDto>().ReverseMap();
-            #endregion question
-
             #region standing mapping
             CreateMap<Standing, StandingDto>().ReverseMap();
             CreateMap<Standing, UpdateStandingDto>().ReverseMap();
             CreateMap<Standing, CreateStandingDto>().ReverseMap();
             #endregion standing
-
-            #region submission mapping
-            CreateMap<Submission, SubmissionDto>().ReverseMap();
-            CreateMap<Submission, UpdateSubmissionDto>().ReverseMap();
-            CreateMap<Submission, CreateSubmissionDto>().ReverseMap();
-            #endregion submission
-
+            
             #region division mapping
             CreateMap<Division, DivisionDto>().ReverseMap();
             CreateMap<Division, UpdateDivisionDto>().ReverseMap();

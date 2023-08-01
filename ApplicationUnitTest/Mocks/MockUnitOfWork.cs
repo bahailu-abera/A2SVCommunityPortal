@@ -15,15 +15,12 @@ namespace Application.UnitTest.Mocks
             var mockContestRepo = MockContestRepository.GetTaskRepository();
             var mockNotificationRepo = MockNotificationRepository.GetTaskRepository();
             var mockGroupRepo = MockGroupRepository.GetTaskRepository();
-            var mockQuestionRepo = MockQuestionRepository.GetQuestionRepository();
-            var mockStandingRepo = MockStandingRepository.GetStandingRepository();
             var mockApplicationRepo = MockApplicationRepository.GetApplicationRepository();
             var mockWaitlistRepo = MockWaitlistRepository.GetWaitlistRepository();
             var mockStepRepo = MockStepRepository.GetTaskRepository();
             var mockDivisionRepo = MockDivisionRepository.GetDivisionRepository();
             var mockSubStepRepo = MockSubStepRepository.GetTaskRepository();
             var mockAnnouncementRepo = MockAnnouncementRepository.GetAnnouncementRepository();
-            var mockSubmissionRepo = MockSubmissionRepository.GetSubmissionRepository();
             var userManager = MockUserManager.GetUserManager();
 
             mockUow.Setup(r => r.ContestsRepository).Returns(mockContestRepo.Object);
@@ -34,8 +31,6 @@ namespace Application.UnitTest.Mocks
 
             mockUow.Setup(r => r.GroupRepository).Returns(mockGroupRepo.Object);
 
-            mockUow.Setup(r => r.SubmissionRepository).Returns(mockSubmissionRepo.Object);
-
             mockUow.Setup(r => r.StepRepository).Returns(mockStepRepo.Object);
 
             mockUow.Setup(r => r.StepRepository).Returns(mockStepRepo.Object);
@@ -43,10 +38,6 @@ namespace Application.UnitTest.Mocks
             mockUow.Setup(r => r.ApplicationRepository).Returns(mockApplicationRepo.Object);
 
             mockUow.Setup(r => r.WaitlistRepository).Returns(mockWaitlistRepo.Object);
-
-            mockUow.Setup(r => r.QuestionsRepository).Returns(mockQuestionRepo.Object);
-
-            mockUow.Setup(r => r.StandingsRepository).Returns(mockStandingRepo.Object);
 
             mockUow.Setup(r => r.DivisionsRepository).Returns(mockDivisionRepo.Object);
 
