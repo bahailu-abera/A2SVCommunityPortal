@@ -22,6 +22,31 @@ namespace Persistence.Migrations
 
             NpgsqlModelBuilderExtensions.UseIdentityByDefaultColumns(modelBuilder);
 
+            modelBuilder.Entity("Domain.Announcement", b =>
+                {
+                    b.Property<long>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("bigint");
+
+                    NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<long>("Id"));
+
+                    b.Property<DateTime>("DateCreated")
+                        .HasColumnType("timestamp without time zone");
+
+                    b.Property<string>("Description")
+                        .HasColumnType("text");
+
+                    b.Property<DateTime>("LastModifiedDate")
+                        .HasColumnType("timestamp without time zone");
+
+                    b.Property<string>("Title")
+                        .HasColumnType("text");
+
+                    b.HasKey("Id");
+
+                    b.ToTable("Announcements");
+                });
+
             modelBuilder.Entity("Domain.AppUser", b =>
                 {
                     b.Property<string>("Id")
@@ -90,15 +115,15 @@ namespace Persistence.Migrations
                         {
                             Id = "e6c52d57-24b6-4524-be10-eb7bce4d3217",
                             AccessFailedCount = 0,
-                            ConcurrencyStamp = "9afcbdde-a2e6-476b-94d5-66fdef265ed2",
+                            ConcurrencyStamp = "f77e157e-01b5-4ed9-9eab-db8a4a8f7245",
                             Email = "admin@localhost.com",
                             EmailConfirmed = true,
                             LockoutEnabled = false,
                             NormalizedEmail = "ADMIN@LOCALHOST.COM",
                             NormalizedUserName = "ADMIN@LOCALHOST.COM",
-                            PasswordHash = "AQAAAAIAAYagAAAAEGEzYfbF0rmgGlnXr0Ao0WlKfLjY6v2S3nqXukewtPpjp09dzMC7h13hm1nraMK5JA==",
+                            PasswordHash = "AQAAAAIAAYagAAAAEK3FBoTHjiYZgbu0mkaVqidzcKfYRrL08rxYNLgUenj3J4WIT0YYt05AlIMrp3yjDg==",
                             PhoneNumberConfirmed = false,
-                            SecurityStamp = "c87240c6-36d2-4b69-b1b5-5934e6af02db",
+                            SecurityStamp = "e495975b-53fd-4ddd-b479-1fdebae104c6",
                             TwoFactorEnabled = false,
                             UserName = "admin@localhost.com"
                         });
@@ -124,31 +149,6 @@ namespace Persistence.Migrations
                     b.HasKey("Id");
 
                     b.ToTable("Applications");
-                });
-
-            modelBuilder.Entity("Domain.Announcement", b =>
-                {
-                    b.Property<long>("Id")
-                        .ValueGeneratedOnAdd()
-                        .HasColumnType("bigint");
-
-                    NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<long>("Id"));
-
-                    b.Property<DateTime>("DateCreated")
-                        .HasColumnType("timestamp without time zone");
-
-                    b.Property<string>("Description")
-                        .HasColumnType("text");
-
-                    b.Property<DateTime>("LastModifiedDate")
-                        .HasColumnType("timestamp without time zone");
-
-                    b.Property<string>("Title")
-                        .HasColumnType("text");
-
-                    b.HasKey("Id");
-
-                    b.ToTable("Announcements");
                 });
 
             modelBuilder.Entity("Domain.Contest", b =>
@@ -188,7 +188,7 @@ namespace Persistence.Migrations
                         new
                         {
                             Id = 1L,
-                            Date = new DateTime(2021, 10, 10, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            Date = new DateTime(2023, 8, 3, 10, 39, 56, 397, DateTimeKind.Utc).AddTicks(1579),
                             DateCreated = new DateTime(1, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             Description = "A2SV (Remote) Contest 25 Description",
                             GymId = 447850L,
@@ -199,7 +199,7 @@ namespace Persistence.Migrations
                         new
                         {
                             Id = 2L,
-                            Date = new DateTime(2021, 10, 15, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            Date = new DateTime(2023, 8, 3, 9, 39, 56, 397, DateTimeKind.Utc).AddTicks(1579),
                             DateCreated = new DateTime(1, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             Description = "A2SV (Remote) Contest 27 Description",
                             GymId = 450159L,
@@ -288,6 +288,63 @@ namespace Persistence.Migrations
                     b.HasIndex("DivisionId");
 
                     b.ToTable("Groups");
+
+                    b.HasData(
+                        new
+                        {
+                            Id = 1L,
+                            Capacity = 50,
+                            DateCreated = new DateTime(1, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            DivisionId = 1L,
+                            LastModifiedDate = new DateTime(1, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            MembersCount = 0,
+                            Name = "Group A",
+                            TelegramLink = "https://t.me/group_a"
+                        },
+                        new
+                        {
+                            Id = 2L,
+                            Capacity = 30,
+                            DateCreated = new DateTime(1, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            DivisionId = 2L,
+                            LastModifiedDate = new DateTime(1, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            MembersCount = 0,
+                            Name = "Group B",
+                            TelegramLink = "https://t.me/group_b"
+                        },
+                        new
+                        {
+                            Id = 3L,
+                            Capacity = 40,
+                            DateCreated = new DateTime(1, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            DivisionId = 1L,
+                            LastModifiedDate = new DateTime(1, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            MembersCount = 0,
+                            Name = "Group C",
+                            TelegramLink = "https://t.me/group_c"
+                        },
+                        new
+                        {
+                            Id = 4L,
+                            Capacity = 25,
+                            DateCreated = new DateTime(1, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            DivisionId = 3L,
+                            LastModifiedDate = new DateTime(1, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            MembersCount = 0,
+                            Name = "Group D",
+                            TelegramLink = "https://t.me/group_d"
+                        },
+                        new
+                        {
+                            Id = 5L,
+                            Capacity = 20,
+                            DateCreated = new DateTime(1, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            DivisionId = 2L,
+                            LastModifiedDate = new DateTime(1, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            MembersCount = 0,
+                            Name = "Group E",
+                            TelegramLink = "https://t.me/group_e"
+                        });
                 });
 
             modelBuilder.Entity("Domain.Notification", b =>
@@ -330,7 +387,7 @@ namespace Persistence.Migrations
                         {
                             Id = 1L,
                             Content = "Notification Content 1",
-                            DateCreated = new DateTime(2021, 10, 10, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            DateCreated = new DateTime(2021, 12, 10, 0, 0, 0, 0, DateTimeKind.Local),
                             IsRead = false,
                             LastModifiedDate = new DateTime(1, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             Title = "Notification Title 1",
@@ -341,7 +398,7 @@ namespace Persistence.Migrations
                         {
                             Id = 2L,
                             Content = "Notification Content 2",
-                            DateCreated = new DateTime(2021, 12, 10, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            DateCreated = new DateTime(2021, 12, 10, 0, 0, 0, 0, DateTimeKind.Local),
                             IsRead = false,
                             LastModifiedDate = new DateTime(1, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             Title = "Notification Title 2",
@@ -352,7 +409,7 @@ namespace Persistence.Migrations
                         {
                             Id = 3L,
                             Content = "Notification Content 3",
-                            DateCreated = new DateTime(2021, 11, 10, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            DateCreated = new DateTime(2021, 12, 10, 0, 0, 0, 0, DateTimeKind.Local),
                             IsRead = false,
                             LastModifiedDate = new DateTime(1, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             Title = "Notification Title 3",
@@ -722,8 +779,8 @@ namespace Persistence.Migrations
                     b.Property<string>("UserId")
                         .HasColumnType("text");
 
-                    b.Property<string>("Verdict")
-                        .HasColumnType("text");
+                    b.Property<int>("Verdict")
+                        .HasColumnType("integer");
 
                     b.Property<DateTime>("When")
                         .HasColumnType("timestamp without time zone");
@@ -783,7 +840,6 @@ namespace Persistence.Migrations
                         .HasColumnType("bigint");
 
                     b.Property<string>("CodeforcesHandle")
-                        .IsRequired()
                         .HasColumnType("text");
 
                     b.Property<string>("Country")
@@ -791,6 +847,9 @@ namespace Persistence.Migrations
 
                     b.Property<long?>("CvUploadedFileId")
                         .HasColumnType("bigint");
+
+                    b.Property<DateTime>("DateCreated")
+                        .HasColumnType("timestamp without time zone");
 
                     b.Property<string>("Department")
                         .HasColumnType("text");
@@ -813,6 +872,9 @@ namespace Persistence.Migrations
 
                     b.Property<string>("HackerrankHandle")
                         .HasColumnType("text");
+
+                    b.Property<DateTime>("LastModifiedDate")
+                        .HasColumnType("timestamp without time zone");
 
                     b.Property<string>("LeetCodeHandle")
                         .HasColumnType("text");
@@ -855,7 +917,9 @@ namespace Persistence.Migrations
                             Id = 1L,
                             AppUserId = "e6c52d57-24b6-4524-be10-eb7bce4d3217",
                             CodeforcesHandle = "a2sv",
+                            DateCreated = new DateTime(1, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             FullName = "Admin",
+                            LastModifiedDate = new DateTime(1, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             PhoneNumber = "+251937363056",
                             TelegramUsername = "a2sv_community_official"
                         });
@@ -1235,7 +1299,8 @@ namespace Persistence.Migrations
 
                     b.Navigation("UserProfile");
 
-                    b.Navigation("Waitlist");
+                    b.Navigation("Waitlist")
+                        .IsRequired();
                 });
 
             modelBuilder.Entity("Domain.Contest", b =>
