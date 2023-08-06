@@ -49,7 +49,7 @@ namespace Application.Features.Progress.Query
             {
                 NumberOfContestsParticipatedIn =
                     _unitOfWork.StandingsRepository.GetStandingsCountByUserId(request.AppUserId),
-                IsProfileComplete = await _unitOfWork.UserProfileRepository.DoesUserMeetCriteria(
+                IsProfileComplete = await _unitOfWork.UserProfileRepository.DoesUserProfileCompleteAsync(
                     request.AppUserId
                 ),
                 IsInWaitList = userWaitlist != null,

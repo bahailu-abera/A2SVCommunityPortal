@@ -34,7 +34,7 @@ namespace Application.Features.Auth.Dto.Validators
                 .MustAsync(
                     async (codeforces, cancellationToken) =>
                     {
-                        return !await unitOfWork.UserProfileRepository.CheckExistingCodeforceAccount(
+                        return !await unitOfWork.UserProfileRepository.CheckExistingCodeforceAccountAsync(
                             codeforces
                         );
                     }

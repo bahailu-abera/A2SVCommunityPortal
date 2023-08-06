@@ -1,4 +1,4 @@
-using Application.Features.Profile.Dto;
+using Application.Features.Profiles.Dto;
 
 namespace Application.Features.Groups.Dto
 {

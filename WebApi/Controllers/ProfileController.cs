@@ -1,6 +1,6 @@
-using Application.Features.Profile.Command;
-using Application.Features.Profile.Dto;
-using Application.Features.Profile.Query;
+using Application.Features.Profiles.Command;
+using Application.Features.Profiles.Dto;
+using Application.Features.Profiles.Query;
 
 using Domain;
 

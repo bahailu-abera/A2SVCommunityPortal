@@ -89,7 +89,7 @@ namespace Application.Features.Contests.Command
         {
             foreach (var standing in standings)
             {
-                var user = await _unitOfWork.UserProfileRepository.GetUserByCodeforcesHandle(
+                var user = await _unitOfWork.UserProfileRepository.GetUserByCodeforcesHandleAsync(
                     standing.Handle
                 );
 
@@ -115,7 +115,7 @@ namespace Application.Features.Contests.Command
         {
             foreach (var submission in submissions)
             {
-                var user = await _unitOfWork.UserProfileRepository.GetUserByCodeforcesHandle(
+                var user = await _unitOfWork.UserProfileRepository.GetUserByCodeforcesHandleAsync(
                     submission.Handle
                 );
 

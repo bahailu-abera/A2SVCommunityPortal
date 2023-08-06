@@ -5,7 +5,7 @@ using Application.Features.Contests.Dto;
 using Application.Features.Divisions.Dto;
 using Application.Features.Groups.Dto;
 using Application.Features.Notifications.Dto;
-using Application.Features.Profile.Dto;
+using Application.Features.Profiles.Dto;
 using Application.Features.Resources.Dto;
 using Application.Features.Standings.Dto;
 using Application.Features.Steps.Dto;

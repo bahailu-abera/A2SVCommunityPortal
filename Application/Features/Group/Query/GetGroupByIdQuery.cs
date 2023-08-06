@@ -1,7 +1,7 @@
 ﻿using Application.Common;
 using Application.Contracts.Persistence;
 using Application.Features.Groups.Dto;
-using Application.Features.Profile.Dto;
+using Application.Features.Profiles.Dto;
 
 using AutoMapper;
 

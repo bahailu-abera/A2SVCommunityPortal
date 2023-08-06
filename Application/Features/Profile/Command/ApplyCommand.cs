@@ -1,5 +1,7 @@
 using Application.Common;
 using Application.Contracts.Persistence;
+using Application.Features.Profiles.Dto;
+using Application.Features.Profiles.Dto.Validations;
 using Application.Features.Waitlists.Dto;
 
 using AutoMapper;
@@ -9,7 +11,7 @@ using Domain.Common;
 
 using MediatR;
 
-namespace Application.Features.Profile.Command
+namespace Application.Features.Profiles.Command
 {
     public class ApplyCommand : IRequest<CommonResponse<WaitlistDto>>
     {
@@ -32,68 +34,42 @@ namespace Application.Features.Profile.Command
             CancellationToken cancellationToken
         )
         {
-            bool isuserProfileComplete =
-                await _unitOfWork.UserProfileRepository.DoesUserMeetCriteria(request.UserId);
+            var applicationDto = new ApplyDto { UserId = request.UserId};
 
-            if (!isuserProfileComplete)
+            var validator = new ApplicationValidation(_unitOfWork);
+            var validationResult = await validator.ValidateAsync(applicationDto, cancellationToken);
+
+            if (!validationResult.IsValid)
             {
-                return CommonResponse<WaitlistDto>.Failure("Your Profile is not complete");
+                return CommonResponse<WaitlistDto>.Failure("Validation Error");
             }
 
-            string userId = request.UserId;
-            var standings = await _unitOfWork.StandingsRepository.GetStandingsByUserId(userId);
+            var user = await _unitOfWork.UserProfileRepository.GetByUserIdAsync(request.UserId);
 
-            // check is user is applied before or has a waitlist
-            var waitlistexist = await _unitOfWork.WaitlistRepository.GetWaitlistByUserIdAsync(
-                userId
-            );
-
-            if (waitlistexist != null)
+            var waitlistDto = new CreateWaitlistDto
             {
-                return CommonResponse<WaitlistDto>.Failure("You have been applied before :)");
+                Status = WaitlistStatus.Pending,
+                AppUserId = request.UserId
+            };
+
+            var waitlist = _mapper.Map<Waitlist>(waitlistDto);
+            waitlist.AppUser = user.AppUser;
+
+            var notification = new ApplicationAcceptanceNotification
+            {
+                UserId = request.UserId,
+            };
+
+            await _unitOfWork.WaitlistRepository.AddAsync(waitlist);
+
+            await _unitOfWork.NotificationRepository.AddAsync(notification);
+
+            if (await _unitOfWork.SaveAsync() == 0)
+            {
+                return CommonResponse<WaitlistDto>.Failure("Error while saving change");
             }
 
-            // Check if the user has attended two contests
-            if (standings.Count >= 2)
-            {
-                /** User has attended two contests, update waitlist
-                    status to "accepted"
-                **/
-                var user = await _unitOfWork.UserProfileRepository.GetByUserIdAsync(userId);
-
-                var createWaitlistDto = new CreateWaitlistDto
-                {
-                    Status = WaitlistStatus.Pending,
-                    AppUserId = userId
-                };
-
-                var waitlist = _mapper.Map<Waitlist>(createWaitlistDto);
-                waitlist.AppUser = user.AppUser;
-                await _unitOfWork.WaitlistRepository.AddAsync(waitlist);
-
-                if (await _unitOfWork.SaveAsync() == 0)
-                {
-                    return CommonResponse<WaitlistDto>.Failure("Error while saving Waitlist");
-                }
-
-                var notification = new ApplicationAcceptanceNotification
-                {
-                    UserId = userId,
-                };
-
-                await _unitOfWork.NotificationRepository.AddAsync(notification);
-
-                var waitlistDto = _mapper.Map<WaitlistDto>(waitlist);
-
-                return CommonResponse<WaitlistDto>.Success(waitlistDto);
-            }
-            else
-            {
-                // User has not attended two contests, return an error response
-                return CommonResponse<WaitlistDto>.Failure(
-                    "You need to attend at least two contests"
-                );
-            }
+            return CommonResponse<WaitlistDto>.Success(_mapper.Map<WaitlistDto>(waitlist));
         }
     }
 }

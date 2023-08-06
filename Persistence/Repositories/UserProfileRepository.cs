@@ -25,7 +25,7 @@ namespace Persistence.Repositories
                 .FirstOrDefaultAsync(u => u.AppUserId == userId);
         }
 
-        public async Task<bool> DoesUserMeetCriteria(string userId)
+        public async Task<bool> DoesUserProfileCompleteAsync(string userId)
         {
             var profile = await GetByUserIdAsync(userId);
 
@@ -57,7 +57,7 @@ namespace Persistence.Repositories
             return false;
         }
 
-        public async Task<AppUser> GetUserByCodeforcesHandle(string handle)
+        public async Task<AppUser> GetUserByCodeforcesHandleAsync(string handle)
         {
             var profile = await _dbContext.UserProfiles
                 .Include(p => p.AppUser)
@@ -66,7 +66,7 @@ namespace Persistence.Repositories
             return profile?.AppUser;
         }
 
-        public async Task<bool> CheckExistingCodeforceAccount(string userCodeforceUrl)
+        public async Task<bool> CheckExistingCodeforceAccountAsync(string userCodeforceUrl)
         {
             var result = await _dbContext.UserProfiles
                 .AsNoTracking()

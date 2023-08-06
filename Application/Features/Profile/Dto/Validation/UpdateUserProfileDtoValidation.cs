@@ -1,11 +1,14 @@
 using FluentValidation;
 
-namespace Application.Features.Profile.Dto.Validation
+
+namespace Application.Features.Profiles.Dto.Validations
 {
     public class UpdateUserProfileDtoValidation : AbstractValidator<UpdateUserProfileDto>
     {
         public UpdateUserProfileDtoValidation()
         {
+            Include(new FileContentValidation());
+
             RuleFor(x => x.FullName)
                 .NotEmpty()
                 .WithMessage("Full name is required")

@@ -1,7 +1,7 @@
 #nullable enable
 using Microsoft.AspNetCore.Http;
 
-namespace Application.Features.Profile.Dto
+namespace Application.Features.Profiles.Dto
 {
     public class UpdateUserProfileDto
     {

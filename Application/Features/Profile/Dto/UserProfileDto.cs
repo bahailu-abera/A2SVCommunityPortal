@@ -1,7 +1,7 @@
 #nullable enable
 
 
-namespace Application.Features.Profile.Dto
+namespace Application.Features.Profiles.Dto
 {
     public class UserProfileDto
     {

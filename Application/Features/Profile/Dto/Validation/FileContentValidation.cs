@@ -6,7 +6,7 @@ using FluentValidation;
 
 using Microsoft.AspNetCore.Http;
 
-namespace Application.Features.Profile.Dto.Validation
+namespace Application.Features.Profiles.Dto.Validations
 {
     public class FileContentValidation : AbstractValidator<UpdateUserProfileDto>
     {
@@ -14,16 +14,23 @@ namespace Application.Features.Profile.Dto.Validation
         {
             RuleFor(p => p.ProfilePicture)
                 .Cascade(CascadeMode.Stop)
-                .NotNull()
-                .WithMessage("File is required.")
-                .NotEmpty()
-                .WithMessage("File is empty.")
                 .MustAsync(IsValidAsync)
                 .WithMessage("File type is not supported.")
                 .Must((p) => p?.Length <= (long)ConstValue.FileUploadMaxSize)
                 .WithMessage(
                     $"File size must be less than or equal to {ConstValue.FileUploadMaxSize} bytes."
-                );
+                )
+                .When(p => p.ProfilePicture != null);
+
+            RuleFor(p => p.Cv)
+                .Cascade(CascadeMode.Stop)
+                .MustAsync(IsValidAsync)
+                .WithMessage("File type is not supported.")
+                .Must((p) => p?.Length <= (long)ConstValue.FileUploadMaxSize)
+                .WithMessage(
+                    $"File size must be less than or equal to {ConstValue.FileUploadMaxSize} bytes."
+                )
+                .When(p => p.Cv != null);
         }
 
         public static async Task<bool> IsValidAsync(

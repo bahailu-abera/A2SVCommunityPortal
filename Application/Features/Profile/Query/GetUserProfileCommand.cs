@@ -1,6 +1,6 @@
 using Application.Common;
 using Application.Contracts.Persistence;
-using Application.Features.Profile.Dto;
+using Application.Features.Profiles.Dto;
 
 using AutoMapper;
 
@@ -10,7 +10,7 @@ using MediatR;
 
 using Microsoft.AspNetCore.Identity;
 
-namespace Application.Features.Profile.Query
+namespace Application.Features.Profiles.Query
 {
     public class GetUserProfileCommand : IRequest<CommonResponse<UserProfileDto>>
     {

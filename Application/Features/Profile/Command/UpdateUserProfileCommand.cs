@@ -2,8 +2,8 @@ using Application.Common;
 using Application.Common.Exceptions;
 using Application.Contracts.Infrastructure;
 using Application.Contracts.Persistence;
-using Application.Features.Profile.Dto;
-using Application.Features.Profile.Dto.Validation;
+using Application.Features.Profiles.Dto;
+using Application.Features.Profiles.Dto.Validations;
 
 using AutoMapper;
 
@@ -12,8 +12,10 @@ using Domain;
 using MediatR;
 
 using Microsoft.AspNetCore.Identity;
+using Microsoft.AspNetCore.Http;
 
-namespace Application.Features.Profile.Command
+
+namespace Application.Features.Profiles.Command
 {
     public class UpdateUserProfileCommand : IRequest<CommonResponse<UserProfileDto>>
     {
@@ -65,14 +67,15 @@ namespace Application.Features.Profile.Command
                 await _userManager.FindByIdAsync(request.UserId)
                 ?? throw new NotFoundException(nameof(AppUser), request.UserId);
 
-            var oldUser = await _unitOfWork.UserManager.FindByEmailAsync(
+            var existingUserByEmail = await _unitOfWork.UserManager.FindByEmailAsync(
                 request.UpdateUserProfileDto.Email
             );
 
-            if (oldUser != null && oldUser.Id != request.UserId)
+            if (existingUserByEmail != null && existingUserByEmail.Id != request.UserId)
             {
                 return CommonResponse<UserProfileDto>.Failure("Email already exists");
             }
+
 
             var profile = await _unitOfWork.UserProfileRepository.GetByUserIdAsync(request.UserId);
 
@@ -84,56 +87,40 @@ namespace Application.Features.Profile.Command
                 throw new IdentityException("Failed to update email", result.Errors.ToList());
             }
 
+            var cv = request.UpdateUserProfileDto.Cv;
+            var picture = request.UpdateUserProfileDto.ProfilePicture;
+
             _mapper.Map(request.UpdateUserProfileDto, profile);
 
-            if (request.UpdateUserProfileDto.Cv != null)
+            if (cv != null)
             {
-                var cvResult = await _fileUploader.UploadAsync(request.UpdateUserProfileDto.Cv);
+                var uploadedFile = await UploadAsync(cv);
 
-                if (profile.ProfilePicture != null)
+                if (profile.Cv != null)
                 {
-                    await _fileUploader.DeleteAsync(profile.ProfilePicture.PublicId);
+                    await DeleteExistingFile(profile.Cv.PublicId);
                 }
-
-                var uploadedFile = new UploadedFile
-                {
-                    Url = cvResult.Url,
-                    Type = cvResult.Type,
-                    PublicId = cvResult.PublicId
-                };
-
-                uploadedFile = await _unitOfWork.FileRepository.AddAsync(uploadedFile);
 
                 profile.Cv = uploadedFile;
                 profile.CvUploadedFileId = uploadedFile.Id;
             }
 
-            if (request.UpdateUserProfileDto.ProfilePicture != null)
+            if (picture != null)
             {
-                var prResult = await _fileUploader.UploadAsync(
-                    request.UpdateUserProfileDto.ProfilePicture
-                );
+                var uploadedFile = await UploadAsync(picture);
 
-                if (profile.Cv != null)
+                if (profile.ProfilePicture != null)
                 {
-                    await _fileUploader.DeleteAsync(profile.Cv.PublicId);
+                    await DeleteExistingFile(profile.ProfilePicture.PublicId);
                 }
 
-                var uploadedFile = new UploadedFile
-                {
-                    Url = prResult.Url,
-                    Type = prResult.Type,
-                    PublicId = prResult.PublicId
-                };
-
-                uploadedFile = await _unitOfWork.FileRepository.AddAsync(uploadedFile);
                 profile.AvatarUploadedFileId = uploadedFile.Id;
                 profile.ProfilePicture = uploadedFile;
             }
 
             _unitOfWork.UserProfileRepository.UpdateAsync(profile);
 
-            if (await _unitOfWork.SaveAsync() <= 0)
+            if (await _unitOfWork.SaveAsync() == 0)
             {
                 return CommonResponse<UserProfileDto>.Failure("Failed to update profile");
             }
@@ -142,6 +129,27 @@ namespace Application.Features.Profile.Command
             profileDto.Email = user.Email!;
 
             return CommonResponse<UserProfileDto>.Success(profileDto);
+        }
+
+        public async Task<UploadedFile> UploadAsync(IFormFile file)
+        {
+                var result = await _fileUploader.UploadAsync(file);
+
+                var uploadedFile = new UploadedFile
+                {
+                    Url = result.Url,
+                    Type = result.Type,
+                    PublicId = result.PublicId
+                };
+
+                await _unitOfWork.FileRepository.AddAsync(uploadedFile);
+
+                return uploadedFile;
+        }
+
+        public async Task DeleteExistingFile(string publicId)
+        {
+            await _fileUploader.DeleteAsync(publicId);
         }
     }
 }
