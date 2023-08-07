@@ -13,11 +13,12 @@ namespace Application.Features.Groups.Dto.Validators
         {
             _unitOfWork = unitOfWork;
 
-            Include(new AddToGroupDtoValidator(_unitOfWork));
-
-            RuleFor(p => p)
-                .MustAsync(
-                    async (p, token) => await CheckCapacity(p.GroupId, p.Members.Count))
+             RuleFor(p => p.GroupId)
+                .Cascade(CascadeMode.Stop)
+                .NotNull()
+                .MustAsync(async (id, token) => await _unitOfWork.GroupRepository.Exists(id))
+                .WithMessage("Group doesn't exist")
+                .MustAsync(async (p, groupId, token) => await CheckCapacity(groupId, p.Members.Count))
                 .WithMessage("No enough space");
 
             RuleFor(p => p.Members)
@@ -29,7 +30,7 @@ namespace Application.Features.Groups.Dto.Validators
 
         public async Task<bool> CheckMembersExistance(List<string> members)
         {
-            var tasks = members.Select(_unitOfWork.UserProfileRepository.Exists);
+            var tasks = members.Select((member) => _unitOfWork.UserProfileRepository.Exists(member));
 
             bool[] results = await Task.WhenAll(tasks);
 

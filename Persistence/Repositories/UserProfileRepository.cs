@@ -82,7 +82,7 @@ namespace Persistence.Repositories
 
         public async Task<bool> Exists(string userId)
         {
-            var entity = await _dbContext.Set<UserProfile>().FindAsync(userId);
+            var entity = await _dbContext.Set<AppUser>().FindAsync(userId);
 
             return entity != null;
         }

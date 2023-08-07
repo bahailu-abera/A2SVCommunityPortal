@@ -2,7 +2,7 @@ namespace Domain.Common
 {
     public enum WaitlistStatus
     {
-        Pending,
+        Pending = 1,
         Accepted
     }
 }
