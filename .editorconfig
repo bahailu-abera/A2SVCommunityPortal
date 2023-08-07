@@ -1,13 +1,29 @@
 root = true
 
-[*.cs]
-# Specifies the indentation style as "space"
+# top-most EditorConfig file
+root = true
+
+##########################################
+# All files:
+# Warning: Don't use tabs for indentation
+##########################################
+[*]
 indent_style = space
+trim_trailing_whitespace = true
+guidelines = 100
+max_line_length = 100
+
+# The file must end with new line
+end_of_line = crlf
 
 # Specifies the number of spaces to use per indentation level
 indent_size = 4
 
-# CSharp formatting style
+[*.cs]
+# Modifier preferences
+csharp_preferred_modifier_order = public, private, protected, internal, const, static, extern, new, virtual, abstract, sealed, override, readonly, unsafe, volatile, async:suggestion
+
+# Implicit and explicit types
 # Specifies that the 'var' keyword should not be used for built-in types
 csharp_style_var_for_built_in_types=false:error
 
@@ -15,7 +31,8 @@ csharp_style_var_for_built_in_types=false:error
 csharp_style_var_when_type_is_apparent=true:error
 
 # Specifies that the 'var' keyword should be used elsewhere
-csharp_style_var_elsewhere=true:error
+csharp_style_var_elsewhere=true:suggestion
+
 
 # Specifies that a new line should be added before an opening brace
 csharp_new_line_before_open_brace = all
@@ -38,6 +55,8 @@ csharp_new_line_before_members_in_anonymous_types = true
 # Specifies that a new line should be added between clauses in a query expression
 csharp_new_line_between_query_expression_clauses = true
 
+csharp_new_lines_between_methods = true:error
+
 # Specifies that the contents of a 'case' statement should be indented
 csharp_indent_case_contents = true
 
@@ -47,68 +66,108 @@ csharp_indent_switch_labels = true
 # Specifies that the contents of a block should be indented
 csharp_indent_block_contents = true
 
-##
-## StyleCop.Analyzers
-##
+# Code block preferences
+csharp_prefer_braces = true:error
 
-# All files must end with a newline character.
-dotnet_diagnostic.SA1013.severity = error
+[*.{cs,vb}]
+# Organize usings
+dotnet_sort_system_directives_first = true:error
+dotnet_separate_import_directive_groups = true:error
 
-# Trailing whitespace at the end of a line is not allowed.
-dotnet_diagnostic.SA1028.severity = error
+# Spacing options
+csharp_space_after_cast = false
+csharp_space_after_keywords_in_control_flow_statements = true
+csharp_space_between_method_declaration_parameter_list_parentheses = false
+csharp_space_between_method_call_parameter_list_parentheses = false
+csharp_space_between_parentheses = false
+csharp_space_before_colon_in_inheritance_clause = true
+csharp_space_after_colon_in_inheritance_clause = true
+csharp_space_around_binary_operators = before_and_after
+csharp_space_between_method_declaration_empty_parameter_list_parentheses = false
+csharp_space_between_method_call_name_and_opening_parenthesis = false
+csharp_space_between_method_call_empty_parameter_list_parentheses = false
+csharp_space_after_comma = true
+csharp_space_after_dot = false
+csharp_space_after_semicolon_in_for_statement = true
 
+# Naming styles
+dotnet_naming_style.pascal_case_style.capitalization = pascal_case
+dotnet_naming_style.camel_case_style.capitalization = camel_case
 
-# All objects must be within the namespace within curl brace
-dotnet_style_qualification_for_field = false:error
-dotnet_style_qualification_for_property = false:error
-dotnet_style_qualification_for_method = false:error
+# PascalCase with I prefix
+dotnet_naming_style.interface_style.capitalization = pascal_case
+dotnet_naming_style.interface_style.required_prefix = I
 
-# All curl braces should start in new line
-csharp_prefer_braces_at_newline = true:error
-csharp_prefer_simple_using_statement = true:error
+# PascalCase with T prefix
+dotnet_naming_style.type_parameter_style.capitalization = pascal_case
+dotnet_naming_style.type_parameter_style.required_prefix = T
 
+# camelCase with _ prefix for private fields
+dotnet_naming_style.private_field_style.capitalization = camel_case
+dotnet_naming_style.private_field_style.required_prefix = _
 
-# Line length should be max of 100
-dotnet_diagnostic.CA1201.severity = warning
-dotnet_code_quality.block_structure.max_length = 100:error
+# camelCase without prefix for parameters
+dotnet_naming_style.parameter_style.capitalization = camel_case
+dotnet_naming_style.parameter_style.required_prefix =
 
-# No trailing new line and trailing new space
-csharp_new_line_before_members_in_object_initializers = false:error
-csharp_preserve_single_line_blocks = false:error
-csharp_preserve_single_line_statements = false:error
-csharp_indent_case_contents = true:error
+# camelCase without prefix for local variables
+dotnet_naming_style.local_variable_style.capitalization = camel_case
+dotnet_naming_style.local_variable_style.required_prefix =
 
-# The new lines between any statement should be less than 2 line
-dotnet_diagnostic.SA1513.severity = warning
-dotnet_style_allow_multiple_blank_lines = false:error
+# Interfaces
+dotnet_naming_symbols.interface_symbol.applicable_kinds = interface
+dotnet_naming_symbols.interface_symbol.applicable_accessibilities = *
+dotnet_naming_rule.interface_naming.symbols = interface_symbol
+dotnet_naming_rule.interface_naming.style = interface_style
+dotnet_naming_rule.interface_naming.severity = error
 
-# For methods within a class there should be one line gap
-csharp_new_line_before_members = true:error
+# Classes, Structs, Enums, Properties, Methods, Local Functions, Events, Namespaces
+dotnet_naming_symbols.class_symbol.applicable_kinds = class, struct, enum, property, method, local_function, event, namespace, delegate
+dotnet_naming_symbols.class_symbol.applicable_accessibilities = *
+dotnet_naming_rule.class_naming.symbols = class_symbol
+dotnet_naming_rule.class_naming.style = pascal_case_style
+dotnet_naming_rule.class_naming.severity = error
 
-# For methods, classes, and structs the should be two line gap
-csharp_new_lines_between_classes = 2:error
-csharp_new_lines_between_methods = 2:error
-csharp_new_lines_between_type_members = 2:error
+# Type Parameters
+dotnet_naming_symbols.type_parameter_symbol.applicable_kinds = type_parameter
+dotnet_naming_symbols.type_parameter_symbol.applicable_accessibilities = *
+dotnet_naming_rule.type_parameter_naming.symbols = type_parameter_symbol
+dotnet_naming_rule.type_parameter_naming.style = type_parameter_style
+dotnet_naming_rule.type_parameter_naming.severity = warning
 
-# The file must end with new line
-end_of_line = crlf
+# Public Fields
+dotnet_naming_symbols.public_field_symbol.applicable_kinds = field
+dotnet_naming_symbols.public_field_symbol.applicable_accessibilities = public, internal, protected, protected_internal
+dotnet_naming_rule.public_field_naming.symbols = public_field_symbol
+dotnet_naming_rule.public_field_naming.style = pascal_case_style
+dotnet_naming_rule.public_field_naming.severity = suggestion
 
-# Variable and function parameter should be like helloWorld
-dotnet_naming_style.camel_case.capitalization = camel_case:error
-dotnet_naming_rule.camel_case_parameters_and_locals.symbols = local_variables,parameters:error
-dotnet_naming_rule.camel_case_parameters_and_locals.style = camel_case:error
+# Private Fields
+dotnet_naming_symbols.private_field_symbol.applicable_kinds = field
+dotnet_naming_symbols.private_field_symbol.applicable_accessibilities = private
+dotnet_naming_rule.private_field_naming.symbols = private_field_symbol
+dotnet_naming_rule.private_field_naming.style = private_field_style
+dotnet_naming_rule.private_field_naming.severity = error
 
-# Class, enum and struct name should be like HelloWorld
-dotnet_naming_style.pascal_case.capitalization = pascal_case:error
-dotnet_naming_rule.pascal_case_types.symbols = types:error
-dotnet_naming_rule.pascal_case_types.style = pascal_case:error
+# Parameters
+dotnet_naming_symbols.parameter_symbol.applicable_kinds = parameter
+dotnet_naming_symbols.parameter_symbol.applicable_accessibilities = *
+dotnet_naming_rule.parameter_naming.symbols = parameter_symbol
+dotnet_naming_rule.parameter_naming.style = parameter_style
+dotnet_naming_rule.parameter_naming.severity = error
 
-# use blog scoped namespace declarations
+# Local Variables
+dotnet_naming_symbols.local_variable_symbol.applicable_kinds = local
+dotnet_naming_symbols.local_variable_symbol.applicable_accessibilities = *
+dotnet_naming_rule.local_variable_naming.symbols = local_variable_symbol
+dotnet_naming_rule.local_variable_naming.style = local_variable_style
+dotnet_naming_rule.local_variable_naming.severity = error
+
+# # use blog scoped namespace declarations
 csharp_style_namespace_declarations = block_scoped:error
 
-csharp_space_between_empty_square_brackets = false:error
-
 # Async methods naming rules
+dotnet_naming_rule.async_methods_end_with_async = true:error
 dotnet_naming_rule.async_methods_end_with_async.severity = error
 dotnet_naming_rule.async_methods_end_with_async.severity = error
 dotnet_naming_rule.async_methods_end_with_async.symbols = async_methods
@@ -122,35 +181,9 @@ dotnet_naming_symbols.async_methods.required_modifiers_exception = true
 dotnet_naming_style.end_in_async_style.required_suffix = Async
 dotnet_naming_style.end_in_async_style.required_suffix_error = An async method name should end with 'Async'.
 
-
-# New lines between two methods within a class should be one
-dotnet_naming_rule.one_blank_line_between_methods.severity = error
-dotnet_naming_rule.one_blank_line_between_methods.symbols = one_blank_line_between_methods:error
-dotnet_naming_rule.one_blank_line_between_methods.style = end_with_one_blank_line_style
-
-dotnet_naming_symbols.one_blank_line_between_methods.applicable_kinds = method
-dotnet_naming_symbols.one_blank_line_between_methods.required_modifiers = *
-dotnet_naming_symbols.one_blank_line_between_methods.required_modifiers_exception = true
-
-dotnet_naming_style.end_with_one_blank_line_style.required_ending_blank_lines = 1
-dotnet_naming_style.end_with_one_blank_line_style.required_ending_blank_lines_error = Only one blank line is allowed between methods in the same class.
-
-# New lines between two classes should be two
-dotnet_naming_rule.two_blank_lines_between_classes.severity = suggestion
-dotnet_naming_rule.two_blank_lines_between_classes.symbols = two_blank_lines_between_classes
-dotnet_naming_rule.two_blank_lines_between_classes.style = end_with_two_blank_lines_style
-
-dotnet_naming_symbols.two_blank_lines_between_classes.applicable_kinds = class
-dotnet_naming_symbols.two_blank_lines_between_classes.required_modifiers = *
-dotnet_naming_symbols.two_blank_lines_between_classes.required_modifiers_exception = true
-
-dotnet_naming_style.end_with_two_blank_lines_style.required_ending_blank_lines = 2
-dotnet_naming_style.end_with_two_blank_lines_style.required_ending_blank_lines_error = Two blank lines are required between classes.
-
-
 # Maximum of two blank lines between code statements
 [*.{cs,vb}]
-max_consecutive_blank_lines = 2
+max_consecutive_blank_lines = 2:error
 
 # use braces when even they are optional
 csharp_prefer_braces_for_single_line_control_statements = true
@@ -169,9 +202,6 @@ dotnet_diagnostic.IDE0005.severity = error
 dotnet_sort_system_directives_first = true:error
 dotnet_separate_import_directive_groups = true:error
 dotnet_separate_import_directive_groups.severity = error
-
-csharp_new_lines_between_classes = 2:error
-csharp_new_lines_between_methods = true:error
 
 
 dotnet_naming_rule.camel_case_fields.severity = error

@@ -34,7 +34,7 @@ namespace Application.Features.Groups.Dto.Validators
 
             bool[] results = await Task.WhenAll(tasks);
 
-            var lst  = results.ToList();
+            var lst = results.ToList();
 
             return lst.TrueForAll(result => result);
         }

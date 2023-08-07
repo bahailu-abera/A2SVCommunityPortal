@@ -100,7 +100,7 @@ namespace Application.Profiles
             CreateMap<Standing, UpdateStandingDto>().ReverseMap();
             CreateMap<Standing, CreateStandingDto>().ReverseMap();
             #endregion standing
-            
+
             #region division mapping
             CreateMap<Division, DivisionDto>().ReverseMap();
             CreateMap<Division, UpdateDivisionDto>().ReverseMap();

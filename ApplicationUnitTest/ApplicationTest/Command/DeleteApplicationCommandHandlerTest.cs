@@ -11,14 +11,14 @@ namespace ApplicationUnitTest.ApplicationTest.Command
     public class DeleteApplicationCommandHandlerTest
     {
         private readonly Mock<IUnitOfWork> _mockRepo;
-        private long _id { get; set; }
+        private long Id { get; set; }
         private readonly DeleteApplicationCommandHandler _handler;
 
         public DeleteApplicationCommandHandlerTest()
         {
             _mockRepo = MockUnitOfWork.GetUnitOfWork();
 
-            _id = 2;
+            Id = 2;
 
             _handler = new DeleteApplicationCommandHandler(_mockRepo.Object);
         }
@@ -27,7 +27,7 @@ namespace ApplicationUnitTest.ApplicationTest.Command
         public async Task DeleteApplication()
         {
             var result = await _handler.Handle(
-                new DeleteApplicationCommand() { Id = _id },
+                new DeleteApplicationCommand() { Id = Id },
                 CancellationToken.None
             );
             result.ShouldBeOfType<CommonResponse<Unit>>();
@@ -40,15 +40,15 @@ namespace ApplicationUnitTest.ApplicationTest.Command
         [Fact]
         public async Task Delete_Application_Doesnt_Exist()
         {
-            _id = 0;
+            Id = 0;
             var result = await _handler.Handle(
-                new DeleteApplicationCommand() { Id = _id },
+                new DeleteApplicationCommand() { Id = Id },
                 CancellationToken.None
             );
             result.ShouldBe(null);
 
-            var Applications = await _mockRepo.Object.ApplicationRepository.GetAllAsync();
-            Applications.Count().ShouldBe(2);
+            var applications = await _mockRepo.Object.ApplicationRepository.GetAllAsync();
+            applications.Count().ShouldBe(2);
         }
     }
 }
