@@ -2,9 +2,7 @@ using Application.Common;
 using Application.Contracts.Infrastructure;
 using Application.Contracts.Persistence;
 using Application.Features.Contests.Dto.Validators;
-
-using Domain;
-
+using Domain.Entities;
 using MediatR;
 
 namespace Application.Features.Contests.Command

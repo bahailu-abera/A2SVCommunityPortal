@@ -1,8 +1,7 @@
 #nullable enable
 using Application.Features.Auth.Dto;
-
-using Domain;
 using Domain.Common;
+using Domain.Entities;
 
 namespace Application.Contracts.Persistence
 {

@@ -4,7 +4,7 @@ using Application.Features.SubSteps.Dto;
 using Application.Features.SubSteps.Dto.Validators;
 
 using AutoMapper;
-
+using Domain.Entities;
 using MediatR;
 
 namespace Application.Features.SubSteps.Command
@@ -44,7 +44,7 @@ namespace Application.Features.SubSteps.Command
                 );
             }
 
-            var subStep = _mapper.Map<Domain.SubStep>(request.SubStep);
+            var subStep = _mapper.Map<SubStep>(request.SubStep);
             await _unitOfWork.SubStepRepository.AddAsync(subStep);
 
             if (await _unitOfWork.SaveAsync() == 0)

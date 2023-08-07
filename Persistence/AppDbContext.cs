@@ -1,6 +1,5 @@
-using Domain;
 using Domain.Common;
-
+using Domain.Entities;
 using Microsoft.AspNetCore.Identity.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore;
 

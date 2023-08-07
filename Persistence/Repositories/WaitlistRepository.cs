@@ -1,9 +1,7 @@
 using Application.Contracts.Persistence;
 using Application.Features.Auth.Dto;
-
-using Domain;
 using Domain.Common;
-
+using Domain.Entities;
 using Microsoft.EntityFrameworkCore;
 
 namespace Persistence.Repositories

@@ -4,9 +4,7 @@ using Application.Features.ApplicationEntities.Dto;
 using Application.Features.ApplicationEntities.Dto.Validators;
 
 using AutoMapper;
-
-using Domain;
-
+using Domain.Entities;
 using MediatR;
 
 namespace Application.Features.ApplicationEntities.Command

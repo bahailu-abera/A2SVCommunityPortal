@@ -1,4 +1,5 @@
-using Domain;
+using Domain.Entities;
+
 namespace Application.Contracts.Persistence
 {
     public interface ISubmissionRepository : IGenericRepository<Submission>

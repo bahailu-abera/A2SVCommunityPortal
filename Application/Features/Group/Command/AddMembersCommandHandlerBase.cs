@@ -1,7 +1,6 @@
 using Application.Contracts.Persistence;
-
-using Domain;
 using Domain.Common;
+using Domain.Entities;
 
 namespace Application.Features.Groups.Command
 {

@@ -4,7 +4,7 @@ using Application.Features.Groups.Dto;
 using Application.Features.Groups.Dto.Validators;
 
 using AutoMapper;
-using Domain;
+using Domain.Entities;
 using MediatR;
 
 namespace Application.Features.Groups.Command

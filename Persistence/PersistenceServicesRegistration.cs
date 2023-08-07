@@ -1,7 +1,5 @@
 using Application.Contracts.Persistence;
-
-using Domain;
-
+using Domain.Entities;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Configuration;

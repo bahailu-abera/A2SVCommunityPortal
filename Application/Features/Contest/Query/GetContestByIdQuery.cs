@@ -3,10 +3,8 @@ using Application.Contracts.Persistence;
 using Application.Features.Contests.Dto;
 
 using AutoMapper;
-
-using Domain;
 using Domain.Common;
-
+using Domain.Entities;
 using MediatR;
 
 namespace Application.Features.Contests.Query

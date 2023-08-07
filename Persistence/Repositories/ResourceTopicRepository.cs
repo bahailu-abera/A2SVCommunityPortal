@@ -1,7 +1,5 @@
 ﻿using Application.Contracts.Persistence;
-
-using Domain;
-
+using Domain.Entities;
 using Microsoft.EntityFrameworkCore;
 
 namespace Persistence.Repositories

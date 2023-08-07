@@ -4,9 +4,7 @@ using Application.Features.Announcements.Dto;
 using Application.Features.Announcements.Dto.Validators;
 
 using AutoMapper;
-
-using Domain;
-
+using Domain.Entities;
 using MediatR;
 
 namespace Application.Features.Announcements.Command

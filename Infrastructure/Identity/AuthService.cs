@@ -4,9 +4,7 @@ using Application.Common;
 using Application.Contracts.Identity;
 using Application.Contracts.Persistence;
 using Application.Features.Auth.Dto;
-
-using Domain;
-
+using Domain.Entities;
 using Microsoft.AspNetCore.Identity;
 
 namespace Infrastructure.Identity

@@ -4,9 +4,8 @@ using Application.Contracts.Infrastructure;
 using Application.Contracts.Persistence;
 using Application.Features.Progress.Dto;
 
-using Domain;
 using Domain.Common;
-
+using Domain.Entities;
 using MediatR;
 
 namespace Application.Features.Progress.Query

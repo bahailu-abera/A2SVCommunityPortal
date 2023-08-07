@@ -4,7 +4,7 @@ using Application.Features.Waitlists.Dto;
 using Application.Features.Waitlists.Dto.Validators;
 
 using AutoMapper;
-
+using Domain.Entities;
 using MediatR;
 
 namespace Application.Features.Waitlists.Command
@@ -57,7 +57,7 @@ namespace Application.Features.Waitlists.Command
                 return CommonResponse<long>.Failure("User is already in the waitlist");
             }
 
-            var waitlist = _mapper.Map<Domain.Waitlist>(request.Waitlist);
+            var waitlist = _mapper.Map<Waitlist>(request.Waitlist);
             waitlist.AppUserId = userProfile.AppUserId;
             await _unitOfWork.WaitlistRepository.AddAsync(waitlist);
             if (await _unitOfWork.SaveAsync() == 0)

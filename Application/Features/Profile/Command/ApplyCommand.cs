@@ -5,10 +5,8 @@ using Application.Features.Profiles.Dto.Validations;
 using Application.Features.Waitlists.Dto;
 
 using AutoMapper;
-
-using Domain;
 using Domain.Common;
-
+using Domain.Entities;
 using MediatR;
 
 namespace Application.Features.Profiles.Command
@@ -34,7 +32,7 @@ namespace Application.Features.Profiles.Command
             CancellationToken cancellationToken
         )
         {
-            var applicationDto = new ApplyDto { UserId = request.UserId};
+            var applicationDto = new ApplyDto { UserId = request.UserId };
 
             var validator = new ApplicationValidation(_unitOfWork);
             var validationResult = await validator.ValidateAsync(applicationDto, cancellationToken);

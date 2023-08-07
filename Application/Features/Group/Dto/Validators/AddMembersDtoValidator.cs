@@ -13,13 +13,13 @@ namespace Application.Features.Groups.Dto.Validators
         {
             _unitOfWork = unitOfWork;
 
-             RuleFor(p => p.GroupId)
-                .Cascade(CascadeMode.Stop)
-                .NotNull()
-                .MustAsync(async (id, token) => await _unitOfWork.GroupRepository.Exists(id))
-                .WithMessage("Group doesn't exist")
-                .MustAsync(async (p, groupId, token) => await CheckCapacity(groupId, p.Members.Count))
-                .WithMessage("No enough space");
+            RuleFor(p => p.GroupId)
+               .Cascade(CascadeMode.Stop)
+               .NotNull()
+               .MustAsync(async (id, token) => await _unitOfWork.GroupRepository.Exists(id))
+               .WithMessage("Group doesn't exist")
+               .MustAsync(async (p, groupId, token) => await CheckCapacity(groupId, p.Members.Count))
+               .WithMessage("No enough space");
 
             RuleFor(p => p.Members)
                 .NotNull()

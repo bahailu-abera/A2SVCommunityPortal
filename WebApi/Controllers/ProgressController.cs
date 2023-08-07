@@ -1,7 +1,5 @@
 using Application.Features.Progress.Query;
-
-using Domain;
-
+using Domain.Entities;
 using MediatR;
 
 using Microsoft.AspNetCore.Authorization;

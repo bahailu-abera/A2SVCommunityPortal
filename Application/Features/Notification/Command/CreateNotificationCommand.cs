@@ -4,9 +4,7 @@ using Application.Features.Notifications.Dto;
 using Application.Features.Notifications.Dto.Validators;
 
 using AutoMapper;
-
-using Domain;
-
+using Domain.Entities;
 using MediatR;
 
 namespace Application.Features.Notifications.Command

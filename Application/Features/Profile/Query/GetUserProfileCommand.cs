@@ -3,9 +3,7 @@ using Application.Contracts.Persistence;
 using Application.Features.Profiles.Dto;
 
 using AutoMapper;
-
-using Domain;
-
+using Domain.Entities;
 using MediatR;
 
 using Microsoft.AspNetCore.Identity;

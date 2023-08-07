@@ -4,16 +4,11 @@ using Application.Contracts.Infrastructure;
 using Application.Contracts.Persistence;
 using Application.Features.Profiles.Dto;
 using Application.Features.Profiles.Dto.Validations;
-
 using AutoMapper;
-
-using Domain;
-
+using Domain.Entities;
 using MediatR;
-
-using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Http;
-
+using Microsoft.AspNetCore.Identity;
 
 namespace Application.Features.Profiles.Command
 {
@@ -133,18 +128,18 @@ namespace Application.Features.Profiles.Command
 
         public async Task<UploadedFile> UploadAsync(IFormFile file)
         {
-                var result = await _fileUploader.UploadAsync(file);
+            var result = await _fileUploader.UploadAsync(file);
 
-                var uploadedFile = new UploadedFile
-                {
-                    Url = result.Url,
-                    Type = result.Type,
-                    PublicId = result.PublicId
-                };
+            var uploadedFile = new UploadedFile
+            {
+                Url = result.Url,
+                Type = result.Type,
+                PublicId = result.PublicId
+            };
 
-                await _unitOfWork.FileRepository.AddAsync(uploadedFile);
+            await _unitOfWork.FileRepository.AddAsync(uploadedFile);
 
-                return uploadedFile;
+            return uploadedFile;
         }
 
         public async Task DeleteExistingFile(string publicId)

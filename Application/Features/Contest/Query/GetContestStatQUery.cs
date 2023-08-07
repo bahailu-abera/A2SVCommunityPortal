@@ -1,9 +1,7 @@
 using Application.Common;
 using Application.Contracts.Persistence;
 using Application.Features.Contests.Dto;
-
-using Domain;
-
+using Domain.Entities;
 using MediatR;
 
 namespace Application.Features.Contests.Query

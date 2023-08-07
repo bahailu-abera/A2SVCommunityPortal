@@ -1,7 +1,5 @@
 using Application.Contracts.Infrastructure;
-
-using Domain;
-
+using Domain.Entities;
 using MoonSharp.Interpreter;
 
 namespace Infrastructure

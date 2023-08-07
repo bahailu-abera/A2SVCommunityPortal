@@ -202,6 +202,7 @@ dotnet_diagnostic.IDE0005.severity = error
 dotnet_sort_system_directives_first = true:error
 dotnet_separate_import_directive_groups = true:error
 dotnet_separate_import_directive_groups.severity = error
+dotnet_separate_import_directive_groups.severity = error
 
 
 dotnet_naming_rule.camel_case_fields.severity = error

@@ -1,6 +1,5 @@
 using Application.Contracts.Persistence;
-
-using Domain;
+using Domain.Entities;
 
 namespace Application.Features.Auth.Dto
 {

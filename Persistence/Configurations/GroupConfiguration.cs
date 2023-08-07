@@ -1,4 +1,4 @@
-using Domain;
+using Domain.Entities;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.Metadata.Builders;
 
@@ -19,7 +19,7 @@ namespace Persistence.Configurations
         MembersCount = 0,
         TelegramLink = "https://t.me/group_a",
         DivisionId = 1,
-        Members = new List<UserProfile>() 
+        Members = new List<UserProfile>()
     },
 
     new Group
@@ -30,7 +30,7 @@ namespace Persistence.Configurations
         MembersCount = 0,
         TelegramLink = "https://t.me/group_b",
         DivisionId = 2,
-        Members = new List<UserProfile>() 
+        Members = new List<UserProfile>()
     },
 
     new Group
@@ -41,7 +41,7 @@ namespace Persistence.Configurations
         MembersCount = 0,
         TelegramLink = "https://t.me/group_c",
         DivisionId = 1,
-        Members = new List<UserProfile>() 
+        Members = new List<UserProfile>()
     },
 
     new Group
@@ -52,7 +52,7 @@ namespace Persistence.Configurations
         MembersCount = 0,
         TelegramLink = "https://t.me/group_d",
         DivisionId = 3,
-        Members = new List<UserProfile>() 
+        Members = new List<UserProfile>()
     },
 
     new Group
@@ -63,10 +63,10 @@ namespace Persistence.Configurations
         MembersCount = 0,
         TelegramLink = "https://t.me/group_e",
         DivisionId = 2,
-        Members = new List<UserProfile>() 
+        Members = new List<UserProfile>()
     }
 
     );
-}
+        }
     }
 }

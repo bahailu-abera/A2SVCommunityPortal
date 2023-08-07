@@ -4,9 +4,7 @@ using Application.Features.Steps.Dto;
 using Application.Features.Steps.Dto.Validators;
 
 using AutoMapper;
-
-using Domain;
-
+using Domain.Entities;
 using MediatR;
 
 namespace Application.Features.Steps.Command

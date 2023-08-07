@@ -4,9 +4,7 @@ using Application.Features.Contests.Dto;
 using Application.Features.Contests.Dto.Validators;
 
 using AutoMapper;
-
-using Domain;
-
+using Domain.Entities;
 using MediatR;
 
 namespace Application.Features.Contests.Command

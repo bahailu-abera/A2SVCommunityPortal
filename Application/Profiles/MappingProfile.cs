@@ -12,7 +12,7 @@ using Application.Features.Steps.Dto;
 using Application.Features.SubSteps.Dto;
 using Application.Features.Waitlists.Dto;
 using AutoMapper;
-using Domain;
+using Domain.Entities;
 
 namespace Application.Profiles
 {

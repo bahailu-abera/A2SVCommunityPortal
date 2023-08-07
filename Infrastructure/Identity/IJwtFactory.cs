@@ -1,5 +1,4 @@
-using Domain;
-
+using Domain.Entities;
 using Microsoft.IdentityModel.Tokens;
 
 namespace Infrastructure.Identity

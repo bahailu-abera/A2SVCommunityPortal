@@ -1,8 +1,6 @@
 using Application.Features.Auth.Command;
 using Application.Features.Auth.Dto;
-
-using Domain;
-
+using Domain.Entities;
 using MediatR;
 
 using Microsoft.AspNetCore.Authorization;

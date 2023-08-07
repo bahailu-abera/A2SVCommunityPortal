@@ -1,9 +1,7 @@
 using Application.Features.Profiles.Command;
 using Application.Features.Profiles.Dto;
 using Application.Features.Profiles.Query;
-
-using Domain;
-
+using Domain.Entities;
 using MediatR;
 
 using Microsoft.AspNetCore.Authorization;
