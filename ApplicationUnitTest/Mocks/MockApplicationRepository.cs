@@ -23,7 +23,7 @@ namespace Application.UnitTest.Mocks
                 .ReturnsAsync(
                     (ApplicationEntity application) =>
                     {
-                        application.Id = applications.Count() + 1;
+                        application.Id = applications.Count + 1;
                         applications.Add(application);
                         return application;
                     }
@@ -52,9 +52,9 @@ namespace Application.UnitTest.Mocks
             mockRepo
                 .Setup(r => r.Exists(It.IsAny<long>()))
                 .ReturnsAsync(
-                    (long Id) =>
+                    (long id) =>
                     {
-                        var application = applications.FirstOrDefault((r) => r.Id == Id);
+                        var application = applications.FirstOrDefault((r) => r.Id == id);
                         return application != null;
                     }
                 );
@@ -62,9 +62,9 @@ namespace Application.UnitTest.Mocks
             mockRepo
                 .Setup(r => r.GetByIdAsync(It.IsAny<long>()))
                 .ReturnsAsync(
-                    (long Id) =>
+                    (long id) =>
                     {
-                        return applications.FirstOrDefault((r) => r.Id == Id);
+                        return applications.FirstOrDefault((r) => r.Id == id);
                     }
                 );
 

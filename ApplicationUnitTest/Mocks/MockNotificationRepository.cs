@@ -9,7 +9,7 @@ namespace Application.UnitTest.Mocks
     {
         public static Mock<INotificationRepository> GetTaskRepository()
         {
-            var Notifications = new List<Notification>
+            var notifications = new List<Notification>
             {
                 new Notification
                 {
@@ -29,7 +29,7 @@ namespace Application.UnitTest.Mocks
 
             var mockRepo = new Mock<INotificationRepository>();
 
-            mockRepo.Setup(r => r.GetAllAsync()).ReturnsAsync(Notifications);
+            mockRepo.Setup(r => r.GetAllAsync()).ReturnsAsync(notifications);
 
             mockRepo
                 .Setup(
@@ -38,7 +38,7 @@ namespace Application.UnitTest.Mocks
                 .ReturnsAsync(
                     (string userId, int pageNumber, int pageSize) =>
                     {
-                        var userNotifications = Notifications
+                        var userNotifications = notifications
                             .Where(notification => notification.UserId == userId)
                             .OrderBy(notification => notification.IsRead ? 1 : 0)
                             .ThenBy(notification => notification.DateCreated)
@@ -60,8 +60,8 @@ namespace Application.UnitTest.Mocks
                 .ReturnsAsync(
                     (Notification task) =>
                     {
-                        task.Id = Notifications.Count + 1;
-                        Notifications.Add(task);
+                        task.Id = notifications.Count + 1;
+                        notifications.Add(task);
                         return task;
                     }
                 );
@@ -71,10 +71,10 @@ namespace Application.UnitTest.Mocks
                     r => r.GetAllNotifications(It.IsAny<string>(), It.IsAny<int>(), It.IsAny<int>())
                 )
                 .ReturnsAsync(
-                    (string UserId, int PageNumber, int PageSize) =>
+                    (string userId, int pageNumber, int pageSize) =>
                     {
-                        var userNotifications = Notifications
-                            .Where(notification => notification.UserId == UserId)
+                        var userNotifications = notifications
+                            .Where(notification => notification.UserId == userId)
                             .OrderBy(notification => notification.IsRead ? 1 : 0)
                             .ThenBy(notification => notification.DateCreated)
                             .ToList();
@@ -82,8 +82,8 @@ namespace Application.UnitTest.Mocks
                         int count = userNotifications.Count;
 
                         var page = userNotifications
-                            .Skip((PageNumber - 1) * PageSize)
-                            .Take(PageSize)
+                            .Skip((pageNumber - 1) * pageSize)
+                            .Take(pageSize)
                             .ToList();
 
                         return new PaginatedList<Notification>(page, count);
@@ -95,9 +95,9 @@ namespace Application.UnitTest.Mocks
                 .Callback(
                     (Notification task) =>
                     {
-                        var newTasks = Notifications.Where((r) => r.Id != task.Id);
-                        Notifications = newTasks.ToList();
-                        Notifications.Add(task);
+                        var newTasks = notifications.Where((r) => r.Id != task.Id);
+                        notifications = newTasks.ToList();
+                        notifications.Add(task);
                     }
                 );
 
@@ -106,26 +106,26 @@ namespace Application.UnitTest.Mocks
                 .Callback(
                     (Notification task) =>
                     {
-                        Notifications.Remove(task);
+                        notifications.Remove(task);
                     }
                 );
 
             mockRepo
                 .Setup(r => r.Exists(It.IsAny<long>()))
                 .ReturnsAsync(
-                    (long Id) =>
+                    (long id) =>
                     {
-                        var Task = Notifications.FirstOrDefault((r) => r.Id == Id);
-                        return Task != null;
+                        var task = notifications.FirstOrDefault((r) => r.Id == id);
+                        return task != null;
                     }
                 );
 
             mockRepo
                 .Setup(r => r.GetByIdAsync(It.IsAny<long>()))
                 .ReturnsAsync(
-                    (long Id) =>
+                    (long id) =>
                     {
-                        return Notifications.FirstOrDefault((r) => r.Id == Id);
+                        return notifications.FirstOrDefault((r) => r.Id == id);
                     }
                 );
 

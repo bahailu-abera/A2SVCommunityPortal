@@ -116,9 +116,9 @@ namespace Application.UnitTest.Mocks
             mockRepo
                 .Setup(r => r.Exists(It.IsAny<long>()))
                 .ReturnsAsync(
-                    (long Id) =>
+                    (long id) =>
                     {
-                        return subSteps.FirstOrDefault((r) => r.Id == Id) != null;
+                        return subSteps.FirstOrDefault((r) => r.Id == id) != null;
                     }
                 );
 

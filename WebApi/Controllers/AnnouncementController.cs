@@ -24,19 +24,19 @@ namespace WebApi.Controllers
 
         [HttpPost]
         [Authorize("AdminOnly")]
-        public async Task<IActionResult> CreateAnnouncement(CreateAnnouncementDto Announcement)
+        public async Task<IActionResult> CreateAnnouncement(CreateAnnouncementDto announcement)
         {
             return HandleResult(
-                await Mediator.Send(new CreateAnnouncementCommand { Announcement = Announcement })
+                await Mediator.Send(new CreateAnnouncementCommand { Announcement = announcement })
             );
         }
 
         [HttpPut]
         [Authorize("AdminOnly")]
-        public async Task<IActionResult> UpdateAnnouncement(UpdateAnnouncementDto Announcement)
+        public async Task<IActionResult> UpdateAnnouncement(UpdateAnnouncementDto announcement)
         {
             return HandleResult(
-                await Mediator.Send(new UpdateAnnouncementCommand { Announcement = Announcement })
+                await Mediator.Send(new UpdateAnnouncementCommand { Announcement = announcement })
             );
         }
 

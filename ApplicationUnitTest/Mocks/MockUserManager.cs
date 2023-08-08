@@ -9,7 +9,7 @@ namespace ApplicationUnitTest.Mocks
     {
         public static UserManager<AppUser> GetUserManager()
         {
-            var AppUsers = new List<AppUser>
+            var appUsers = new List<AppUser>
             {
                 new AppUser
                 {
@@ -39,7 +39,7 @@ namespace ApplicationUnitTest.Mocks
                 .Setup(um => um.CreateAsync(It.IsAny<AppUser>(), It.IsAny<string>()))
                 .ReturnsAsync(IdentityResult.Success);
 
-            usermanager.Setup(um => um.Users).Returns(AppUsers.AsQueryable());
+            usermanager.Setup(um => um.Users).Returns(appUsers.AsQueryable());
 
             var user = usermanager.Object
                 .CreateAsync(

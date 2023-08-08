@@ -8,7 +8,7 @@ namespace Application.Contracts.Persistence
     public interface IWaitlistRepository : IGenericRepository<Waitlist>
     {
         Task<long> GetNumberOfPendingWaitlist();
-        Task<Waitlist?> GetWaitlistByUserIdAsync(string UserId);
+        Task<Waitlist?> GetWaitlistByUserIdAsync(string userId);
         Task<PaginatedList<UserInWaitlistDto>> GetAllPendingUsers(
             int pageNumber,
             int pageSize,

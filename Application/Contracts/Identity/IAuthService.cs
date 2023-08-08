@@ -16,7 +16,7 @@ namespace Application.Contracts.Identity
         );
         Task<IdentityResult> ChangePasswordAsync(
             ChangePasswordDto changePasswordDto,
-            string UserId
+            string userId
         );
     }
 }

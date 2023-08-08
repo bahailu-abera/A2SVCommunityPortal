@@ -62,9 +62,9 @@ namespace Application.UnitTest.Mocks
             mockRepo
                 .Setup(r => r.Exists(It.IsAny<long>()))
                 .ReturnsAsync(
-                    (long Id) =>
+                    (long id) =>
                     {
-                        var division = divisions.FirstOrDefault((r) => r.Id == Id);
+                        var division = divisions.FirstOrDefault((r) => r.Id == id);
                         return division != null;
                     }
                 );
@@ -72,9 +72,9 @@ namespace Application.UnitTest.Mocks
             mockRepo
                 .Setup(r => r.GetByIdAsync(It.IsAny<long>()))
                 .ReturnsAsync(
-                    (long Id) =>
+                    (long id) =>
                     {
-                        return divisions.FirstOrDefault((r) => r.Id == Id);
+                        return divisions.FirstOrDefault((r) => r.Id == id);
                     }
                 );
 

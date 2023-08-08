@@ -14,7 +14,7 @@ namespace Application.Features.Steps.Dtos.Validators
             Include(new StepDtoValidator());
 
             RuleFor(s => s.Order)
-                .MustAsync(async (O, C) => await _unitOfWork.StepRepository.IsOrderUnique(O))
+                .MustAsync(async (o, c) => await _unitOfWork.StepRepository.IsOrderUnique(o))
                 .WithMessage("Order must be unique");
         }
     }

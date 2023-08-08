@@ -26,9 +26,9 @@ namespace Persistence.Repositories
                 .FirstOrDefaultAsync(s => s.Id == id);
         }
 
-        public async Task<bool> IsOrderUnique(int Order)
+        public async Task<bool> IsOrderUnique(int order)
         {
-            return !await _dbContext.Steps.AnyAsync(s => s.Order == Order);
+            return !await _dbContext.Steps.AnyAsync(s => s.Order == order);
         }
     }
 }

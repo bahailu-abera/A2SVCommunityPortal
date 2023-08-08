@@ -57,9 +57,9 @@ namespace ApplicationUnitTest.Mocks
                 blogs.Remove(blog);
             });
 
-            mockRepo.Setup(b => b.GetByIdAsync(It.IsAny<long>())).ReturnsAsync((long Id) =>
+            mockRepo.Setup(b => b.GetByIdAsync(It.IsAny<long>())).ReturnsAsync((long id) =>
             {
-                return blogs.Find((b) => b.Id == Id);
+                return blogs.Find((b) => b.Id == id);
             });
 
             mockRepo.Setup(b => b.GetAllAsync()).ReturnsAsync(() =>

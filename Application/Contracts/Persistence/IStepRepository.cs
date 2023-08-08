@@ -6,6 +6,6 @@ namespace Application.Contracts.Persistence
     {
         Task<Step> GetByIdWithSubStepsAsync(long id);
         Task<List<Step>> GetAllStepsWithSubStepsAsync();
-        Task<bool> IsOrderUnique(int Order);
+        Task<bool> IsOrderUnique(int order);
     }
 }

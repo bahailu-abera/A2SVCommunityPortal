@@ -8,7 +8,7 @@ namespace Application.UnitTest.Mocks
     {
         public static Mock<IGroupRepository> GetTaskRepository()
         {
-            var Groups = new List<Group>
+            var groups = new List<Group>
             {
                 new Group
                 {
@@ -26,15 +26,15 @@ namespace Application.UnitTest.Mocks
 
             var mockRepo = new Mock<IGroupRepository>();
 
-            mockRepo.Setup(r => r.GetAllAsync()).ReturnsAsync(Groups);
+            mockRepo.Setup(r => r.GetAllAsync()).ReturnsAsync(groups);
 
             mockRepo
                 .Setup(r => r.AddAsync(It.IsAny<Group>()))
                 .ReturnsAsync(
                     (Group task) =>
                     {
-                        task.Id = Groups.Count + 1;
-                        Groups.Add(task);
+                        task.Id = groups.Count + 1;
+                        groups.Add(task);
                         return task;
                     }
                 );
@@ -44,9 +44,9 @@ namespace Application.UnitTest.Mocks
                 .Callback(
                     (Group task) =>
                     {
-                        var newTasks = Groups.Where((r) => r.Id != task.Id);
-                        Groups = newTasks.ToList();
-                        Groups.Add(task);
+                        var newTasks = groups.Where((r) => r.Id != task.Id);
+                        groups = newTasks.ToList();
+                        groups.Add(task);
                     }
                 );
 
@@ -55,26 +55,26 @@ namespace Application.UnitTest.Mocks
                 .Callback(
                     (Group task) =>
                     {
-                        Groups.Remove(task);
+                        groups.Remove(task);
                     }
                 );
 
             mockRepo
                 .Setup(r => r.Exists(It.IsAny<long>()))
                 .ReturnsAsync(
-                    (long Id) =>
+                    (long id) =>
                     {
-                        var Task = Groups.FirstOrDefault((r) => r.Id == Id);
-                        return Task != null;
+                        var task = groups.FirstOrDefault((r) => r.Id == id);
+                        return task != null;
                     }
                 );
 
             mockRepo
                 .Setup(r => r.GetByIdAsync(It.IsAny<long>()))
                 .ReturnsAsync(
-                    (long Id) =>
+                    (long id) =>
                     {
-                        return Groups.FirstOrDefault((r) => r.Id == Id);
+                        return groups.FirstOrDefault((r) => r.Id == id);
                     }
                 );
 

@@ -13,7 +13,7 @@ namespace Persistence.Migrations
 {
     [DbContext(typeof(AppDbContext))]
     [Migration("20230803113956_elsai")]
-    partial class elsai
+    partial class Elsai
     {
         /// <inheritdoc />
         protected override void BuildTargetModel(ModelBuilder modelBuilder)

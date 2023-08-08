@@ -23,7 +23,7 @@ namespace Application.UnitTest.Mocks
                 .ReturnsAsync(
                     (Waitlist waitlist) =>
                     {
-                        waitlist.Id = waitlists.Count() + 1;
+                        waitlist.Id = waitlists.Count + 1;
                         waitlists.Add(waitlist);
                         return waitlist;
                     }
@@ -52,9 +52,9 @@ namespace Application.UnitTest.Mocks
             mockRepo
                 .Setup(r => r.Exists(It.IsAny<long>()))
                 .ReturnsAsync(
-                    (long Id) =>
+                    (long id) =>
                     {
-                        var waitlist = waitlists.FirstOrDefault((r) => r.Id == Id);
+                        var waitlist = waitlists.FirstOrDefault((r) => r.Id == id);
                         return waitlist != null;
                     }
                 );
@@ -62,9 +62,9 @@ namespace Application.UnitTest.Mocks
             mockRepo
                 .Setup(r => r.GetByIdAsync(It.IsAny<long>()))
                 .ReturnsAsync(
-                    (long Id) =>
+                    (long id) =>
                     {
-                        return waitlists.FirstOrDefault((r) => r.Id == Id);
+                        return waitlists.FirstOrDefault((r) => r.Id == id);
                     }
                 );
 
