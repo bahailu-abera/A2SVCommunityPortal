@@ -1,6 +1,6 @@
-﻿using Application.Features.SubSteps.Command;
-using Application.Features.SubSteps.Dto;
-using Application.Features.SubSteps.Query;
+﻿using Application.Features.SubSteps.Commands;
+using Application.Features.SubSteps.Dtos;
+using Application.Features.SubSteps.Queries;
 
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
@@ -26,19 +26,19 @@ namespace WebApi.Controllers
 
         [HttpPost]
         [Authorize("AdminOnly")]
-        public async Task<IActionResult> CreateSubStep(CreateSubStepDto SubStep)
+        public async Task<IActionResult> CreateSubStep(CreateSubStepDto subStep)
         {
             return HandleResult(
-                await Mediator.Send(new CreateSubStepCommand { SubStep = SubStep })
+                await Mediator.Send(new CreateSubStepCommand { SubStep = subStep })
             );
         }
 
         [HttpPut]
         [Authorize("AdminOnly")]
-        public async Task<IActionResult> UpdateSubStep(UpdateSubStepDto SubStep)
+        public async Task<IActionResult> UpdateSubStep(UpdateSubStepDto subStep)
         {
             return HandleResult(
-                await Mediator.Send(new UpdateSubStepCommand { SubStep = SubStep })
+                await Mediator.Send(new UpdateSubStepCommand { SubStep = subStep })
             );
         }
 

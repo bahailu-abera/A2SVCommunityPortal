@@ -1,6 +1,6 @@
-using Application.Features.Resources.Command;
-using Application.Features.Resources.Dto;
-using Application.Features.Resources.Query;
+using Application.Features.Resources.Commands;
+using Application.Features.Resources.Dtos;
+using Application.Features.Resources.Queries;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 

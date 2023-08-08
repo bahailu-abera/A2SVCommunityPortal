@@ -1,6 +1,6 @@
 using Application.Common;
 using Application.Contracts.Persistence;
-using Application.Features.Announcements.Command;
+using Application.Features.Announcements.Commands;
 using Application.UnitTest.Mocks;
 
 using MediatR;

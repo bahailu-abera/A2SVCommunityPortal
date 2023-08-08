@@ -1,4 +1,4 @@
-using Application.Features.Progress.Query;
+using Application.Features.Progresses.Queries;
 using Domain.Entities;
 using MediatR;
 

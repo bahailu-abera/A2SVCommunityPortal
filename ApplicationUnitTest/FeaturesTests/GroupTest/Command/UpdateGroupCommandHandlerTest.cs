@@ -1,7 +1,7 @@
 ﻿using Application.Common;
 using Application.Contracts.Persistence;
-using Application.Features.Groups.Command;
-using Application.Features.Groups.Dto;
+using Application.Features.Groups.Commands;
+using Application.Features.Groups.Dtos;
 using Application.Profiles;
 using Application.UnitTest.Mocks;
 

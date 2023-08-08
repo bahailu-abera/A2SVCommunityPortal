@@ -1,7 +1,7 @@
 ﻿using Application.Common;
 using Application.Contracts.Persistence;
-using Application.Features.Notifications.Dto;
-using Application.Features.Notifications.Query;
+using Application.Features.Notifications.Dtos;
+using Application.Features.Notifications.Queries;
 using Application.Profiles;
 using Application.UnitTest.Mocks;
 

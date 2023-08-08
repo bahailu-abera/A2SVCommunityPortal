@@ -1,6 +1,6 @@
-using Application.Features.Profiles.Command;
-using Application.Features.Profiles.Dto;
-using Application.Features.Profiles.Query;
+using Application.Features.Profiles.Commands;
+using Application.Features.Profiles.Dtos;
+using Application.Features.Profiles.Queries;
 using Domain.Entities;
 using MediatR;
 

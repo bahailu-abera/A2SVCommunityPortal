@@ -1,9 +1,8 @@
 using System.IdentityModel.Tokens.Jwt;
-
 using Application.Common;
 using Application.Contracts.Identity;
 using Application.Contracts.Persistence;
-using Application.Features.Auth.Dto;
+using Application.Features.Auth.Dtos;
 using Domain.Entities;
 using Microsoft.AspNetCore.Identity;
 
@@ -31,10 +30,10 @@ namespace Infrastructure.Identity
 
         public async Task<IdentityResult> ChangePasswordAsync(
             ChangePasswordDto changePasswordDto,
-            string UserId
+            string userId
         )
         {
-            var user = await _userManager.FindByIdAsync(UserId);
+            var user = await _userManager.FindByIdAsync(userId);
 
             if (user == null)
             {

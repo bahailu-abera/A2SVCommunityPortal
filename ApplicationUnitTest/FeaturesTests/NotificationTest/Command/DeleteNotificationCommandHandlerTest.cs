@@ -1,6 +1,6 @@
 ﻿using Application.Common;
 using Application.Contracts.Persistence;
-using Application.Features.Notifications.Command;
+using Application.Features.Notifications.Commands;
 using Application.UnitTest.Mocks;
 
 using MediatR;
@@ -14,14 +14,14 @@ namespace ApplicationUnitTest.FeaturesTests.NotificationTest.Command
     public class DeleteNotificationCommandHandlerTest
     {
         private readonly Mock<IUnitOfWork> _mockRepo;
-        private long _id { get; set; }
+        private long Id { get; set; }
         private readonly DeleteNotificationCommandHandler _handler;
 
         public DeleteNotificationCommandHandlerTest()
         {
             _mockRepo = MockUnitOfWork.GetUnitOfWork();
 
-            _id = 2;
+            Id = 2;
 
             _handler = new DeleteNotificationCommandHandler(_mockRepo.Object);
         }
@@ -30,28 +30,28 @@ namespace ApplicationUnitTest.FeaturesTests.NotificationTest.Command
         public async Task DeleteNotification()
         {
             var result = await _handler.Handle(
-                new DeleteNotificationCommand() { Id = _id },
+                new DeleteNotificationCommand() { Id = Id },
                 CancellationToken.None
             );
             result.ShouldBeOfType<CommonResponse<Unit>>();
 
-            var Notifications = await _mockRepo.Object.NotificationRepository.GetAllAsync();
+            var notifications = await _mockRepo.Object.NotificationRepository.GetAllAsync();
 
-            Notifications.Count().ShouldBe(1);
+            notifications.Count().ShouldBe(1);
         }
 
         [Fact]
         public async Task DeleteNotificationDoesntExist()
         {
-            _id = 0;
+            Id = 0;
             var result = await _handler.Handle(
-                new DeleteNotificationCommand() { Id = _id },
+                new DeleteNotificationCommand() { Id = Id },
                 CancellationToken.None
             );
             result.ShouldBe(null);
 
-            var Notifications = await _mockRepo.Object.NotificationRepository.GetAllAsync();
-            Notifications.Count().ShouldBe(2);
+            var notifications = await _mockRepo.Object.NotificationRepository.GetAllAsync();
+            notifications.Count().ShouldBe(2);
         }
     }
 }

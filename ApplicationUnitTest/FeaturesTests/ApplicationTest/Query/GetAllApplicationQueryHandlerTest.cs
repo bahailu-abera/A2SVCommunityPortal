@@ -1,7 +1,7 @@
 using Application.Common;
 using Application.Contracts.Persistence;
-using Application.Features.ApplicationEntities.Dto;
-using Application.Features.ApplicationEntities.Query;
+using Application.Features.ApplicationEntities.Dtos;
+using Application.Features.ApplicationEntities.Queries;
 using Application.Profiles;
 using Application.UnitTest.Mocks;
 using AutoMapper;

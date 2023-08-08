@@ -1,5 +1,5 @@
 using Application.Contracts.Persistence;
-using Application.Features.Auth.Dto;
+using Application.Features.Auth.Dtos;
 using Domain.Common;
 using Domain.Entities;
 using Microsoft.EntityFrameworkCore;
@@ -16,9 +16,9 @@ namespace Persistence.Repositories
             _dbContext = dbContext;
         }
 
-        public async Task<Waitlist?> GetWaitlistByUserIdAsync(string UserId)
+        public async Task<Waitlist?> GetWaitlistByUserIdAsync(string userId)
         {
-            return await _dbContext.Waitlists.FirstOrDefaultAsync(w => w.AppUserId == UserId);
+            return await _dbContext.Waitlists.FirstOrDefaultAsync(w => w.AppUserId == userId);
         }
 
         public async Task<PaginatedList<UserInWaitlistDto>> GetAllPendingUsers(

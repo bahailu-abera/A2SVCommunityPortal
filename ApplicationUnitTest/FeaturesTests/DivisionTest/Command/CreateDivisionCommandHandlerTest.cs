@@ -1,7 +1,7 @@
 using Application.Common;
 using Application.Contracts.Persistence;
-using Application.Features.Divisions.Command;
-using Application.Features.Divisions.Dto;
+using Application.Features.Divisions.Commands;
+using Application.Features.Divisions.Dtos;
 using Application.Profiles;
 using Application.UnitTest.Mocks;
 using AutoMapper;

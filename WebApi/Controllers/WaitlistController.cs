@@ -1,6 +1,6 @@
-using Application.Features.Waitlists.Command;
-using Application.Features.Waitlists.Dto;
-using Application.Features.Waitlists.Query;
+using Application.Features.Waitlists.Commands;
+using Application.Features.Waitlists.Dtos;
+using Application.Features.Waitlists.Queries;
 
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;

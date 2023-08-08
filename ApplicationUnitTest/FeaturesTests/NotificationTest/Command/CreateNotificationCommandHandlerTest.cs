@@ -1,7 +1,7 @@
 ﻿using Application.Common;
 using Application.Contracts.Persistence;
-using Application.Features.Notifications.Command;
-using Application.Features.Notifications.Dto;
+using Application.Features.Notifications.Commands;
+using Application.Features.Notifications.Dtos;
 using Application.Profiles;
 using Application.UnitTest.Mocks;
 
@@ -51,8 +51,8 @@ namespace ApplicationUnitTest.FeaturesTests.NotificationTest.Command
             );
             result.ShouldBeOfType<CommonResponse<long>>();
 
-            var Notifications = await _mockUnitOfWork.Object.NotificationRepository.GetAllAsync();
-            Notifications.Count().ShouldBe(3);
+            var notifications = await _mockUnitOfWork.Object.NotificationRepository.GetAllAsync();
+            notifications.Count().ShouldBe(3);
         }
 
         [Fact]

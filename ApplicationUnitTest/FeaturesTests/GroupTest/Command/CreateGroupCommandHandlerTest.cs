@@ -1,7 +1,7 @@
 ﻿using Application.Common;
 using Application.Contracts.Persistence;
-using Application.Features.Groups.Command;
-using Application.Features.Groups.Dto;
+using Application.Features.Groups.Commands;
+using Application.Features.Groups.Dtos;
 using Application.Profiles;
 using Application.UnitTest.Mocks;
 
@@ -50,8 +50,8 @@ namespace ApplicationUnitTest.FeaturesTests.GroupTest.Command
             );
             result.ShouldBeOfType<CommonResponse<long>>();
 
-            var Groups = await _mockUnitOfWork.Object.GroupRepository.GetAllAsync();
-            Groups.Count().ShouldBe(3);
+            var groups = await _mockUnitOfWork.Object.GroupRepository.GetAllAsync();
+            groups.Count().ShouldBe(3);
         }
 
         [Fact]

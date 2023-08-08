@@ -1,7 +1,7 @@
 using Application.Common;
 using Application.Contracts.Persistence;
-using Application.Features.Waitlists.Dto;
-using Application.Features.Waitlists.Query;
+using Application.Features.Waitlists.Dtos;
+using Application.Features.Waitlists.Queries;
 using Application.Profiles;
 using Application.UnitTest.Mocks;
 

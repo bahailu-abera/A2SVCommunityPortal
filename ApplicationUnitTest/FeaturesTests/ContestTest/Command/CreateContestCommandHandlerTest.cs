@@ -2,8 +2,8 @@
 
 using Application.Common;
 using Application.Contracts.Persistence;
-using Application.Features.Contests.Command;
-using Application.Features.Contests.Dto;
+using Application.Features.Contests.Commands;
+using Application.Features.Contests.Dtos;
 using Application.Profiles;
 using Application.UnitTest.Mocks;
 

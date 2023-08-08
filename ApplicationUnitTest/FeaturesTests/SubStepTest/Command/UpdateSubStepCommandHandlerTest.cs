@@ -1,7 +1,7 @@
 using Application.Common;
 using Application.Contracts.Persistence;
-using Application.Features.SubSteps.Command;
-using Application.Features.SubSteps.Dto;
+using Application.Features.SubSteps.Commands;
+using Application.Features.SubSteps.Dtos;
 using Application.Profiles;
 using Application.UnitTest.Mocks;
 
@@ -38,14 +38,14 @@ namespace ApplicationUnitTest.FeaturesTests.SubStepTest.Command
         [Fact]
         public async Task UpdateExistingSubStep()
         {
-            var SubStep = await _mockUnitOfWork.Object.SubStepRepository.GetByIdAsync(1);
+            var subStep = await _mockUnitOfWork.Object.SubStepRepository.GetByIdAsync(1);
 
-            SubStep.SubStepName = "updated name";
+            subStep.SubStepName = "updated name";
 
-            var SubStepDto = _mapper.Map<UpdateSubStepDto>(SubStep);
+            var subStepDto = _mapper.Map<UpdateSubStepDto>(subStep);
 
             var result = await _handler.Handle(
-                new UpdateSubStepCommand() { SubStep = SubStepDto },
+                new UpdateSubStepCommand() { SubStep = subStepDto },
                 CancellationToken.None
             );
 
@@ -59,7 +59,7 @@ namespace ApplicationUnitTest.FeaturesTests.SubStepTest.Command
         [Fact]
         public async Task UpdateNoneExistingSubStep()
         {
-            var SubStepDto = new UpdateSubStepDto
+            var subStepDto = new UpdateSubStepDto
             {
                 Id = -1,
                 SubStepName = "test name",
@@ -70,7 +70,7 @@ namespace ApplicationUnitTest.FeaturesTests.SubStepTest.Command
             };
 
             var result = await _handler.Handle(
-                new UpdateSubStepCommand() { SubStep = SubStepDto },
+                new UpdateSubStepCommand() { SubStep = subStepDto },
                 CancellationToken.None
             );
 

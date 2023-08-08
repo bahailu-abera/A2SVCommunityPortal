@@ -1,7 +1,7 @@
 ﻿using System.Security.Claims;
 
-using Application.Features.Groups.Command;
-using Application.Features.Notifications.Query;
+using Application.Features.Groups.Commands;
+using Application.Features.Notifications.Queries;
 
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;

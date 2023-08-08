@@ -1,6 +1,6 @@
 ﻿using Application.Common;
 using Application.Contracts.Persistence;
-using Application.Features.Groups.Command;
+using Application.Features.Groups.Commands;
 using Application.UnitTest.Mocks;
 
 using MediatR;
@@ -14,14 +14,14 @@ namespace ApplicationUnitTest.FeaturesTests.GroupTest.Command
     public class DeleteGroupCommandHandlerTest
     {
         private readonly Mock<IUnitOfWork> _mockRepo;
-        private long _id { get; set; }
+        private long Id { get; set; }
         private readonly DeleteGroupCommandHandler _handler;
 
         public DeleteGroupCommandHandlerTest()
         {
             _mockRepo = MockUnitOfWork.GetUnitOfWork();
 
-            _id = 2;
+            Id = 2;
 
             _handler = new DeleteGroupCommandHandler(_mockRepo.Object);
         }
@@ -30,28 +30,28 @@ namespace ApplicationUnitTest.FeaturesTests.GroupTest.Command
         public async Task DeleteGroup()
         {
             var result = await _handler.Handle(
-                new DeleteGroupCommand() { Id = _id },
+                new DeleteGroupCommand() { Id = Id },
                 CancellationToken.None
             );
             result.ShouldBeOfType<CommonResponse<Unit>>();
 
-            var Groups = await _mockRepo.Object.GroupRepository.GetAllAsync();
+            var groups = await _mockRepo.Object.GroupRepository.GetAllAsync();
 
-            Groups.Count().ShouldBe(1);
+            groups.Count().ShouldBe(1);
         }
 
         [Fact]
         public async Task DeleteGroupDoesntExist()
         {
-            _id = 0;
+            Id = 0;
             var result = await _handler.Handle(
-                new DeleteGroupCommand() { Id = _id },
+                new DeleteGroupCommand() { Id = Id },
                 CancellationToken.None
             );
             result.ShouldBe(null);
 
-            var Groups = await _mockRepo.Object.GroupRepository.GetAllAsync();
-            Groups.Count().ShouldBe(2);
+            var groups = await _mockRepo.Object.GroupRepository.GetAllAsync();
+            groups.Count().ShouldBe(2);
         }
     }
 }

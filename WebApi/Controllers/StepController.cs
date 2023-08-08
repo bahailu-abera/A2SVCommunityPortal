@@ -1,6 +1,6 @@
-﻿using Application.Features.Steps.Command;
-using Application.Features.Steps.Dto;
-using Application.Features.Steps.Query;
+﻿using Application.Features.Steps.Commands;
+using Application.Features.Steps.Dtos;
+using Application.Features.Steps.Queries;
 
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
@@ -26,16 +26,16 @@ namespace WebApi.Controllers
 
         [HttpPost]
         [Authorize("AdminOnly")]
-        public async Task<IActionResult> CreateStep(CreateStepDto Step)
+        public async Task<IActionResult> CreateStep(CreateStepDto step)
         {
-            return HandleResult(await Mediator.Send(new CreateStepCommand { Step = Step }));
+            return HandleResult(await Mediator.Send(new CreateStepCommand { Step = step }));
         }
 
         [HttpPut]
         [Authorize("AdminOnly")]
-        public async Task<IActionResult> UpdateStep(UpdateStepDto Step)
+        public async Task<IActionResult> UpdateStep(UpdateStepDto step)
         {
-            return HandleResult(await Mediator.Send(new UpdateStepCommand { Step = Step }));
+            return HandleResult(await Mediator.Send(new UpdateStepCommand { Step = step }));
         }
 
         [HttpDelete("{id}")]

@@ -1,7 +1,7 @@
 using Application.Common;
 using Application.Contracts.Persistence;
-using Application.Features.SubSteps.Dto;
-using Application.Features.SubSteps.Query;
+using Application.Features.SubSteps.Dtos;
+using Application.Features.SubSteps.Queries;
 using Application.Profiles;
 using Application.UnitTest.Mocks;
 

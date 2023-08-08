@@ -1,6 +1,5 @@
 using Application.Common;
-using Application.Features.Auth.Dto;
-
+using Application.Features.Auth.Dtos;
 using Microsoft.AspNetCore.Identity;
 
 namespace Application.Contracts.Identity

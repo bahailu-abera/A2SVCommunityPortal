@@ -1,7 +1,7 @@
 using Application.Common;
 using Application.Contracts.Persistence;
-using Application.Features.Waitlists.Command;
-using Application.Features.Waitlists.Dto;
+using Application.Features.Waitlists.Commands;
+using Application.Features.Waitlists.Dtos;
 using Application.Profiles;
 using Application.UnitTest.Mocks;
 
@@ -46,8 +46,8 @@ namespace ApplicationUnitTest.FeaturesTests.WaitlistTest.Command
             );
             result.ShouldBeOfType<CommonResponse<long>>();
 
-            var Waitlists = await _mockUnitOfWork.Object.WaitlistRepository.GetAllAsync();
-            Waitlists.Count().ShouldBe(3);
+            var waitlists = await _mockUnitOfWork.Object.WaitlistRepository.GetAllAsync();
+            waitlists.Count().ShouldBe(3);
         }
 
         [Fact]
@@ -64,8 +64,8 @@ namespace ApplicationUnitTest.FeaturesTests.WaitlistTest.Command
             result.ShouldBeOfType<CommonResponse<long>>();
             result.IsSuccess.ShouldBeTrue();
 
-            var Waitlists = await _mockUnitOfWork.Object.WaitlistRepository.GetAllAsync();
-            Waitlists.Count().ShouldBe(3); // The Tasks should not be created
+            var waitlists = await _mockUnitOfWork.Object.WaitlistRepository.GetAllAsync();
+            waitlists.Count().ShouldBe(3); // The Tasks should not be created
         }
     }
 }

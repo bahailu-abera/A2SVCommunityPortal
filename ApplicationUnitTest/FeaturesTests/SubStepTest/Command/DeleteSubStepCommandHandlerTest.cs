@@ -1,6 +1,6 @@
 using Application.Common;
 using Application.Contracts.Persistence;
-using Application.Features.SubSteps.Command;
+using Application.Features.SubSteps.Commands;
 using Application.UnitTest.Mocks;
 
 using MediatR;
@@ -26,8 +26,8 @@ namespace ApplicationUnitTest.FeaturesTests.SubStepTest.Command
         [Fact]
         public async Task DeleteExistingSubStep()
         {
-            var SubSteps = await _mockUnitOfWork.Object.SubStepRepository.GetAllAsync();
-            int SubStepsCount = SubSteps.Count();
+            var subSteps = await _mockUnitOfWork.Object.SubStepRepository.GetAllAsync();
+            int subStepsCount = subSteps.Count();
 
             var result = await _handler.Handle(
                 new DeleteSubStepCommand() { Id = 1 },
@@ -35,15 +35,15 @@ namespace ApplicationUnitTest.FeaturesTests.SubStepTest.Command
             );
             result.ShouldBeOfType<CommonResponse<Unit>>();
 
-            SubSteps = await _mockUnitOfWork.Object.SubStepRepository.GetAllAsync();
-            SubSteps.Count().ShouldBe(SubStepsCount - 1);
+            subSteps = await _mockUnitOfWork.Object.SubStepRepository.GetAllAsync();
+            subSteps.Count().ShouldBe(subStepsCount - 1);
         }
 
         [Fact]
         public async Task DeleteNonExisitingSubStep()
         {
-            var SubSteps = await _mockUnitOfWork.Object.SubStepRepository.GetAllAsync();
-            int SubStepsCount = SubSteps.Count();
+            var subSteps = await _mockUnitOfWork.Object.SubStepRepository.GetAllAsync();
+            int subStepsCount = subSteps.Count();
 
             var result = await _handler.Handle(
                 new DeleteSubStepCommand() { Id = -1 },
@@ -52,9 +52,9 @@ namespace ApplicationUnitTest.FeaturesTests.SubStepTest.Command
 
             result.ShouldBe(null);
 
-            SubSteps = await _mockUnitOfWork.Object.SubStepRepository.GetAllAsync();
+            subSteps = await _mockUnitOfWork.Object.SubStepRepository.GetAllAsync();
 
-            SubSteps.Count().ShouldBe(SubStepsCount);
+            subSteps.Count().ShouldBe(subStepsCount);
         }
     }
 }

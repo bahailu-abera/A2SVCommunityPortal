@@ -1,6 +1,6 @@
-using Application.Features.Announcements.Command;
-using Application.Features.Announcements.Dto;
-using Application.Features.Announcements.Query;
+using Application.Features.Announcements.Commands;
+using Application.Features.Announcements.Dtos;
+using Application.Features.Announcements.Queries;
 
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;

@@ -1,7 +1,7 @@
 ﻿using Application.Common;
 using Application.Contracts.Persistence;
-using Application.Features.Contests.Dto;
-using Application.Features.Contests.Query;
+using Application.Features.Contests.Dtos;
+using Application.Features.Contests.Queries;
 using Application.Profiles;
 using Application.UnitTest.Mocks;
 

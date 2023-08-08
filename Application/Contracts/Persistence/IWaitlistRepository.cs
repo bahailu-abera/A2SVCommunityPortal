@@ -1,5 +1,5 @@
 #nullable enable
-using Application.Features.Auth.Dto;
+using Application.Features.Auth.Dtos;
 using Domain.Common;
 using Domain.Entities;
 

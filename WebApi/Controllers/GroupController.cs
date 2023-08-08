@@ -1,6 +1,6 @@
-﻿using Application.Features.Groups.Command;
-using Application.Features.Groups.Dto;
-using Application.Features.Groups.Query;
+﻿using Application.Features.Groups.Commands;
+using Application.Features.Groups.Dtos;
+using Application.Features.Groups.Queries;
 
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;

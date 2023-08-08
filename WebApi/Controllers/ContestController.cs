@@ -1,6 +1,6 @@
-using Application.Features.Contests.Command;
-using Application.Features.Contests.Dto;
-using Application.Features.Contests.Query;
+using Application.Features.Contests.Commands;
+using Application.Features.Contests.Dtos;
+using Application.Features.Contests.Queries;
 
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;

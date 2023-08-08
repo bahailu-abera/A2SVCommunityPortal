@@ -1,5 +1,5 @@
-using Application.Features.Auth.Command;
-using Application.Features.Auth.Dto;
+using Application.Features.Auth.Commands;
+using Application.Features.Auth.Dtos;
 using Domain.Entities;
 using MediatR;
 
