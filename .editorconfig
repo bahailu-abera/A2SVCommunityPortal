@@ -14,7 +14,7 @@ guidelines = 100
 max_line_length = 100
 
 # The file must end with new line
-end_of_line = crlf
+end_of_line = lf
 
 # Specifies the number of spaces to use per indentation level
 indent_size = 4
